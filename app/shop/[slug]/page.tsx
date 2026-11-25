@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Suspense,
   useCallback,
   useEffect,
   useMemo,
@@ -238,7 +239,7 @@ function OptionHeading({
   );
 }
 
-export default function VehicleDetailPage() {
+function VehicleDetailContent() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
 
@@ -961,5 +962,20 @@ export default function VehicleDetailPage() {
         </p>
       </footer>
     </main>
+  );
+}
+export default function VehicleDetailPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-screen items-center justify-center bg-[#f8f8f6] text-[#17191b]">
+          <p className="text-xs tracking-[0.2em] text-[#a18a5c]">
+            LOADING VEHICLE...
+          </p>
+        </main>
+      }
+    >
+      <VehicleDetailContent />
+    </Suspense>
   );
 }
