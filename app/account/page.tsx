@@ -53,6 +53,9 @@ const [errorMessage, setErrorMessage] = useState("");
     });
 
     const result = await response.json();
+    
+    console.log("PROFILE API STATUS:", response.status);
+console.log("PROFILE API RESULT:", result);
 
     if (!response.ok || !result.success) {
       throw new Error(
