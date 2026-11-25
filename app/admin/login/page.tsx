@@ -1,0 +1,110 @@
+
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createSupabaseAuthBrowser } from "../../../lib/supabase/auth-browser";
+
+export default function AdminLoginPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
+
+   try {
+  const supabase = createSupabaseAuthBrowser();
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+
+  if (error) throw error;
+
+  router.replace("/admin");
+  router.refresh();
+}
+ catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Login gagal. Periksa email dan password."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <main className="min-h-screen bg-[#151719] flex items-center justify-center px-5 py-12">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-10">
+          <p className="text-[#D7B76A] tracking-[0.4em] text-xs font-semibold">
+            PRESTIGE CROWN
+          </p>
+          <h1 className="text-white text-3xl font-light mt-5 tracking-wide">
+            ADMIN PORTAL
+          </h1>
+          <p className="text-white/45 text-sm mt-3">
+            Sign in to manage your prestige experience.
+          </p>
+        </div>
+
+        <form
+          onSubmit={handleLogin}
+          className="bg-[#222629] border border-white/10 p-8 md:p-10"
+        >
+          <h2 className="text-white text-xl mb-7">Welcome Back</h2>
+
+          <label className="block text-white/65 text-xs mb-2">
+            EMAIL ADDRESS
+          </label>
+          <input
+            type="email"
+            required
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="admin@example.com"
+            className="w-full bg-[#151719] border border-white/10 px-4 py-3 text-white text-sm outline-none focus:border-[#D7B76A] mb-6"
+          />
+
+          <label className="block text-white/65 text-xs mb-2">
+            PASSWORD
+          </label>
+          <input
+            type="password"
+            required
+            autoComplete="current-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Enter your password"
+            className="w-full bg-[#151719] border border-white/10 px-4 py-3 text-white text-sm outline-none focus:border-[#D7B76A]"
+          />
+
+          {error && (
+            <p className="text-red-400 text-sm mt-4">{error}</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full mt-8 bg-[#D7B76A] text-[#151719] py-3.5 text-xs font-bold tracking-[0.2em] hover:bg-[#e7ca82] transition disabled:opacity-50"
+          >
+            {loading ? "SIGNING IN..." : "SIGN IN"}
+          </button>
+        </form>
+
+        <p className="text-center text-white/30 text-[10px] tracking-widest mt-8">
+          PRESTIGE CROWN · ADMINISTRATION
+        </p>
+      </div>
+    </main>
+  );
+}

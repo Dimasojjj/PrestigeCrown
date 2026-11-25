@@ -1,0 +1,616 @@
+
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+type Message = {
+  id: string;
+  conversation_id: string;
+  sender_type: "customer" | "admin";
+  message: string;
+  created_at: string;
+  read_at?: string | null;
+};
+
+type RequestCardProps = {
+  id: string;
+  category: "configuration" | "enquiry";
+  vehicleName: string;
+  status: string;
+  createdAt: string;
+  conversationId?: string;
+  customerName?: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  paint?: string;
+  wheel?: string;
+  interior?: string;
+  enquiryType?: string;
+  note?: string;
+};
+
+const statuses = [
+  "pending",
+  "processing",
+  "replied",
+  "completed",
+  "cancelled",
+];
+
+const statusLabels: Record<string, string> = {
+  pending: "Pending",
+  processing: "Processing",
+  replied: "Replied",
+  completed: "Completed",
+  cancelled: "Cancelled",
+};
+
+const statusStyles: Record<string, string> = {
+  pending: "border-amber-400/30 bg-amber-400/10 text-amber-300",
+  processing: "border-sky-400/30 bg-sky-400/10 text-sky-300",
+  replied: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
+  completed: "border-white/15 bg-white/5 text-white/70",
+  cancelled: "border-red-400/30 bg-red-400/10 text-red-300",
+};
+
+function formatDate(value: string) {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Date unavailable";
+  }
+
+  return date.toLocaleString("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+export default function RequestCard({
+  id,
+  category,
+  vehicleName,
+  status: initialStatus,
+  createdAt,
+  conversationId,
+  customerName,
+  customerEmail,
+  customerPhone,
+  paint,
+  wheel,
+  interior,
+  enquiryType,
+  note,
+}: RequestCardProps) {
+  const [status, setStatus] = useState(initialStatus || "pending");
+  const [expanded, setExpanded] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+
+  const [saving, setSaving] = useState(false);
+  const [loadingMessages, setLoadingMessages] = useState(false);
+  const [refreshingMessages, setRefreshingMessages] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  const [error, setError] = useState("");
+  const [chatError, setChatError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
+
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [reply, setReply] = useState("");
+
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    setStatus(initialStatus || "pending");
+  }, [initialStatus]);
+
+  useEffect(() => {
+    if (chatOpen && !loadingMessages) {
+      messagesEndRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "end",
+      });
+    }
+  }, [messages, chatOpen, loadingMessages]);
+
+  async function updateStatus(nextStatus: string) {
+    if (saving || nextStatus === status) return;
+
+    const previousStatus = status;
+
+    setSaving(true);
+    setError("");
+    setSuccessMessage("");
+    setStatus(nextStatus);
+
+    try {
+      const response = await fetch("/api/admin/concierge/status", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          id,
+          category,
+          status: nextStatus,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Failed to update status.");
+      }
+
+      setSuccessMessage("Request status updated successfully.");
+    } catch (err) {
+      setStatus(previousStatus);
+      setError(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const loadMessages = useCallback(
+    async (showRefresh = false) => {
+      if (!conversationId) {
+        setChatError("Conversation belum terhubung dengan permintaan ini.");
+        return;
+      }
+
+      if (showRefresh) {
+        setRefreshingMessages(true);
+      } else {
+        setLoadingMessages(true);
+      }
+
+      setChatError("");
+
+      try {
+        const response = await fetch(
+          `/api/admin/concierge/messages?conversation_id=${encodeURIComponent(conversationId)}`,
+          { cache: "no-store" }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "Failed to load messages.");
+        }
+
+        setMessages(result.messages || []);
+      } catch (err) {
+        setChatError(
+          err instanceof Error ? err.message : "Unable to load conversation."
+        );
+      } finally {
+        setLoadingMessages(false);
+        setRefreshingMessages(false);
+      }
+    },
+    [conversationId]
+  );
+
+  async function openConversation() {
+    setChatOpen(true);
+    setSuccessMessage("");
+    await loadMessages();
+  }
+
+  async function refreshConversation() {
+    if (loadingMessages || refreshingMessages) return;
+    await loadMessages(true);
+  }
+
+  async function sendReply() {
+    const messageText = reply.trim();
+
+    if (!conversationId || !messageText || sending || loadingMessages) {
+      return;
+    }
+
+    setSending(true);
+    setChatError("");
+    setSuccessMessage("");
+
+    try {
+      const response = await fetch("/api/admin/concierge/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          conversation_id: conversationId,
+          message: messageText,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Failed to send reply.");
+      }
+
+      setMessages((current) => {
+        if (current.some((item) => item.id === result.data.id)) {
+          return current;
+        }
+
+        return [...current, result.data];
+      });
+
+      setReply("");
+      setSuccessMessage("Your reply has been sent.");
+
+      if (result.request_status_updated) {
+        setStatus("replied");
+      }
+
+      textareaRef.current?.focus();
+    } catch (err) {
+      setChatError(
+        err instanceof Error ? err.message : "Unable to send reply."
+      );
+    } finally {
+      setSending(false);
+    }
+  }
+
+  const isConfiguration = category === "configuration";
+  const isTerminalStatus =
+    status === "completed" || status === "cancelled";
+
+  return (
+    <article className="overflow-hidden rounded-xl border border-white/[0.06] bg-[#202326] p-5">
+      {/* HEADER */}
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <span className="text-[10px] font-semibold tracking-[0.18em] text-[#D7B76A]">
+              {isConfiguration ? "CONFIGURATION REQUEST" : "VEHICLE ENQUIRY"}
+            </span>
+            <span className="text-white/20">/</span>
+            <span className="text-[10px] text-white/40">
+              {id.slice(0, 8).toUpperCase()}
+            </span>
+          </div>
+
+          <h3 className="text-lg font-semibold text-white">
+            {vehicleName}
+          </h3>
+
+          <p className="mt-2 text-xs text-white/40">
+            Submitted {formatDate(createdAt)}
+          </p>
+        </div>
+
+        <span
+          className={`rounded-full border px-3 py-1.5 text-[11px] font-medium ${
+            statusStyles[status] || "border-white/10 bg-white/5 text-white/60"
+          }`}
+        >
+          {statusLabels[status] || status}
+        </span>
+      </div>
+
+      {/* ACTIONS */}
+      <div className="mt-5 flex flex-col gap-3 border-t border-white/[0.06] pt-4 sm:flex-row sm:flex-wrap sm:items-center">
+        <button
+          type="button"
+          onClick={() => setExpanded((current) => !current)}
+          className="rounded-lg border border-white/15 px-4 py-2.5 text-sm text-white/75 transition hover:border-[#D7B76A]/60 hover:text-[#D7B76A]"
+        >
+          {expanded ? "Hide Details" : "View Details"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            if (chatOpen) {
+              setChatOpen(false);
+            } else {
+              openConversation();
+            }
+          }}
+          className="rounded-lg border border-[#D7B76A]/40 px-4 py-2.5 text-sm text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
+        >
+          {chatOpen ? "Close Conversation" : "Open Conversation"}
+        </button>
+
+        <div className="flex items-center gap-2 sm:ml-auto">
+          <span className="text-xs text-white/35">Update status</span>
+
+          <select
+            value={status}
+            disabled={saving}
+            onChange={(event) => updateStatus(event.target.value)}
+            className="min-w-0 flex-1 rounded-lg border border-white/15 bg-[#151719] px-3 py-2.5 text-sm text-white outline-none focus:border-[#D7B76A] disabled:opacity-50 sm:flex-none"
+          >
+            {statuses.map((item) => (
+              <option key={item} value={item}>
+                {statusLabels[item]}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {saving && (
+        <p className="mt-3 text-xs text-white/40">Updating status...</p>
+      )}
+
+      {error && (
+        <p className="mt-3 rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-xs text-red-300">
+          {error}
+        </p>
+      )}
+
+      {successMessage && !chatOpen && (
+        <p className="mt-3 text-xs text-emerald-300">{successMessage}</p>
+      )}
+
+      {/* DETAILS */}
+      {expanded && (
+        <section className="mt-5 space-y-6 border-t border-white/10 pt-5">
+          <div>
+            <p className="text-[10px] tracking-[0.2em] text-[#D7B76A]">
+              CUSTOMER PROFILE
+            </p>
+            <h4 className="mb-4 mt-1 text-sm font-semibold text-white">
+              Customer Information
+            </h4>
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { label: "FULL NAME", value: customerName },
+                { label: "EMAIL ADDRESS", value: customerEmail },
+                { label: "PHONE NUMBER", value: customerPhone },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-lg border border-white/[0.06] bg-[#151719] p-4"
+                >
+                  <p className="text-[10px] text-white/35">{item.label}</p>
+                  <p className="mt-2 break-words text-sm text-white">
+                    {item.value || "Not available"}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-[10px] tracking-[0.2em] text-[#D7B76A]">
+              VEHICLE INTEREST
+            </p>
+            <h4 className="mb-4 mt-1 text-sm font-semibold text-white">
+              {isConfiguration ? "Vehicle Configuration" : "Enquiry Information"}
+            </h4>
+
+            {isConfiguration ? (
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  { label: "EXTERIOR PAINT", value: paint },
+                  { label: "WHEEL DESIGN", value: wheel },
+                  { label: "INTERIOR", value: interior },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-lg border border-white/[0.06] bg-[#151719] p-4"
+                  >
+                    <p className="text-[10px] text-white/35">{item.label}</p>
+                    <p className="mt-2 text-sm text-white">
+                      {item.value || "Not specified"}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-lg border border-white/[0.06] bg-[#151719] p-4">
+                <p className="text-[10px] text-white/35">ENQUIRY TYPE</p>
+                <p className="mt-2 text-sm capitalize text-white">
+                  {enquiryType?.replaceAll("_", " ") || "Not specified"}
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div>
+            <p className="mb-3 text-[10px] tracking-[0.2em] text-[#D7B76A]">
+              CUSTOMER MESSAGE
+            </p>
+            <div className="rounded-lg border border-white/[0.06] bg-[#151719] p-4">
+              <p className="whitespace-pre-wrap text-sm leading-relaxed text-white/70">
+                {note || "No additional message provided."}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4">
+            <span className="text-[10px] tracking-wider text-white/30">
+              REQUEST REFERENCE
+            </span>
+            <span className="break-all font-mono text-xs text-white/50">
+              {id}
+            </span>
+          </div>
+        </section>
+      )}
+
+      {/* CONVERSATION */}
+      {chatOpen && (
+        <section className="mt-5 border-t border-white/10 pt-5">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] tracking-[0.2em] text-[#D7B76A]">
+                CROWN CONCIERGE
+              </p>
+              <h4 className="mt-1 text-lg font-semibold text-white">
+                Conversation
+              </h4>
+              <p className="mt-1 text-xs text-white/40">
+                {customerName || "Customer"} · {vehicleName}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={refreshConversation}
+              disabled={!conversationId || loadingMessages || refreshingMessages}
+              className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/65 transition hover:border-[#D7B76A]/40 hover:text-[#D7B76A] disabled:opacity-40"
+            >
+              {refreshingMessages ? "Refreshing..." : "↻ Refresh Messages"}
+            </button>
+          </div>
+
+          {!conversationId ? (
+            <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-5">
+              <p className="text-sm text-amber-200">
+                Conversation not connected
+              </p>
+              <p className="mt-2 text-xs text-white/45">
+                This request does not have a linked conversation. Older
+                requests may need to be linked separately.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="max-h-[420px] min-h-[220px] space-y-4 overflow-y-auto rounded-xl border border-white/10 bg-[#151719] p-4">
+                {loadingMessages ? (
+                  <div className="flex min-h-[180px] items-center justify-center">
+                    <p className="text-sm text-white/40">
+                      Loading conversation...
+                    </p>
+                  </div>
+                ) : messages.length === 0 ? (
+                  <div className="flex min-h-[180px] items-center justify-center">
+                    <p className="text-sm text-white/40">
+                      No messages in this conversation yet.
+                    </p>
+                  </div>
+                ) : (
+                  messages.map((item) => {
+                    const isAdmin = item.sender_type === "admin";
+
+                    return (
+                      <div
+                        key={item.id}
+                        className={`flex ${
+                          isAdmin ? "justify-end" : "justify-start"
+                        }`}
+                      >
+                        <div
+                          className={`max-w-[90%] rounded-xl px-4 py-3 sm:max-w-[80%] ${
+                            isAdmin
+                              ? "bg-[#D7B76A] text-[#151719]"
+                              : "border border-white/10 bg-[#292D31] text-white"
+                          }`}
+                        >
+                          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider opacity-60">
+                            {isAdmin ? "PRESTIGE CROWN" : "CUSTOMER"}
+                          </p>
+                          <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">
+                            {item.message}
+                          </p>
+                          <p className="mt-3 text-right text-[10px] opacity-55">
+                            {formatDate(item.created_at)}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+                <div ref={messagesEndRef} />
+              </div>
+
+              {chatError && (
+                <p className="mt-3 rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-xs text-red-300">
+                  {chatError}
+                </p>
+              )}
+
+              {successMessage && (
+                <p className="mt-3 text-xs text-emerald-300">
+                  {successMessage}
+                </p>
+              )}
+
+              {!isTerminalStatus ? (
+                <form
+                  className="mt-4"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    sendReply();
+                  }}
+                >
+                  <label
+                    htmlFor={`reply-${id}`}
+                    className="mb-2 block text-[10px] tracking-[0.15em] text-white/40"
+                  >
+                    REPLY TO CUSTOMER
+                  </label>
+
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+                    <textarea
+                      ref={textareaRef}
+                      id={`reply-${id}`}
+                      value={reply}
+                      onChange={(event) => setReply(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (
+                          event.key === "Enter" &&
+                          !event.shiftKey &&
+                          !event.nativeEvent.isComposing
+                        ) {
+                          event.preventDefault();
+                          sendReply();
+                        }
+                      }}
+                      placeholder="Write your reply..."
+                      rows={3}
+                      maxLength={5000}
+                      disabled={sending || loadingMessages}
+                      className="min-h-[90px] flex-1 resize-y rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#D7B76A]/60 disabled:opacity-50"
+                    />
+
+                    <button
+                      type="submit"
+                      disabled={!reply.trim() || sending || loadingMessages}
+                      className="rounded-xl bg-[#D7B76A] px-6 py-3 text-sm font-semibold text-[#151719] transition hover:bg-[#e5c982] disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-[140px]"
+                    >
+                      {sending ? "Sending..." : "Send Reply"}
+                    </button>
+                  </div>
+
+                  <div className="mt-2 flex flex-wrap justify-between gap-2">
+                    <p className="text-[10px] text-white/30">
+                      Enter to send · Shift + Enter for a new line
+                    </p>
+                    <p className="text-[10px] text-white/30">
+                      {reply.length}/5000
+                    </p>
+                  </div>
+                </form>
+              ) : (
+                <div className="mt-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
+                  <p className="text-sm text-white/65">
+                    This request is {status}. Replying is disabled.
+                  </p>
+                  <p className="mt-1 text-xs text-white/35">
+                    Change the request status if further communication is needed.
+                  </p>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+      )}
+    </article>
+  );
+}

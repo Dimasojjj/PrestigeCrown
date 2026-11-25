@@ -1,69 +1,848 @@
-import Image from "next/image";
+
+"use client";
+
+import { useRef, useState } from "react";
+import type { ReactNode } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "motion/react";
+import SiteHeader from "./components/SiteHeader";
+
+const cars = [
+  {
+    name: "INNOVA VENTURER",
+    brand: "TOYOTA",
+    type: "PREMIUM MPV",
+    year: "2021",
+    power: "170 PS",
+    price: "Rp 450 Juta (Demo)",
+    image: "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "INNOVA REBORN 2.5 G",
+    brand: "TOYOTA",
+    type: "FAMILY MPV",
+    year: "2015",
+    power: "102 PS",
+    price: "Rp 280 Juta (Demo)",
+    image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "911 CARRERA GTS",
+    brand: "PORSCHE",
+    type: "HIGH-PERFORMANCE SPORTS CAR",
+    year: "2025",
+    power: "541 PS",
+    price: "Rp 5,9 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "118i F40",
+    brand: "BMW",
+    type: "PREMIUM HATCHBACK",
+    year: "2022",
+    power: "140 PS",
+    price: "Rp 650 Juta (Demo)",
+    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "AMG G 63",
+    brand: "MERCEDES-AMG",
+    type: "LUXURY PERFORMANCE SUV",
+    year: "2024",
+    power: "585 PS",
+    price: "Rp 8,5 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "M4 COMPETITION",
+    brand: "BMW",
+    type: "PERFORMANCE COUPE",
+    year: "2024",
+    power: "510 PS",
+    price: "Rp 2,8 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "AMG GT",
+    brand: "MERCEDES-BENZ",
+    type: "GRAND TOURING",
+    year: "2024",
+    power: "585 PS",
+    price: "Rp 5,9 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "GR SUPRA",
+    brand: "TOYOTA",
+    type: "SPORTS COUPE",
+    year: "2024",
+    power: "387 PS",
+    price: "Rp 2,2 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "RANGE ROVER SPORT",
+    brand: "LAND ROVER",
+    type: "LUXURY SUV",
+    year: "2024",
+    power: "400 PS",
+    price: "Rp 3,8 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "LM 350h",
+    brand: "LEXUS",
+    type: "ULTRA-LUXURY MPV",
+    year: "2024",
+    power: "250 PS",
+    price: "Rp 3,5 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "ROMA",
+    brand: "FERRARI",
+    type: "GRAND TOURER",
+    year: "2023",
+    power: "620 PS",
+    price: "Rp 7,5 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1592198084033-aece902d1aan?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "HURACÁN EVO",
+    brand: "LAMBORGHINI",
+    type: "SUPERCAR",
+    year: "2022",
+    power: "640 PS",
+    price: "Rp 9,5 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "CAYENNE GTS",
+    brand: "PORSCHE",
+    type: "PERFORMANCE SUV",
+    year: "2024",
+    power: "500 PS",
+    price: "Rp 3,9 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "S-CLASS",
+    brand: "MERCEDES-BENZ",
+    type: "LUXURY SEDAN",
+    year: "2024",
+    power: "367 PS",
+    price: "Rp 3,2 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1800&q=90",
+  },
+  {
+    name: "M5 COMPETITION",
+    brand: "BMW",
+    type: "PERFORMANCE SEDAN",
+    year: "2023",
+    power: "625 PS",
+    price: "Rp 3,1 Miliar (Demo)",
+    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=90",
+  },
+];
+
+function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      {diagonal ? (
+        <path
+          d="M7 17 17 7M7 7h10v10"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ) : (
+        <path
+          d="M4 12h15m-6-6 6 6-6 6"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+    </svg>
+  );
+}
+
+function CrownMark() {
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path
+        d="m4 10 7 6 5-11 5 11 7-6-3 15H7L4 10Z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <path d="M8 28h16" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+function BrandLogo({ dark = false }: { dark?: boolean }) {
+  return (
+    <a
+      href="#home"
+      aria-label="Prestige Crown Home"
+      className={`flex items-center gap-3 ${dark ? "text-[#151719]" : "text-white"}`}
+    >
+      <span className="flex h-10 w-10 items-center justify-center border border-[#D7B76A] text-[#D7B76A]">
+        <CrownMark />
+      </span>
+      <span className="leading-none">
+        <span className="block text-[14px] font-semibold tracking-[0.22em]">
+          PRESTIGE
+        </span>
+        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#D7B76A]">
+          CROWN
+        </span>
+      </span>
+    </a>
+  );
+}
+
+function SectionLabel({
+  children,
+  light = false,
+}: {
+  children: ReactNode;
+  light?: boolean;
+}) {
+  return (
+    <div
+      className={`flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] ${
+        light ? "text-[#D7B76A]" : "text-[#9B804C]"
+      }`}
+    >
+      <span className="h-px w-8 bg-[#D7B76A]" />
+      {children}
+    </div>
+  );
+}
 
 export default function Home() {
+  const [activeCar, setActiveCar] = useState(0);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const heroImageY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+
+  const nextCar = () => {
+    setActiveCar((current) => (current + 1) % cars.length);
+  };
+
+  const previousCar = () => {
+    setActiveCar((current) => (current - 1 + cars.length) % cars.length);
+  };
+
+  const activeVehicle = cars[activeCar];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main className="overflow-hidden bg-[#F4F2EC] text-[#151719]">
+      <SiteHeader />
+
+      {/* HERO */}
+      <section
+        id="home"
+        ref={heroRef}
+        aria-label="Prestige Crown automotive showcase"
+        className="relative h-[75svh] min-h-[520px] max-h-[950px] overflow-hidden bg-[#101315] sm:h-[85svh] md:h-screen"
+      >
+        <motion.div
+          style={
+            reduceMotion
+              ? undefined
+              : { y: heroImageY, scale: heroImageScale }
+          }
+          className="absolute inset-0"
+        >
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+             backgroundImage: "url('/images/hero-prestige.jpg')",
+            }}
+          />
+        </motion.div>
+
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090B0D]/20 to-transparent" />
+        <div className="hero-grain absolute inset-0 opacity-[0.12]" />
+      </section>
+
+      {/* INTRO */}
+      <section
+        id="about"
+        className="relative bg-[#F4F2EC] px-5 py-16 sm:px-6 sm:py-20 md:px-12 md:py-36 lg:px-20"
+      >
+        <div className="mx-auto grid max-w-[1400px] gap-8 sm:gap-12 md:grid-cols-[0.7fr_1.3fr]">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8 }}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <SectionLabel>BEYOND THE ORDINARY</SectionLabel>
+            <p className="mt-6 text-[10px] tracking-[0.2em] text-[#96958F]">
+              A DIFFERENT PERSPECTIVE
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 45 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 1, delay: 0.1 }}
           >
-            Documentation
-          </a>
+            <h2 className="max-w-4xl text-[2rem] font-medium leading-[1.12] tracking-[-0.06em] sm:text-4xl md:text-6xl lg:text-7xl">
+              More than a car.
+              <br />
+              <span className="font-light italic text-[#A78B51]">
+                A statement of character.
+              </span>
+            </h2>
+
+            <div className="mt-6 flex flex-col gap-5 sm:mt-9 sm:gap-8 md:flex-row md:items-end md:justify-between">
+              <p className="max-w-md text-xs leading-6 text-[#777A7B] sm:text-sm sm:leading-7">
+                We believe that an automobile is more than engineering. It is
+                an expression of identity, ambition, and the pursuit of
+                something extraordinary.
+              </p>
+              <a href="#driving-experience" className="pc-text-link">
+                OUR PHILOSOPHY <ArrowIcon diagonal />
+              </a>
+            </div>
+          </motion.div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* CURATED COLLECTION */}
+      <section
+        id="collection"
+        className="bg-white px-4 py-12 sm:px-6 sm:py-20 md:px-12 md:py-32 lg:px-20"
+      >
+        <div className="mx-auto max-w-[1400px]">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end"
+          >
+            <div>
+              <SectionLabel>CURATED COLLECTION / 2026</SectionLabel>
+              <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
+                Machines with
+                <br />
+                <span className="font-light italic text-[#A78B51]">
+                  presence.
+                </span>
+              </h2>
+            </div>
+
+            <p className="max-w-xs text-xs leading-6 text-[#888A87] sm:text-sm sm:leading-7">
+              A carefully selected collection for those who appreciate
+              distinctive design and exceptional performance.
+            </p>
+          </motion.div>
+
+          <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative min-h-[240px] overflow-hidden bg-[#EAE9E5] sm:min-h-[400px] md:min-h-[560px]"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeVehicle.name}
+                  initial={{ opacity: 0, scale: 1.06, x: 25 }}
+                  animate={{ opacity: 1, scale: 1, x: 0 }}
+                  exit={{ opacity: 0, scale: 0.98, x: -20 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{ backgroundImage: `url('${activeVehicle.image}')` }}
+                />
+              </AnimatePresence>
+
+              <div className="absolute left-5 top-5 text-[8px] tracking-[0.2em] text-white sm:left-8 sm:top-8 sm:text-[9px]">
+                SELECTED AUTOMOBILE / {String(activeCar + 1).padStart(2, "0")}
+              </div>
+
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between sm:bottom-8 sm:left-8 sm:right-8">
+                <div>
+                  <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
+                    {activeVehicle.brand}
+                  </p>
+                  <h3 className="mt-2 text-2xl font-medium tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
+                    {activeVehicle.name}
+                  </h3>
+                </div>
+
+                <span className="hidden text-[9px] tracking-[0.2em] text-white/65 sm:block">
+                  {activeVehicle.type}
+                </span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              key={`details-${activeVehicle.name}`}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="flex flex-col justify-between border border-[#E7E5E0] p-5 sm:p-8 md:p-9"
+            >
+              <div>
+                <SectionLabel>SELECTED FOR YOU</SectionLabel>
+
+                <p className="mt-6 text-[9px] tracking-[0.2em] text-[#999A97] sm:mt-10 sm:text-[10px]">
+                  {activeVehicle.brand}
+                </p>
+
+                <h3 className="mt-2 text-2xl font-medium tracking-[-0.05em] sm:text-3xl md:text-4xl">
+                  {activeVehicle.name}
+                </h3>
+
+                <p className="mt-2 text-[9px] tracking-[0.18em] text-[#999A97] sm:text-[10px]">
+                  {activeVehicle.type}
+                </p>
+
+                <div className="mt-6 grid grid-cols-2 gap-4 border-y border-[#E7E5E0] py-5 sm:mt-10 sm:gap-6 sm:py-7">
+                  <div>
+                    <p className="text-[9px] tracking-[0.18em] text-[#999A97]">
+                      MODEL YEAR
+                    </p>
+                    <p className="mt-2 text-base sm:text-lg">
+                      {activeVehicle.year}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[9px] tracking-[0.18em] text-[#999A97]">
+                      POWER
+                    </p>
+                    <p className="mt-2 text-base sm:text-lg">
+                      {activeVehicle.power}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-6 text-[9px] tracking-[0.2em] text-[#999A97] sm:mt-8">
+                  INDICATIVE PRICE
+                </p>
+
+                <p className="mt-2 text-xl font-semibold sm:text-2xl">
+                  {activeVehicle.price}
+                </p>
+              </div>
+
+              <div className="mt-8 sm:mt-12">
+                <div className="flex items-center justify-between border-t border-[#E7E5E0] pt-5 sm:pt-6">
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={previousCar}
+                      aria-label="Previous car"
+                      className="pc-carousel-button"
+                    >
+                      <span className="rotate-180">
+                        <ArrowIcon />
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={nextCar}
+                      aria-label="Next car"
+                      className="pc-carousel-button"
+                    >
+                      <ArrowIcon />
+                    </button>
+                  </div>
+
+                  <span className="text-[10px] tracking-[0.18em] text-[#888A87]">
+                    {String(activeCar + 1).padStart(2, "0")}
+                    <span className="mx-2 text-[#D7B76A]">/</span>
+                    {String(cars.length).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <a
+                  href="#contact"
+                  className="pc-dark-button mt-5 w-full !px-4 !py-3 !text-[9px] sm:mt-7 sm:!px-6 sm:!py-4 sm:!text-[10px]"
+                >
+                  DISCOVER THIS VEHICLE <ArrowIcon diagonal />
+                </a>
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="mt-7 flex flex-col justify-between gap-3 border-t border-[#E7E5E0] pt-5 sm:mt-9 sm:flex-row sm:items-center">
+            <p className="max-w-xl text-[9px] leading-5 text-[#999A97] sm:text-[10px]">
+              * Nama kendaraan, spesifikasi, dan harga pada showcase merupakan
+              data contoh untuk rancangan antarmuka.
+            </p>
+
+            <a href="#contact" className="pc-text-link">
+              VIEW ALL COLLECTION <ArrowIcon diagonal />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* EXCLUSIVE SERVICE */}
+      <section
+        id="experience"
+        className="overflow-hidden bg-[#171A1C] px-5 py-16 text-white sm:px-6 sm:py-24 md:px-12 md:py-32 lg:px-20"
+      >
+        <div className="mx-auto max-w-[1400px]">
+          <div className="grid items-center gap-9 md:grid-cols-[0.85fr_1.15fr] md:gap-16 lg:gap-24">
+            <motion.div
+              initial={{ opacity: 0, y: 35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.8 }}
+            >
+              <SectionLabel light>EXCLUSIVE SERVICE</SectionLabel>
+
+              <p className="mt-7 text-[9px] tracking-[0.28em] text-[#D7B76A] sm:mt-10">
+                BEYOND THE PURCHASE
+              </p>
+
+              <h2 className="mt-4 text-3xl font-medium leading-[1.08] tracking-[-0.06em] sm:text-4xl md:text-6xl">
+                Not just the
+                <br />
+                destination.
+                <br />
+                <span className="font-light italic text-[#D7B76A]">
+                  The experience.
+                </span>
+              </h2>
+
+              <p className="mt-6 max-w-md text-xs leading-6 text-white/55 sm:mt-8 sm:text-sm sm:leading-7">
+                From your first discovery to the moment you take the wheel,
+                every detail deserves thoughtful attention. Experience a more
+                personal approach to finding your next automobile.
+              </p>
+
+              <a
+                href="#contact"
+                className="pc-gold-button mt-7 w-fit !px-4 !py-3 !text-[9px] sm:mt-10 sm:!px-6 sm:!py-4 sm:!text-[10px]"
+              >
+                DISCOVER OUR EXPERIENCE <ArrowIcon diagonal />
+              </a>
+            </motion.div>
+
+            <div className="grid grid-cols-2 gap-3 sm:gap-5">
+              <motion.div
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className="group relative col-span-2 aspect-[16/8] overflow-hidden bg-[#292D31]"
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
+                  style={{
+                    backgroundImage:
+                      "url('https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1400&q=85')",
+                  }}
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.12 }}
+                className="group relative aspect-square overflow-hidden bg-[#292D31]"
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110"
+                  style={{
+                    backgroundImage:
+                      "url('https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=900&q=85')",
+                  }}
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 35 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.24 }}
+                className="flex aspect-square flex-col justify-between border border-[#D7B76A]/40 p-4 transition-colors duration-500 hover:bg-[#D7B76A]/10 sm:p-7"
+              >
+                <CrownMark />
+
+                <div>
+                  <p className="text-base font-medium sm:text-xl">
+                    Driven by detail.
+                  </p>
+                  <p className="mt-2 text-[9px] leading-5 text-white/45 sm:mt-3 sm:text-[10px]">
+                    Thoughtful service. Exceptional automobiles. A distinctive
+                    experience.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 border-t border-white/15 pt-7 sm:mt-20 sm:grid-cols-3 sm:pt-9">
+            {[
+              {
+                number: "01",
+                title: "PERSONAL APPROACH",
+                description: "A more considered way to discover your next vehicle.",
+              },
+              {
+                number: "02",
+                title: "CURATED SELECTION",
+                description: "Automobiles selected with attention to detail.",
+              },
+              {
+                number: "03",
+                title: "DEDICATED SUPPORT",
+                description: "Guidance throughout your purchasing journey.",
+              },
+            ].map((item) => (
+              <motion.div
+                key={item.number}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                whileHover={reduceMotion ? undefined : { x: 5 }}
+                transition={{ duration: 0.35 }}
+                className="flex gap-4 border-b border-white/10 py-5 sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0"
+              >
+                <span className="text-xl font-light text-[#D7B76A]">
+                  {item.number}
+                </span>
+                <div>
+                  <p className="text-[9px] font-semibold tracking-[0.18em]">
+                    {item.title}
+                  </p>
+                  <p className="mt-2 max-w-[230px] text-[10px] leading-5 text-white/40">
+                    {item.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DRIVING EXPERIENCE */}
+      <section
+        id="driving-experience"
+        className="bg-[#F4F2EC] px-5 py-16 sm:px-6 sm:py-24 md:px-12 md:py-32 lg:px-20"
+      >
+        <div className="mx-auto max-w-[1400px]">
+          <div className="grid items-center gap-10 md:grid-cols-[1.15fr_0.85fr] md:gap-16 lg:gap-24">
+            <motion.div
+              initial={{ opacity: 0, x: -35 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.9 }}
+              className="relative"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#DAD8D1] sm:aspect-[5/4]">
+                <motion.div
+                  initial={{ scale: 1.12 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 bg-cover bg-center"
+                  style={{
+                    backgroundImage:
+                      "url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90')",
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+                <div className="absolute bottom-5 left-5 text-[9px] tracking-[0.2em] text-white sm:bottom-8 sm:left-8">
+                  THE ART OF PERFORMANCE
+                </div>
+              </div>
+
+              <div className="mt-3 flex items-center justify-between text-[8px] tracking-[0.2em] text-[#999A97] sm:mt-5 sm:text-[9px]">
+                <span>DRIVE BEYOND EXPECTATION</span>
+                <span>PRESTIGE CROWN / 002</span>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 35 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.9 }}
+            >
+              <SectionLabel>DRIVING EXPERIENCE</SectionLabel>
+
+              <p className="mt-7 text-[9px] tracking-[0.28em] text-[#A78B51] sm:mt-10 sm:text-[10px]">
+                PERFORMANCE / DESIGN / CHARACTER
+              </p>
+
+              <h2 className="mt-4 text-4xl font-semibold leading-[0.95] tracking-[-0.07em] sm:text-5xl md:text-6xl lg:text-7xl">
+                Beyond
+                <br />
+                <span className="font-light italic text-[#A78B51]">
+                  expectation.
+                </span>
+              </h2>
+
+              <p className="mt-6 max-w-md text-xs leading-6 text-[#777A7B] sm:mt-8 sm:text-sm sm:leading-7">
+                For those who see beyond the ordinary. Discover automobiles
+                that bring together exceptional performance, distinctive
+                design, and a character of their own. Every journey should
+                feel like something worth remembering.
+              </p>
+
+              <a
+                href="#collection"
+                className="pc-dark-button mt-7 w-fit !px-4 !py-3 !text-[9px] sm:mt-10 sm:!px-6 sm:!py-4 sm:!text-[10px]"
+              >
+                EXPLORE OUR COLLECTION <ArrowIcon diagonal />
+              </a>
+
+             <p className="mt-9 border-t border-[#DAD8D1] pt-5 text-[9px] leading-5 tracking-[0.15em] text-[#888A87] sm:mt-14 sm:pt-7">
+  A DIFFERENT PERSPECTIVE ON AUTOMOTIVE EXCELLENCE
+</p>
+            </motion.div>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 border-t border-[#DAD8D1] sm:mt-20 sm:grid-cols-3">
+            {[
+              {
+                number: "01",
+                title: "PERFORMANCE",
+                description: "Engineering that turns every drive into an experience.",
+              },
+              {
+                number: "02",
+                title: "CRAFTSMANSHIP",
+                description: "Attention to detail in every line and every finish.",
+              },
+              {
+                number: "03",
+                title: "INDIVIDUALITY",
+                description: "A distinctive character that reflects your journey.",
+              },
+            ].map((item) => (
+              <motion.div
+                key={item.number}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                whileHover={reduceMotion ? undefined : { y: -5 }}
+                transition={{ duration: 0.35 }}
+                className="border-b border-[#DAD8D1] py-6 sm:border-b-0 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0"
+              >
+                <span className="text-2xl font-light text-[#A78B51]">
+                  {item.number}
+                </span>
+
+                <h3 className="mt-5 text-[10px] font-semibold tracking-[0.18em]">
+                  {item.title}
+                </h3>
+
+                <p className="mt-3 max-w-[250px] text-xs leading-6 text-[#888A87]">
+                  {item.description}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section
+        id="contact"
+        className="relative overflow-hidden bg-[#D7B76A] px-5 py-16 sm:px-6 sm:py-20 md:px-12 md:py-32 lg:px-20"
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9 }}
+          className="mx-auto flex max-w-[1400px] flex-col justify-between gap-12 md:flex-row md:items-end"
+        >
+          <div>
+            <p className="text-[9px] font-semibold tracking-[0.3em] text-[#292D31]/65">
+              YOUR NEXT CHAPTER STARTS HERE
+            </p>
+            <h2 className="mt-5 text-3xl font-semibold leading-[1.05] tracking-[-0.06em] text-[#151719] sm:mt-7 sm:text-4xl md:text-7xl">
+              Make your next
+              <br />
+              move remarkable.
+            </h2>
+          </div>
+
+          <a
+            href="mailto:hello@prestigecrown.com"
+            className="group inline-flex items-center justify-between gap-6 border-b border-[#151719]/50 pb-3 text-[9px] font-bold tracking-[0.16em] transition-all hover:gap-8 sm:gap-10 sm:pb-4 sm:text-[10px] sm:tracking-[0.2em] sm:hover:gap-16"
+          >
+            CONNECT WITH US
+            <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+              <ArrowIcon diagonal />
+            </span>
+          </a>
+        </motion.div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-[#101315] px-5 pb-6 pt-12 text-white sm:px-6 sm:pt-16 md:px-12 lg:px-20">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="grid gap-8 border-b border-white/10 pb-10 sm:gap-12 sm:pb-14 md:grid-cols-2 lg:grid-cols-4">
+            <div className="lg:col-span-2">
+              <BrandLogo />
+              <p className="mt-7 max-w-sm text-xs leading-7 text-white/40">
+                An automotive destination for those who appreciate
+                extraordinary design, performance, and individuality.
+              </p>
+            </div>
+
+            <div>
+              <p className="pc-footer-heading">EXPLORE</p>
+              <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
+                <a href="#home" className="pc-footer-link">Home</a>
+                <a href="#collection" className="pc-footer-link">Collection</a>
+                <a href="#experience" className="pc-footer-link">Exclusive Service</a>
+                <a href="#driving-experience" className="pc-footer-link">Driving Experience</a>
+                <a href="#about" className="pc-footer-link">About us</a>
+              </div>
+            </div>
+
+            <div>
+              <p className="pc-footer-heading">CONNECT</p>
+              <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
+                <a href="#contact" className="pc-footer-link">Contact</a>
+                <a href="mailto:hello@prestigecrown.com" className="pc-footer-link">
+                  Email us
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-between gap-4 pt-7 text-[9px] tracking-[0.15em] text-white/35 md:flex-row">
+            <p>© 2026 PRESTIGE CROWN. ALL RIGHTS RESERVED.</p>
+            <p>DRIVE YOUR PRESTIGE.</p>
+          </div>
+        </div>
+      </footer>
+    </main>
   );
 }
