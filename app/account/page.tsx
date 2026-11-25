@@ -27,56 +27,64 @@ export default function CustomerAccountPage() {
 
   const [account, setAccount] = useState<AccountData | null>(null);
   const [wishlistCount, setWishlistCount] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [loggingOut, setLoggingOut] = useState(false);
+ const [loading, setLoading] = useState(true);
+const [loggingOut, setLoggingOut] = useState(false);
+const [errorMessage, setErrorMessage] = useState("");
 
   const loadAccount = useCallback(async () => {
-    setLoading(true);
+  setLoading(true);
+  setErrorMessage("");
 
-    try {
-      const supabase = createSupabaseAuthBrowser();
+  try {
+    const supabase = createSupabaseAuthBrowser();
 
-      const {
-        data: { user },
-        error: authError,
-      } = await supabase.auth.getUser();
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
 
-      if (authError || !user) {
-        router.replace("/account/login");
-        return;
-      }
-
-      const response = await fetch("/api/account/profile", {
-        cache: "no-store",
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Unable to load customer profile."
-        );
-      }
-
-      const profile = result.data as CustomerProfile;
-
-      setAccount({
-        profile,
-        emailVerified: Boolean(user.email_confirmed_at),
-        joinedAt: new Date(
-          profile.created_at || user.created_at
-        ).toLocaleDateString("en-US", {
-          day: "2-digit",
-          month: "long",
-          year: "numeric",
-        }),
-      });
-    } catch (error) {
-      console.error("Account loading error:", error);
-    } finally {
-      setLoading(false);
+    if (authError || !user) {
+      router.replace("/account/login");
+      return;
     }
-  }, [router]);
+
+    const response = await fetch("/api/account/profile", {
+      cache: "no-store",
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Unable to load customer profile."
+      );
+    }
+
+    const profile = result.data as CustomerProfile;
+
+    setAccount({
+      profile,
+      emailVerified: Boolean(user.email_confirmed_at),
+      joinedAt: new Date(
+        profile.created_at || user.created_at
+      ).toLocaleDateString("en-US", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }),
+    });
+  } catch (error) {
+    console.error("Account loading error:", error);
+
+    setErrorMessage(
+      error instanceof Error
+        ? error.message
+        : "Unable to load your account."
+    );
+  } finally {
+    setLoading(false);
+  }
+}, [router]);
 
   const updateWishlist = useCallback(() => {
     try {
@@ -130,15 +138,36 @@ export default function CustomerAccountPage() {
     }
   }
 
-  if (loading || !account) {
-    return (
-      <main className="flex min-h-screen items-center justify-center bg-[#151719] text-[#D7B76A]">
-        <p className="text-xs tracking-[0.3em]">
-          LOADING YOUR ACCOUNT...
-        </p>
-      </main>
-    );
-  }
+  if (loading) {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-[#151719] text-[#D7B76A]">
+      <p className="text-xs tracking-[0.3em]">
+        LOADING YOUR ACCOUNT...
+      </p>
+    </main>
+  );
+}
+
+if (!account) {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#151719] px-6 text-center text-[#F4F2EC]">
+      <p className="text-sm tracking-[0.2em] text-[#D7B76A]">
+        UNABLE TO LOAD YOUR ACCOUNT
+      </p>
+
+      <p className="max-w-md text-sm text-white/60">
+        {errorMessage || "Your account information could not be retrieved."}
+      </p>
+
+      <button
+        onClick={loadAccount}
+        className="border border-[#D7B76A] px-6 py-3 text-xs tracking-widest text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
+      >
+        TRY AGAIN
+      </button>
+    </main>
+  );
+}
 
   const { profile } = account;
 
