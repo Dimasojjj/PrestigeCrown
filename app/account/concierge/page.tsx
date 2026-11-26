@@ -66,6 +66,19 @@ function formatTime(value: string) {
     minute: "2-digit",
   });
 }
+async function readApiResponse(response: Response) {
+  const text = await response.text();
+
+  if (!text.trim()) {
+    throw new Error(`Server returned an empty response (HTTP ${response.status}).`);
+  }
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(`Invalid server response (HTTP ${response.status}).`);
+  }
+}
 
 function StatusBadge({ status }: { status: string }) {
   const normalized = status?.toLowerCase() || "pending";
@@ -99,6 +112,9 @@ export default function CustomerConciergePage() {
   });
 
   const [loading, setLoading] = useState(true);
+  const [authStatus, setAuthStatus] = useState<
+  "checking" | "authenticated" | "guest"
+>("checking");
   const [error, setError] = useState("");
   const [selectedId, setSelectedId] = useState("");
   const [message, setMessage] = useState("");
@@ -106,61 +122,73 @@ export default function CustomerConciergePage() {
   const [refreshing, setRefreshing] = useState(false);
 
   const loadData = useCallback(async (silent = false) => {
-    try {
-      if (silent) {
-        setRefreshing(true);
-      } else {
-        setLoading(true);
-      }
-
-      setError("");
-
-      const response = await fetch("/api/account/concierge", {
-        method: "GET",
-        cache: "no-store",
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Failed to load Concierge data."
-        );
-      }
-
-      const nextData: ConciergeData = {
-        configurations: result.data?.configurations || [],
-        enquiries: result.data?.enquiries || [],
-        conversations: result.data?.conversations || [],
-      };
-
-      setData(nextData);
-
-      setSelectedId((current) => {
-        if (
-          current &&
-          nextData.conversations.some((item) => item.id === current)
-        ) {
-          return current;
-        }
-
-        return nextData.conversations[0]?.id || "";
-      });
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to load Concierge."
-      );
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
+  try {
+    if (silent) {
+      setRefreshing(true);
+    } else {
+      setLoading(true);
     }
-  }, []);
 
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
+    setError("");
+
+    const response = await fetch("/api/account/concierge", {
+      method: "GET",
+      cache: "no-store",
+      credentials: "include",
+    });
+
+    const result = await readApiResponse(response);
+
+    if (response.status === 401) {
+      setAuthStatus("guest");
+      throw new Error("Please login to access your Concierge.");
+    }
+
+    if (
+      result.code === "CUSTOMER_NOT_LINKED" ||
+      result.error === "CUSTOMER_NOT_LINKED"
+    ) {
+      setAuthStatus("authenticated");
+      throw new Error(
+        "Your account is logged in, but your customer profile has not been linked yet."
+      );
+    }
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.message || "Failed to load Concierge data."
+      );
+    }
+
+    setAuthStatus("authenticated");
+
+    const nextData: ConciergeData = {
+      configurations: result.data?.configurations || [],
+      enquiries: result.data?.enquiries || [],
+      conversations: result.data?.conversations || [],
+    };
+
+    setData(nextData);
+
+    setSelectedId((current) => {
+      if (
+        current &&
+        nextData.conversations.some((item) => item.id === current)
+      ) {
+        return current;
+      }
+
+      return nextData.conversations[0]?.id || "";
+    });
+  } catch (err) {
+    setError(
+      err instanceof Error ? err.message : "Unable to load Concierge."
+    );
+  } finally {
+    setLoading(false);
+    setRefreshing(false);
+  }
+}, []);
 
   const selectedConversation = useMemo(
     () =>
@@ -199,7 +227,7 @@ export default function CustomerConciergePage() {
         }),
       });
 
-      const result = await response.json();
+      const result = await readApiResponse(response);
 
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Failed to send message.");
@@ -254,25 +282,37 @@ export default function CustomerConciergePage() {
               {refreshing ? "REFRESHING..." : "↻ REFRESH"}
             </button>
 
-            <Link
-              href="/account/login"
-              className="rounded-full border border-white/15 px-5 py-3 text-[10px] tracking-[0.2em] text-white/75 transition hover:border-[#D7B76A] hover:text-[#D7B76A]"
-            >
-              LOGIN
-            </Link>
+            {authStatus === "guest" ? (
+  <>
+    <Link
+      href="/account/login"
+      className="rounded-full border border-white/15 px-5 py-3 text-[10px] tracking-[0.2em] text-white/75 transition hover:border-[#D7B76A] hover:text-[#D7B76A]"
+    >
+      LOGIN
+    </Link>
 
-            <Link
-              href="/account/register"
-              className="rounded-full bg-[#D7B76A] px-5 py-3 text-[10px] tracking-[0.2em] text-[#151719] transition hover:bg-white"
-            >
-              REGISTER
-            </Link>
+    <Link
+      href="/account/register"
+      className="rounded-full bg-[#D7B76A] px-5 py-3 text-[10px] tracking-[0.2em] text-[#151719] transition hover:bg-white"
+    >
+      REGISTER
+    </Link>
+  </>
+) : authStatus === "authenticated" ? (
+  <Link
+    href="/account"
+    className="rounded-full border border-[#D7B76A]/40 px-5 py-3 text-[10px] tracking-[0.2em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
+  >
+    MY ACCOUNT
+  </Link>
+
+            ) : null}
           </div>
         </div>
       </header>
 
-
       <div className="mx-auto max-w-[1500px] px-6 py-10 md:px-10">
+
         {/* INTRO */}
         <div className="mb-10">
           <p className="text-[10px] tracking-[0.35em] text-[#D7B76A]">

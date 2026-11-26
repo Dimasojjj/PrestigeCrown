@@ -3,58 +3,51 @@ import { NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "@/lib/supabase/auth-server";
 import { createSupabaseServer } from "@/lib/supabase/server";
 
-async function getCustomerContext() {
-  const authSupabase = await createSupabaseAuthServer();
-
-  const {
-    data: { user },
-    error: authError,
-  } = await authSupabase.auth.getUser();
-
-  if (authError || !user) {
-    return { error: "UNAUTHORIZED" as const };
-  }
-
-  const supabase = createSupabaseServer();
-
-  const { data: customer, error } = await supabase
-    .from("customers")
-    .select("id, full_name, email")
-    .eq("auth_user_id", user.id)
-    .maybeSingle();
-
-  if (error) throw error;
-
-  if (!customer) {
-    return { error: "CUSTOMER_NOT_LINKED" as const };
-  }
-
-  return { supabase, customer };
-}
-
 export async function GET() {
   try {
-    const context = await getCustomerContext();
+    const authSupabase = await createSupabaseAuthServer();
 
-    if (context.error === "UNAUTHORIZED") {
+    const {
+      data: { user },
+      error: authError,
+    } = await authSupabase.auth.getUser();
+
+    if (authError || !user) {
       return NextResponse.json(
-        { success: false, message: "Silakan login terlebih dahulu." },
+        {
+          success: false,
+          code: "UNAUTHORIZED",
+          message: "Please login first.",
+        },
         { status: 401 }
       );
     }
 
-    if (context.error === "CUSTOMER_NOT_LINKED") {
+    const supabase = createSupabaseServer();
+
+    const { data: customer, error: customerError } = await supabase
+      .from("customers")
+      .select("id")
+      .eq("auth_user_id", user.id)
+      .maybeSingle();
+
+    if (customerError) throw customerError;
+
+    if (!customer) {
       return NextResponse.json(
-        { success: false, message: "Akun pelanggan belum terhubung." },
+        {
+          success: false,
+          code: "CUSTOMER_NOT_LINKED",
+          message: "Your customer profile is not linked to this account.",
+        },
         { status: 404 }
       );
     }
 
-    const { supabase, customer } = context;
-
     const [
       { data: configurations, error: configurationError },
       { data: enquiries, error: enquiryError },
+      { data: conversations, error: conversationError },
     ] = await Promise.all([
       supabase
         .from("configuration_requests")
@@ -67,96 +60,65 @@ export async function GET() {
         .select("*")
         .eq("customer_id", customer.id)
         .order("created_at", { ascending: false }),
+
+      supabase
+        .from("conversations")
+        .select("*")
+        .eq("customer_id", customer.id)
+        .order("created_at", { ascending: false }),
     ]);
 
     if (configurationError) throw configurationError;
     if (enquiryError) throw enquiryError;
-
-    const requestReferences = [
-      ...(configurations ?? []).map((item) => ({
-        id: item.id,
-        category: "configuration",
-      })),
-      ...(enquiries ?? []).map((item) => ({
-        id: item.id,
-        category: "enquiry",
-      })),
-    ];
-
-    if (requestReferences.length === 0) {
-      return NextResponse.json({
-        success: true,
-        data: {
-          configurations: configurations ?? [],
-          enquiries: enquiries ?? [],
-          conversations: [],
-        },
-      });
-    }
-
-    const { data: conversations, error: conversationError } =
-      await supabase
-        .from("conversations")
-        .select("*")
-        .in(
-          "request_id",
-          requestReferences.map((item) => item.id)
-        );
-
     if (conversationError) throw conversationError;
 
-    const ownedConversations = (conversations ?? []).filter((conversation) =>
-      requestReferences.some(
-        (request) =>
-          request.id === conversation.request_id &&
-          request.category === conversation.request_category
-      )
-    );
-
-    const conversationIds = ownedConversations.map(
+    const conversationIds = (conversations || []).map(
       (conversation) => conversation.id
     );
 
-    let messages: {
-      id: string;
-      conversation_id: string;
-      sender_type: string;
-      message: string;
-      created_at: string;
-      read_at: string | null;
-    }[] = [];
+    let messages: any[] = [];
 
     if (conversationIds.length > 0) {
-      const { data, error: messageError } = await supabase
+      const { data, error } = await supabase
         .from("messages")
-        .select(
-          "id, conversation_id, sender_type, message, created_at, read_at"
-        )
+        .select("*")
         .in("conversation_id", conversationIds)
         .order("created_at", { ascending: true });
 
-      if (messageError) throw messageError;
-      messages = data ?? [];
+      if (error) throw error;
+
+      messages = data || [];
     }
+
+    const conversationsWithMessages = (conversations || []).map(
+      (conversation) => ({
+        ...conversation,
+        messages: messages.filter(
+          (message) => message.conversation_id === conversation.id
+        ),
+      })
+    );
 
     return NextResponse.json({
       success: true,
       data: {
-        configurations: configurations ?? [],
-        enquiries: enquiries ?? [],
-        conversations: ownedConversations.map((conversation) => ({
-          ...conversation,
-          messages: messages.filter(
-            (message) => message.conversation_id === conversation.id
-          ),
-        })),
+        configurations: configurations || [],
+        enquiries: enquiries || [],
+        conversations: conversationsWithMessages,
+        messages,
       },
     });
   } catch (error) {
-    console.error("CUSTOMER CONCIERGE GET ERROR:", error);
+    console.error("ACCOUNT CONCIERGE GET ERROR:", error);
 
     return NextResponse.json(
-      { success: false, message: "Gagal mengambil data Concierge." },
+      {
+        success: false,
+        message:
+          error instanceof Error
+            ? error.message
+            : "Failed to load Concierge data.",
+      },
       { status: 500 }
     );
   }
@@ -164,122 +126,244 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const context = await getCustomerContext();
-
-    if (context.error === "UNAUTHORIZED") {
-      return NextResponse.json(
-        { success: false, message: "Silakan login terlebih dahulu." },
-        { status: 401 }
-      );
-    }
-
-    if (context.error === "CUSTOMER_NOT_LINKED") {
-      return NextResponse.json(
-        { success: false, message: "Akun pelanggan belum terhubung." },
-        { status: 404 }
-      );
-    }
-
-    const { supabase, customer } = context;
     const body = await request.json();
 
-    const conversationId =
-      typeof body.conversationId === "string"
-        ? body.conversationId.trim()
-        : "";
+    const {
+      type,
+      full_name,
+      email,
+      phone,
+      vehicle_name,
+      vehicle_slug,
+      paint,
+      wheel,
+      interior,
+      enquiry_type,
+      note,
+    } = body;
 
-    const message =
-      typeof body.message === "string"
-        ? body.message.trim()
-        : "";
-
-    if (!conversationId || !message) {
+    if (
+      !["configuration", "enquiry"].includes(type) ||
+      typeof full_name !== "string" ||
+      !full_name.trim() ||
+      typeof email !== "string" ||
+      !email.trim() ||
+      typeof phone !== "string" ||
+      !phone.trim() ||
+      typeof vehicle_name !== "string" ||
+      !vehicle_name.trim() ||
+      typeof vehicle_slug !== "string" ||
+      !vehicle_slug.trim()
+    ) {
       return NextResponse.json(
-        { success: false, message: "Percakapan dan pesan wajib diisi." },
+        { success: false, message: "Please complete the required fields." },
         { status: 400 }
       );
     }
 
-    if (message.length > 3000) {
+    if (
+      type === "enquiry" &&
+      ![
+        "availability",
+        "pricing",
+        "specifications",
+        "test_drive",
+        "financing",
+        "other",
+      ].includes(enquiry_type)
+    ) {
       return NextResponse.json(
-        { success: false, message: "Pesan maksimal 3000 karakter." },
+        { success: false, message: "Invalid enquiry type." },
         { status: 400 }
       );
     }
 
+    if (
+      type === "configuration" &&
+      (
+        typeof paint !== "string" ||
+        !paint.trim() ||
+        typeof wheel !== "string" ||
+        !wheel.trim() ||
+        typeof interior !== "string" ||
+        !interior.trim()
+      )
+    ) {
+      return NextResponse.json(
+        { success: false, message: "Please complete the vehicle configuration." },
+        { status: 400 }
+      );
+    }
+
+    const supabase = createSupabaseServer();
+
+    // Identify the currently logged-in user, if any.
+    const authSupabase = await createSupabaseAuthServer();
+    const {
+      data: { user },
+      error: authError,
+    } = await authSupabase.auth.getUser();
+
+    if (authError) {
+      console.error("CONCIERGE AUTH ERROR:", authError);
+    }
+
+    let customerId: string;
+
+    if (user) {
+      // Reuse the customer already linked to this account.
+      const { data: existingCustomer, error: lookupError } = await supabase
+        .from("customers")
+        .select("id")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+
+      if (lookupError) throw lookupError;
+
+      if (existingCustomer) {
+        customerId = existingCustomer.id;
+
+        const { error: updateError } = await supabase
+          .from("customers")
+          .update({
+            full_name: full_name.trim(),
+            email: email.trim().toLowerCase(),
+            phone: phone.trim(),
+          })
+          .eq("id", customerId);
+
+        if (updateError) throw updateError;
+      } else {
+        // Create a customer linked to the authenticated account.
+        const { data: newCustomer, error: createError } = await supabase
+          .from("customers")
+          .insert({
+            auth_user_id: user.id,
+            full_name: full_name.trim(),
+            email: email.trim().toLowerCase(),
+            phone: phone.trim(),
+          })
+          .select("id")
+          .single();
+
+        if (createError) throw createError;
+
+        customerId = newCustomer.id;
+      }
+    } else {
+      // Preserve guest submissions.
+      const { data: guestCustomer, error: guestError } = await supabase
+        .from("customers")
+        .insert({
+          full_name: full_name.trim(),
+          email: email.trim().toLowerCase(),
+          phone: phone.trim(),
+        })
+        .select("id")
+        .single();
+
+      if (guestError) throw guestError;
+
+      customerId = guestCustomer.id;
+    }
+
+    // Create the request.
+    let requestId: string;
+
+    if (type === "configuration") {
+      const { data, error } = await supabase
+        .from("configuration_requests")
+        .insert({
+          customer_id: customerId,
+          vehicle_slug: vehicle_slug.trim(),
+          vehicle_name: vehicle_name.trim(),
+          paint: paint.trim(),
+          wheel: wheel.trim(),
+          interior: interior.trim(),
+          note: typeof note === "string" ? note.trim() : "",
+          status: "pending",
+        })
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      requestId = data.id;
+    } else {
+      const { data, error } = await supabase
+        .from("vehicle_enquiries")
+        .insert({
+          customer_id: customerId,
+          vehicle_slug: vehicle_slug.trim(),
+          vehicle_name: vehicle_name.trim(),
+          enquiry_type,
+          message: typeof note === "string" ? note.trim() : "",
+          status: "pending",
+        })
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      requestId = data.id;
+    }
+
+    // Create the conversation.
     const { data: conversation, error: conversationError } =
       await supabase
         .from("conversations")
-        .select("id, request_id, request_category")
-        .eq("id", conversationId)
-        .maybeSingle();
+        .insert({
+          customer_id: customerId,
+          conversation_type: type,
+          subject: `${vehicle_name.trim()} - ${
+            type === "configuration"
+              ? "Configuration Request"
+              : "Vehicle Enquiry"
+          }`,
+          status: "open",
+          request_id: requestId,
+          request_category: type,
+        })
+        .select("id")
+        .single();
 
     if (conversationError) throw conversationError;
 
-    if (!conversation) {
-      return NextResponse.json(
-        { success: false, message: "Percakapan tidak ditemukan." },
-        { status: 404 }
-      );
-    }
+    // Save the initial customer message.
+    const initialMessage =
+      (typeof note === "string" && note.trim()) ||
+      (type === "configuration"
+        ? `Configuration request for ${vehicle_name}. Paint: ${paint}, Wheels: ${wheel}, Interior: ${interior}.`
+        : `Enquiry about ${vehicle_name}: ${enquiry_type}.`);
 
-    let ownsRequest = false;
-
-    if (conversation.request_category === "configuration") {
-      const { data, error } = await supabase
-        .from("configuration_requests")
-        .select("id")
-        .eq("id", conversation.request_id)
-        .eq("customer_id", customer.id)
-        .maybeSingle();
-
-      if (error) throw error;
-      ownsRequest = Boolean(data);
-    }
-
-    if (conversation.request_category === "enquiry") {
-      const { data, error } = await supabase
-        .from("vehicle_enquiries")
-        .select("id")
-        .eq("id", conversation.request_id)
-        .eq("customer_id", customer.id)
-        .maybeSingle();
-
-      if (error) throw error;
-      ownsRequest = Boolean(data);
-    }
-
-    if (!ownsRequest) {
-      return NextResponse.json(
-        { success: false, message: "Akses percakapan ditolak." },
-        { status: 403 }
-      );
-    }
-
-    const { data: savedMessage, error: insertError } = await supabase
+    const { error: messageError } = await supabase
       .from("messages")
       .insert({
         conversation_id: conversation.id,
         sender_type: "customer",
-        message,
-      })
-      .select(
-        "id, conversation_id, sender_type, message, created_at, read_at"
-      )
-      .single();
+        message: initialMessage,
+      });
 
-    if (insertError) throw insertError;
+    if (messageError) throw messageError;
 
     return NextResponse.json({
       success: true,
-      message: "Pesan berhasil dikirim.",
-      data: savedMessage,
+      message: "Your request has been submitted successfully.",
+      category: type,
+      request_id: requestId,
+      conversation_id: conversation.id,
     });
   } catch (error) {
-    console.error("CUSTOMER CONCIERGE POST ERROR:", error);
+    console.error("CONCIERGE API ERROR:", error);
 
     return NextResponse.json(
-      { success: false, message: "Gagal mengirim pesan." },
+      {
+        success: false,
+        message:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong.",
+      },
       { status: 500 }
     );
   }

@@ -53,7 +53,7 @@ const [errorMessage, setErrorMessage] = useState("");
     });
 
     const result = await response.json();
-    
+
     console.log("PROFILE API STATUS:", response.status);
 console.log("PROFILE API RESULT:", result);
 
@@ -368,7 +368,7 @@ if (!account) {
                 </Link>
 
                 <Link
-                  href="/concierge"
+                  href="/account/concierge"
                   className="group flex items-center justify-between border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
                 >
                   <div>
