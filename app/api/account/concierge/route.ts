@@ -128,6 +128,114 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
 
+    // HANDLE CUSTOMER CHAT MESSAGE
+    if (body.conversationId || body.message) {
+      const { conversationId, message } = body;
+
+      if (
+        typeof conversationId !== "string" ||
+        !conversationId.trim() ||
+        typeof message !== "string" ||
+        !message.trim()
+      ) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Please enter a valid message.",
+          },
+          { status: 400 }
+        );
+      }
+
+      if (message.trim().length > 3000) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Message cannot exceed 3000 characters.",
+          },
+          { status: 400 }
+        );
+      }
+
+      const authSupabase = await createSupabaseAuthServer();
+
+      const {
+        data: { user },
+        error: authError,
+      } = await authSupabase.auth.getUser();
+
+      if (authError || !user) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Please login first.",
+          },
+          { status: 401 }
+        );
+      }
+
+      const supabase = createSupabaseServer();
+
+      const { data: customer, error: customerError } = await supabase
+        .from("customers")
+        .select("id")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+
+      if (customerError) throw customerError;
+
+      if (!customer) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Customer profile not found.",
+          },
+          { status: 404 }
+        );
+      }
+
+      // Verify conversation ownership.
+      const { data: conversation, error: conversationError } =
+        await supabase
+          .from("conversations")
+          .select("id")
+          .eq("id", conversationId)
+          .eq("customer_id", customer.id)
+          .maybeSingle();
+
+      if (conversationError) throw conversationError;
+
+      if (!conversation) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Conversation not found.",
+          },
+          { status: 404 }
+        );
+      }
+
+      // Save customer message.
+      const { data: savedMessage, error: messageError } = await supabase
+        .from("messages")
+        .insert({
+          conversation_id: conversationId,
+          sender_type: "customer",
+          message: message.trim(),
+        })
+        .select("*")
+        .single();
+
+      if (messageError) throw messageError;
+
+      return NextResponse.json({
+        success: true,
+        message: "Message sent successfully.",
+        data: savedMessage,
+      });
+    }
+
+    // EXISTING VEHICLE REQUEST HANDLER CONTINUES BELOW
     const {
       type,
       full_name,

@@ -121,7 +121,10 @@ export default function CustomerConciergePage() {
   const [sending, setSending] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
-  const loadData = useCallback(async (silent = false) => {
+  
+const loadData = useCallback(async (silent = false) => {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
   try {
     if (silent) {
       setRefreshing(true);
@@ -131,10 +134,15 @@ export default function CustomerConciergePage() {
 
     setError("");
 
+    const controller = new AbortController();
+
+    timeoutId = setTimeout(() => controller.abort(), 15000);
+
     const response = await fetch("/api/account/concierge", {
       method: "GET",
       cache: "no-store",
       credentials: "include",
+      signal: controller.signal,
     });
 
     const result = await readApiResponse(response);
@@ -145,8 +153,8 @@ export default function CustomerConciergePage() {
     }
 
     if (
-      result.code === "CUSTOMER_NOT_LINKED" ||
-      result.error === "CUSTOMER_NOT_LINKED"
+      response.status === 404 &&
+      result.code === "CUSTOMER_NOT_LINKED"
     ) {
       setAuthStatus("authenticated");
       throw new Error(
@@ -156,7 +164,7 @@ export default function CustomerConciergePage() {
 
     if (!response.ok || !result.success) {
       throw new Error(
-        result.message || "Failed to load Concierge data."
+        result.message || `Failed to load Concierge data (${response.status}).`
       );
     }
 
@@ -181,14 +189,25 @@ export default function CustomerConciergePage() {
       return nextData.conversations[0]?.id || "";
     });
   } catch (err) {
-    setError(
-      err instanceof Error ? err.message : "Unable to load Concierge."
-    );
+    if (err instanceof Error && err.name === "AbortError") {
+      setError("Request timed out. Please check your connection and try again.");
+    } else {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to load Concierge."
+      );
+    }
   } finally {
+    if (timeoutId) clearTimeout(timeoutId);
     setLoading(false);
     setRefreshing(false);
   }
 }, []);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
 
   const selectedConversation = useMemo(
     () =>

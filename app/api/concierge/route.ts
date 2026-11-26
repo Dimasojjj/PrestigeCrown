@@ -1,6 +1,8 @@
-
 import { NextResponse } from "next/server";
 import { createSupabaseServer } from "../../../lib/supabase/server";
+import { createSupabaseAuthServer } from "@/lib/supabase/auth-server";
+import { randomBytes, createHash } from "crypto";
+import nodemailer from "nodemailer";
 
 
 export async function POST(request: Request) {
@@ -62,34 +64,101 @@ export async function POST(request: Request) {
       (!paint?.trim() || !wheel?.trim() || !interior?.trim())
     ) {
       return NextResponse.json(
-        { success: false, message: "Please complete the vehicle configuration." },
+        {
+          success: false,
+          message: "Please complete the vehicle configuration.",
+        },
         { status: 400 }
       );
     }
 
     const supabase = createSupabaseServer();
 
-    // 1. Create customer
-    const { data: customer, error: customerError } = await supabase
-      .from("customers")
-      .insert({
-        full_name: full_name.trim(),
-        email: email.trim().toLowerCase(),
-        phone: phone.trim(),
-      })
-      .select("id")
-      .single();
+    // 1. Identify customer account
+    const authSupabase = await createSupabaseAuthServer();
 
-    if (customerError) throw customerError;
+    const {
+  data: { user },
+  error: authError,
+} = await authSupabase.auth.getUser();
 
-    // 2. Create request first
+// Jika tidak ada sesi login, proses sebagai guest.
+// Namun, jika ada error autentikasi selain sesi yang tidak tersedia,
+// hentikan proses agar masalah autentikasi tidak diabaikan.
+if (
+  authError &&
+  authError.message !== "Auth session missing!"
+) {
+  throw authError;
+}
+
+    let customerId: string;
+
+    if (user) {
+      const { data: existingCustomer, error: lookupError } =
+        await supabase
+          .from("customers")
+          .select("id")
+          .eq("auth_user_id", user.id)
+          .maybeSingle();
+
+      if (lookupError) throw lookupError;
+
+      if (existingCustomer) {
+        customerId = existingCustomer.id;
+
+        const { error: updateError } = await supabase
+          .from("customers")
+          .update({
+            full_name: full_name.trim(),
+            email: email.trim().toLowerCase(),
+            phone: phone.trim(),
+          })
+          .eq("id", customerId);
+
+        if (updateError) throw updateError;
+      } else {
+        const { data: newCustomer, error: createError } =
+          await supabase
+            .from("customers")
+            .insert({
+              auth_user_id: user.id,
+              full_name: full_name.trim(),
+              email: email.trim().toLowerCase(),
+              phone: phone.trim(),
+            })
+            .select("id")
+            .single();
+
+        if (createError) throw createError;
+
+        customerId = newCustomer.id;
+      }
+    } else {
+      const { data: guestCustomer, error: guestError } =
+        await supabase
+          .from("customers")
+          .insert({
+            full_name: full_name.trim(),
+            email: email.trim().toLowerCase(),
+            phone: phone.trim(),
+          })
+          .select("id")
+          .single();
+
+      if (guestError) throw guestError;
+
+      customerId = guestCustomer.id;
+    }
+
+    // 2. Create request
     let requestId: string;
 
     if (type === "configuration") {
       const { data, error } = await supabase
         .from("configuration_requests")
         .insert({
-          customer_id: customer.id,
+          customer_id: customerId,
           vehicle_slug: vehicle_slug.trim(),
           vehicle_name: vehicle_name.trim(),
           paint: paint.trim(),
@@ -102,12 +171,13 @@ export async function POST(request: Request) {
         .single();
 
       if (error) throw error;
+
       requestId = data.id;
     } else {
       const { data, error } = await supabase
         .from("vehicle_enquiries")
         .insert({
-          customer_id: customer.id,
+          customer_id: customerId,
           vehicle_slug: vehicle_slug.trim(),
           vehicle_name: vehicle_name.trim(),
           enquiry_type,
@@ -118,10 +188,11 @@ export async function POST(request: Request) {
         .single();
 
       if (error) throw error;
+
       requestId = data.id;
     }
 
-    // 3. Create conversation linked to request
+    // 3. Create conversation
     const conversationType =
       type === "configuration" ? "configuration" : "enquiry";
 
@@ -129,7 +200,7 @@ export async function POST(request: Request) {
       await supabase
         .from("conversations")
         .insert({
-          customer_id: customer.id,
+          customer_id: customerId,
           conversation_type: conversationType,
           subject: `${vehicle_name.trim()} - ${
             type === "configuration"
@@ -162,12 +233,102 @@ export async function POST(request: Request) {
 
     if (messageError) throw messageError;
 
+    // 5. Guest Concierge access
+    // Only create guest access for visitors who are not logged in.
+    let guestEmailSent = false;
+
+    if (!user) {
+      const smtpUser = process.env.SMTP_USER;
+      const smtpPassword = process.env.SMTP_PASSWORD;
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "");
+
+      if (smtpUser && smtpPassword && siteUrl) {
+        const rawToken = randomBytes(32).toString("base64url");
+
+        const tokenHash = createHash("sha256")
+          .update(rawToken)
+          .digest("hex");
+
+        const { error: accessError } = await supabase
+          .from("guest_conversation_access")
+          .insert({
+            conversation_id: conversation.id,
+            token_hash: tokenHash,
+            // expires_at uses the database default: 30 days
+          });
+
+        if (accessError) {
+          console.error("GUEST ACCESS INSERT ERROR:", accessError);
+        } else {
+          const guestUrl = `${siteUrl}/guest-concierge/${rawToken}`;
+
+          try {
+            const transporter = nodemailer.createTransport({
+              host: process.env.SMTP_HOST || "smtp.gmail.com",
+              port: Number(process.env.SMTP_PORT || 587),
+              secure: Number(process.env.SMTP_PORT || 587) === 465,
+              auth: {
+                user: smtpUser,
+                pass: smtpPassword,
+              },
+            });
+
+            await transporter.sendMail({
+              from:
+                process.env.EMAIL_FROM ||
+                `"PRESTIGE CROWN" <${smtpUser}>`,
+              to: email.trim().toLowerCase(),
+              subject: "Your PRESTIGE CROWN Concierge Access",
+              text: `
+Hello ${full_name.trim()},
+
+Thank you for contacting PRESTIGE CROWN.
+
+Your vehicle request for ${vehicle_name.trim()} has been received.
+
+You can access your private Concierge conversation using this link:
+
+${guestUrl}
+
+This private link is valid for 30 days. Please do not share it with anyone.
+
+PRESTIGE CROWN
+              `.trim(),
+            });
+
+            guestEmailSent = true;
+          } catch (emailError) {
+            console.error(
+              "GUEST CONCIERGE EMAIL ERROR:",
+              emailError
+            );
+
+            // Revoke access if the email could not be delivered.
+            await supabase
+              .from("guest_conversation_access")
+              .update({
+                revoked_at: new Date().toISOString(),
+              })
+              .eq("token_hash", tokenHash);
+          }
+        }
+      } else {
+        console.error(
+          "GUEST CONCIERGE SMTP ERROR: SMTP environment variables are missing."
+        );
+      }
+    }
+
+    // 6. Return success
     return NextResponse.json({
       success: true,
-      message: "Your request has been submitted successfully.",
+      message: !user && !guestEmailSent
+        ? "Your request has been submitted, but the Concierge access email could not be sent. Please contact PRESTIGE CROWN."
+        : "Your request has been submitted successfully.",
       category: type,
       request_id: requestId,
       conversation_id: conversation.id,
+      guest_email_sent: user ? null : guestEmailSent,
     });
   } catch (error) {
     console.error("CONCIERGE API ERROR:", error);
