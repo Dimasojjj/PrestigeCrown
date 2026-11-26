@@ -3,8 +3,6 @@ import { NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { createSupabaseServer } from "@/lib/supabase/server";
 
-
-
 type RouteContext = {
   params: Promise<{
     token: string;
@@ -23,7 +21,6 @@ function jsonResponse(
   });
 }
 
-// Validate guest access token
 async function validateGuestToken(token: string) {
   if (
     typeof token !== "string" ||
@@ -40,9 +37,7 @@ async function validateGuestToken(token: string) {
 
   const { data: access, error } = await supabase
     .from("guest_conversation_access")
-    .select(
-      "id, conversation_id, expires_at, revoked_at"
-    )
+    .select("id, conversation_id, expires_at, revoked_at")
     .eq("token_hash", tokenHash)
     .maybeSingle();
 
@@ -51,15 +46,12 @@ async function validateGuestToken(token: string) {
     throw error;
   }
 
-  if (!access) return null;
-
-  if (access.revoked_at) return null;
+  if (!access || access.revoked_at) return null;
 
   if (new Date(access.expires_at).getTime() <= Date.now()) {
     return null;
   }
 
-  // Update last access time
   await supabase
     .from("guest_conversation_access")
     .update({
@@ -80,15 +72,13 @@ export async function GET(
 ) {
   try {
     const { token } = await params;
-
     const access = await validateGuestToken(token);
 
     if (!access) {
       return jsonResponse(
         {
           success: false,
-          message:
-            "This Concierge link is invalid, expired, or revoked.",
+          message: "This Concierge link is invalid, expired, or revoked.",
         },
         403
       );
@@ -109,10 +99,7 @@ export async function GET(
 
     if (!conversation) {
       return jsonResponse(
-        {
-          success: false,
-          message: "Conversation not found.",
-        },
+        { success: false, message: "Conversation not found." },
         404
       );
     }
@@ -120,9 +107,7 @@ export async function GET(
     const { data: messages, error: messagesError } =
       await supabase
         .from("messages")
-        .select(
-          "id, sender_type, message, created_at"
-        )
+        .select("id, sender_type, message, created_at")
         .eq("conversation_id", conversationId)
         .order("created_at", { ascending: true });
 
@@ -153,15 +138,13 @@ export async function POST(
 ) {
   try {
     const { token } = await params;
-
     const access = await validateGuestToken(token);
 
     if (!access) {
       return jsonResponse(
         {
           success: false,
-          message:
-            "This Concierge link is invalid, expired, or revoked.",
+          message: "This Concierge link is invalid, expired, or revoked.",
         },
         403
       );
@@ -173,10 +156,7 @@ export async function POST(
       body = await request.json();
     } catch {
       return jsonResponse(
-        {
-          success: false,
-          message: "Invalid request body.",
-        },
+        { success: false, message: "Invalid request body." },
         400
       );
     }
@@ -189,8 +169,7 @@ export async function POST(
       return jsonResponse(
         {
           success: false,
-          message:
-            "Message must contain 1 to 3000 characters.",
+          message: "Message must contain 1 to 3000 characters.",
         },
         400
       );
@@ -198,7 +177,6 @@ export async function POST(
 
     const { supabase, conversationId } = access;
 
-    // Check conversation is still open
     const { data: conversation, error: conversationError } =
       await supabase
         .from("conversations")
@@ -210,10 +188,7 @@ export async function POST(
 
     if (!conversation) {
       return jsonResponse(
-        {
-          success: false,
-          message: "Conversation not found.",
-        },
+        { success: false, message: "Conversation not found." },
         404
       );
     }
@@ -222,14 +197,12 @@ export async function POST(
       return jsonResponse(
         {
           success: false,
-          message:
-            "This conversation is closed and can no longer receive replies.",
+          message: "This conversation is closed and can no longer receive replies.",
         },
         403
       );
     }
 
-    // Insert guest reply
     const { data: newMessage, error: insertError } =
       await supabase
         .from("messages")
@@ -238,14 +211,11 @@ export async function POST(
           sender_type: "customer",
           message: body.message.trim(),
         })
-        .select(
-          "id, sender_type, message, created_at"
-        )
+        .select("id, sender_type, message, created_at")
         .single();
 
     if (insertError) throw insertError;
 
-    // Update conversation timestamp
     const { error: updateError } = await supabase
       .from("conversations")
       .update({
