@@ -241,7 +241,20 @@ export default function GuestConciergeClient({
                       </p>
 
                       <p className="text-[10px] mt-3 opacity-60">
-                        {new Date(item.created_at).toLocaleString("id-ID")}
+                       
+<p className="text-[10px] mt-3 opacity-60">
+  {item.created_at &&
+   !Number.isNaN(new Date(item.created_at).getTime())
+    ? new Date(item.created_at).toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : ""}
+</p>
+
                       </p>
                     </div>
                   </div>
