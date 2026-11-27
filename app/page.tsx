@@ -308,18 +308,16 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.1 }}
           >
             <h2 className="max-w-4xl text-[2rem] font-medium leading-[1.12] tracking-[-0.06em] sm:text-4xl md:text-6xl lg:text-7xl">
-              More than a car.
+              Quality Cars.
               <br />
               <span className="font-light italic text-[#A78B51]">
-                A statement of character.
+              Unbeatable Value.
               </span>
             </h2>
 
             <div className="mt-6 flex flex-col gap-5 sm:mt-9 sm:gap-8 md:flex-row md:items-end md:justify-between">
               <p className="max-w-md text-xs leading-6 text-[#777A7B] sm:text-sm sm:leading-7">
-                We believe that an automobile is more than engineering. It is
-                an expression of identity, ambition, and the pursuit of
-                something extraordinary.
+                We provide high-quality cars with the best value for your money. Every vehicle is carefully selected to ensure comfort, reliability, and performance. Our goal is to help customers find their dream car at an affordable price without compromising on quality.
               </p>
               <a href="#driving-experience" className="pc-text-link">
                 OUR PHILOSOPHY <ArrowIcon diagonal />
