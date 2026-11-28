@@ -16,7 +16,7 @@ const adminNavigation = [
   { label: "ADD VEHICLE", href: "/admin/inventory/new" },
   { label: "AUCTION", href: "/admin/auctions" },
   { label: "BID MONITORING", href: "/admin/auctions/bids" },
-  { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval" },
+  { label: "PARTICIPANT MANAGEMENT", href: "/admin/auction-approval" },
   { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits" },
 ];
 
@@ -166,11 +166,11 @@ async function ApprovalContent() {
             </p>
 
             <h1 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">
-              Participant Approval
+              Participant Management
             </h1>
 
             <p className="mt-2 text-xs text-black/45">
-              Review and manage customer eligibility for vehicle auctions.
+              Review participant verification and manage auction access eligibility.
             </p>
           </header>
 
