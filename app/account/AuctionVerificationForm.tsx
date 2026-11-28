@@ -3,12 +3,48 @@
 
 import { useState, type FormEvent } from "react";
 
-export default function AuctionVerificationForm() {
+type VerificationMode = "initial" | "revision" | "resubmission";
+
+type AuctionVerificationFormProps = {
+  mode?: VerificationMode;
+};
+
+const FORM_CONTENT = {
+  initial: {
+    eyebrow: "PARTICIPANT REGISTRATION",
+    title: "Auction Identity Verification",
+    description:
+      "Lengkapi informasi untuk mengajukan verifikasi peserta lelang. Pengajuan akan diperiksa oleh administrator.",
+    button: "Submit Verification",
+    loading: "Mengirim pengajuan...",
+  },
+  revision: {
+    eyebrow: "REQUIRED CORRECTIONS",
+    title: "Complete Required Revisions",
+    description:
+      "Perbaiki informasi atau dokumen berdasarkan catatan administrator. Pengajuan ini merupakan revisi dari pemeriksaan sebelumnya.",
+    button: "Submit Required Revisions",
+    loading: "Mengirim revisi...",
+  },
+  resubmission: {
+    eyebrow: "NEW APPLICATION",
+    title: "New Verification Application",
+    description:
+      "Pengajuan sebelumnya tidak disetujui. Anda dapat memulai pengajuan baru dengan melengkapi kembali informasi yang diperlukan.",
+    button: "Submit New Application",
+    loading: "Mengirim pengajuan baru...",
+  },
+} as const;
+
+export default function AuctionVerificationForm({
+  mode = "initial",
+}: AuctionVerificationFormProps) {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  const content = FORM_CONTENT[mode];
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,13 +94,16 @@ export default function AuctionVerificationForm() {
           PRESTIGE CROWN
         </p>
 
+        <p className="mt-3 text-[10px] tracking-[0.25em] text-[#c6a56b]">
+          {content.eyebrow}
+        </p>
+
         <h2 className="mt-3 text-2xl font-semibold">
-          Auction Identity Verification
+          {content.title}
         </h2>
 
         <p className="mt-2 text-sm leading-6 text-white/50">
-          Lengkapi informasi untuk mengajukan verifikasi peserta lelang.
-          Pengajuan akan diperiksa oleh administrator.
+          {content.description}
         </p>
       </div>
 
@@ -226,7 +265,7 @@ export default function AuctionVerificationForm() {
             disabled={loading}
             className="w-full rounded-lg bg-[#c6a56b] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#d8bd8e] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? "Mengirim pengajuan..." : "Submit Verification"}
+            {loading ? content.loading : content.button}
           </button>
         </form>
       )}

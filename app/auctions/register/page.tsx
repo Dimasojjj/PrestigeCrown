@@ -7,8 +7,9 @@ import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import AuctionVerificationForm from "../../account/AuctionVerificationForm";
 import { connection } from "next/server";
 
-  async function AuctionRegistrationContent() {
+async function AuctionRegistrationContent() {
   await connection();
+
   const authSupabase = await createSupabaseAuthServer();
 
   const {
@@ -42,10 +43,12 @@ import { connection } from "next/server";
           <h1 className="text-xl font-light">
             Customer Profile Not Found
           </h1>
+
           <p className="mt-4 text-xs leading-6 text-[#85867f]">
             Data pelanggan belum terhubung dengan akun Anda. Silakan hubungi
             administrator.
           </p>
+
           <Link
             href="/auctions"
             className="mt-6 inline-block text-xs text-[#806a3d] underline"
@@ -75,6 +78,13 @@ import { connection } from "next/server";
     customer.auction_access_status === "approved";
 
   const submissionStatus = submission?.status ?? "";
+
+  const formMode =
+    submissionStatus === "needs_revision"
+      ? "revision"
+      : submissionStatus === "rejected"
+        ? "resubmission"
+        : "initial";
 
   return (
     <main className="min-h-screen bg-[#f4f2ed] px-5 py-16">
@@ -122,6 +132,7 @@ import { connection } from "next/server";
                 <p className="text-[10px] tracking-widest text-[#999184]">
                   PARTICIPANT NAME
                 </p>
+
                 <p className="mt-2 text-sm text-[#25231f]">
                   {customer.auction_display_name ||
                     customer.display_name ||
@@ -131,6 +142,7 @@ import { connection } from "next/server";
                 <p className="mt-5 text-[10px] tracking-widest text-[#999184]">
                   VERIFICATION STATUS
                 </p>
+
                 <p className="mt-2 text-sm font-medium text-green-700">
                   APPROVED
                 </p>
@@ -164,6 +176,7 @@ import { connection } from "next/server";
                 <p className="text-xs font-medium tracking-widest text-[#806a3d]">
                   PENDING REVIEW
                 </p>
+
                 <p className="mt-2 text-xs leading-5 text-[#85867f]">
                   Anda akan mendapatkan akses lelang setelah verifikasi
                   disetujui.
@@ -178,6 +191,31 @@ import { connection } from "next/server";
               </Link>
             </div>
           </section>
+        ) : submissionStatus === "suspended" ||
+          customer.auction_access_status === "suspended" ? (
+          <section className="border border-red-200 bg-white p-7 sm:p-10">
+            <div className="text-center">
+              <p className="text-[10px] tracking-[0.25em] text-red-700">
+                AUCTION ACCESS
+              </p>
+
+              <h2 className="mt-4 text-2xl font-light text-[#25231f]">
+                Access Suspended
+              </h2>
+
+              <p className="mt-4 text-sm leading-6 text-[#85867f]">
+                Akses partisipasi lelang akun ini sedang ditangguhkan.
+                Pengajuan verifikasi baru tidak dapat dilakukan saat ini.
+              </p>
+
+              <Link
+                href="/account/concierge"
+                className="mt-7 inline-flex w-full items-center justify-center bg-[#25231f] px-6 py-4 text-xs tracking-widest text-white transition hover:bg-[#806a3d]"
+              >
+                CONTACT CONCIERGE
+              </Link>
+            </div>
+          </section>
         ) : (
           <div>
             {submissionStatus === "needs_revision" && (
@@ -185,9 +223,10 @@ import { connection } from "next/server";
                 <p className="text-xs font-semibold tracking-widest text-amber-800">
                   REVISION REQUIRED
                 </p>
+
                 <p className="mt-2 text-sm leading-6 text-amber-900">
-                  Administrator meminta Anda memperbaiki dokumen verifikasi.
-                  Silakan kirim ulang dokumen yang sesuai.
+                  Administrator meminta perbaikan pada pengajuan sebelumnya.
+                  Perhatikan catatan administrator sebelum mengirim revisi.
                 </p>
 
                 {submission?.admin_note && (
@@ -195,6 +234,7 @@ import { connection } from "next/server";
                     <p className="text-[10px] font-semibold tracking-widest text-amber-800">
                       ADMINISTRATOR NOTE
                     </p>
+
                     <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-amber-900">
                       {submission.admin_note}
                     </p>
@@ -208,21 +248,28 @@ import { connection } from "next/server";
                 <p className="text-xs font-semibold tracking-widest text-red-800">
                   PREVIOUS APPLICATION DECLINED
                 </p>
+
                 <p className="mt-2 text-sm leading-6 text-red-900">
-                  Pengajuan sebelumnya tidak disetujui. Jika Anda ingin
-                  mengajukan kembali, perhatikan catatan administrator
-                  berikut.
+                  Pengajuan sebelumnya telah ditolak. Jika pengajuan baru
+          diperlukan, administrator harus memastikan akun memenuhi
+          persyaratan untuk mengajukan kembali.
                 </p>
 
                 {submission?.admin_note && (
-                  <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-red-900">
-                    {submission.admin_note}
-                  </p>
+                  <div className="mt-4 border-t border-red-200 pt-4">
+                    <p className="text-[10px] font-semibold tracking-widest text-red-800">
+                      ADMINISTRATOR NOTE
+                    </p>
+
+                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-red-900">
+                      {submission.admin_note}
+                    </p>
+                  </div>
                 )}
               </div>
             )}
 
-            <AuctionVerificationForm />
+            <AuctionVerificationForm mode={formMode} />
           </div>
         )}
 
@@ -246,6 +293,7 @@ function RegistrationLoading() {
         <p className="text-[10px] tracking-[0.2em] text-[#806a3d]">
           PRESTIGE CROWN
         </p>
+
         <p className="mt-5 text-xs text-[#85867f]">
           Loading auction registration...
         </p>
