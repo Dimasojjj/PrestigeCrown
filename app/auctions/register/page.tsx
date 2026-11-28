@@ -257,61 +257,11 @@ async function AuctionRegistrationContent() {
           </section>
         ) : (
           <div>
-              <div className="mb-6 border border-amber-200 bg-amber-50 p-5">
-                <p className="text-xs font-semibold tracking-widest text-amber-800">
-                  REVISION REQUIRED
-                </p>
-
-                <p className="mt-2 text-sm leading-6 text-amber-900">
-                  Administrator meminta perbaikan pada pengajuan sebelumnya.
-                  Perhatikan catatan administrator sebelum mengirim revisi.
-                </p>
-
-                {submission?.admin_note && (
-                  <div className="mt-4 border-t border-amber-200 pt-4">
-                    <p className="text-[10px] font-semibold tracking-widest text-amber-800">
-                      ADMINISTRATOR NOTE
-                    </p>
-
-                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-amber-900">
-                      {submission.admin_note}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
-
-            {submissionStatus === "rejected" && (
-              <div className="mb-6 border border-red-200 bg-red-50 p-5">
-                <p className="text-xs font-semibold tracking-widest text-red-800">
-                  PREVIOUS APPLICATION DECLINED
-                </p>
-
-                <p className="mt-2 text-sm leading-6 text-red-900">
-                  Pengajuan sebelumnya telah ditolak. Jika pengajuan baru
-          diperlukan, administrator harus memastikan akun memenuhi
-          persyaratan untuk mengajukan kembali.
-                </p>
-
-                {submission?.admin_note && (
-                  <div className="mt-4 border-t border-red-200 pt-4">
-                    <p className="text-[10px] font-semibold tracking-widest text-red-800">
-                      ADMINISTRATOR NOTE
-                    </p>
-
-                    <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-red-900">
-                      {submission.admin_note}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
-
             <AuctionVerificationForm mode={formMode} />
           </div>
         )}
 
-        <div className="mt-8 text-center">
+        <div className="mt-8 text-center">        <div className="mt-8 text-center">
           <Link
             href="/account"
             className="text-xs text-[#85867f] underline"
