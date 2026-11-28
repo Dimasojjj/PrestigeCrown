@@ -58,6 +58,14 @@ const menuItems = [
     image:
       "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1800&q=85",
   },
+  {
+    number: "07",
+    title: "Auctions",
+    subtitle: "Explore exclusive vehicle auctions",
+    href: "/auctions",
+    image:
+      "https://images.unsplash.com/photo-1503376780353-7e669276b70?auto=format&fit=crop&w=1800&q=85",
+  },
 ];
 
 function readCount(key: string) {
@@ -246,6 +254,9 @@ export default function SiteHeader() {
             </Link>
             <Link href="/used-cars" className="pc-nav-link">
               PRE-OWNED
+            </Link>
+            <Link href="/auctions" className="pc-nav-link">
+              AUCTIONS
             </Link>
 
             <Link
