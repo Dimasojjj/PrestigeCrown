@@ -15,7 +15,7 @@ export async function GET() {
       .select(
         "id, vehicle_id, starting_bid, bid_increment, start_at, end_at, status"
       )
-      .in("status", ["scheduled", "live"])
+      .in("status", ["scheduled", "live", "ended"])
       .order("start_at", { ascending: true });
 
     if (auctionError) throw auctionError;
@@ -80,7 +80,15 @@ export async function GET() {
             Number(auction.starting_bid),
         };
       })
-      .filter((auction) => auction !== null);
+      .filter((auction) => auction !== null)
+      .sort((a, b) => {
+        const rank = (status: string) =>
+          status === "live" ? 0 : status === "scheduled" ? 1 : 2;
+        return (
+          rank(a.status) - rank(b.status) ||
+          new Date(a.start_at).getTime() - new Date(b.start_at).getTime()
+        );
+      });
 
     return NextResponse.json(
       { success: true, auctions: result },
