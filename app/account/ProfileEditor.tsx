@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
@@ -7,6 +6,7 @@ type Profile = {
   full_name: string;
   email: string;
   phone: string | null;
+  auction_display_name: string | null;
 };
 
 type ProfileEditorProps = {
@@ -19,6 +19,7 @@ export default function ProfileEditor({
   const [profile, setProfile] = useState<Profile | null>(null);
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [auctionDisplayName, setAuctionDisplayName] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -42,6 +43,7 @@ export default function ProfileEditor({
       setProfile(result.data);
       setFullName(result.data.full_name || "");
       setPhone(result.data.phone || "");
+      setAuctionDisplayName(result.data.auction_display_name || "");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Gagal memuat profil."
@@ -70,6 +72,7 @@ export default function ProfileEditor({
         body: JSON.stringify({
           fullName,
           phone,
+          auctionDisplayName,
         }),
       });
 
@@ -82,6 +85,7 @@ export default function ProfileEditor({
       setProfile(result.data);
       setFullName(result.data.full_name || "");
       setPhone(result.data.phone || "");
+      setAuctionDisplayName(result.data.auction_display_name || "");
       setMessage("Profil berhasil diperbarui.");
 
       await onProfileUpdated?.();
@@ -144,6 +148,25 @@ export default function ProfileEditor({
           onChange={(e) => setFullName(e.target.value)}
           className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]"
         />
+      </div>
+
+      <div>
+        <label className="mb-2 block text-[9px] tracking-[0.2em] text-white/45">
+          AUCTION DISPLAY NAME
+        </label>
+        <input
+          required
+          minLength={3}
+          maxLength={30}
+          value={auctionDisplayName}
+          onChange={(e) => setAuctionDisplayName(e.target.value)}
+          placeholder="Enter your auction display name"
+          className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]"
+        />
+        <p className="mt-2 text-[10px] leading-5 text-white/35">
+          Nama yang akan ditampilkan kepada peserta lain selama lelang.
+          Gunakan nama samaran yang tidak memuat informasi pribadi.
+        </p>
       </div>
 
       <div>

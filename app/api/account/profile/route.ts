@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "@/lib/supabase/auth-server";
 import { createSupabaseServer } from "@/lib/supabase/server";
@@ -27,11 +26,8 @@ async function getCustomerProfile(
     throw new Error("Unable to load customer profile.");
   }
 
-  if (!data) {
-    return null;
-  }
+  if (!data) return null;
 
-  // Ambil status pengajuan verifikasi paling baru.
   const { data: submission, error: submissionError } =
     await adminSupabase
       .from("auction_verification_submissions")
@@ -48,9 +44,7 @@ async function getCustomerProfile(
     );
     throw new Error("Unable to load auction verification status.");
   }
-  
-  // Status pengajuan menjadi sumber utama untuk pending,
-  // revision, dan rejected.
+
   let auctionStatus = "not_registered";
 
   if (data.auction_verified || data.auction_access_status === "approved") {
@@ -154,6 +148,16 @@ export async function PATCH(request: Request) {
         ? payload.phone.trim()
         : "";
 
+    const hasAuctionDisplayName = Object.prototype.hasOwnProperty.call(
+      payload,
+      "auctionDisplayName"
+    );
+
+    const auctionDisplayName =
+      typeof payload.auctionDisplayName === "string"
+        ? payload.auctionDisplayName.trim()
+        : "";
+
     if (fullName.length < 2 || fullName.length > 100) {
       return errorResponse(
         "Nama harus terdiri dari 2–100 karakter.",
@@ -164,6 +168,20 @@ export async function PATCH(request: Request) {
     if (phone.length > 30) {
       return errorResponse(
         "Nomor telepon terlalu panjang.",
+        400
+      );
+    }
+
+    if (
+      hasAuctionDisplayName &&
+      (
+        auctionDisplayName.length < 3 ||
+        auctionDisplayName.length > 30 ||
+        !/^[\p{L}\p{N} ._-]+$/u.test(auctionDisplayName)
+      )
+    ) {
+      return errorResponse(
+        "Auction Display Name harus terdiri dari 3–30 karakter dan hanya boleh berisi huruf, angka, spasi, titik, garis bawah, atau tanda hubung.",
         400
       );
     }
@@ -189,12 +207,18 @@ export async function PATCH(request: Request) {
       return errorResponse("Customer profile not found.", 404);
     }
 
+    const updateData: Record<string, string | null> = {
+      full_name: fullName,
+      phone: phone || null,
+    };
+
+    if (hasAuctionDisplayName) {
+      updateData.auction_display_name = auctionDisplayName;
+    }
+
     const { error: updateError } = await adminSupabase
       .from("customers")
-      .update({
-        full_name: fullName,
-        phone: phone || null,
-      })
+      .update(updateData)
       .eq("auth_user_id", user.id);
 
     if (updateError) {
