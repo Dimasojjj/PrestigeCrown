@@ -49,7 +49,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
   const { data: auction, error } = await db
     .from("auctions")
     .select(
-      "id, vehicle_id, starting_bid, reserve_price, bid_increment, deposit_amount, start_at, end_at, status"
+      "id, vehicle_id, starting_bid, reserve_price, bid_increment, deposit_amount, start_at, end_at, status, result_status, winner_bid_id, ended_at"
     )
     .eq("id", id)
     .in("status", ["scheduled", "live", "ended"])
@@ -91,6 +91,23 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
   }
 
   const bidRows = (bids ?? []) as AuctionBid[];
+
+  let winnerBid: AuctionBid | null = null;
+
+  if (auction.winner_bid_id) {
+    const { data: winnerBidData, error: winnerBidError } = await db
+      .from("auction_bids")
+      .select("id, bidder_display_name, amount, created_at")
+      .eq("id", auction.winner_bid_id)
+      .eq("auction_id", auction.id)
+      .maybeSingle();
+
+    if (winnerBidError) {
+      console.error("Auction winner query error:", winnerBidError);
+    } else {
+      winnerBid = winnerBidData as AuctionBid | null;
+    }
+  }
 
   const highestBid =
     bidRows.length > 0
@@ -474,6 +491,73 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 </p>
               </div>
             </div>
+
+            {isEnded && (
+              <div className="mt-7 border border-[#dedbd3] bg-[#f8f7f3] p-5">
+                <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
+                  OFFICIAL AUCTION RESULT
+                </p>
+
+                {auction.result_status === "winner_selected" && winnerBid ? (
+                  <>
+                    <p className="mt-3 text-sm font-semibold text-[#806a3d]">
+                      WINNER SELECTED
+                    </p>
+                    <div className="mt-4 space-y-3">
+                      <div>
+                        <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
+                          WINNING BIDDER
+                        </p>
+                        <p className="mt-1 text-sm font-medium">
+                          {winnerBid.bidder_display_name}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
+                          FINAL BID
+                        </p>
+                        <p className="mt-1 text-xl font-semibold text-[#806a3d]">
+                          {formatRupiah(Number(winnerBid.amount))}
+                        </p>
+                      </div>
+                    </div>
+                  </>
+                ) : auction.result_status === "reserve_not_met" ? (
+                  <>
+                    <p className="mt-3 text-sm font-semibold text-[#806a3d]">
+                      RESERVE PRICE NOT MET
+                    </p>
+                    <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                      Lelang telah berakhir, tetapi penawaran tertinggi belum mencapai harga minimum yang ditetapkan.
+                    </p>
+                  </>
+                ) : auction.result_status === "no_bids" ? (
+                  <>
+                    <p className="mt-3 text-sm font-semibold text-[#806a3d]">
+                      NO BIDS
+                    </p>
+                    <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                      Tidak ada penawaran yang tercatat pada lelang ini.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-3 text-sm font-semibold text-[#806a3d]">
+                      RESULT PROCESSING
+                    </p>
+                    <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                      Lelang telah melewati waktu berakhir. Hasil resmi sedang menunggu pemrosesan sistem.
+                    </p>
+                  </>
+                )}
+
+                {auction.ended_at && (
+                  <p className="mt-4 border-t border-[#dedbd3] pt-3 text-[9px] text-[#999a94]">
+                    ENDED: {formatDate(auction.ended_at)}
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* PARTICIPATION STATUS */}
             <div className="mt-8 border-t border-[#eeede8] pt-7">
