@@ -91,6 +91,7 @@ export default function CustomerAccountPage() {
 
       if (
         status === "pending" ||
+        status === "needs_revision" ||
         status === "approved" ||
         status === "rejected" ||
         status === "suspended"
