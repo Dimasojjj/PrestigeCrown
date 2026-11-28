@@ -1,4 +1,3 @@
-
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -22,8 +21,14 @@ export async function proxy(request: NextRequest) {
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   const pathname = request.nextUrl.pathname;
+
   const isAdminApi = pathname.startsWith("/api/admin");
-  const isLoginPage = pathname === "/admin/login";
+  const isAdminPage = pathname.startsWith("/admin");
+  const isLoginPage = pathname === "/login";
+
+  const isLegacyLogin =
+    pathname === "/admin/login" ||
+    pathname === "/account/login";
 
   // Fail closed jika konfigurasi Supabase tidak tersedia.
   if (!supabaseUrl || !supabaseAnonKey) {
@@ -81,7 +86,16 @@ export async function proxy(request: NextRequest) {
         return response;
       }
 
-      const loginUrl = new URL("/admin/login", request.url);
+      if (isLegacyLogin) {
+        return copyCookies(
+          response,
+          NextResponse.redirect(
+            new URL("/login", request.url)
+          )
+        );
+      }
+
+      const loginUrl = new URL("/login", request.url);
 
       return copyCookies(
         response,
@@ -123,13 +137,22 @@ export async function proxy(request: NextRequest) {
       return response;
     }
 
-    // Admin yang sudah login tidak perlu membuka halaman login.
-    if (isLoginPage) {
-      if (isAdmin) {
+    // Pengguna yang sudah login tidak perlu membuka halaman login.
+    if (isLoginPage || isLegacyLogin) {
+      if (user) {
         return copyCookies(
           response,
           NextResponse.redirect(
-            new URL("/admin", request.url)
+            new URL(isAdmin ? "/admin" : "/account", request.url)
+          )
+        );
+      }
+
+      if (isLegacyLogin) {
+        return copyCookies(
+          response,
+          NextResponse.redirect(
+            new URL("/login", request.url)
           )
         );
       }
@@ -138,8 +161,8 @@ export async function proxy(request: NextRequest) {
     }
 
     // Proteksi seluruh halaman Admin.
-    if (!isAdmin) {
-      const loginUrl = new URL("/admin/login", request.url);
+    if (isAdminPage && !isAdmin) {
+      const loginUrl = new URL("/login", request.url);
 
       if (user) {
         loginUrl.searchParams.set("error", "unauthorized");
@@ -153,7 +176,7 @@ export async function proxy(request: NextRequest) {
 
     return response;
   } catch {
-    // Jika terjadi gangguan autentikasi, akses tetap ditolak.
+    // Jika terjadi gangguan autentikasi, akses Admin tetap ditolak.
     if (isAdminApi) {
       return NextResponse.json(
         { error: "Authentication service unavailable." },
@@ -162,21 +185,26 @@ export async function proxy(request: NextRequest) {
     }
 
     if (isLoginPage) {
-      return NextResponse.json(
-        { error: "Authentication service unavailable." },
-        { status: 503 }
+      return response;
+    }
+
+    if (isLegacyLogin) {
+      return NextResponse.redirect(
+        new URL("/login", request.url)
       );
     }
 
     return NextResponse.redirect(
-      new URL("/admin/login", request.url)
+      new URL("/login", request.url)
     );
   }
 }
 
 export const config = {
   matcher: [
+    "/login",
     "/admin/:path*",
+    "/account/login",
     "/api/admin/:path*",
   ],
 };

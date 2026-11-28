@@ -267,7 +267,7 @@ export default function SiteHeader() {
 
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
             <Link
-              href="/wishlist"
+              href="/wishlist"  
               aria-label={`Wishlist, ${wishlistCount} saved vehicles`}
               title="Wishlist"
               className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#D7B76A]"
@@ -285,14 +285,19 @@ export default function SiteHeader() {
               <CompareIcon />
               <CountBadge count={compareCount} />
             </Link>
+<Link
+  href="/login"
+  className="hidden items-center justify-center border border-[#D7B76A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-[#D7B76A] transition-all duration-300 hover:bg-[#D7B76A] hover:text-[#151719] md:inline-flex"
+>
+  LOGIN
+</Link>
 
-            <Link
-              href="/contact"
-              className="hidden items-center gap-3 border border-[#D7B76A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#D7B76A] hover:text-[#151719] md:inline-flex"
-            >
-              GET IN TOUCH <ArrowIcon diagonal />
-            </Link>
-
+<Link
+  href="/contact"
+  className="hidden items-center gap-3 border border-[#D7B76A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#D7B76A] hover:text-[#151719] md:inline-flex"
+>
+  GET IN TOUCH <ArrowIcon diagonal />
+</Link>
             <button
               type="button"
               aria-label={menuOpen ? "Close navigation" : "Open navigation"}
@@ -413,6 +418,13 @@ export default function SiteHeader() {
                   <span>DRIVE YOUR PRESTIGE.</span>
                 </div>
               </div>
+              <Link
+  href="/login"
+  onClick={closeMenu}
+  className="text-[#D7B76A] transition hover:text-white"
+>
+  LOGIN / ACCOUNT
+</Link>
 
               <div className="relative hidden min-h-[600px] overflow-hidden lg:block">
                 <AnimatePresence mode="wait">

@@ -6,6 +6,17 @@ import { notFound, redirect } from "next/navigation";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 
+const adminNav = [
+  { label: "OVERVIEW", href: "/admin" },
+  { label: "CONCIERGE INBOX", href: "/admin/concierge" },
+  { label: "INVENTORY", href: "/admin/inventory" },
+  { label: "ADD VEHICLE", href: "/admin/inventory/new" },
+  { label: "AUCTION", href: "/admin/auctions" },
+  { label: "BID MONITORING", href: "/admin/auctions/bids" },
+  { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval" },
+  { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits" },
+];
+
 function formatPrice(price: number | string | null) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -44,6 +55,25 @@ function getStatusLabel(status: string) {
   };
 
   return labels[status] || status;
+}
+
+function DetailItem({
+  label,
+  value,
+}: {
+  label: string;
+  value: string | number | null;
+}) {
+  return (
+    <div className="border-b border-[#eeede8] px-6 py-5 transition-colors hover:bg-[#faf9f6]">
+      <p className="text-[8px] font-semibold tracking-[.15em] text-[#92938d]">
+        {label.toUpperCase()}
+      </p>
+      <p className="mt-2 break-words text-sm text-[#292a27]">
+        {value === null || value === "" ? "Not specified" : String(value)}
+      </p>
+    </div>
+  );
 }
 
 async function VehicleDetailContent({ id }: { id: string }) {
@@ -107,14 +137,39 @@ async function VehicleDetailContent({ id }: { id: string }) {
 
           <Link
             href="/admin/inventory"
-            className="border border-[#deddd7] px-5 py-3 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#b49a62]"
+            className="border border-[#deddd7] px-5 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 hover:border-[#b49a62] hover:bg-[#17191b] hover:text-white"
           >
             ← BACK TO INVENTORY
           </Link>
         </div>
       </header>
 
+      {/* GLOBAL ADMIN NAVIGATION */}
+      <nav className="sticky top-0 z-30 border-b border-[#deddd7] bg-white/95 shadow-sm backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-5 scrollbar-none md:px-10">
+          {adminNav.map((item) => {
+            const active = item.href === "/admin/inventory";
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`shrink-0 border-b-2 px-4 py-4 text-[8px] font-semibold tracking-[.13em] transition duration-300 ${
+                  active
+                    ? "border-[#b49a62] text-[#8b713e]"
+                    : "border-transparent text-[#777873] hover:border-[#b49a62] hover:text-[#8b713e]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
       <div className="mx-auto max-w-[1400px] px-5 py-9 md:px-10 md:py-12">
+        {/* PAGE HEADING */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-[#d9d8d1] pb-7">
           <div>
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#9b8252]">
@@ -139,13 +194,14 @@ async function VehicleDetailContent({ id }: { id: string }) {
 
             <Link
               href={`/admin/inventory/${vehicle.id}/edit`}
-              className="bg-[#17191b] px-5 py-3 text-[9px] font-semibold tracking-[.13em] text-white transition hover:bg-[#806a3d]"
+              className="bg-[#17191b] px-5 py-3 text-[9px] font-semibold tracking-[.13em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg"
             >
               EDIT VEHICLE
             </Link>
           </div>
         </div>
 
+        {/* VEHICLE GALLERY */}
         <section className="mb-10">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-[10px] font-bold tracking-[.17em]">
@@ -161,19 +217,21 @@ async function VehicleDetailContent({ id }: { id: string }) {
               {images.map((image, index) => (
                 <div
                   key={`${image}-${index}`}
-                  className={`overflow-hidden bg-[#e9e8e2] ${
+                  className={`group overflow-hidden bg-[#e9e8e2] ${
                     index === 0 ? "sm:col-span-2" : ""
                   }`}
                 >
-                  <img
-                    src={image}
-                    alt={`${vehicle.name} - Image ${index + 1}`}
-                    className={`w-full object-cover ${
-                      index === 0
-                        ? "aspect-[16/9] max-h-[620px]"
-                        : "aspect-[16/10]"
-                    }`}
-                  />
+                  <div className="overflow-hidden">
+                    <img
+                      src={image}
+                      alt={`${vehicle.name} - Image ${index + 1}`}
+                      className={`w-full object-cover transition duration-700 group-hover:scale-[1.02] ${
+                        index === 0
+                          ? "aspect-[16/9] max-h-[620px]"
+                          : "aspect-[16/10]"
+                      }`}
+                    />
+                  </div>
 
                   <div className="border border-[#deddd7] bg-white px-4 py-3">
                     <p className="text-[9px] font-semibold tracking-[.13em]">
@@ -192,6 +250,7 @@ async function VehicleDetailContent({ id }: { id: string }) {
           )}
         </section>
 
+        {/* INFORMATION */}
         <div className="grid gap-8 lg:grid-cols-[1.3fr_.7fr]">
           <section className="border border-[#deddd7] bg-white">
             <div className="border-b border-[#e8e7e2] px-6 py-5">
@@ -201,26 +260,14 @@ async function VehicleDetailContent({ id }: { id: string }) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2">
-              {[
-                ["Vehicle Name", vehicle.name],
-                ["Brand", vehicle.brand],
-                ["Category", vehicle.category],
-                ["Year", vehicle.year],
-                ["Condition", vehicle.condition],
-                ["Mileage", vehicle.mileage || "Not specified"],
-                ["Transmission", vehicle.transmission || "Not specified"],
-                ["Power", vehicle.power || "Not specified"],
-              ].map(([label, value]) => (
-                <div
-                  key={label}
-                  className="border-b border-[#eeede8] px-6 py-5"
-                >
-                  <p className="text-[8px] font-semibold tracking-[.15em] text-[#92938d]">
-                    {label.toUpperCase()}
-                  </p>
-                  <p className="mt-2 text-sm">{String(value)}</p>
-                </div>
-              ))}
+              <DetailItem label="Vehicle Name" value={vehicle.name} />
+              <DetailItem label="Brand" value={vehicle.brand} />
+              <DetailItem label="Category" value={vehicle.category} />
+              <DetailItem label="Year" value={vehicle.year} />
+              <DetailItem label="Condition" value={vehicle.condition} />
+              <DetailItem label="Mileage" value={vehicle.mileage} />
+              <DetailItem label="Transmission" value={vehicle.transmission} />
+              <DetailItem label="Power" value={vehicle.power} />
             </div>
 
             <div className="px-6 py-6">
@@ -234,12 +281,13 @@ async function VehicleDetailContent({ id }: { id: string }) {
           </section>
 
           <aside className="space-y-5">
-            <div className="border border-[#deddd7] bg-white p-6">
+            {/* PRICE */}
+            <div className="border border-[#deddd7] bg-white p-6 transition duration-300 hover:shadow-md">
               <p className="text-[9px] font-semibold tracking-[.16em] text-[#92938d]">
                 VEHICLE PRICE
               </p>
 
-              <p className="mt-4 text-2xl font-light tracking-[-.04em]">
+              <p className="mt-4 break-words text-2xl font-light tracking-[-.04em]">
                 {formatPrice(vehicle.price)}
               </p>
 
@@ -253,6 +301,7 @@ async function VehicleDetailContent({ id }: { id: string }) {
               </div>
             </div>
 
+            {/* DATABASE INFORMATION */}
             <div className="border border-[#deddd7] bg-white p-6">
               <p className="text-[9px] font-semibold tracking-[.16em]">
                 DATABASE INFORMATION
@@ -263,14 +312,18 @@ async function VehicleDetailContent({ id }: { id: string }) {
                   <p className="text-[8px] tracking-[.12em] text-[#92938d]">
                     VEHICLE ID
                   </p>
-                  <p className="mt-1 break-all text-[10px]">{vehicle.id}</p>
+                  <p className="mt-1 break-all text-[10px]">
+                    {vehicle.id}
+                  </p>
                 </div>
 
                 <div>
                   <p className="text-[8px] tracking-[.12em] text-[#92938d]">
                     SLUG
                   </p>
-                  <p className="mt-1 break-all text-[10px]">{vehicle.slug}</p>
+                  <p className="mt-1 break-all text-[10px]">
+                    {vehicle.slug}
+                  </p>
                 </div>
 
                 <div>
@@ -278,7 +331,9 @@ async function VehicleDetailContent({ id }: { id: string }) {
                     CREATED AT
                   </p>
                   <p className="mt-1 text-[10px]">
-                    {new Date(vehicle.created_at).toLocaleString("id-ID")}
+                    {vehicle.created_at
+                      ? new Date(vehicle.created_at).toLocaleString("id-ID")
+                      : "Not available"}
                   </p>
                 </div>
 
@@ -287,7 +342,9 @@ async function VehicleDetailContent({ id }: { id: string }) {
                     LAST UPDATED
                   </p>
                   <p className="mt-1 text-[10px]">
-                    {new Date(vehicle.updated_at).toLocaleString("id-ID")}
+                    {vehicle.updated_at
+                      ? new Date(vehicle.updated_at).toLocaleString("id-ID")
+                      : "Not available"}
                   </p>
                 </div>
               </div>
@@ -295,14 +352,15 @@ async function VehicleDetailContent({ id }: { id: string }) {
           </aside>
         </div>
 
+        {/* MANAGEMENT NOTE */}
         <div className="mt-8 border-l-2 border-[#b49a62] bg-[#f8f6f0] px-5 py-4">
           <p className="text-[9px] font-bold tracking-[.14em] text-[#806a3d]">
             INVENTORY MANAGEMENT
           </p>
           <p className="mt-2 text-xs leading-6 text-[#65665f]">
-            Halaman ini menampilkan informasi kendaraan yang tersimpan
-            di database PRESTIGE CROWN. Gunakan Edit Vehicle untuk
-            memperbarui informasi dan foto kendaraan.
+            Halaman ini menampilkan informasi kendaraan yang tersimpan di
+            database PRESTIGE CROWN. Gunakan Edit Vehicle untuk memperbarui
+            informasi dan foto kendaraan.
           </p>
         </div>
       </div>
@@ -322,19 +380,29 @@ async function AdminVehicleDetailContent({
   return <VehicleDetailContent id={id} />;
 }
 
+function VehicleDetailSkeleton() {
+  return (
+    <main className="min-h-screen animate-pulse bg-[#f4f3ef] px-5 py-10 md:px-10">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="h-5 w-48 bg-[#deddd7]" />
+        <div className="mt-10 h-12 max-w-md bg-[#deddd7]" />
+        <div className="mt-8 aspect-[16/7] w-full bg-[#e5e3dc]" />
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="h-72 bg-[#e5e3dc]" />
+          <div className="h-72 bg-[#e5e3dc]" />
+        </div>
+      </div>
+    </main>
+  );
+}
+
 export default function AdminVehicleDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#151719] text-[#D7B76A]">
-          Loading Vehicle Details...
-        </div>
-      }
-    >
+    <Suspense fallback={<VehicleDetailSkeleton />}>
       <AdminVehicleDetailContent params={params} />
     </Suspense>
   );

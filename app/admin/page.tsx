@@ -5,12 +5,17 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { createSupabaseServer } from "../../lib/supabase/server";
 import { createSupabaseAuthServer } from "../../lib/supabase/auth-server";
+import AdminLogoutButton from "./components/AdminLogoutButton";
 
 const nav = [
   { label: "OVERVIEW", href: "/admin", mark: "◫", active: true },
   { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉" },
   { label: "INVENTORY", href: "/admin/inventory", mark: "◇" },
   { label: "ADD VEHICLE", href: "/admin/inventory/new", mark: "+" },
+  { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
+  { label: "BID MONITORING", href: "/admin/auctions/bids", mark: "↗" },
+  { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval", mark: "✓" },
+  { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits", mark: "◈" },
 ];
 
 type DashboardVehicle = {
@@ -189,10 +194,8 @@ async function getInventoryStats() {
 }
 
 async function AdminDashboardContent() {
-  // Jalankan halaman pada request time, bukan saat prerender.
   await connection();
 
-  // Verifikasi sesi pengguna.
   const authSupabase = await createSupabaseAuthServer();
 
   const {
@@ -204,15 +207,13 @@ async function AdminDashboardContent() {
     redirect("/admin/login");
   }
 
-  // Pastikan email terdaftar sebagai Admin.
   const adminEmails = (process.env.ADMIN_EMAIL || "")
     .split(",")
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean);
 
   const isAdmin =
-    !!user.email &&
-    adminEmails.includes(user.email.toLowerCase());
+    !!user.email && adminEmails.includes(user.email.toLowerCase());
 
   if (!isAdmin) {
     redirect("/admin/login?error=unauthorized");
@@ -277,6 +278,7 @@ async function AdminDashboardContent() {
 
   return (
     <main className="min-h-screen bg-[#f4f3ef] text-[#1b1d1d] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      {/* SIDEBAR */}
       <aside className="flex flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
         <div className="border-b border-white/10 px-6 py-7">
           <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
@@ -287,12 +289,13 @@ async function AdminDashboardContent() {
           </p>
         </div>
 
-        <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:gap-1 lg:p-4">
+        <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:gap-1 lg:overflow-y-auto lg:p-4">
           {nav.map((item) => (
             <Link
-              key={item.label}
+              key={item.href}
               href={item.href}
-              className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition ${
+              aria-current={item.active ? "page" : undefined}
+              className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
                 item.active
                   ? "bg-[#d7b76a] text-[#17191b]"
                   : "text-white/60 hover:bg-white/5 hover:text-white"
@@ -312,23 +315,28 @@ async function AdminDashboardContent() {
           ))}
         </nav>
 
-        <div className="mt-auto hidden border-t border-white/10 p-5 lg:block">
+        <div className="mt-auto border-t border-white/10 p-5">
           <p className="text-[8px] tracking-[.18em] text-white/35">
             STORE STATUS
           </p>
+
           <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
             <span className="h-1.5 w-1.5 rounded-full bg-[#9eae83]" />
             Preview environment
           </p>
+
           <Link
             href="/"
-            className="mt-6 block text-[9px] tracking-[.15em] text-[#d7b76a] hover:text-white"
+            className="mt-6 block text-[9px] tracking-[.15em] text-[#d7b76a] transition hover:text-white"
           >
             ← BACK TO WEBSITE
           </Link>
+
+          <AdminLogoutButton />
         </div>
       </aside>
 
+      {/* MAIN CONTENT */}
       <section className="min-w-0">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#deddd7] bg-white px-5 py-5 md:px-10">
           <div>
@@ -351,6 +359,7 @@ async function AdminDashboardContent() {
         </header>
 
         <div className="mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10">
+          {/* INTRO */}
           <div className="flex flex-col justify-between gap-5 border-b border-[#d9d8d1] pb-7 sm:flex-row sm:items-end">
             <div>
               <p className="text-[9px] font-semibold tracking-[.22em] text-[#9b8252]">
@@ -369,17 +378,18 @@ async function AdminDashboardContent() {
 
             <Link
               href="/admin/inventory/new"
-              className="inline-flex w-fit items-center gap-3 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#806a3d]"
+              className="inline-flex w-fit items-center gap-3 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg"
             >
               ＋ ADD NEW VEHICLE
             </Link>
           </div>
 
+          {/* STATISTICS */}
           <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {stats.map((item) => (
               <div
                 key={item.label}
-                className="border border-[#deddd7] bg-white p-5 md:p-6"
+                className="border border-[#deddd7] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#b3975c] hover:shadow-md md:p-6"
               >
                 <p className="text-[8px] font-semibold tracking-[.18em] text-[#85867f]">
                   {item.label}
@@ -396,7 +406,9 @@ async function AdminDashboardContent() {
             ))}
           </div>
 
+          {/* DASHBOARD CONTENT */}
           <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,.8fr)]">
+            {/* RECENT VEHICLES */}
             <div className="border border-[#deddd7] bg-white">
               <div className="flex items-center justify-between gap-3 border-b border-[#e8e7e2] px-5 py-5 md:px-7">
                 <div>
@@ -410,7 +422,7 @@ async function AdminDashboardContent() {
 
                 <Link
                   href="/admin/inventory"
-                  className="text-[8px] font-semibold tracking-[.14em] text-[#806a3d] hover:underline"
+                  className="text-[8px] font-semibold tracking-[.14em] text-[#806a3d] transition hover:underline"
                 >
                   VIEW INVENTORY ↗
                 </Link>
@@ -419,16 +431,17 @@ async function AdminDashboardContent() {
               <div className="divide-y divide-[#eeede8]">
                 {inventory.recentVehicles.length > 0 ? (
                   inventory.recentVehicles.map((car) => (
-                    <div
+                    <Link
                       key={car.id}
-                      className="flex items-center gap-4 px-5 py-4 md:px-7"
+                      href={`/admin/inventory/${car.id}`}
+                      className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-[#faf9f6] md:px-7"
                     >
                       <div className="h-14 w-20 shrink-0 overflow-hidden bg-[#efefeb]">
                         {car.image ? (
                           <img
                             src={car.image}
                             alt={car.name}
-                            className="h-full w-full object-cover"
+                            className="h-full w-full object-cover transition duration-500 hover:scale-105"
                           />
                         ) : (
                           <div className="flex h-full items-center justify-center text-[8px] tracking-widest text-[#999]">
@@ -457,7 +470,7 @@ async function AdminDashboardContent() {
                           {car.status.replace("_", " ").toUpperCase()}
                         </p>
                       </div>
-                    </div>
+                    </Link>
                   ))
                 ) : (
                   <div className="px-5 py-12 text-center md:px-7">
@@ -477,6 +490,7 @@ async function AdminDashboardContent() {
               </div>
             </div>
 
+            {/* QUICK ACCESS */}
             <div className="space-y-4">
               <div className="border border-[#deddd7] bg-[#1b1d1f] p-6 text-white md:p-7">
                 <p className="text-[8px] font-semibold tracking-[.2em] text-[#d7b76a]">
@@ -503,20 +517,86 @@ async function AdminDashboardContent() {
 
                   <Link
                     href="/admin/inventory"
-                    className="border border-white/20 px-4 py-3 text-[9px] tracking-[.14em] transition hover:border-[#d7b76a] hover:text-[#d7b76a]"
+                    className="flex items-center justify-between border border-white/20 px-4 py-3 text-[9px] tracking-[.14em] transition hover:border-[#d7b76a] hover:text-[#d7b76a]"
                   >
-                    MANAGE INVENTORY ↗
+                    <span>MANAGE INVENTORY</span>
+                    <span>↗</span>
                   </Link>
 
                   <Link
                     href="/admin/inventory/new"
-                    className="bg-[#d7b76a] px-4 py-3 text-center text-[9px] font-semibold tracking-[.14em] text-[#17191b] transition hover:bg-white"
+                    className="flex items-center justify-between bg-[#d7b76a] px-4 py-3 text-[9px] font-semibold tracking-[.14em] text-[#17191b] transition hover:bg-white"
                   >
-                    ADD A VEHICLE ＋
+                    <span>ADD A VEHICLE</span>
+                    <span>＋</span>
                   </Link>
                 </div>
               </div>
 
+              {/* AUCTION SHORTCUTS */}
+              <div className="border border-[#deddd7] bg-white p-6">
+                <p className="text-[8px] font-semibold tracking-[.18em] text-[#9b8252]">
+                  AUCTION MANAGEMENT
+                </p>
+
+                <h3 className="mt-3 text-lg font-light">
+                  Auction operations.
+                </h3>
+
+                <div className="mt-5 divide-y divide-[#eeede8]">
+                  {[
+                    {
+                      label: "Auction Registry",
+                      description: "Manage scheduled and live auctions",
+                      href: "/admin/auctions",
+                      mark: "♛",
+                    },
+                    {
+                      label: "Bid Monitoring",
+                      description: "Review bidding activity",
+                      href: "/admin/auctions/bids",
+                      mark: "↗",
+                    },
+                    {
+                      label: "Participant Approval",
+                      description: "Manage bidder eligibility",
+                      href: "/admin/auction-approval",
+                      mark: "✓",
+                    },
+                    {
+                      label: "Deposit Verification",
+                      description: "Review submitted demo records",
+                      href: "/admin/auction-deposits",
+                      mark: "◈",
+                    },
+                  ].map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center gap-3 py-4 transition hover:pl-2"
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#deddd7] text-base text-[#9b8252] transition group-hover:border-[#b3975c] group-hover:bg-[#f8f6f0]">
+                        {item.mark}
+                      </span>
+
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[10px] font-medium">
+                          {item.label}
+                        </span>
+                        <span className="mt-1 block text-[9px] text-[#999a94]">
+                          {item.description}
+                        </span>
+                      </span>
+
+                      <span className="text-xs text-[#9b8252] transition group-hover:translate-x-1">
+                        →
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* CONCIERGE STATUS */}
               <div className="border border-[#deddd7] bg-white p-6">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-[8px] font-semibold tracking-[.18em] text-[#9b8252]">
@@ -544,14 +624,15 @@ async function AdminDashboardContent() {
                 </Link>
               </div>
 
+              {/* SYSTEM NOTE */}
               <div className="border border-[#deddd7] bg-white p-6">
                 <p className="text-[8px] font-semibold tracking-[.18em] text-[#9b8252]">
                   SYSTEM NOTE
                 </p>
                 <p className="mt-3 text-xs leading-6 text-[#777873]">
-                  Dashboard kini mengambil statistik dan daftar kendaraan
-                  langsung dari Supabase Inventory. Status kendaraan mengikuti
-                  data publikasi yang tersimpan di database.
+                  Dashboard mengambil statistik dan daftar kendaraan langsung
+                  dari Supabase Inventory. Status kendaraan mengikuti data
+                  publikasi yang tersimpan di database.
                 </p>
               </div>
             </div>
@@ -562,17 +643,43 @@ async function AdminDashboardContent() {
   );
 }
 
+function DashboardLoading() {
+  return (
+    <main className="min-h-screen bg-[#f4f3ef] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <aside className="hidden bg-[#17191b] p-6 lg:block">
+        <div className="h-8 w-36 animate-pulse bg-white/10" />
+        <div className="mt-12 space-y-3">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <div
+              key={index}
+              className="h-10 animate-pulse bg-white/10"
+            />
+          ))}
+        </div>
+      </aside>
+
+      <section className="p-5 md:p-10">
+        <div className="h-16 animate-pulse bg-white" />
+        <div className="mt-10 h-28 animate-pulse bg-white" />
+
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div
+              key={index}
+              className="h-36 animate-pulse border border-[#deddd7] bg-white"
+            />
+          ))}
+        </div>
+
+        <div className="mt-8 h-80 animate-pulse border border-[#deddd7] bg-white" />
+      </section>
+    </main>
+  );
+}
+
 export default function AdminDashboardPage() {
   return (
-    <Suspense
-      fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#f4f3ef]">
-          <p className="text-[10px] tracking-[.2em] text-[#9b8252]">
-            PRESTIGE CROWN — LOADING ADMINISTRATION
-          </p>
-        </main>
-      }
-    >
+    <Suspense fallback={<DashboardLoading />}>
       <AdminDashboardContent />
     </Suspense>
   );

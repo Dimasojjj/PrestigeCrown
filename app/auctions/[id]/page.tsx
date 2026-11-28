@@ -1,0 +1,644 @@
+
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { createSupabaseServer } from "../../../lib/supabase/server";
+import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
+import BidForm from "./BidForm";
+import AuctionRealtime from "./AuctionRealtime";
+
+type AuctionPageProps = {
+  params: Promise<{ id: string }>;
+};
+
+type AuctionBid = {
+  id: string;
+  bidder_display_name: string;
+  amount: number;
+  created_at: string;
+};
+
+function formatRupiah(value: number) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("id-ID", {
+    dateStyle: "long",
+    timeStyle: "short",
+  }).format(new Date(value));
+}
+
+async function AuctionDetailContent({ params }: AuctionPageProps) {
+  await connection();
+
+  const { id } = await params;
+
+  const db = createSupabaseServer();
+  const authSupabase = await createSupabaseAuthServer();
+
+  const {
+    data: { user },
+  } = await authSupabase.auth.getUser();
+
+  const { data: auction, error } = await db
+    .from("auctions")
+    .select(
+      "id, vehicle_id, starting_bid, reserve_price, bid_increment, deposit_amount, start_at, end_at, status"
+    )
+    .eq("id", id)
+    .in("status", ["scheduled", "live"])
+    .maybeSingle();
+
+  if (error) {
+    console.error("Auction detail error:", error);
+    throw new Error("Failed to load auction.");
+  }
+
+  if (!auction) notFound();
+
+  const { data: vehicle, error: vehicleError } = await db
+    .from("vehicles")
+    .select(
+      "id, slug, name, brand, category, year, image, image_2, image_3, image_4, mileage, transmission, description, power"
+    )
+    .eq("id", auction.vehicle_id)
+    .maybeSingle();
+
+  if (vehicleError) {
+    console.error("Auction vehicle error:", vehicleError);
+    throw new Error("Failed to load auction vehicle.");
+  }
+
+  if (!vehicle) notFound();
+
+  const { data: bids, error: bidError } = await db
+    .from("auction_bids")
+    .select("id, bidder_display_name, amount, created_at")
+    .eq("auction_id", auction.id)
+    .order("amount", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(10);
+
+  if (bidError) {
+    console.error("Auction bid history error:", bidError);
+    throw new Error("Failed to load bid history.");
+  }
+
+  const bidRows = (bids ?? []) as AuctionBid[];
+
+  const highestBid =
+    bidRows.length > 0
+      ? Number(bidRows[0].amount)
+      : 0;
+
+  const nextMinimumBid =
+    bidRows.length > 0
+      ? highestBid + Number(auction.bid_increment)
+      : Number(auction.starting_bid);
+
+  const now = Date.now();
+
+  const startTime = new Date(auction.start_at).getTime();
+  const endTime = new Date(auction.end_at).getTime();
+
+  const isLive =
+    auction.status === "live" &&
+    startTime <= now &&
+    endTime > now;
+
+  const isEnded =
+    auction.status === "live" &&
+    endTime <= now;
+
+  const isUpcoming =
+    auction.status === "scheduled" ||
+    (auction.status === "live" && startTime > now);
+
+  // STATUS PESERTA
+  let customer: {
+    id: string;
+    auction_verified: boolean | null;
+    auction_access_status: string | null;
+    auction_display_name: string | null;
+  } | null = null;
+
+  let hasVerifiedDeposit = false;
+
+  if (user) {
+    const { data: customerData, error: customerError } = await db
+      .from("customers")
+      .select(
+        "id, auction_verified, auction_access_status, auction_display_name"
+      )
+      .eq("auth_user_id", user.id)
+      .maybeSingle();
+
+    if (customerError) {
+      console.error("Auction participant error:", customerError);
+    } else {
+      customer = customerData;
+    }
+
+    if (customer) {
+      const { data: deposit, error: depositError } = await db
+        .from("auction_deposits")
+        .select("id, amount")
+        .eq("auction_id", auction.id)
+        .eq("customer_id", customer.id)
+        .eq("status", "verified")
+        .gte("amount", Number(auction.deposit_amount ?? 0))
+        .order("verified_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      if (depositError) {
+        console.error("Auction deposit check error:", depositError);
+      } else {
+        hasVerifiedDeposit = Boolean(deposit);
+      }
+    }
+  }
+
+  const isApproved =
+    customer?.auction_access_status === "approved" &&
+    customer?.auction_verified === true &&
+    Boolean(customer.auction_display_name?.trim());
+
+  const canBid =
+    Boolean(user) &&
+    Boolean(customer) &&
+    isApproved &&
+    hasVerifiedDeposit &&
+    isLive;
+
+  const gallery = [
+    vehicle.image,
+    vehicle.image_2,
+    vehicle.image_3,
+    vehicle.image_4,
+  ].filter(
+    (image): image is string =>
+      typeof image === "string" && image.trim().length > 0
+  );
+
+  return (
+    <main className="min-h-screen bg-[#f4f2ed] text-[#20201e]">
+      <AuctionRealtime auctionId={auction.id} />
+
+      {/* HEADER */}
+      <section className="bg-[#171817] px-5 py-12 text-white sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1400px]">
+          <Link
+            href="/auctions"
+            className="text-[9px] tracking-[0.2em] text-white/50 transition hover:text-[#d7b76a]"
+          >
+            ← BACK TO AUCTION ROOM
+          </Link>
+
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <span className="border border-[#c5a46d]/40 px-3 py-2 text-[8px] tracking-[0.2em] text-[#c5a46d]">
+              PRESTIGE CROWN AUCTIONS
+            </span>
+
+            <span
+              className={`px-3 py-2 text-[8px] tracking-[0.2em] ${
+                isLive
+                  ? "bg-[#8c3027] text-white"
+                  : isEnded
+                    ? "bg-white/10 text-white/60"
+                    : "bg-[#c5a46d]/15 text-[#d7b76a]"
+              }`}
+            >
+              {isLive ? "● LIVE AUCTION" : isEnded ? "AUCTION ENDED" : "UPCOMING"}
+            </span>
+          </div>
+
+          <h1 className="mt-5 text-3xl font-light sm:text-5xl">
+            {vehicle.name}
+          </h1>
+
+          <p className="mt-3 text-xs tracking-wide text-white/45">
+            {vehicle.brand} / {vehicle.year}
+          </p>
+        </div>
+      </section>
+
+      {/* MAIN CONTENT */}
+      <section className="mx-auto grid max-w-[1400px] gap-8 px-5 py-10 sm:px-10 lg:grid-cols-[1.3fr_.7fr] lg:px-16 lg:py-16">
+        <div>
+          {/* VEHICLE GALLERY */}
+          <div className="grid gap-3">
+            {gallery.length > 0 ? (
+              <>
+                <div className="aspect-[16/9] overflow-hidden bg-[#e8e5de]">
+                  <img
+                    src={gallery[0]}
+                    alt={vehicle.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                {gallery.length > 1 && (
+                  <div className="grid grid-cols-3 gap-3">
+                    {gallery.slice(1).map((image, index) => (
+                      <div
+                        key={`${image}-${index}`}
+                        className="aspect-[16/10] overflow-hidden bg-[#e8e5de]"
+                      >
+                        <img
+                          src={image}
+                          alt={`${vehicle.name} gallery ${index + 2}`}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="flex aspect-[16/9] items-center justify-center bg-[#e8e5de] text-5xl text-[#b3975c]">
+                ♛
+              </div>
+            )}
+          </div>
+
+          {/* VEHICLE INFORMATION */}
+          <div className="mt-10 border-b border-[#dcd9d1] pb-6">
+            <p className="text-[9px] tracking-[0.25em] text-[#9b8252]">
+              LOT INFORMATION
+            </p>
+
+            <h2 className="mt-3 text-2xl font-light">
+              Vehicle overview
+            </h2>
+
+            {vehicle.description && (
+              <p className="mt-5 whitespace-pre-line text-xs leading-7 text-[#777873]">
+                {vehicle.description}
+              </p>
+            )}
+          </div>
+
+          {/* SPECIFICATIONS */}
+          <div className="mt-8">
+            <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
+              VEHICLE SPECIFICATIONS
+            </p>
+
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {[
+                ["YEAR", vehicle.year],
+                ["CATEGORY", vehicle.category || "—"],
+                [
+                  "MILEAGE",
+                  vehicle.mileage != null
+                    ? `${Number(vehicle.mileage).toLocaleString("id-ID")} km`
+                    : "—",
+                ],
+                ["TRANSMISSION", vehicle.transmission || "—"],
+                ["POWER", vehicle.power || "—"],
+              ].map(([label, value]) => (
+                <div
+                  key={String(label)}
+                  className="border border-[#dedbd3] bg-white p-5"
+                >
+                  <p className="text-[8px] tracking-[0.18em] text-[#999a94]">
+                    {label}
+                  </p>
+                  <p className="mt-3 text-sm">{value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* BID HISTORY */}
+          <div className="mt-12 border border-[#dedbd3] bg-white">
+            <div className="flex items-center justify-between border-b border-[#e8e7e2] px-6 py-5">
+              <div>
+                <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
+                  LIVE AUCTION ACTIVITY
+                </p>
+                <h2 className="mt-2 text-xl font-light">
+                  Bid history
+                </h2>
+              </div>
+
+              <span className="text-[8px] tracking-[0.15em] text-[#999a94]">
+                {bidRows.length} RECENT BIDS
+              </span>
+            </div>
+
+            {bidRows.length === 0 ? (
+              <div className="px-6 py-12 text-center">
+                <p className="text-2xl text-[#b3975c]">♛</p>
+                <p className="mt-3 text-xs text-[#85867f]">
+                  No bids have been placed yet.
+                </p>
+                <p className="mt-2 text-[9px] text-[#aaa9a2]">
+                  Be the first to place a bid.
+                </p>
+              </div>
+            ) : (
+              <div className="divide-y divide-[#eeede8]">
+                {bidRows.map((bid, index) => (
+                  <div
+                    key={bid.id}
+                    className="flex items-center justify-between gap-4 px-6 py-5"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#f4f2ed] text-[10px] text-[#9b8252]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-medium">
+                          {bid.bidder_display_name}
+                        </p>
+                        <p className="mt-1 text-[9px] text-[#999a94]">
+                          {formatDate(bid.created_at)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 text-right">
+                      {index === 0 && (
+                        <p className="mb-1 text-[8px] tracking-widest text-[#9b8252]">
+                          HIGHEST BID
+                        </p>
+                      )}
+                      <p className="text-sm font-medium">
+                        {formatRupiah(Number(bid.amount))}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* AUCTION PANEL */}
+        <aside>
+          <div className="border border-[#dedbd3] bg-white p-6 sm:p-8 lg:sticky lg:top-8">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
+                AUCTION SUMMARY
+              </p>
+
+              <span
+                className={`px-3 py-2 text-[8px] tracking-widest ${
+                  isLive
+                    ? "bg-[#8c3027] text-white"
+                    : isEnded
+                      ? "bg-[#e8e5de] text-[#777873]"
+                      : "bg-[#f0ede5] text-[#806a3d]"
+                }`}
+              >
+                {isLive ? "● LIVE" : isEnded ? "ENDED" : "UPCOMING"}
+              </span>
+            </div>
+
+            <p className="mt-9 text-[8px] tracking-[0.2em] text-[#999a94]">
+              {bidRows.length > 0 ? "CURRENT HIGHEST BID" : "STARTING BID"}
+            </p>
+
+            <p className="mt-3 break-words text-3xl font-light tracking-tight text-[#806a3d]">
+              {formatRupiah(
+                bidRows.length > 0
+                  ? highestBid
+                  : Number(auction.starting_bid)
+              )}
+            </p>
+
+            <div className="mt-7 space-y-5 border-y border-[#eeede8] py-6">
+              <div className="flex justify-between gap-4">
+                <span className="text-[10px] text-[#85867f]">
+                  Starting bid
+                </span>
+                <span className="text-xs">
+                  {formatRupiah(Number(auction.starting_bid))}
+                </span>
+              </div>
+
+              <div className="flex justify-between gap-4">
+                <span className="text-[10px] text-[#85867f]">
+                  Bid increment
+                </span>
+                <span className="text-xs">
+                  {formatRupiah(Number(auction.bid_increment))}
+                </span>
+              </div>
+
+              <div className="flex justify-between gap-4">
+                <span className="text-[10px] text-[#85867f]">
+                  Minimum next bid
+                </span>
+                <span className="text-xs font-semibold text-[#806a3d]">
+                  {formatRupiah(nextMinimumBid)}
+                </span>
+              </div>
+
+              <div className="flex justify-between gap-4">
+                <span className="text-[10px] text-[#85867f]">
+                  Required deposit
+                </span>
+                <span className="text-xs">
+                  {formatRupiah(Number(auction.deposit_amount ?? 0))}
+                </span>
+              </div>
+            </div>
+
+            {/* AUCTION SCHEDULE */}
+            <div className="mt-7 space-y-5">
+              <div>
+                <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
+                  AUCTION START
+                </p>
+                <p className="mt-2 text-xs">
+                  {formatDate(auction.start_at)}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
+                  AUCTION END
+                </p>
+                <p className="mt-2 text-xs">
+                  {formatDate(auction.end_at)}
+                </p>
+              </div>
+            </div>
+
+            {/* PARTICIPATION STATUS */}
+            <div className="mt-8 border-t border-[#eeede8] pt-7">
+              <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
+                PARTICIPATION
+              </p>
+
+              {!user ? (
+                <>
+                  <h3 className="mt-3 text-lg font-light">
+                    Sign in to participate
+                  </h3>
+                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                    Login dan daftarkan diri sebagai peserta lelang untuk
+                    mengikuti proses penawaran.
+                  </p>
+                  <Link
+                    href="/login"
+                    className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]"
+                  >
+                    SIGN IN TO CONTINUE →
+                  </Link>
+                </>
+              ) : !customer ? (
+                <>
+                  <h3 className="mt-3 text-lg font-light">
+                    Participant registration
+                  </h3>
+                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                    Anda belum memiliki profil peserta lelang. Silakan
+                    melakukan registrasi terlebih dahulu.
+                  </p>
+                  <Link
+                    href="/auctions/register"
+                    className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]"
+                  >
+                    REGISTER TO PARTICIPATE →
+                  </Link>
+                </>
+              ) : !isApproved ? (
+                <>
+                  <h3 className="mt-3 text-lg font-light">
+                    {customer.auction_access_status === "pending"
+                      ? "Application under review"
+                      : customer.auction_access_status === "rejected"
+                        ? "Registration not approved"
+                        : "Complete your registration"}
+                  </h3>
+
+                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                    {customer.auction_access_status === "pending"
+                      ? "Registrasi Anda sedang menunggu pemeriksaan dan persetujuan admin. Anda belum dapat melakukan penawaran."
+                      : customer.auction_access_status === "rejected"
+                        ? "Registrasi peserta Anda belum disetujui. Silakan periksa kembali informasi registrasi."
+                        : "Anda perlu menyelesaikan registrasi dan mendapatkan persetujuan admin sebelum dapat melakukan penawaran."}
+                  </p>
+
+                  {customer.auction_access_status !== "pending" && (
+                    <Link
+                      href="/auctions/register"
+                      className="mt-6 flex items-center justify-center border border-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] transition hover:bg-[#171817] hover:text-white"
+                    >
+                      {customer.auction_access_status === "rejected"
+                        ? "REVIEW REGISTRATION →"
+                        : "REGISTER TO PARTICIPATE →"}
+                    </Link>
+                  )}
+                </>
+              ) : !hasVerifiedDeposit ? (
+                <>
+                  <h3 className="mt-3 text-lg font-light">
+                    Deposit verification required
+                  </h3>
+                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                    Registrasi Anda sudah disetujui. Namun, deposit untuk
+                    lelang ini belum terverifikasi atau belum mencukupi.
+                    Penawaran akan tersedia setelah deposit diverifikasi.
+                  </p>
+                  <div className="mt-5 border border-[#dedbd3] bg-[#f8f7f3] p-4">
+                    <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
+                      REQUIRED DEPOSIT
+                    </p>
+                    <p className="mt-2 text-lg font-light text-[#806a3d]">
+                      {formatRupiah(Number(auction.deposit_amount ?? 0))}
+                    </p>
+                  </div>
+                </>
+              ) : !isLive ? (
+                <>
+                  <h3 className="mt-3 text-lg font-light">
+                    {isEnded
+                      ? "Auction has ended"
+                      : "You are ready to participate"}
+                  </h3>
+                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                    {isEnded
+                      ? "Periode penawaran untuk lelang ini telah berakhir."
+                      : "Registrasi dan deposit Anda telah terverifikasi. Penawaran dapat dilakukan ketika lelang dimulai."}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h3 className="mt-3 text-lg font-light">
+                    You are eligible to bid
+                  </h3>
+                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                    Registrasi dan deposit Anda telah diverifikasi. Anda
+                    dapat mengikuti penawaran selama lelang berlangsung.
+                  </p>
+
+                  {canBid && (
+                    <BidForm
+                      auctionId={auction.id}
+                      minimumBid={nextMinimumBid}
+                      isLive={isLive}
+                    />
+                  )}
+                </>
+              )}
+
+              <p className="mt-5 border-t border-[#eeede8] pt-4 text-[9px] leading-5 text-[#999a94]">
+                All bids are subject to auction terms and conditions.
+                Penawaran yang sudah dikirim tidak dapat dibatalkan
+                melalui halaman ini.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  );
+}
+
+function AuctionDetailLoading() {
+  return (
+    <main className="min-h-screen animate-pulse bg-[#f4f2ed]">
+      <div className="bg-[#171817] px-6 py-16 sm:px-10">
+        <div className="h-3 w-40 rounded bg-white/10" />
+        <div className="mt-10 h-10 max-w-md rounded bg-white/10" />
+        <div className="mt-4 h-3 w-48 rounded bg-white/10" />
+      </div>
+
+      <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-10 sm:px-10 lg:grid-cols-[1.3fr_.7fr] lg:px-16">
+        <div>
+          <div className="aspect-[16/9] bg-black/10" />
+          <div className="mt-8 h-24 bg-black/5" />
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div key={index} className="h-24 bg-black/5" />
+            ))}
+          </div>
+        </div>
+
+        <div className="h-[500px] bg-white" />
+      </div>
+    </main>
+  );
+}
+
+export default function AuctionDetailPage({
+  params,
+}: AuctionPageProps) {
+  return (
+    <Suspense fallback={<AuctionDetailLoading />}>
+      <AuctionDetailContent params={params} />
+    </Suspense>
+  );
+}

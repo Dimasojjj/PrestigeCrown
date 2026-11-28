@@ -7,6 +7,17 @@ import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../lib/supabase/server";
 import VehicleActions from "./VehicleActions";
 
+const nav = [
+  { label: "OVERVIEW", href: "/admin", mark: "◫" },
+  { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉" },
+  { label: "INVENTORY", href: "/admin/inventory", mark: "◇", active: true },
+  { label: "ADD VEHICLE", href: "/admin/inventory/new", mark: "+" },
+  { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
+  { label: "BID MONITORING", href: "/admin/auctions/bids", mark: "↗" },
+  { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval", mark: "✓" },
+  { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits", mark: "◈" },
+];
+
 const statusOptions = [
   { value: "all", label: "All Vehicles" },
   { value: "draft", label: "Draft" },
@@ -18,13 +29,11 @@ const statusOptions = [
 ] as const;
 
 function formatPrice(price: number | string | null) {
-  const value = Number(price || 0);
-
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
     maximumFractionDigits: 0,
-  }).format(value);
+  }).format(Number(price || 0));
 }
 
 function getStatusStyle(status: string) {
@@ -50,6 +59,61 @@ function getStatusLabel(status: string) {
   return statusOptions.find((item) => item.value === status)?.label ?? status;
 }
 
+function AdminSidebar() {
+  return (
+    <aside className="flex flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
+      <div className="border-b border-white/10 px-6 py-7">
+        <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
+          PRESTIGE CROWN
+        </p>
+        <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
+          ADMINISTRATION
+        </p>
+      </div>
+
+      <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:gap-1 lg:overflow-visible lg:p-4">
+        {nav.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={item.active ? "page" : undefined}
+            className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
+              item.active
+                ? "bg-[#d7b76a] text-[#17191b]"
+                : "text-white/60 hover:bg-white/5 hover:text-[#d7b76a]"
+            }`}
+          >
+            <span className="text-base">{item.mark}</span>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+
+      <div className="mt-auto border-t border-white/10 p-5">
+        <p className="text-[8px] tracking-[.18em] text-white/35">
+          STORE STATUS
+        </p>
+        <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#9eae83]" />
+          Preview environment
+        </p>
+        <Link
+          href="/"
+          className="mt-6 block text-[9px] tracking-[.15em] text-[#d7b76a] transition hover:text-white"
+        >
+          ← BACK TO WEBSITE
+        </Link>
+        <Link
+          href="/admin"
+          className="mt-5 block text-[9px] tracking-[.15em] text-white/50 transition hover:text-white"
+        >
+          ← BACK TO OVERVIEW
+        </Link>
+      </div>
+    </aside>
+  );
+}
+
 async function AdminInventoryContent({
   searchParams,
 }: {
@@ -57,7 +121,6 @@ async function AdminInventoryContent({
 }) {
   await connection();
 
-  // Verifikasi sesi Admin.
   const authSupabase = await createSupabaseAuthServer();
 
   const {
@@ -82,20 +145,20 @@ async function AdminInventoryContent({
     redirect("/admin/login?error=unauthorized");
   }
 
-  // Ambil kendaraan langsung dari Supabase.
   const supabase = createSupabaseServer();
 
-  const {
-    data: vehicles,
-    error: inventoryError,
-  } = await supabase
-    .from("vehicles")
-    .select("*")
-    .order("created_at", { ascending: false });
+  const [
+    { data: vehicles, error: inventoryError },
+    params,
+  ] = await Promise.all([
+    supabase
+      .from("vehicles")
+      .select("*")
+      .order("created_at", { ascending: false }),
+    searchParams,
+  ]);
 
   const vehicleList = vehicles ?? [];
-
-  const params = await searchParams;
   const requestedStatus = params.status || "all";
 
   const activeStatus = statusOptions.some(
@@ -107,9 +170,7 @@ async function AdminInventoryContent({
   const filteredVehicles =
     activeStatus === "all"
       ? vehicleList
-      : vehicleList.filter(
-          (vehicle) => vehicle.status === activeStatus
-        );
+      : vehicleList.filter((vehicle) => vehicle.status === activeStatus);
 
   const totalVehicles = vehicleList.length;
 
@@ -118,88 +179,33 @@ async function AdminInventoryContent({
 
   return (
     <main className="min-h-screen bg-[#f4f3ef] text-[#1b1d1d] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <AdminSidebar />
 
-      {/* SIDEBAR */}
-      <aside className="flex flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
-        <div className="border-b border-white/10 px-6 py-7">
-          <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
-            PRESTIGE CROWN
-          </p>
-          <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
-            ADMINISTRATION
-          </p>
-        </div>
-
-        <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:p-4">
-          <Link
-            href="/admin"
-            className="flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] text-white/60 transition hover:bg-white/5 hover:text-white"
-          >
-            <span className="text-base">◫</span>
-            OVERVIEW
-          </Link>
-
-          <Link
-            href="/admin/inventory"
-            className="flex shrink-0 items-center gap-3 bg-[#d7b76a] px-4 py-3 text-[9px] font-semibold tracking-[.13em] text-[#17191b]"
-          >
-            <span className="text-base">◇</span>
-            INVENTORY
-          </Link>
-
-          <Link
-            href="/admin/inventory/new"
-            className="flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] text-white/60 transition hover:bg-white/5 hover:text-white"
-          >
-            <span className="text-base">＋</span>
-            ADD VEHICLE
-          </Link>
-        </nav>
-
-        <div className="mt-auto hidden border-t border-white/10 p-5 lg:block">
-          <p className="text-[8px] tracking-[.18em] text-white/35">
-            STORE STATUS
-          </p>
-          <p className="mt-2 text-xs text-white/75">
-            Preview environment
-          </p>
-          <Link
-            href="/"
-            className="mt-6 block text-[9px] tracking-[.15em] text-[#d7b76a] hover:text-white"
-          >
-            ← BACK TO WEBSITE
-          </Link>
-        </div>
-      </aside>
-
-      {/* MAIN CONTENT */}
       <section className="min-w-0">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#deddd7] bg-white px-5 py-5 md:px-10">
           <div>
             <p className="text-[9px] tracking-[.2em] text-[#9b8252]">
               PRESTIGE CROWN / MANAGEMENT
             </p>
-            <h1 className="mt-2 text-xl font-light">
+            <h1 className="mt-2 text-xl font-light tracking-[-.03em]">
               Vehicle Inventory
             </h1>
           </div>
 
           <Link
             href="/admin/inventory/new"
-            className="bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#806a3d]"
+            className="bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#806a3d]"
           >
-            ＋ ADD VEHICLE
+            + ADD VEHICLE
           </Link>
         </header>
 
         <div className="mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10">
-
-          {/* PAGE INTRO */}
           <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[#d9d8d1] pb-7 sm:flex-row sm:items-end">
             <div>
               <Link
                 href="/admin"
-                className="text-[9px] font-semibold tracking-[.14em] text-[#8b713e]"
+                className="text-[9px] font-semibold tracking-[.14em] text-[#8b713e] transition hover:text-[#17191b]"
               >
                 ← BACK TO OVERVIEW
               </Link>
@@ -221,13 +227,12 @@ async function AdminInventoryContent({
               <p className="text-[8px] tracking-[.16em] text-[#8a8b85]">
                 TOTAL VEHICLES
               </p>
-              <p className="mt-1 text-3xl font-light">
+              <p className="mt-1 text-3xl font-light tabular-nums">
                 {String(totalVehicles).padStart(2, "0")}
               </p>
             </div>
           </div>
 
-          {/* STATUS SUMMARY */}
           <div className="mb-7 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             {statusOptions
               .filter((item) => item.value !== "all")
@@ -235,7 +240,7 @@ async function AdminInventoryContent({
                 <Link
                   key={item.value}
                   href={`/admin/inventory?status=${item.value}`}
-                  className={`border p-4 transition hover:border-[#b49a62] ${
+                  className={`border p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#b49a62] ${
                     activeStatus === item.value
                       ? "border-[#b49a62] bg-[#f8f6f0]"
                       : "border-[#deddd7] bg-white"
@@ -244,14 +249,13 @@ async function AdminInventoryContent({
                   <p className="text-[8px] font-semibold tracking-[.12em] text-[#85867f]">
                     {item.label.toUpperCase()}
                   </p>
-                  <p className="mt-2 text-2xl font-light">
+                  <p className="mt-2 text-2xl font-light tabular-nums">
                     {String(getCount(item.value)).padStart(2, "0")}
                   </p>
                 </Link>
               ))}
           </div>
 
-          {/* FILTER TABS */}
           <div className="mb-5 flex gap-2 overflow-x-auto pb-2">
             {statusOptions.map((item) => {
               const isActive = activeStatus === item.value;
@@ -264,10 +268,11 @@ async function AdminInventoryContent({
                       ? "/admin/inventory"
                       : `/admin/inventory?status=${item.value}`
                   }
-                  className={`shrink-0 border px-4 py-3 text-[8px] font-semibold tracking-[.12em] transition ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`shrink-0 border px-4 py-3 text-[8px] font-semibold tracking-[.12em] transition duration-300 ${
                     isActive
                       ? "border-[#17191b] bg-[#17191b] text-white"
-                      : "border-[#deddd7] bg-white text-[#777873] hover:border-[#b49a62]"
+                      : "border-[#deddd7] bg-white text-[#777873] hover:border-[#b49a62] hover:text-[#17191b]"
                   }`}
                 >
                   {item.label.toUpperCase()}
@@ -281,9 +286,7 @@ async function AdminInventoryContent({
             })}
           </div>
 
-          {/* INVENTORY TABLE */}
           <div className="overflow-hidden border border-[#deddd7] bg-white">
-
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e7e2] bg-[#fafaf8] px-5 py-4">
               <div>
                 <p className="text-[9px] font-bold tracking-[.16em]">
@@ -317,14 +320,13 @@ async function AdminInventoryContent({
                 </p>
                 <Link
                   href="/admin/inventory/new"
-                  className="mt-5 inline-block bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white hover:bg-[#806a3d]"
+                  className="mt-5 inline-block bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#806a3d]"
                 >
-                  ＋ ADD VEHICLE
+                  + ADD VEHICLE
                 </Link>
               </div>
             ) : (
               <>
-                {/* TABLE HEADER */}
                 <div className="hidden grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] gap-3 border-b border-[#e8e7e2] bg-[#fafaf8] px-5 py-4 text-[8px] font-semibold tracking-[.14em] text-[#85867f] xl:grid">
                   <span>VEHICLE</span>
                   <span>BRAND</span>
@@ -335,20 +337,19 @@ async function AdminInventoryContent({
                   <span className="text-center">ACTIONS</span>
                 </div>
 
-                {/* VEHICLE ROWS */}
                 {filteredVehicles.map((car) => (
                   <div
                     key={car.id}
-                    className="grid gap-4 border-b border-[#eeede8] px-4 py-5 last:border-0 xl:grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] xl:items-center xl:gap-3 xl:px-5"
+                    className="grid gap-4 border-b border-[#eeede8] px-4 py-5 transition-colors duration-300 last:border-0 hover:bg-[#fcfbf8] xl:grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] xl:items-center xl:gap-3 xl:px-5"
                   >
-                    {/* VEHICLE */}
                     <div className="flex min-w-0 items-center gap-4">
                       <div className="h-16 w-24 shrink-0 overflow-hidden bg-[#efefeb]">
                         {car.image ? (
                           <img
                             src={car.image}
                             alt={car.name}
-                            className="h-full w-full object-cover"
+                            loading="lazy"
+                            className="h-full w-full object-cover transition duration-500 hover:scale-105"
                           />
                         ) : (
                           <div className="flex h-full items-center justify-center text-[8px] tracking-wider text-[#999]">
@@ -364,13 +365,12 @@ async function AdminInventoryContent({
                         <p className="mt-1 text-[9px] text-[#92938d]">
                           {car.category || "Uncategorized"}
                         </p>
-                        <p className="mt-1 text-[8px] text-[#aaa]">
+                        <p className="mt-1 truncate text-[8px] text-[#aaa]">
                           {car.slug}
                         </p>
                       </div>
                     </div>
 
-                    {/* BRAND */}
                     <p className="text-[10px] text-[#686a63]">
                       <span className="mr-2 text-[8px] text-[#a0a198] xl:hidden">
                         BRAND
@@ -378,7 +378,6 @@ async function AdminInventoryContent({
                       {car.brand}
                     </p>
 
-                    {/* YEAR */}
                     <p className="text-[10px] text-[#686a63]">
                       <span className="mr-2 text-[8px] text-[#a0a198] xl:hidden">
                         YEAR
@@ -386,7 +385,6 @@ async function AdminInventoryContent({
                       {car.year}
                     </p>
 
-                    {/* CONDITION */}
                     <p className="text-[10px] text-[#686a63]">
                       <span className="mr-2 text-[8px] text-[#a0a198] xl:hidden">
                         CONDITION
@@ -394,7 +392,6 @@ async function AdminInventoryContent({
                       {car.condition}
                     </p>
 
-                    {/* STATUS */}
                     <p>
                       <span className="mr-2 text-[8px] text-[#a0a198] xl:hidden">
                         STATUS
@@ -406,7 +403,6 @@ async function AdminInventoryContent({
                       </span>
                     </p>
 
-                    {/* PRICE */}
                     <p className="text-left text-[10px] text-[#555750] xl:text-right">
                       <span className="mr-2 text-[8px] text-[#a0a198] xl:hidden">
                         PRICE
@@ -414,12 +410,10 @@ async function AdminInventoryContent({
                       {formatPrice(car.price)}
                     </p>
 
-                    {/* ACTIONS */}
                     <div className="border-t border-[#eeede8] pt-3 xl:border-0 xl:pt-0">
                       <p className="mb-2 text-[8px] font-semibold tracking-[.13em] text-[#92938d] xl:hidden">
                         VEHICLE ACTIONS
                       </p>
-
                       <VehicleActions
                         vehicleId={car.id}
                         vehicleName={car.name}
@@ -431,18 +425,61 @@ async function AdminInventoryContent({
             )}
           </div>
 
-          {/* INFORMATION */}
           <div className="mt-5 border-l-2 border-[#b49a62] bg-[#f8f6f0] px-4 py-3">
             <p className="text-[9px] font-bold tracking-[.13em] text-[#806a3d]">
               LIVE DATABASE
             </p>
             <p className="mt-1 text-xs leading-5 text-[#65665f]">
-              Inventory sekarang mengambil data langsung dari tabel vehicles
-              di Supabase. Kendaraan yang berhasil disimpan melalui Add Vehicle
+              Inventory mengambil data langsung dari tabel vehicles di
+              Supabase. Kendaraan yang berhasil disimpan melalui Add Vehicle
               akan muncul di halaman ini.
             </p>
           </div>
+        </div>
+      </section>
+    </main>
+  );
+}
 
+function InventoryLoading() {
+  return (
+    <main className="min-h-screen bg-[#f4f3ef] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <aside className="hidden bg-[#17191b] lg:block">
+        <div className="border-b border-white/10 px-6 py-7">
+          <div className="h-3 w-32 animate-pulse rounded bg-white/10" />
+          <div className="mt-3 h-2 w-24 animate-pulse rounded bg-white/10" />
+        </div>
+      </aside>
+
+      <section className="min-w-0">
+        <header className="border-b border-[#deddd7] bg-white px-5 py-6 md:px-10">
+          <div className="h-2 w-48 animate-pulse rounded bg-[#e5e3dc]" />
+          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#e5e3dc]" />
+        </header>
+
+        <div className="space-y-7 px-5 py-10 md:px-10">
+          <div>
+            <div className="h-2 w-36 animate-pulse rounded bg-[#dfdcd3]" />
+            <div className="mt-4 h-9 w-64 animate-pulse rounded bg-[#dfdcd3]" />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <div
+                key={index}
+                className="h-24 animate-pulse border border-[#e5e2da] bg-white"
+              />
+            ))}
+          </div>
+
+          <div className="space-y-3">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div
+                key={index}
+                className="h-24 animate-pulse border border-[#e5e2da] bg-white"
+              />
+            ))}
+          </div>
         </div>
       </section>
     </main>
@@ -455,13 +492,7 @@ export default function AdminInventoryPage({
   searchParams: Promise<{ status?: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#f4f3ef] text-xs tracking-[.15em] text-[#806a3d]">
-          LOADING INVENTORY...
-        </div>
-      }
-    >
+    <Suspense fallback={<InventoryLoading />}>
       <AdminInventoryContent searchParams={searchParams} />
     </Suspense>
   );

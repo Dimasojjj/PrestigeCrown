@@ -1,0 +1,118 @@
+
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
+import AdminLogoutButton from "../../components/AdminLogoutButton";
+import BidMonitoringClient from "./BidMonitoringClient";
+async function BidMonitoringContent() {
+  await connection();
+
+  const authSupabase = await createSupabaseAuthServer();
+
+  const {
+    data: { user },
+    error,
+  } = await authSupabase.auth.getUser();
+
+  const adminEmails = (process.env.ADMIN_EMAIL ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+
+  if (
+    error ||
+    !user ||
+    !adminEmails.includes(user.email?.toLowerCase() ?? "")
+  ) {
+    redirect("/login");
+  }
+
+  return (
+    <main className="min-h-screen bg-[#080808] text-white">
+      <div className="flex min-h-screen">
+        <aside className="hidden w-[260px] shrink-0 border-r border-white/10 bg-[#0d0d0d] px-7 py-9 lg:flex lg:flex-col">
+          <Link
+            href="/admin"
+            className="text-xl font-semibold tracking-[0.25em] text-[#c5a46d]"
+          >
+            PRESTIGE CROWN
+          </Link>
+
+          <p className="mt-2 text-[9px] tracking-[0.3em] text-white/35">
+            ADMINISTRATION
+          </p>
+
+          <div className="mt-14 space-y-3">
+            <Link
+              href="/admin"
+              className="block rounded-lg px-4 py-3 text-xs tracking-widest text-white/50 transition hover:bg-white/5 hover:text-white"
+            >
+              OVERVIEW
+            </Link>
+
+            <Link
+              href="/admin/auctions"
+              className="block rounded-lg px-4 py-3 text-xs tracking-widest text-white/50 transition hover:bg-white/5 hover:text-white"
+            >
+              AUCTION REGISTRY
+            </Link>
+
+            <Link
+              href="/admin/auctions/bids"
+              className="block rounded-lg border border-[#c5a46d]/20 bg-[#c5a46d]/10 px-4 py-3 text-xs tracking-widest text-[#c5a46d]"
+            >
+              BID MONITORING
+            </Link>
+          </div>
+
+          <div className="mt-auto">
+            <AdminLogoutButton />
+          </div>
+        </aside>
+
+        <section className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12">
+          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-7">
+            <div>
+              <p className="text-[10px] tracking-[0.3em] text-[#c5a46d]">
+                AUCTION MANAGEMENT
+              </p>
+              <h1 className="mt-2 text-2xl font-light tracking-wide sm:text-3xl">
+                Bid Monitoring
+              </h1>
+              <p className="mt-2 text-sm text-white/40">
+                Monitor every bid across your vehicle auctions.
+              </p>
+            </div>
+
+            <Link
+              href="/admin/auctions"
+              className="rounded-full border border-[#c5a46d]/40 px-5 py-3 text-[10px] tracking-[0.2em] text-[#c5a46d] transition hover:bg-[#c5a46d] hover:text-black"
+            >
+              AUCTION REGISTRY
+            </Link>
+          </header>
+
+          <div className="mt-8">
+            <BidMonitoringClient />
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
+export default function BidMonitoringPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#080808] p-10 text-sm text-white/50">
+          Loading Bid Monitoring...
+        </div>
+      }
+    >
+      <BidMonitoringContent />
+    </Suspense>
+  );
+}

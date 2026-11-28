@@ -22,72 +22,95 @@ type AccountData = {
   joinedAt: string;
 };
 
+type AuctionStatus =
+  | "not_registered"
+  | "pending"
+  | "needs_revision"
+  | "approved"
+  | "rejected"
+  | "suspended";
+
 export default function CustomerAccountPage() {
   const router = useRouter();
 
   const [account, setAccount] = useState<AccountData | null>(null);
   const [wishlistCount, setWishlistCount] = useState(0);
- const [loading, setLoading] = useState(true);
-const [loggingOut, setLoggingOut] = useState(false);
-const [errorMessage, setErrorMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [auctionStatus, setAuctionStatus] =
+    useState<AuctionStatus>("not_registered");
 
   const loadAccount = useCallback(async () => {
-  setLoading(true);
-  setErrorMessage("");
+    setLoading(true);
+    setErrorMessage("");
 
-  try {
-    const supabase = createSupabaseAuthBrowser();
+    try {
+      const supabase = createSupabaseAuthBrowser();
 
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
 
-    if (authError || !user) {
-      router.replace("/account/login");
-      return;
-    }
+      if (authError || !user) {
+        router.replace("/account/login");
+        return;
+      }
 
-    const response = await fetch("/api/account/profile", {
-      cache: "no-store",
-    });
+      const response = await fetch("/api/account/profile", {
+        cache: "no-store",
+      });
 
-    const result = await response.json();
+      const result = await response.json();
 
-    console.log("PROFILE API STATUS:", response.status);
-console.log("PROFILE API RESULT:", result);
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Unable to load customer profile."
+        );
+      }
 
-    if (!response.ok || !result.success) {
-      throw new Error(
-        result.message || "Unable to load customer profile."
+      const profile = result.data as CustomerProfile;
+
+      setAccount({
+        profile,
+        emailVerified: Boolean(user.email_confirmed_at),
+        joinedAt: new Date(
+          profile.created_at || user.created_at
+        ).toLocaleDateString("en-US", {
+          day: "2-digit",
+          month: "long",
+          year: "numeric",
+        }),
+      });
+
+      // Status peserta lelang diambil dari API profil.
+      // Jika API belum mengembalikan status, gunakan endpoint verifikasi
+      // pada tahap integrasi berikutnya.
+      const status = result.data.auction_access_status;
+
+      if (
+        status === "pending" ||
+        status === "approved" ||
+        status === "rejected" ||
+        status === "suspended"
+      ) {
+        setAuctionStatus(status);
+      } else {
+        setAuctionStatus("not_registered");
+      }
+    } catch (error) {
+      console.error("Account loading error:", error);
+
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to load your account."
       );
+    } finally {
+      setLoading(false);
     }
-
-    const profile = result.data as CustomerProfile;
-
-    setAccount({
-      profile,
-      emailVerified: Boolean(user.email_confirmed_at),
-      joinedAt: new Date(
-        profile.created_at || user.created_at
-      ).toLocaleDateString("en-US", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-      }),
-    });
-  } catch (error) {
-    console.error("Account loading error:", error);
-
-    setErrorMessage(
-      error instanceof Error
-        ? error.message
-        : "Unable to load your account."
-    );
-  } finally {
-    setLoading(false);
-  }
-}, [router]);
+  }, [router]);
 
   const updateWishlist = useCallback(() => {
     try {
@@ -142,37 +165,83 @@ console.log("PROFILE API RESULT:", result);
   }
 
   if (loading) {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-[#151719] text-[#D7B76A]">
-      <p className="text-xs tracking-[0.3em]">
-        LOADING YOUR ACCOUNT...
-      </p>
-    </main>
-  );
-}
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#151719] text-[#D7B76A]">
+        <p className="text-xs tracking-[0.3em]">
+          LOADING YOUR ACCOUNT...
+        </p>
+      </main>
+    );
+  }
 
-if (!account) {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#151719] px-6 text-center text-[#F4F2EC]">
-      <p className="text-sm tracking-[0.2em] text-[#D7B76A]">
-        UNABLE TO LOAD YOUR ACCOUNT
-      </p>
+  if (!account) {
+    return (
+      <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#151719] px-6 text-center text-[#F4F2EC]">
+        <p className="text-sm tracking-[0.2em] text-[#D7B76A]">
+          UNABLE TO LOAD YOUR ACCOUNT
+        </p>
 
-      <p className="max-w-md text-sm text-white/60">
-        {errorMessage || "Your account information could not be retrieved."}
-      </p>
+        <p className="max-w-md text-sm text-white/60">
+          {errorMessage || "Your account information could not be retrieved."}
+        </p>
 
-      <button
-        onClick={loadAccount}
-        className="border border-[#D7B76A] px-6 py-3 text-xs tracking-widest text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
-      >
-        TRY AGAIN
-      </button>
-    </main>
-  );
-}
+        <button
+          onClick={loadAccount}
+          className="border border-[#D7B76A] px-6 py-3 text-xs tracking-widest text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
+        >
+          TRY AGAIN
+        </button>
+      </main>
+    );
+  }
 
   const { profile } = account;
+
+  const auctionStatusConfig = {
+    not_registered: {
+      title: "NOT REGISTERED",
+      description: "You have not registered as an auction participant.",
+      action: "REGISTER AS BIDDER",
+      color: "text-white/70",
+    },
+    pending: {
+      title: "PENDING REVIEW",
+      description: "Your identity verification is being reviewed by our administrator.",
+      action: "VIEW REGISTRATION",
+      color: "text-amber-400",
+    },
+    needs_revision: {
+      title: "REVISION REQUIRED",
+      description: "Your verification requires additional information or document corrections.",
+      action: "COMPLETE VERIFICATION",
+      color: "text-amber-400",
+    },
+    approved: {
+      title: "APPROVED",
+      description: "Your participant verification has been approved. You can proceed to auction registration and deposits.",
+      action: "EXPLORE AUCTIONS",
+      color: "text-[#D7B76A]",
+    },
+    rejected: {
+      title: "APPLICATION REJECTED",
+      description: "Your previous application was not approved. Please review the administrator's feedback.",
+      action: "VIEW APPLICATION",
+      color: "text-red-400",
+    },
+    suspended: {
+      title: "ACCESS SUSPENDED",
+      description: "Your auction participation access is currently suspended.",
+      action: "CONTACT CONCIERGE",
+      color: "text-red-400",
+    },
+  }[auctionStatus];
+
+  const auctionActionHref =
+    auctionStatus === "approved"
+      ? "/auctions"
+      : auctionStatus === "suspended"
+        ? "/account/concierge"
+        : "/auctions/register";
 
   return (
     <AccountGuard>
@@ -338,9 +407,7 @@ if (!account) {
                   className="group flex items-center justify-between border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">
-                      My Wishlist
-                    </p>
+                    <p className="text-sm tracking-wider">My Wishlist</p>
                     <p className="mt-2 text-xs text-white/40">
                       View your saved vehicles
                     </p>
@@ -372,9 +439,7 @@ if (!account) {
                   className="group flex items-center justify-between border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">
-                      Concierge
-                    </p>
+                    <p className="text-sm tracking-wider">Concierge</p>
                     <p className="mt-2 text-xs text-white/40">
                       Contact our automotive team
                     </p>
@@ -390,6 +455,78 @@ if (!account) {
           <div className="mt-8">
             <ProfileEditor onProfileUpdated={loadAccount} />
           </div>
+
+          <section className="mt-12 border-t border-white/10 pt-12">
+            <div className="mb-7">
+              <p className="text-[9px] tracking-[0.3em] text-[#D7B76A]">
+                EXCLUSIVE AUCTION ACCESS
+              </p>
+              <h2 className="mt-3 text-2xl font-light tracking-wider">
+                Auction Participant Status
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">
+                Your auction participant verification is managed
+                separately from your showroom account. Check your
+                registration status or continue the verification process
+                through the auction portal.
+              </p>
+            </div>
+
+            <div className="border border-white/10 bg-[#202326] p-7 sm:p-9">
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-[9px] tracking-[0.25em] text-white/40">
+                    PARTICIPANT VERIFICATION
+                  </p>
+                  <p className={`mt-4 text-2xl font-light tracking-wider ${auctionStatusConfig.color}`}>
+                    {auctionStatusConfig.title}
+                  </p>
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-white/45">
+                    {auctionStatusConfig.description}
+                  </p>
+                </div>
+
+                <Link
+                  href={auctionActionHref}
+                  className="inline-flex shrink-0 items-center justify-center border border-[#D7B76A] px-7 py-4 text-[9px] tracking-[0.2em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
+                >
+                  {auctionStatusConfig.action}
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          <section className="mt-8 grid gap-4 sm:grid-cols-2">
+            <Link
+              href="/account/auction-settlements"
+              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
+            >
+              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
+                AUCTION ACCOUNT
+              </p>
+              <p className="mt-3 text-sm tracking-wider">
+                Auction Settlements →
+              </p>
+              <p className="mt-2 text-xs text-white/40">
+                View your winning bids and payment obligations.
+              </p>
+            </Link>
+
+            <Link
+              href="/auctions"
+              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
+            >
+              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
+                PRESTIGE CROWN
+              </p>
+              <p className="mt-3 text-sm tracking-wider">
+                Explore Auctions →
+              </p>
+              <p className="mt-2 text-xs text-white/40">
+                Discover vehicles available through auction.
+              </p>
+            </Link>
+          </section>
         </section>
 
         <footer className="border-t border-white/10 px-6 py-8 text-center">

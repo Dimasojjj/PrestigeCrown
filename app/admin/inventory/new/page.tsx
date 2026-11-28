@@ -24,6 +24,13 @@ const emptySlot = (): ImageSlot => ({
   preview: "",
 });
 
+const initialImages = [
+  emptySlot(),
+  emptySlot(),
+  emptySlot(),
+  emptySlot(),
+];
+
 const statusOptions: {
   value: VehicleStatus;
   label: string;
@@ -61,6 +68,17 @@ const statusOptions: {
   },
 ];
 
+const nav = [
+  { label: "OVERVIEW", href: "/admin", mark: "◫" },
+  { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉" },
+  { label: "INVENTORY", href: "/admin/inventory", mark: "◇", active: true },
+  { label: "ADD VEHICLE", href: "/admin/inventory/new", mark: "+" },
+  { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
+  { label: "BID MONITORING", href: "/admin/auctions/bids", mark: "↗" },
+  { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval", mark: "✓" },
+  { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits", mark: "◈" },
+];
+
 function FormField({
   label,
   children,
@@ -82,7 +100,62 @@ function FormField({
 }
 
 const inputClass =
-  "w-full border-b border-[#c9c8c1] bg-transparent px-0 py-3 text-sm outline-none transition focus:border-[#9b8252]";
+  "w-full border-b border-[#c9c8c1] bg-transparent px-0 py-3 text-sm outline-none transition focus:border-[#9b8252] disabled:opacity-50";
+
+function AdminSidebar() {
+  return (
+    <aside className="flex flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
+      <div className="border-b border-white/10 px-6 py-7">
+        <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
+          PRESTIGE CROWN
+        </p>
+        <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
+          ADMINISTRATION
+        </p>
+      </div>
+
+      <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:gap-1 lg:overflow-visible lg:p-4">
+        {nav.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={item.active ? "page" : undefined}
+            className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
+              item.active
+                ? "bg-[#d7b76a] text-[#17191b]"
+                : "text-white/60 hover:bg-white/5 hover:text-[#d7b76a]"
+            }`}
+          >
+            <span className="text-base">{item.mark}</span>
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+
+      <div className="mt-auto border-t border-white/10 p-5">
+        <p className="text-[8px] tracking-[.18em] text-white/35">
+          STORE STATUS
+        </p>
+        <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#9eae83]" />
+          Preview environment
+        </p>
+        <Link
+          href="/"
+          className="mt-6 block text-[9px] tracking-[.15em] text-[#d7b76a] transition hover:text-white"
+        >
+          ← BACK TO WEBSITE
+        </Link>
+        <Link
+          href="/admin"
+          className="mt-5 block text-[9px] tracking-[.15em] text-white/50 transition hover:text-white"
+        >
+          ← BACK TO OVERVIEW
+        </Link>
+      </div>
+    </aside>
+  );
+}
 
 function UploadSlot({
   index,
@@ -100,7 +173,10 @@ function UploadSlot({
   const handleFile = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
 
-    if (file && !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    if (
+      file &&
+      !["image/jpeg", "image/png", "image/webp"].includes(file.type)
+    ) {
       alert("Gunakan gambar JPG, PNG, atau WEBP.");
       event.target.value = "";
       return;
@@ -118,7 +194,7 @@ function UploadSlot({
 
   return (
     <div
-      className={`overflow-hidden border bg-white ${
+      className={`overflow-hidden border bg-white transition duration-300 hover:border-[#b49a62] ${
         isPrimary ? "border-[#b49a62]" : "border-[#deded8]"
       }`}
     >
@@ -200,7 +276,7 @@ function UploadSlot({
             type="button"
             disabled={disabled}
             onClick={() => onChange(null)}
-            className="shrink-0 text-[8px] font-semibold tracking-[.12em] text-[#8b713e] underline underline-offset-4 disabled:opacity-40"
+            className="shrink-0 text-[8px] font-semibold tracking-[.12em] text-[#8b713e] underline underline-offset-4 transition hover:text-[#17191b] disabled:opacity-40"
           >
             HAPUS
           </button>
@@ -212,13 +288,6 @@ function UploadSlot({
 
 export default function NewVehicleAdminPage() {
   const router = useRouter();
-
-  const initialImages = [
-    emptySlot(),
-    emptySlot(),
-    emptySlot(),
-    emptySlot(),
-  ];
 
   const [images, setImages] = useState<ImageSlot[]>(initialImages);
   const imagesRef = useRef<ImageSlot[]>(initialImages);
@@ -244,9 +313,7 @@ export default function NewVehicleAdminPage() {
   useEffect(() => {
     return () => {
       imagesRef.current.forEach((image) => {
-        if (image.preview) {
-          URL.revokeObjectURL(image.preview);
-        }
+        if (image.preview) URL.revokeObjectURL(image.preview);
       });
     };
   }, []);
@@ -275,6 +342,8 @@ export default function NewVehicleAdminPage() {
   };
 
   const handleSave = async () => {
+    if (isSaving) return;
+
     setFeedback(null);
 
     if (!name.trim() || !brand.trim() || !category || !year || !price) {
@@ -285,13 +354,13 @@ export default function NewVehicleAdminPage() {
       return;
     }
 
-   if (status !== "draft" && !images[0].file) {
-  setFeedback({
-    type: "error",
-    message: "Foto utama wajib diunggah sebelum kendaraan dipublikasikan.",
-  });
-  return;
-}
+    if (status !== "draft" && !images[0].file) {
+      setFeedback({
+        type: "error",
+        message: "Foto utama wajib diunggah sebelum kendaraan dipublikasikan.",
+      });
+      return;
+    }
 
     const numericYear = Number(year);
     const numericPrice = Number(price);
@@ -308,10 +377,7 @@ export default function NewVehicleAdminPage() {
       return;
     }
 
-    if (
-      !Number.isSafeInteger(numericPrice) ||
-      numericPrice < 0
-    ) {
+    if (!Number.isSafeInteger(numericPrice) || numericPrice < 0) {
       setFeedback({
         type: "error",
         message: "Harga kendaraan tidak valid.",
@@ -350,9 +416,7 @@ export default function NewVehicleAdminPage() {
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Gagal menyimpan kendaraan."
-        );
+        throw new Error(result.message || "Gagal menyimpan kendaraan.");
       }
 
       setFeedback({
@@ -384,448 +448,442 @@ export default function NewVehicleAdminPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#f7f7f4] text-[#17191b]">
-      <header className="border-b border-[#e1e0da] bg-[#17191b] px-5 py-5 text-white md:px-10">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4">
-          <div>
-            <p className="text-[9px] font-semibold tracking-[.25em] text-[#d7b76a]">
-              PRESTIGE CROWN / ADMINISTRATION
-            </p>
-            <h1 className="mt-2 text-xl font-light tracking-wide">
-              Vehicle Management
+    <main className="min-h-screen bg-[#f4f3ef] text-[#17191b] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <AdminSidebar />
+
+      <section className="min-w-0">
+        <header className="border-b border-[#deddd7] bg-white px-5 py-5 md:px-10">
+          <p className="text-[9px] tracking-[.2em] text-[#9b8252]">
+            PRESTIGE CROWN / INVENTORY MANAGEMENT
+          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <h1 className="text-xl font-light tracking-[-.03em]">
+              Add Vehicle
             </h1>
-          </div>
-
-          <Link
-            href="/shop"
-            className="border border-white/25 px-4 py-3 text-[8px] font-semibold tracking-[.15em] transition hover:border-[#d7b76a] hover:text-[#d7b76a]"
-          >
-            VIEW SHOP ↗
-          </Link>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-[1400px] px-5 py-8 md:px-10 md:py-12">
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#deded8] pb-6 sm:flex-row sm:items-end">
-          <div>
             <Link
-              href="/admin/inventory"
-              className="text-[9px] font-semibold tracking-[.14em] text-[#8b713e]"
+              href="/shop"
+              className="border border-[#deddd7] px-4 py-3 text-[8px] font-semibold tracking-[.15em] transition hover:border-[#b49a62] hover:text-[#8b713e]"
             >
-              ← BACK TO INVENTORY
+              VIEW SHOP ↗
             </Link>
+          </div>
+        </header>
 
-            <h2 className="mt-4 text-3xl font-light tracking-[-.04em] md:text-4xl">
-              Add a vehicle
-            </h2>
+        <div className="mx-auto max-w-[1400px] px-5 py-8 md:px-10 md:py-12">
+          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#deded8] pb-6 sm:flex-row sm:items-end">
+            <div>
+              <Link
+                href="/admin/inventory"
+                className="text-[9px] font-semibold tracking-[.14em] text-[#8b713e] transition hover:text-[#17191b]"
+              >
+                ← BACK TO INVENTORY
+              </Link>
 
-            <p className="mt-2 text-sm text-[#777873]">
-              Tambahkan informasi, spesifikasi, dan galeri foto kendaraan.
-            </p>
+              <h2 className="mt-4 text-3xl font-light tracking-[-.04em] md:text-4xl">
+                Add a vehicle
+              </h2>
+
+              <p className="mt-2 text-sm text-[#777873]">
+                Tambahkan informasi, spesifikasi, dan galeri foto kendaraan.
+              </p>
+            </div>
+
+            <span className="w-fit border border-[#d8d7d0] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#777873]">
+              PRODUCT SETUP
+            </span>
           </div>
 
-          <span className="w-fit border border-[#d8d7d0] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#777873]">
-            PRODUCT SETUP
-          </span>
-        </div>
-
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,.9fr)] lg:gap-12">
-          <section className="order-2 space-y-5 lg:order-1">
-            {/* BASIC INFORMATION */}
-            <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-              <div className="mb-6 flex items-center justify-between border-b border-[#e8e7e2] pb-4">
-                <div>
-                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
-                    01 / VEHICLE DETAILS
-                  </p>
-                  <h3 className="mt-2 text-lg font-medium">
-                    Basic information
-                  </h3>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,.9fr)] lg:gap-12">
+            <section className="order-2 space-y-5 lg:order-1">
+              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
+                <div className="mb-6 flex items-center justify-between border-b border-[#e8e7e2] pb-4">
+                  <div>
+                    <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+                      01 / VEHICLE DETAILS
+                    </p>
+                    <h3 className="mt-2 text-lg font-medium">
+                      Basic information
+                    </h3>
+                  </div>
+                  <span className="text-[9px] text-[#888982]">
+                    Required fields *
+                  </span>
                 </div>
-                <span className="text-[9px] text-[#888982]">
-                  Required fields *
-                </span>
-              </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <FormField label="VEHICLE NAME" required>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="sm:col-span-2">
+                    <FormField label="VEHICLE NAME" required>
+                      <input
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="e.g. 911 Carrera GTS"
+                        className={inputClass}
+                        maxLength={120}
+                        disabled={isSaving}
+                      />
+                    </FormField>
+                  </div>
+
+                  <FormField label="BRAND" required>
                     <input
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. 911 Carrera GTS"
+                      value={brand}
+                      onChange={(e) => setBrand(e.target.value)}
+                      placeholder="e.g. Porsche"
                       className={inputClass}
-                      maxLength={120}
+                      maxLength={80}
+                      disabled={isSaving}
+                    />
+                  </FormField>
+
+                  <FormField label="CATEGORY" required>
+                    <select
+                      value={category}
+                      onChange={(e) => setCategory(e.target.value)}
+                      className={inputClass}
+                      disabled={isSaving}
+                    >
+                      <option value="">Select category</option>
+                      <option value="Sedan">Sedan</option>
+                      <option value="SUV">SUV</option>
+                      <option value="Sports Car">Sports Car</option>
+                      <option value="Coupe">Coupe</option>
+                      <option value="MPV">MPV</option>
+                      <option value="Hatchback">Hatchback</option>
+                      <option value="Luxury">Luxury</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </FormField>
+
+                  <FormField label="MODEL YEAR" required>
+                    <input
+                      type="number"
+                      value={year}
+                      onChange={(e) => setYear(e.target.value)}
+                      placeholder="e.g. 2025"
+                      min="1900"
+                      max="2100"
+                      className={inputClass}
+                      disabled={isSaving}
+                    />
+                  </FormField>
+
+                  <FormField label="PRICE (IDR)" required>
+                    <input
+                      value={price}
+                      onChange={(e) =>
+                        setPrice(e.target.value.replace(/\D/g, ""))
+                      }
+                      placeholder="e.g. 5900000000"
+                      inputMode="numeric"
+                      className={inputClass}
                       disabled={isSaving}
                     />
                   </FormField>
                 </div>
+              </div>
 
-                <FormField label="BRAND" required>
-                  <input
-                    value={brand}
-                    onChange={(e) => setBrand(e.target.value)}
-                    placeholder="e.g. Porsche"
-                    className={inputClass}
-                    maxLength={80}
+              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
+                <div className="mb-6 border-b border-[#e8e7e2] pb-4">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+                    02 / VEHICLE SPECIFICATIONS
+                  </p>
+                  <h3 className="mt-2 text-lg font-medium">
+                    Technical details
+                  </h3>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <FormField label="POWER / ENGINE">
+                    <input
+                      value={power}
+                      onChange={(e) => setPower(e.target.value)}
+                      placeholder="e.g. 3.0L Twin-Turbo / 473 HP"
+                      className={inputClass}
+                      disabled={isSaving}
+                    />
+                  </FormField>
+
+                  <FormField label="CONDITION">
+                    <select
+                      value={condition}
+                      onChange={(e) =>
+                        setCondition(e.target.value as "New" | "Pre-Owned")
+                      }
+                      className={inputClass}
+                      disabled={isSaving}
+                    >
+                      <option value="New">New</option>
+                      <option value="Pre-Owned">Pre-Owned</option>
+                    </select>
+                  </FormField>
+
+                  <FormField label="MILEAGE">
+                    <input
+                      value={mileage}
+                      onChange={(e) => setMileage(e.target.value)}
+                      placeholder="e.g. 12,500 km"
+                      className={inputClass}
+                      disabled={isSaving}
+                    />
+                  </FormField>
+
+                  <FormField label="TRANSMISSION">
+                    <select
+                      value={transmission}
+                      onChange={(e) => setTransmission(e.target.value)}
+                      className={inputClass}
+                      disabled={isSaving}
+                    >
+                      <option value="">Select transmission</option>
+                      <option value="Automatic">Automatic</option>
+                      <option value="Manual">Manual</option>
+                      <option value="PDK">PDK</option>
+                      <option value="DCT">DCT</option>
+                      <option value="CVT">CVT</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </FormField>
+                </div>
+              </div>
+
+              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
+                <div className="mb-5 border-b border-[#e8e7e2] pb-4">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+                    03 / VEHICLE DESCRIPTION
+                  </p>
+                  <h3 className="mt-2 text-lg font-medium">
+                    About this vehicle
+                  </h3>
+                </div>
+
+                <FormField label="DESCRIPTION">
+                  <textarea
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Tuliskan deskripsi kendaraan, fitur unggulan, kondisi, dan informasi penting lainnya..."
+                    rows={6}
+                    maxLength={5000}
                     disabled={isSaving}
+                    className="w-full resize-y border border-[#deded8] bg-[#fafaf8] p-4 text-sm leading-6 outline-none transition focus:border-[#9b8252] disabled:opacity-60"
                   />
-                </FormField>
-
-                <FormField label="CATEGORY" required>
-                  <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    className={inputClass}
-                    disabled={isSaving}
-                  >
-                    <option value="">Select category</option>
-                    <option value="Sedan">Sedan</option>
-                    <option value="SUV">SUV</option>
-                    <option value="Sports Car">Sports Car</option>
-                    <option value="Coupe">Coupe</option>
-                    <option value="MPV">MPV</option>
-                    <option value="Hatchback">Hatchback</option>
-                    <option value="Luxury">Luxury</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </FormField>
-
-                <FormField label="MODEL YEAR" required>
-                  <input
-                    type="number"
-                    value={year}
-                    onChange={(e) => setYear(e.target.value)}
-                    placeholder="e.g. 2025"
-                    min="1900"
-                    max="2100"
-                    className={inputClass}
-                    disabled={isSaving}
-                  />
-                </FormField>
-
-                <FormField label="PRICE (IDR)" required>
-                  <input
-                    value={price}
-                    onChange={(e) =>
-                      setPrice(e.target.value.replace(/\D/g, ""))
-                    }
-                    placeholder="e.g. 5900000000"
-                    inputMode="numeric"
-                    className={inputClass}
-                    disabled={isSaving}
-                  />
+                  <span className="mt-2 block text-right text-[9px] text-[#898a84]">
+                    {description.length}/5000 characters
+                  </span>
                 </FormField>
               </div>
-            </div>
 
-            {/* SPECIFICATIONS */}
-            <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-              <div className="mb-6 border-b border-[#e8e7e2] pb-4">
-                <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
-                  02 / VEHICLE SPECIFICATIONS
-                </p>
-                <h3 className="mt-2 text-lg font-medium">
-                  Technical details
-                </h3>
-              </div>
+              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
+                <div className="mb-5 border-b border-[#e8e7e2] pb-4">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+                    04 / VEHICLE GALLERY
+                  </p>
+                  <h3 className="mt-2 text-lg font-medium">
+                    Four image slots
+                  </h3>
+                  <p className="mt-2 max-w-2xl text-xs leading-5 text-[#777873]">
+                    Setiap gambar bisa diunggah atau diganti sendiri. Slot
+                    pertama menjadi foto utama kendaraan.
+                  </p>
+                </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
-                <FormField label="POWER / ENGINE">
-                  <input
-                    value={power}
-                    onChange={(e) => setPower(e.target.value)}
-                    placeholder="e.g. 3.0L Twin-Turbo / 473 HP"
-                    className={inputClass}
-                    disabled={isSaving}
-                  />
-                </FormField>
-
-                <FormField label="CONDITION">
-                  <select
-                    value={condition}
-                    onChange={(e) =>
-                      setCondition(e.target.value as "New" | "Pre-Owned")
-                    }
-                    className={inputClass}
-                    disabled={isSaving}
-                  >
-                    <option value="New">New</option>
-                    <option value="Pre-Owned">Pre-Owned</option>
-                  </select>
-                </FormField>
-
-                <FormField label="MILEAGE">
-                  <input
-                    value={mileage}
-                    onChange={(e) => setMileage(e.target.value)}
-                    placeholder="e.g. 12,500 km"
-                    className={inputClass}
-                    disabled={isSaving}
-                  />
-                </FormField>
-
-                <FormField label="TRANSMISSION">
-                  <select
-                    value={transmission}
-                    onChange={(e) => setTransmission(e.target.value)}
-                    className={inputClass}
-                    disabled={isSaving}
-                  >
-                    <option value="">Select transmission</option>
-                    <option value="Automatic">Automatic</option>
-                    <option value="Manual">Manual</option>
-                    <option value="PDK">PDK</option>
-                    <option value="DCT">DCT</option>
-                    <option value="CVT">CVT</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </FormField>
-              </div>
-            </div>
-
-            {/* DESCRIPTION */}
-            <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-              <div className="mb-5 border-b border-[#e8e7e2] pb-4">
-                <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
-                  03 / VEHICLE DESCRIPTION
-                </p>
-                <h3 className="mt-2 text-lg font-medium">
-                  About this vehicle
-                </h3>
-              </div>
-
-              <FormField label="DESCRIPTION">
-                <textarea
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Tuliskan deskripsi kendaraan, fitur unggulan, kondisi, dan informasi penting lainnya..."
-                  rows={6}
-                  maxLength={5000}
-                  disabled={isSaving}
-                  className="w-full resize-y border border-[#deded8] bg-[#fafaf8] p-4 text-sm leading-6 outline-none transition focus:border-[#9b8252] disabled:opacity-60"
-                />
-                <span className="mt-2 block text-right text-[9px] text-[#898a84]">
-                  {description.length}/5000 characters
-                </span>
-              </FormField>
-            </div>
-
-            {/* GALLERY */}
-            <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-              <div className="mb-5 border-b border-[#e8e7e2] pb-4">
-                <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
-                  04 / VEHICLE GALLERY
-                </p>
-                <h3 className="mt-2 text-lg font-medium">
-                  Four image slots
-                </h3>
-                <p className="mt-2 max-w-2xl text-xs leading-5 text-[#777873]">
-                  Setiap gambar bisa diunggah atau diganti sendiri. Slot
-                  pertama menjadi foto utama kendaraan.
-                </p>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                {images.map((slot, index) => (
-                  <UploadSlot
-                    key={index}
-                    index={index}
-                    slot={slot}
-                    onChange={(file) => updateImage(index, file)}
-                    disabled={isSaving}
-                  />
-                ))}
-              </div>
-
-              <div className="mt-5 border-l-2 border-[#b49a62] bg-[#f8f6f0] px-4 py-3">
-                <p className="text-[9px] font-bold tracking-[.13em] text-[#806a3d]">
-                  PENTING — FOTO UTAMA
-                </p>
-                <p className="mt-1 text-xs leading-5 text-[#65665f]">
-                  Slot GAMBAR 1 adalah foto utama. Foto ini yang akan
-                  ditampilkan sebagai cover kendaraan di halaman Shop dan
-                  daftar produk.
-                </p>
-              </div>
-            </div>
-
-            {/* STATUS */}
-            <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-              <div className="mb-6 border-b border-[#e8e7e2] pb-4">
-                <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
-                  05 / INVENTORY MANAGEMENT
-                </p>
-                <h3 className="mt-2 text-lg font-medium">
-                  Vehicle availability
-                </h3>
-                <p className="mt-2 text-xs leading-5 text-[#777873]">
-                  Tentukan status kendaraan dalam sistem Inventory.
-                </p>
-              </div>
-
-              <FormField label="VEHICLE STATUS">
-                <select
-                  value={status}
-                  onChange={(e) =>
-                    setStatus(e.target.value as VehicleStatus)
-                  }
-                  className={inputClass}
-                  disabled={isSaving}
-                >
-                  {statusOptions.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {images.map((slot, index) => (
+                    <UploadSlot
+                      key={index}
+                      index={index}
+                      slot={slot}
+                      onChange={(file) => updateImage(index, file)}
+                      disabled={isSaving}
+                    />
                   ))}
-                </select>
-              </FormField>
+                </div>
 
-              <div className="mt-4 border border-[#e8e7e2] bg-[#fafaf8] p-4">
-                <p className="text-[9px] font-bold tracking-[.13em] text-[#806a3d]">
-                  STATUS TERPILIH
+                <div className="mt-5 border-l-2 border-[#b49a62] bg-[#f8f6f0] px-4 py-3">
+                  <p className="text-[9px] font-bold tracking-[.13em] text-[#806a3d]">
+                    PENTING — FOTO UTAMA
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[#65665f]">
+                    Slot GAMBAR 1 adalah foto utama. Foto ini yang akan
+                    ditampilkan sebagai cover kendaraan di halaman Shop dan
+                    daftar produk.
+                  </p>
+                </div>
+              </div>
+
+              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
+                <div className="mb-6 border-b border-[#e8e7e2] pb-4">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+                    05 / INVENTORY MANAGEMENT
+                  </p>
+                  <h3 className="mt-2 text-lg font-medium">
+                    Vehicle availability
+                  </h3>
+                  <p className="mt-2 text-xs leading-5 text-[#777873]">
+                    Tentukan status kendaraan dalam sistem Inventory.
+                  </p>
+                </div>
+
+                <FormField label="VEHICLE STATUS">
+                  <select
+                    value={status}
+                    onChange={(e) =>
+                      setStatus(e.target.value as VehicleStatus)
+                    }
+                    className={inputClass}
+                    disabled={isSaving}
+                  >
+                    {statusOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </FormField>
+
+                <div className="mt-4 border border-[#e8e7e2] bg-[#fafaf8] p-4">
+                  <p className="text-[9px] font-bold tracking-[.13em] text-[#806a3d]">
+                    STATUS TERPILIH
+                  </p>
+                  <p className="mt-2 text-sm font-medium">
+                    {selectedStatus?.label}
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[#777873]">
+                    {selectedStatus?.description}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <aside className="order-1 h-fit border border-[#e0dfd9] bg-white p-5 md:p-7 lg:sticky lg:top-8 lg:order-2">
+              <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+                LIVE PREVIEW
+              </p>
+              <h3 className="mt-2 text-lg font-medium">
+                Shop cover preview
+              </h3>
+
+              <div className="mt-5 aspect-[4/3] overflow-hidden bg-[#f0f0ed]">
+                {images[0].preview ? (
+                  <img
+                    src={images[0].preview}
+                    alt="Vehicle primary image preview"
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center text-center">
+                    <span className="text-3xl text-[#aaa99f]">＋</span>
+                    <p className="mt-3 text-[9px] font-semibold tracking-[.16em] text-[#777873]">
+                      PRIMARY IMAGE PREVIEW
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <p className="mt-5 text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+                {brand || "VEHICLE BRAND"}
+              </p>
+
+              <h4 className="mt-2 text-2xl font-light tracking-[-.035em]">
+                {name || "Vehicle name"}
+              </h4>
+
+              <p className="mt-3 text-sm text-[#666862]">
+                {formattedPrice}
+              </p>
+
+              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#e8e7e2] pt-4">
+                <div>
+                  <p className="text-[8px] tracking-[.12em] text-[#898a84]">
+                    YEAR
+                  </p>
+                  <p className="mt-1 text-xs">{year || "—"}</p>
+                </div>
+                <div>
+                  <p className="text-[8px] tracking-[.12em] text-[#898a84]">
+                    CATEGORY
+                  </p>
+                  <p className="mt-1 text-xs">{category || "—"}</p>
+                </div>
+                <div>
+                  <p className="text-[8px] tracking-[.12em] text-[#898a84]">
+                    CONDITION
+                  </p>
+                  <p className="mt-1 text-xs">{condition}</p>
+                </div>
+                <div>
+                  <p className="text-[8px] tracking-[.12em] text-[#898a84]">
+                    TRANSMISSION
+                  </p>
+                  <p className="mt-1 text-xs">{transmission || "—"}</p>
+                </div>
+              </div>
+
+              <div className="mt-5 border-t border-[#e8e7e2] pt-4">
+                <p className="text-[8px] tracking-[.14em] text-[#777873]">
+                  INVENTORY STATUS
                 </p>
                 <p className="mt-2 text-sm font-medium">
                   {selectedStatus?.label}
                 </p>
-                <p className="mt-1 text-xs leading-5 text-[#777873]">
-                  {selectedStatus?.description}
+              </div>
+
+              <div className="mt-6 border border-[#e5e4df] bg-[#f8f8f6] p-4">
+                <p className="text-[9px] font-semibold tracking-[.13em] text-[#565851]">
+                  DATABASE CONNECTION
+                </p>
+                <p className="mt-2 text-xs leading-5 text-[#777873]">
+                  Preview akan disimpan ke database dan foto akan diunggah
+                  secara permanen ke Supabase Storage setelah tombol Save
+                  Vehicle ditekan.
                 </p>
               </div>
-            </div>
-          </section>
+            </aside>
+          </div>
 
-          {/* LIVE PREVIEW */}
-          <aside className="order-1 h-fit border border-[#e0dfd9] bg-white p-5 md:p-7 lg:sticky lg:top-8 lg:order-2">
-            <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
-              LIVE PREVIEW
-            </p>
-            <h3 className="mt-2 text-lg font-medium">
-              Shop cover preview
-            </h3>
+          <div className="mt-8 border border-[#e0dfd9] bg-white p-5 md:p-7">
+            {feedback && (
+              <div
+                role="status"
+                className={`mb-5 border px-4 py-3 text-sm leading-6 ${
+                  feedback.type === "success"
+                    ? "border-[#a8bba6] bg-[#f1f6ef] text-[#355a36]"
+                    : "border-[#d8aaa3] bg-[#fbf1ef] text-[#963f35]"
+                }`}
+              >
+                {feedback.message}
+              </div>
+            )}
 
-            <div className="mt-5 aspect-[4/3] overflow-hidden bg-[#f0f0ed]">
-              {images[0].preview ? (
-                <img
-                  src={images[0].preview}
-                  alt="Vehicle primary image preview"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full flex-col items-center justify-center text-center">
-                  <span className="text-3xl text-[#aaa99f]">＋</span>
-                  <p className="mt-3 text-[9px] font-semibold tracking-[.16em] text-[#777873]">
-                    PRIMARY IMAGE PREVIEW
-                  </p>
-                </div>
-              )}
-            </div>
-
-            <p className="mt-5 text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
-              {brand || "VEHICLE BRAND"}
-            </p>
-
-            <h4 className="mt-2 text-2xl font-light tracking-[-.035em]">
-              {name || "Vehicle name"}
-            </h4>
-
-            <p className="mt-3 text-sm text-[#666862]">
-              {formattedPrice}
-            </p>
-
-            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#e8e7e2] pt-4">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
               <div>
-                <p className="text-[8px] tracking-[.12em] text-[#898a84]">
-                  YEAR
+                <p className="text-[9px] font-semibold tracking-[.17em] text-[#9b8252]">
+                  READY TO SAVE
                 </p>
-                <p className="mt-1 text-xs">{year || "—"}</p>
-              </div>
-              <div>
-                <p className="text-[8px] tracking-[.12em] text-[#898a84]">
-                  CATEGORY
+                <p className="mt-2 text-xs leading-5 text-[#777873]">
+                  Pastikan informasi kendaraan dan foto utama sudah benar
+                  sebelum menyimpan.
                 </p>
-                <p className="mt-1 text-xs">{category || "—"}</p>
               </div>
-              <div>
-                <p className="text-[8px] tracking-[.12em] text-[#898a84]">
-                  CONDITION
-                </p>
-                <p className="mt-1 text-xs">{condition}</p>
-              </div>
-              <div>
-                <p className="text-[8px] tracking-[.12em] text-[#898a84]">
-                  TRANSMISSION
-                </p>
-                <p className="mt-1 text-xs">{transmission || "—"}</p>
-              </div>
-            </div>
 
-            <div className="mt-5 border-t border-[#e8e7e2] pt-4">
-              <p className="text-[8px] tracking-[.14em] text-[#777873]">
-                INVENTORY STATUS
-              </p>
-              <p className="mt-2 text-sm font-medium">
-                {selectedStatus?.label}
-              </p>
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={isSaving}
+                className="flex min-w-[220px] items-center justify-center gap-3 bg-[#17191b] px-8 py-4 text-[9px] font-semibold tracking-[.18em] text-white transition duration-300 hover:bg-[#343638] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isSaving ? (
+                  <>
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                    SAVING VEHICLE...
+                  </>
+                ) : (
+                  <>SAVE VEHICLE ↗</>
+                )}
+              </button>
             </div>
-
-            <div className="mt-6 border border-[#e5e4df] bg-[#f8f8f6] p-4">
-              <p className="text-[9px] font-semibold tracking-[.13em] text-[#565851]">
-                DATABASE CONNECTION
-              </p>
-              <p className="mt-2 text-xs leading-5 text-[#777873]">
-                Preview akan disimpan ke database dan foto akan diunggah
-                secara permanen ke Supabase Storage setelah tombol Save
-                Vehicle ditekan.
-              </p>
-            </div>
-          </aside>
-        </div>
-
-        {/* SAVE ACTION */}
-        <div className="mt-8 border border-[#e0dfd9] bg-white p-5 md:p-7">
-          {feedback && (
-            <div
-              role="status"
-              className={`mb-5 border px-4 py-3 text-sm leading-6 ${
-                feedback.type === "success"
-                  ? "border-[#a8bba6] bg-[#f1f6ef] text-[#355a36]"
-                  : "border-[#d8aaa3] bg-[#fbf1ef] text-[#963f35]"
-              }`}
-            >
-              {feedback.message}
-            </div>
-          )}
-
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-            <div>
-              <p className="text-[9px] font-semibold tracking-[.17em] text-[#9b8252]">
-                READY TO SAVE
-              </p>
-              <p className="mt-2 text-xs leading-5 text-[#777873]">
-                Pastikan informasi kendaraan dan foto utama sudah benar
-                sebelum menyimpan.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleSave}
-              disabled={isSaving}
-              className="flex min-w-[220px] items-center justify-center gap-3 bg-[#17191b] px-8 py-4 text-[9px] font-semibold tracking-[.18em] text-white transition hover:bg-[#343638] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {isSaving ? (
-                <>
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                  SAVING VEHICLE...
-                </>
-              ) : (
-                <>SAVE VEHICLE ↗</>
-              )}
-            </button>
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

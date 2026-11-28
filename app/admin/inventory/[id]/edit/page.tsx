@@ -45,6 +45,17 @@ type Vehicle = {
   image_4: string | null;
 };
 
+const adminNav = [
+  { label: "OVERVIEW", href: "/admin" },
+  { label: "CONCIERGE INBOX", href: "/admin/concierge" },
+  { label: "INVENTORY", href: "/admin/inventory" },
+  { label: "ADD VEHICLE", href: "/admin/inventory/new" },
+  { label: "AUCTION", href: "/admin/auctions" },
+  { label: "BID MONITORING", href: "/admin/auctions/bids" },
+  { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval" },
+  { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits" },
+];
+
 const statusOptions: {
   value: VehicleStatus;
   label: string;
@@ -103,7 +114,7 @@ function FormField({
 }
 
 const inputClass =
-  "w-full border-b border-[#c9c8c1] bg-transparent px-0 py-3 text-sm outline-none transition focus:border-[#9b8252]";
+  "w-full border-b border-[#c9c8c1] bg-transparent px-0 py-3 text-sm outline-none transition focus:border-[#9b8252] disabled:opacity-50";
 
 function UploadSlot({
   index,
@@ -185,7 +196,7 @@ function UploadSlot({
               alt={`Preview gambar ${index + 1}`}
               className="h-full w-full object-cover"
             />
-            <span className="absolute bottom-3 right-3 bg-white/95 px-3 py-2 text-[8px] font-semibold tracking-[.14em] text-[#17191b] shadow-sm">
+            <span className="absolute bottom-3 right-3 bg-white/95 px-3 py-2 text-[8px] font-semibold tracking-[.14em] text-[#17191b] shadow-sm transition group-hover:bg-[#17191b] group-hover:text-white">
               GANTI GAMBAR
             </span>
           </>
@@ -226,7 +237,7 @@ function UploadSlot({
             type="button"
             disabled={disabled}
             onClick={() => onChange(null)}
-            className="shrink-0 text-[8px] font-semibold tracking-[.12em] text-[#8b713e] underline underline-offset-4 disabled:opacity-40"
+            className="shrink-0 text-[8px] font-semibold tracking-[.12em] text-[#8b713e] underline underline-offset-4 transition hover:text-[#17191b] disabled:opacity-40"
           >
             BATAL GANTI
           </button>
@@ -423,6 +434,8 @@ function EditVehicleAdminContent() {
   };
 
   const handleSave = async () => {
+    if (isSaving) return;
+
     setFeedback(null);
 
     if (!vehicle) return;
@@ -551,8 +564,15 @@ function EditVehicleAdminContent() {
 
   if (isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#f7f7f4] text-xs tracking-[.15em] text-[#806a3d]">
-        LOADING VEHICLE DATA...
+      <main className="min-h-screen bg-[#f7f7f4]">
+        <div className="mx-auto max-w-[1400px] animate-pulse px-5 py-10 md:px-10">
+          <div className="h-5 w-48 bg-[#e3e2dc]" />
+          <div className="mt-8 h-10 w-72 bg-[#e3e2dc]" />
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="h-72 bg-[#e3e2dc]" />
+            <div className="h-72 bg-[#e3e2dc]" />
+          </div>
+        </div>
       </main>
     );
   }
@@ -566,7 +586,7 @@ function EditVehicleAdminContent() {
         </p>
         <Link
           href="/admin/inventory"
-          className="mt-6 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white"
+          className="mt-6 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#806a3d]"
         >
           BACK TO INVENTORY
         </Link>
@@ -596,12 +616,38 @@ function EditVehicleAdminContent() {
         </div>
       </header>
 
+      {/* GLOBAL ADMIN NAVIGATION */}
+      <nav className="sticky top-0 z-30 border-b border-[#e1e0da] bg-white/95 shadow-sm backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-5 md:px-10">
+          {adminNav.map((item) => {
+            const active =
+              item.href === "/admin/inventory" ||
+              item.href === "/admin/inventory/new";
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`shrink-0 border-b-2 px-4 py-4 text-[8px] font-semibold tracking-[.13em] transition duration-300 ${
+                  active
+                    ? "border-[#b49a62] text-[#8b713e]"
+                    : "border-transparent text-[#777873] hover:border-[#b49a62] hover:text-[#8b713e]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+
       <div className="mx-auto max-w-[1400px] px-5 py-8 md:px-10 md:py-12">
         <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#deded8] pb-6 sm:flex-row sm:items-end">
           <div>
             <Link
               href="/admin/inventory"
-              className="text-[9px] font-semibold tracking-[.14em] text-[#8b713e]"
+              className="text-[9px] font-semibold tracking-[.14em] text-[#8b713e] transition hover:text-[#17191b]"
             >
               ← BACK TO INVENTORY
             </Link>
@@ -982,7 +1028,7 @@ function EditVehicleAdminContent() {
               type="button"
               onClick={handleSave}
               disabled={isSaving}
-              className="flex min-w-[220px] items-center justify-center gap-3 bg-[#17191b] px-8 py-4 text-[9px] font-semibold tracking-[.18em] text-white transition hover:bg-[#343638] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-w-[220px] items-center justify-center gap-3 bg-[#17191b] px-8 py-4 text-[9px] font-semibold tracking-[.18em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSaving ? "SAVING CHANGES..." : "SAVE CHANGES ↗"}
             </button>
@@ -997,9 +1043,16 @@ export default function EditVehicleAdminPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#151719] text-[#D7B76A]">
-          Loading Vehicle Editor...
-        </div>
+        <main className="min-h-screen animate-pulse bg-[#f7f7f4] px-5 py-10 md:px-10">
+          <div className="mx-auto max-w-[1400px]">
+            <div className="h-5 w-48 bg-[#e3e2dc]" />
+            <div className="mt-8 h-10 w-72 bg-[#e3e2dc]" />
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              <div className="h-72 bg-[#e3e2dc]" />
+              <div className="h-72 bg-[#e3e2dc]" />
+            </div>
+          </div>
+        </main>
       }
     >
       <EditVehicleAdminContent />
