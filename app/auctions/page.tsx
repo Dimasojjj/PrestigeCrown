@@ -11,7 +11,7 @@ type Auction = {
   bid_increment: number;
   start_at: string;
   end_at: string;
-  status: "scheduled" | "live";
+  status: "scheduled" | "live" | "ended";
   vehicle: {
     id: string;
     slug: string;
@@ -234,7 +234,7 @@ async function AuctionContent() {
                         : "bg-[#171817] text-[#d9c49a]"
                     }`}
                   >
-                    {auction.status === "live" ? "● LIVE AUCTION" : "UPCOMING"}
+                    {auction.status === "live" ? "● LIVE AUCTION" : auction.status === "ended" ? "PAST AUCTION" : "UPCOMING"}
                   </span>
                 </div>
 
@@ -281,7 +281,7 @@ async function AuctionContent() {
 
                   <div className="mt-5">
                     <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                      {auction.status === "live" ? "AUCTION ENDS" : "AUCTION STARTS"}
+                      {auction.status === "ended" ? "AUCTION ENDED" : auction.status === "live" ? "AUCTION ENDS" : "AUCTION STARTS"}
                     </p>
                     <p className="mt-2 text-xs">
                       {formatDate(
