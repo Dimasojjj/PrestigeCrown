@@ -144,12 +144,20 @@ async function AuctionContent() {
             bidding experience. Every opportunity begins with the right bid.
           </p>
 
-          <a
-            href="#auction-list"
-            className="mt-10 inline-flex border border-[#c5a46d]/50 px-7 py-4 text-[9px] tracking-[0.2em] text-[#e0c99e] transition hover:bg-[#c5a46d] hover:text-[#171817]"
-          >
-            EXPLORE AUCTIONS ↓
-          </a>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a
+              href="#auction-list"
+              className="inline-flex border border-[#c5a46d]/50 px-7 py-4 text-[9px] tracking-[0.2em] text-[#e0c99e] transition hover:bg-[#c5a46d] hover:text-[#171817]"
+            >
+              EXPLORE AUCTIONS ↓
+            </a>
+            <Link
+              href="/auctions/register"
+              className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#171817] transition hover:bg-[#e8dfcf]"
+            >
+              REGISTER FOR AUCTION →
+            </Link>
+          </div>
         </div>
       </section>
 
