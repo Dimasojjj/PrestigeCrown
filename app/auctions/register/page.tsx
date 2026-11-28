@@ -216,9 +216,47 @@ async function AuctionRegistrationContent() {
               </Link>
             </div>
           </section>
+        ) : submissionStatus === "needs_revision" ||
+          submissionStatus === "rejected" ? (
+          <section className="border border-[#d8d1c3] bg-white p-7 sm:p-10">
+            <div className="text-center">
+              <p className="text-[10px] tracking-[0.25em] text-[#806a3d]">
+                REGISTRATION STATUS
+              </p>
+
+              <h2 className="mt-4 text-2xl font-light text-[#25231f]">
+                {submissionStatus === "needs_revision"
+                  ? "Revision Required"
+                  : "Application Declined"}
+              </h2>
+
+              <p className="mt-4 text-sm leading-6 text-[#85867f]">
+                {submissionStatus === "needs_revision"
+                  ? "Pengajuan Anda memerlukan tindak lanjut administrator. Silakan hubungi administrator untuk mendapatkan arahan mengenai langkah berikutnya."
+                  : "Pengajuan sebelumnya belum disetujui. Silakan hubungi administrator untuk memperoleh informasi lebih lanjut."}
+              </p>
+
+              {submission?.admin_note && (
+                <div className="mt-7 border border-[#eee5d5] bg-[#faf8f4] p-5 text-left">
+                  <p className="text-[10px] font-semibold tracking-widest text-[#806a3d]">
+                    ADMINISTRATOR NOTE
+                  </p>
+                  <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#5f574b]">
+                    {submission.admin_note}
+                  </p>
+                </div>
+              )}
+
+              <Link
+                href="/account/concierge"
+                className="mt-7 inline-flex w-full items-center justify-center bg-[#25231f] px-6 py-4 text-xs tracking-widest text-white transition hover:bg-[#806a3d]"
+              >
+                CONTACT CONCIERGE
+              </Link>
+            </div>
+          </section>
         ) : (
           <div>
-            {submissionStatus === "needs_revision" && (
               <div className="mb-6 border border-amber-200 bg-amber-50 p-5">
                 <p className="text-xs font-semibold tracking-widest text-amber-800">
                   REVISION REQUIRED
