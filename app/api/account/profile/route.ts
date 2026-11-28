@@ -47,12 +47,22 @@ async function getCustomerProfile(
 
   let auctionStatus = "not_registered";
 
-  if (data.auction_verified || data.auction_access_status === "approved") {
-    auctionStatus = "approved";
-  } else if (data.auction_access_status === "suspended") {
+  // Status pengajuan terbaru menjadi sumber utama untuk status verifikasi.
+  // Ini mencegah status lama di customers menimpa rejected / needs_revision.
+  if (data.auction_access_status === "suspended") {
     auctionStatus = "suspended";
-  } else if (submission?.status) {
+  } else if (
+    submission?.status === "pending" ||
+    submission?.status === "needs_revision" ||
+    submission?.status === "rejected"
+  ) {
     auctionStatus = submission.status;
+  } else if (
+    submission?.status === "approved" ||
+    data.auction_verified ||
+    data.auction_access_status === "approved"
+  ) {
+    auctionStatus = "approved";
   }
 
   return {
