@@ -4,6 +4,17 @@ import AuctionCollection from "./AuctionCollection";
 import { connection } from "next/server";
 import { headers } from "next/headers";
 import { Suspense } from "react";
+import { createSupabaseAuthServer } from "@/lib/supabase/auth-server";
+import { createSupabaseServer } from "@/lib/supabase/server";
+
+type AuctionParticipantStatus =
+  | "guest"
+  | "not_registered"
+  | "pending"
+  | "needs_revision"
+  | "approved"
+  | "rejected"
+  | "suspended";
 
 type Auction = {
   id: string;
@@ -26,8 +37,72 @@ type Auction = {
   };
 };
 
+async function getAuctionParticipantStatus(): Promise<AuctionParticipantStatus> {
+  try {
+    const authSupabase = await createSupabaseAuthServer();
+    const {
+      data: { user },
+      error: authError,
+    } = await authSupabase.auth.getUser();
+
+    if (authError || !user) return "guest";
+
+    const adminSupabase = createSupabaseServer();
+    const { data: customer, error: customerError } = await adminSupabase
+      .from("customers")
+      .select("id, auction_access_status, auction_verified")
+      .eq("auth_user_id", user.id)
+      .maybeSingle();
+
+    if (customerError) {
+      console.error("Auction participant status lookup error:", customerError);
+      return "not_registered";
+    }
+
+    if (!customer) return "not_registered";
+
+    const { data: submission, error: submissionError } = await adminSupabase
+      .from("auction_verification_submissions")
+      .select("status")
+      .eq("customer_id", customer.id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (submissionError) {
+      console.error("Auction verification submission lookup error:", submissionError);
+      return "not_registered";
+    }
+
+    if (customer.auction_access_status === "suspended") return "suspended";
+
+    if (
+      submission?.status === "pending" ||
+      submission?.status === "needs_revision" ||
+      submission?.status === "rejected"
+    ) {
+      return submission.status;
+    }
+
+    if (
+      submission?.status === "approved" ||
+      customer.auction_verified ||
+      customer.auction_access_status === "approved"
+    ) {
+      return "approved";
+    }
+
+    return "not_registered";
+  } catch (error) {
+    console.error("Unable to resolve auction participant status:", error);
+    return "guest";
+  }
+}
+
 async function AuctionContent() {
   await connection();
+
+  const participantStatus = await getAuctionParticipantStatus();
 
   const requestHeaders = await headers();
 
@@ -136,12 +211,35 @@ async function AuctionContent() {
             >
               EXPLORE AUCTIONS ↓
             </a>
-            <Link
-              href="/auctions/register"
-              className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#171817] transition hover:bg-[#e8dfcf]"
-            >
-              REGISTER FOR AUCTION →
-            </Link>
+            {participantStatus === "approved" ? (
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 border border-[#9ebc9a]/40 bg-[#9ebc9a]/10 px-5 py-4 text-[9px] font-semibold tracking-[0.16em] text-[#c5d9bd]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#a8c99e]" />
+                  VERIFIED PARTICIPANT
+                </span>
+                <Link
+                  href="/account"
+                  className="inline-flex border border-white/25 px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-white transition hover:border-[#c5a46d] hover:text-[#e0c99e]"
+                >
+                  VIEW ACCOUNT →
+                </Link>
+              </div>
+            ) : participantStatus === "guest" ||
+              participantStatus === "not_registered" ? (
+              <Link
+                href="/auctions/register"
+                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#171817] transition hover:bg-[#e8dfcf]"
+              >
+                REGISTER FOR AUCTION →
+              </Link>
+            ) : (
+              <Link
+                href="/auctions/register"
+                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#171817] transition hover:bg-[#e8dfcf]"
+              >
+                VIEW VERIFICATION STATUS →
+              </Link>
+            )}
           </div>
         </div>
       </section>
