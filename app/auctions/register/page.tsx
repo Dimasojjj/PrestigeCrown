@@ -5,8 +5,10 @@ import { redirect } from "next/navigation";
 import { createSupabaseServer } from "../../../lib/supabase/server";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import AuctionVerificationForm from "../../account/AuctionVerificationForm";
+import { connection } from "next/server";
 
-async function AuctionRegistrationContent() {
+  async function AuctionRegistrationContent() {
+  await connection();
   const authSupabase = await createSupabaseAuthServer();
 
   const {
