@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteHeader from "../components/SiteHeader";
 import { connection } from "next/server";
 import { headers } from "next/headers";
 import { Suspense } from "react";
@@ -122,7 +123,9 @@ async function AuctionContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f4f2ed] text-[#20201e]">
+    <>
+      <SiteHeader />
+      <main className="min-h-screen bg-[#f4f2ed] text-[#20201e]">
       {/* HERO */}
       <section className="relative overflow-hidden bg-[#171817] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32">
         <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-[#c5a46d]/10" />
@@ -318,7 +321,8 @@ async function AuctionContent() {
           DISCOVER OUR COLLECTION →
         </Link>
       </section>
-    </main>
+      </main>
+    </>
   );
 }
 
