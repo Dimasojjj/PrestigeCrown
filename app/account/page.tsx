@@ -40,6 +40,7 @@ export default function CustomerAccountPage() {
   const [errorMessage, setErrorMessage] = useState("");
   const [auctionStatus, setAuctionStatus] =
     useState<AuctionStatus>("not_registered");
+  const [auctionAdminNote, setAuctionAdminNote] = useState("");
 
   const loadAccount = useCallback(async () => {
     setLoading(true);
@@ -88,6 +89,11 @@ export default function CustomerAccountPage() {
       // Jika API belum mengembalikan status, gunakan endpoint verifikasi
       // pada tahap integrasi berikutnya.
       const status = result.data.auction_access_status;
+      const verificationNote =
+        typeof result.data.auction_verification?.admin_note === "string"
+          ? result.data.auction_verification.admin_note.trim()
+          : "";
+      setAuctionAdminNote(verificationNote);
 
       if (
         status === "pending" ||
@@ -99,6 +105,7 @@ export default function CustomerAccountPage() {
         setAuctionStatus(status);
       } else {
         setAuctionStatus("not_registered");
+        setAuctionAdminNote("");
       }
     } catch (error) {
       console.error("Account loading error:", error);
@@ -485,6 +492,19 @@ export default function CustomerAccountPage() {
                   <p className="mt-3 max-w-xl text-sm leading-7 text-white/45">
                     {auctionStatusConfig.description}
                   </p>
+
+                  {(auctionStatus === "needs_revision" ||
+                    auctionStatus === "rejected") && (
+                    <div className="mt-5 max-w-xl border-l-2 border-[#D7B76A] bg-black/20 px-5 py-4">
+                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">
+                        ADMINISTRATOR FEEDBACK
+                      </p>
+                      <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-white/65">
+                        {auctionAdminNote ||
+                          "No additional note was provided by the administrator."}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 <Link
