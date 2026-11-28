@@ -178,6 +178,12 @@ export default function SettlementManagementClient() {
       paid: settlements.filter(
         (item) => item.status === "paid"
       ).length,
+      defaulted: settlements.filter(
+        (item) => item.status === "defaulted"
+      ).length,
+      cancelled: settlements.filter(
+        (item) => item.status === "cancelled"
+      ).length,
     };
   }, [settlements]);
 
@@ -269,13 +275,15 @@ export default function SettlementManagementClient() {
 
   return (
     <div className="space-y-8">
-      <section className="grid grid-cols-2 gap-3 md:grid-cols-5">
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
         {[
           { label: "TOTAL SETTLEMENT", value: statistics.total },
           { label: "MENUNGGU VERIFIKASI", value: statistics.submitted },
           { label: "MENUNGGU BAYAR", value: statistics.pending },
           { label: "TERLAMBAT", value: statistics.overdue },
           { label: "LUNAS", value: statistics.paid },
+          { label: "DEFAULTED", value: statistics.defaulted },
+          { label: "DIBATALKAN", value: statistics.cancelled },
         ].map((item) => (
           <div
             key={item.label}
