@@ -261,7 +261,7 @@ async function AuctionRegistrationContent() {
           </div>
         )}
 
-        <div className="mt-8 text-center">        <div className="mt-8 text-center">
+        <div className="mt-8 text-center">
           <Link
             href="/account"
             className="text-xs text-[#85867f] underline"
