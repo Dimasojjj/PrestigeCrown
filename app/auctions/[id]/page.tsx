@@ -52,7 +52,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
       "id, vehicle_id, starting_bid, reserve_price, bid_increment, deposit_amount, start_at, end_at, status"
     )
     .eq("id", id)
-    .in("status", ["scheduled", "live"])
+    .in("status", ["scheduled", "live", "ended"])
     .maybeSingle();
 
   if (error) {
@@ -113,8 +113,8 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
     endTime > now;
 
   const isEnded =
-    auction.status === "live" &&
-    endTime <= now;
+    auction.status === "ended" ||
+    (auction.status === "live" && endTime <= now);
 
   const isUpcoming =
     auction.status === "scheduled" ||
