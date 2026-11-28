@@ -28,27 +28,37 @@ const allowedSelfieTypes = [
 ];
 
 function validDateOfBirth(value: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
 
-  const date = new Date(`${value}T00:00:00`);
+  const [year, month, day] = value.split("-").map(Number);
 
+  const birthDate = new Date(Date.UTC(year, month - 1, day));
+
+  // Pastikan tanggal benar-benar valid.
   if (
-    Number.isNaN(date.getTime()) ||
-    date.toISOString().slice(0, 10) !== value
+    birthDate.getUTCFullYear() !== year ||
+    birthDate.getUTCMonth() !== month - 1 ||
+    birthDate.getUTCDate() !== day
   ) {
     return false;
   }
 
+  // Gunakan tanggal UTC agar konsisten di server.
   const today = new Date();
+  const currentYear = today.getUTCFullYear();
+  const currentMonth = today.getUTCMonth() + 1;
+  const currentDay = today.getUTCDate();
 
-  let age = today.getFullYear() - date.getFullYear();
+  let age = currentYear - year;
 
-  const birthdayPassed =
-    today.getMonth() > date.getMonth() ||
-    (today.getMonth() === date.getMonth() &&
-      today.getDate() >= date.getDate());
-
-  if (!birthdayPassed) age--;
+  if (
+    currentMonth < month ||
+    (currentMonth === month && currentDay < day)
+  ) {
+    age--;
+  }
 
   return age >= 18;
 }
@@ -205,23 +215,36 @@ export async function POST(request: NextRequest) {
     const identityFile = formData.get("identityDocument");
     const selfieFile = formData.get("selfieDocument");
 
-    // Validate personal information.
-    if (
-      legalName.length < 3 ||
-      legalName.length > 150 ||
-      address.length < 10 ||
-      address.length > 1000 ||
-      !/^\d{16}$/.test(identityNumber)
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          error:
-            "Periksa kembali nama, alamat, dan nomor identitas.",
-        },
-        { status: 400 }
-      );
-    }
+  // Validate personal information.
+if (legalName.length < 3 || legalName.length > 150) {
+  return NextResponse.json(
+    {
+      success: false,
+      error: "Nama lengkap harus terdiri dari 3–150 karakter.",
+    },
+    { status: 400 }
+  );
+}
+
+if (address.length < 10 || address.length > 1000) {
+  return NextResponse.json(
+    {
+      success: false,
+      error: "Alamat harus terdiri dari 10–1000 karakter.",
+    },
+    { status: 400 }
+  );
+}
+
+if (!/^\d{16}$/.test(identityNumber)) {
+  return NextResponse.json(
+    {
+      success: false,
+      error: "Nomor identitas harus terdiri dari tepat 16 digit angka.",
+    },
+    { status: 400 }
+  );
+}
 
     if (!validDateOfBirth(dateOfBirth)) {
       return NextResponse.json(

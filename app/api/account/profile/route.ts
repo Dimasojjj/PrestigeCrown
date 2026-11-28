@@ -48,15 +48,14 @@ async function getCustomerProfile(
     );
     throw new Error("Unable to load auction verification status.");
   }
+  
+  // Status pengajuan menjadi sumber utama untuk pending,
+  // revision, dan rejected.
+  let auctionStatus = "not_registered";
 
-  // Status submission menjadi sumber utama untuk pending,
-  // revision, dan rejected. Status customer digunakan untuk
-  // approved dan suspended.
-  let auctionStatus = data.auction_access_status || "not_registered";
-
-  if (data.auction_verified || auctionStatus === "approved") {
+  if (data.auction_verified || data.auction_access_status === "approved") {
     auctionStatus = "approved";
-  } else if (auctionStatus === "suspended") {
+  } else if (data.auction_access_status === "suspended") {
     auctionStatus = "suspended";
   } else if (submission?.status) {
     auctionStatus = submission.status;
