@@ -71,6 +71,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (customer.auction_access_status === "suspended") {
+      return NextResponse.json(
+        { error: "Akses lelang akun ini sedang ditangguhkan. Silakan hubungi Concierge." },
+        { status: 403 }
+      );
+    }
+
     if (customer.auction_access_status === "approved") {
       return NextResponse.json({
         success: true,
