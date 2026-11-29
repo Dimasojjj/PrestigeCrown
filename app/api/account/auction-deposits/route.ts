@@ -39,7 +39,7 @@ async function getCustomer() {
   const db = createSupabaseServer();
   const { data: customer, error } = await db
     .from("customers")
-    .select("id, auth_user_id")
+    .select("id, auth_user_id, auction_access_status, auction_verified")
     .eq("auth_user_id", user.id)
     .maybeSingle();
 
@@ -55,6 +55,16 @@ export async function POST(request: NextRequest) {
   try {
     const { customer, message } = await getCustomer();
     if (!customer) return json({ success: false, message }, 401);
+
+    if (
+      customer.auction_access_status !== "approved" ||
+      customer.auction_verified !== true
+    ) {
+      return json({
+        success: false,
+        message: "Selesaikan persetujuan pendaftaran peserta sebelum mengajukan deposit.",
+      }, 403);
+    }
 
     const form = await request.formData();
     const auctionId = String(form.get("auctionId") || "").trim();
