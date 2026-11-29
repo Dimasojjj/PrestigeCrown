@@ -52,12 +52,12 @@ export default function AuctionVerificationReview() {
     approved: submissions.filter(x => x.status === "approved").length,
   }), [submissions]);
   const approved = useMemo(() => {
-    const map = new Map<string, Submission>();
-    submissions.filter(x => x.status === "approved").forEach(x => {
-      const old = map.get(x.customer_id);
-      if (!old || Date.parse(x.created_at) > Date.parse(old.created_at)) map.set(x.customer_id, x);
+    const latest = new Map<string, Submission>();
+    submissions.forEach(x => {
+      const old = latest.get(x.customer_id);
+      if (!old || Date.parse(x.created_at) > Date.parse(old.created_at)) latest.set(x.customer_id, x);
     });
-    return [...map.values()].filter(x => x.customer);
+    return [...latest.values()].filter(x => x.status === "approved" && x.customer);
   }, [submissions]);
   const visible = submissions.filter(x => x.status === activeTab);
   const participants = approved.filter(x => accessTab === "suspended"
