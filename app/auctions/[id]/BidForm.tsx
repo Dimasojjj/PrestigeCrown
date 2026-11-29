@@ -40,11 +40,14 @@ export default function BidForm({
   useEffect(() => {
     setAmount((current) => {
       const parsed = Number(current);
-      return Number.isSafeInteger(parsed) && parsed >= minimumBid
+      return Number.isSafeInteger(parsed) &&
+        parsed >= minimumBid &&
+        bidIncrement > 0 &&
+        (parsed - minimumBid) % bidIncrement === 0
         ? current
         : String(minimumBid);
     });
-  }, [minimumBid]);
+  }, [minimumBid, bidIncrement]);
 
   async function submitOffer(value: number) {
     setMessage("");
