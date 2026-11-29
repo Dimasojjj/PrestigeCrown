@@ -50,6 +50,7 @@ export async function GET() {
       { data: deposits, error: depositsError },
       { data: bids, error: bidsError },
       { data: conversations, error: conversationsError },
+      { data: latestSubmission, error: submissionError },
     ] = await Promise.all([
       db.from("auction_deposits")
         .select("id, auction_id, status, created_at, verified_at")
@@ -64,11 +65,18 @@ export async function GET() {
         .select("id")
         .eq("customer_id", customer.id)
         .limit(100),
+      db.from("auction_verification_submissions")
+        .select("id, created_at")
+        .eq("customer_id", customer.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
     ]);
 
     if (depositsError) throw depositsError;
     if (bidsError) throw bidsError;
     if (conversationsError) throw conversationsError;
+    if (submissionError) throw submissionError;
 
     const auctionIds = [...new Set([
       ...(deposits ?? []).map((item) => item.auction_id),
@@ -188,7 +196,7 @@ export async function GET() {
         title: "Status peserta diperbarui",
         message: `Status pendaftaran peserta Anda ${statusText[customer.auction_access_status] ?? "telah diperbarui"}.`,
         href: "/auctions/register",
-        created_at: new Date(now).toISOString(),
+        created_at: latestSubmission?.created_at ?? new Date(now).toISOString(),
         read: false,
       });
     }
