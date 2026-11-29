@@ -103,7 +103,7 @@ export default function AuctionSettlementsPage() {
           </div>
         ) : settlements.length === 0 ? (
           <div className="border border-white/10 bg-[#111] px-6 py-16 text-center">
-            <p className="text-lg font-medium">Belum Ada Catatan</p>
+            <p className="text-lg font-medium">Belum Ada Hasil Kemenangan</p>
             <p className="mt-3 text-sm text-white/40">
               Jika akun Anda memenangkan lelang yang telah berakhir, detail kendaraan dan status tindak lanjut akan muncul di halaman ini.
             </p>
