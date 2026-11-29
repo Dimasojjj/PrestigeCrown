@@ -32,12 +32,12 @@ const formatDate = (date: string | null) => {
 };
 
 const statusLabel: Record<string, string> = {
-  pending: "MENUNGGU PEMBAYARAN",
+  pending: "STATUS LAMA · PENDING",
   payment_submitted: "STATUS LAMA",
   verified: "TERVERIFIKASI (DEMO)",
-  refund_pending: "MENUNGGU REFUND",
-  refunded: "SUDAH DIREFUND",
-  forfeited: "DIBATALKAN",
+  refund_pending: "STATUS LAMA · REFUND",
+  refunded: "STATUS LAMA · REFUNDED",
+  forfeited: "STATUS LAMA · DIBATALKAN",
 };
 
 function SkeletonRows() {
@@ -120,8 +120,7 @@ export default function DepositVerificationClient() {
       const matchesSearch =
         !query ||
         customerName.toLowerCase().includes(query) ||
-        vehicleName.toLowerCase().includes(query) ||
-
+        vehicleName.toLowerCase().includes(query);
 
       return matchesStatus && matchesSearch;
     });
@@ -148,7 +147,7 @@ export default function DepositVerificationClient() {
 
         <div className="border border-[#c5a46d]/30 bg-[#c5a46d]/10 p-6 transition hover:-translate-y-1">
           <p className="text-[9px] tracking-[0.2em] text-[#8d7044]">
-            MENUNGGU VERIFIKASI
+            STATUS LAMA · SUBMITTED
           </p>
           <p className="mt-3 text-3xl font-light">{pendingCount}</p>
         </div>
