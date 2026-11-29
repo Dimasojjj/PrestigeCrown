@@ -74,17 +74,10 @@ export async function GET() {
       .select(`
         id,
         auction_id,
-        winning_bid_id,
         amount,
         status,
-        due_at,
-        payment_reference,
-        payment_note,
-        payment_submitted_at,
-        verified_at,
         admin_note,
-        created_at,
-        updated_at
+        created_at
       `)
       .eq("customer_id", customer.id)
       .order("created_at", { ascending: false });
