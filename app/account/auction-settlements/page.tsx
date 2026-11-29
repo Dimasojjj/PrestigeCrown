@@ -128,8 +128,7 @@ export default function AuctionSettlementsPage() {
           </h1>
 
           <p className="mt-3 max-w-xl text-sm leading-7 text-white/45">
-            Pantau kewajiban pembayaran atas kendaraan yang berhasil
-            Anda menangkan dalam proses lelang.
+            Lihat ringkasan hasil dan catatan lelang yang terkait dengan akun Anda.
           </p>
         </div>
 
@@ -193,7 +192,7 @@ export default function AuctionSettlementsPage() {
                   <div className="grid gap-7 py-7 sm:grid-cols-2">
                     <div>
                       <p className="text-[9px] tracking-[0.2em] text-white/35">
-                        TOTAL PEMBAYARAN
+                        NILAI BID TERCATAT
                       </p>
 
                       <p className="mt-3 text-2xl font-semibold text-[#d5b77f] md:text-3xl">
@@ -201,13 +200,13 @@ export default function AuctionSettlementsPage() {
                       </p>
 
                       <p className="mt-2 text-[10px] text-white/35">
-                        Berdasarkan nilai penawaran pemenang.
+                        Nilai referensi dari catatan lelang, bukan tagihan.
                       </p>
                     </div>
 
                     <div>
                       <p className="text-[9px] tracking-[0.2em] text-white/35">
-                        BATAS PEMBAYARAN
+                        WAKTU CATATAN
                       </p>
 
                       <p className="mt-3 text-sm font-medium">
@@ -305,7 +304,7 @@ export default function AuctionSettlementsPage() {
         )}
 
         <p className="mt-10 text-[10px] leading-6 text-white/30">
-          Mode simulasi: tidak ada pembayaran, penagihan, atau transaksi finansial yang diproses melalui halaman ini.
+          Informasi ini hanya ringkasan hasil lelang dan tidak menimbulkan kewajiban pembayaran. Tidak ada transaksi finansial yang diproses melalui halaman ini.
         </p>
       </div>
     </main>
