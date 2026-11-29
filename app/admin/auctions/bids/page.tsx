@@ -63,7 +63,7 @@ async function BidMonitoringContent() {
               href="/admin/auctions/bids"
               className="block rounded-lg border border-[#c5a46d]/20 bg-[#c5a46d]/10 px-4 py-3 text-xs tracking-widest text-[#c5a46d]"
             >
-              BID MONITORING
+              BID HISTORY
             </Link>
           </div>
 
@@ -79,10 +79,10 @@ async function BidMonitoringContent() {
                 AUCTION MANAGEMENT
               </p>
               <h1 className="mt-2 text-2xl font-light tracking-wide sm:text-3xl">
-                Bid Monitoring
+                Bid History
               </h1>
               <p className="mt-2 text-sm text-white/40">
-                Monitor every bid across your vehicle auctions.
+                Read-only history of previously recorded auction activity. No new bids are accepted or submitted.
               </p>
             </div>
 
