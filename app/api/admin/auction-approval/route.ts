@@ -45,7 +45,7 @@ export async function GET() {
     const db = createSupabaseServer();
     const { data: submissions, error } = await db
       .from("auction_verification_submissions")
-      .select("id, customer_id, legal_name, date_of_birth, address, identity_number_last4, consent_given, consent_at, status, admin_note, created_at, reviewed_at")
+      .select("id, customer_id, legal_name, date_of_birth, address, identity_number_last4, identity_number_reference, identity_document_path, profile_document_path, consent_given, consent_at, status, admin_note, created_at, reviewed_at")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -82,9 +82,22 @@ export async function GET() {
       (customers ?? []).map((customer) => [customer.id, customer])
     );
 
-    const result = (submissions ?? []).map((submission) => ({
-      ...submission,
-      customer: customerMap.get(submission.customer_id) ?? null,
+    const result = await Promise.all((submissions ?? []).map(async (submission) => {
+      const [identityDoc, profileDoc] = await Promise.all([
+        submission.identity_document_path
+          ? db.storage.from("auction-participant-documents").createSignedUrl(submission.identity_document_path, 300)
+          : Promise.resolve({ data: null, error: null }),
+        submission.profile_document_path
+          ? db.storage.from("auction-participant-documents").createSignedUrl(submission.profile_document_path, 300)
+          : Promise.resolve({ data: null, error: null }),
+      ]);
+
+      return {
+        ...submission,
+        identity_document_url: identityDoc.data?.signedUrl ?? null,
+        profile_document_url: profileDoc.data?.signedUrl ?? null,
+        customer: customerMap.get(submission.customer_id) ?? null,
+      };
     }));
 
     return NextResponse.json(
