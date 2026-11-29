@@ -161,6 +161,29 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
     }
   }
 
+  let demoDepositStatus: string | null = null;
+  if (customer) {
+    const { data: demoDeposit, error: demoDepositError } = await db
+      .from("auction_deposits")
+      .select("status, amount")
+      .eq("auction_id", auction.id)
+      .eq("customer_id", customer.id)
+      .maybeSingle();
+
+    if (demoDepositError) {
+      console.error("Auction demo deposit error:", demoDepositError);
+      throw new Error("Failed to load demonstration deposit status.");
+    }
+
+    demoDepositStatus =
+      demoDeposit?.status === "verified" &&
+      Number(demoDeposit.amount) === Number(auction.deposit_amount)
+        ? "verified"
+        : demoDeposit?.status ?? null;
+  }
+
+  const hasVerifiedDemoDeposit = demoDepositStatus === "verified";
+
   const isApproved =
     customer?.auction_access_status === "approved" &&
     customer?.auction_verified === true &&
@@ -170,6 +193,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
     Boolean(user) &&
     Boolean(customer) &&
     isApproved &&
+    hasVerifiedDemoDeposit &&
     isLive;
 
   const gallery = [
@@ -608,6 +632,21 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     </Link>
                   )}
                 </>
+              ) : !hasVerifiedDemoDeposit && !isEnded ? (
+                <>
+                  <h3 className="mt-3 text-lg font-light">
+                    Demonstration deposit required
+                  </h3>
+                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                    Sebelum mengirim penawaran demonstrasi, ajukan deposit contoh sebesar {formatRupiah(Number(auction.deposit_amount))}. Nominal ini hanya data proyek; tidak ada transfer atau pembayaran sungguhan.
+                  </p>
+                  <Link
+                    href="/account/auction-deposits"
+                    className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]"
+                  >
+                    OPEN DEMONSTRATION DEPOSIT →
+                  </Link>
+                </>
               ) : !isLive ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
@@ -618,7 +657,9 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                     {isEnded
                       ? "Periode penawaran untuk lelang ini telah berakhir."
-                      : "Registrasi peserta telah disetujui. Ruang demonstrasi akan tersedia ketika lelang dimulai."}
+                      : hasVerifiedDemoDeposit
+                      ? "Registrasi dan deposit demonstrasi telah disetujui. Ruang penawaran akan tersedia ketika lelang dimulai."
+                      : "Selesaikan pengajuan deposit demonstrasi sebelum lelang dimulai."}
                   </p>
                 </>
               ) : (
