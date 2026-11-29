@@ -168,6 +168,8 @@ export async function POST(request: NextRequest) {
       status: "payment_submitted",
       payment_proof_path: path,
       payment_note: "Lampiran contoh fiktif diterima untuk pemeriksaan demonstrasi; tidak ada pembayaran nyata.",
+      sender_name: "Pengirim Dummy",
+      sender_account_number: "000000000000",
       submitted_at: now,
       updated_at: now,
     };
@@ -204,7 +206,7 @@ export async function GET() {
     const db = createSupabaseServer();
     const { data, error } = await db
       .from("auction_deposits")
-      .select("id, auction_id, amount, status, payment_note, submitted_at, verified_at, created_at")
+      .select("id, auction_id, amount, status, payment_note, submitted_at, verified_at, created_at, sender_name, sender_account_number")
       .eq("customer_id", customer.id)
       .order("created_at", { ascending: false });
 
