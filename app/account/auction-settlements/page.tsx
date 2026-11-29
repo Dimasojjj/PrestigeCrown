@@ -9,6 +9,8 @@ type Settlement = {
   status: string;
   admin_note: string | null;
   created_at: string;
+  is_winner?: boolean;
+  vehicle?: { name: string; brand: string; year: number; image: string | null } | null;
 };
 
 function formatRupiah(value: number) {
@@ -64,25 +66,25 @@ export default function AuctionSettlementsPage() {
   return (
     <main className="min-h-screen bg-[#090909] px-5 py-10 text-white md:px-10 md:py-14">
       <div className="mx-auto max-w-5xl">
+        <Link href="/account" className="mb-8 inline-flex text-[9px] tracking-[0.2em] text-[#c5a46d] transition hover:text-white">← MY ACCOUNT</Link>
         <header className="mb-10">
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#c5a46d]">
             PRESTIGE CROWN
           </p>
           <h1 className="mt-4 text-2xl font-semibold tracking-wide md:text-4xl">
-            AUCTION HISTORY
+            WINNER SETTLEMENT
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-7 text-white/45">
-            Ringkasan catatan hasil lelang yang terkait dengan akun Anda.
+            Pusat status tindak lanjut untuk lelang yang dimenangkan oleh akun Anda.
           </p>
         </header>
 
         <div className="mb-6 border border-[#c5a46d]/20 bg-[#c5a46d]/[0.06] p-5">
           <p className="text-[10px] font-semibold tracking-[0.2em] text-[#d5b77f]">
-            INFORMASI SIMULASI
+            INFORMASI STATUS
           </p>
           <p className="mt-2 text-xs leading-6 text-white/55">
-            Halaman ini hanya menampilkan catatan demonstrasi. Tidak ada tagihan,
-            pembayaran, deposit, atau transaksi finansial yang diproses.
+            Halaman ini menampilkan hasil pemenang dan catatan status tindak lanjut. Tidak ada pembayaran atau transaksi finansial yang diproses di sini.
           </p>
         </div>
 
@@ -102,7 +104,7 @@ export default function AuctionSettlementsPage() {
           <div className="border border-white/10 bg-[#111] px-6 py-16 text-center">
             <p className="text-lg font-medium">Belum Ada Catatan</p>
             <p className="mt-3 text-sm text-white/40">
-              Catatan hasil lelang akan ditampilkan di sini jika tersedia.
+              Jika akun Anda memenangkan lelang yang telah berakhir, detail kendaraan dan status tindak lanjut akan muncul di halaman ini.
             </p>
           </div>
         ) : (
@@ -115,18 +117,19 @@ export default function AuctionSettlementsPage() {
                       CATATAN LELANG
                     </p>
                     <p className="mt-2 text-xs text-white/60">
-                      {item.id.slice(0, 8).toUpperCase()}
+                      {item.vehicle ? `${item.vehicle.brand} ${item.vehicle.name} ${item.vehicle.year}` : `Auction ${item.auction_id.slice(0, 8).toUpperCase()}`}
                     </p>
+                    <p className="mt-1 text-[9px] text-white/30">{item.auction_id}</p>
                   </div>
                   <span className="border border-[#c5a46d]/25 bg-[#c5a46d]/10 px-3 py-2 text-[9px] tracking-wider text-[#d5b77f]">
-                    READ ONLY
+                    {item.status === "awaiting_admin_record" ? "AWAITING ADMIN" : item.status.toUpperCase()}
                   </span>
                 </div>
 
                 <div className="grid gap-5 py-5 sm:grid-cols-2">
                   <div>
                     <p className="text-[9px] tracking-[0.2em] text-white/35">
-                      NILAI BID TERCATAT
+                      NILAI PENAWARAN PEMENANG
                     </p>
                     <p className="mt-2 text-2xl font-light text-[#d5b77f]">
                       {formatRupiah(Number(item.amount) || 0)}
@@ -134,12 +137,18 @@ export default function AuctionSettlementsPage() {
                   </div>
                   <div>
                     <p className="text-[9px] tracking-[0.2em] text-white/35">
-                      WAKTU CATATAN
+                      WAKTU HASIL
                     </p>
                     <p className="mt-2 text-sm">{formatDate(item.created_at)}</p>
                   </div>
                 </div>
 
+                {item.status === "awaiting_admin_record" && (
+                  <div className="border-t border-white/10 pt-4">
+                    <p className="text-[9px] tracking-[0.18em] text-[#d5b77f]">TAHAP SELANJUTNYA</p>
+                    <p className="mt-2 text-xs leading-6 text-white/55">Hasil kemenangan telah tercatat. Menunggu pembaruan status tindak lanjut dari Admin pada pusat ini.</p>
+                  </div>
+                )}
                 {item.admin_note && (
                   <div className="border-t border-white/10 pt-4">
                     <p className="text-[9px] tracking-[0.18em] text-white/35">
