@@ -33,8 +33,22 @@ export default function SupportInbox({ conversations }: { conversations: Support
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [page, setPage] = useState(1);
+  const pageSize = 8;
 
-  const filtered = conversations.filter((item) => item.category === activeCategory);
+  const filtered = conversations
+    .filter((item) => item.category === activeCategory)
+    .filter((item) => statusFilter === "all" || item.status === statusFilter)
+    .filter((item) => !search.trim() || `${item.customerName ?? ""} ${item.customerEmail ?? ""} ${item.subject} ${item.status}`.toLowerCase().includes(search.trim().toLowerCase()))
+    .sort((a, b) => {
+      const priority = (status: string) => status === "open" ? 0 : status === "waiting" ? 1 : 2;
+      const diff = priority(a.status) - priority(b.status);
+      return diff || new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
   const selected = filtered.find((item) => item.id === selectedId) ?? null;
 
   async function openConversation(id: string) {
@@ -94,6 +108,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
               type="button"
               onClick={() => {
                 setActiveCategory(category.id);
+                setPage(1);
                 setSelectedId("");
                 setMessages([]);
                 setError("");
@@ -106,11 +121,18 @@ export default function SupportInbox({ conversations }: { conversations: Support
         })}
       </div>
 
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Search customer or subject..." className="w-full rounded-lg border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#D7B76A]/50" />
+        <select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }} className="w-full rounded-lg border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/50">
+          <option value="all">All Statuses</option><option value="open">Open</option><option value="waiting">Waiting</option><option value="closed">Closed</option>
+        </select>
+      </div>
+
       <div className="mt-5 grid min-h-[340px] gap-4 lg:grid-cols-[minmax(250px,0.8fr)_1.2fr]">
         <div className="space-y-2">
           {filtered.length === 0 ? (
             <div className="rounded-xl border border-dashed border-white/10 p-8 text-center text-xs text-white/35">Belum ada percakapan pada kategori ini.</div>
-          ) : filtered.map((item) => (
+          ) : paginated.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -125,6 +147,15 @@ export default function SupportInbox({ conversations }: { conversations: Support
               <p className="mt-1 text-xs text-white/40">{item.subject}</p>
             </button>
           ))}
+          {filtered.length > pageSize && (
+            <div className="flex items-center justify-between gap-2 pt-2">
+              <span className="text-[10px] text-white/35">Page {page}/{pageCount}</span>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setPage((value) => Math.max(1, value - 1))} disabled={page === 1} className="rounded border border-white/10 px-2 py-1 text-[10px] text-white/60 disabled:opacity-30">Previous</button>
+                <button type="button" onClick={() => setPage((value) => Math.min(pageCount, value + 1))} disabled={page === pageCount} className="rounded border border-white/10 px-2 py-1 text-[10px] text-white/60 disabled:opacity-30">Next</button>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="flex min-h-[300px] flex-col rounded-xl border border-white/10 bg-[#151719]">
