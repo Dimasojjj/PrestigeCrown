@@ -11,28 +11,28 @@ type AuctionVerificationFormProps = {
 
 const FORM_CONTENT = {
   initial: {
-    eyebrow: "SIMULATION PARTICIPANT",
-    title: "Register for Auction Simulation",
+    eyebrow: "PARTICIPANT ENROLLMENT",
+    title: "Auction Participant Registration",
     description:
-      "Pilih nama tampilan yang akan digunakan pada ruang simulasi. Pengajuan akan diperiksa oleh administrator.",
-    button: "Submit Registration",
-    loading: "Mengirim pengajuan...",
+      "Lengkapi profil peserta dan kirim untuk pemeriksaan administrator.",
+    button: "SUBMIT REGISTRATION",
+    loading: "SUBMITTING...",
   },
   revision: {
     eyebrow: "REGISTRATION REVISION",
-    title: "Update Participant Name",
+    title: "Update Participant Details",
     description:
-      "Perbarui nama tampilan sesuai catatan administrator. Pengajuan revisi akan diperiksa kembali.",
-    button: "Submit Revision",
-    loading: "Mengirim revisi...",
+      "Perbarui informasi pendaftaran sesuai catatan administrator.",
+    button: "SUBMIT REVISION",
+    loading: "SUBMITTING REVISION...",
   },
   resubmission: {
     eyebrow: "NEW APPLICATION",
     title: "Submit a New Application",
     description:
-      "Ajukan kembali nama tampilan peserta untuk simulasi setelah membaca catatan administrator.",
-    button: "Submit New Application",
-    loading: "Mengirim pengajuan...",
+      "Periksa kembali seluruh informasi sebelum mengirim pendaftaran baru.",
+    button: "SUBMIT NEW APPLICATION",
+    loading: "SUBMITTING...",
   },
 } as const;
 
@@ -41,6 +41,10 @@ export default function AuctionVerificationForm({
   initialDisplayName = "",
 }: AuctionVerificationFormProps) {
   const [displayName, setDisplayName] = useState(initialDisplayName);
+  const [legalName, setLegalName] = useState("");
+  const [dateOfBirth, setDateOfBirth] = useState("");
+  const [address, setAddress] = useState("");
+  const [identityLast4, setIdentityLast4] = useState("");
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -48,6 +52,8 @@ export default function AuctionVerificationForm({
   const [error, setError] = useState("");
 
   const content = FORM_CONTENT[mode];
+  const inputClass =
+    "w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#c6a56b]";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -63,12 +69,15 @@ export default function AuctionVerificationForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           displayName: displayName.trim(),
+          legalName: legalName.trim(),
+          dateOfBirth,
+          address: address.trim(),
+          identityLast4: identityLast4.trim(),
           consent,
         }),
       });
 
       const result = await response.json();
-
       if (!response.ok) {
         throw new Error(result.error || "Pengajuan gagal dikirim.");
       }
@@ -85,9 +94,6 @@ export default function AuctionVerificationForm({
       setLoading(false);
     }
   }
-
-  const inputClass =
-    "w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-[#c6a56b]";
 
   return (
     <section className="w-full rounded-2xl border border-white/10 bg-[#111] p-5 text-white sm:p-8">
@@ -112,45 +118,130 @@ export default function AuctionVerificationForm({
             PENDING ADMIN REVIEW
           </p>
           <h3 className="mt-3 text-xl font-medium text-white">
-            Pengajuan berhasil dikirim
+            Pendaftaran berhasil dikirim
           </h3>
           <p className="mt-3 text-sm leading-6 text-white/60">{message}</p>
           <p className="mt-4 text-xs leading-5 text-white/40">
-            Periksa halaman registrasi untuk melihat pembaruan status dari Admin.
+            Status pendaftaran dapat diperiksa kembali pada halaman registrasi.
           </p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label htmlFor="auctionDisplayName" className="mb-2 block text-sm text-white/70">
-              Nama tampilan peserta
-            </label>
-            <input
-              id="auctionDisplayName"
-              name="displayName"
-              type="text"
-              required
-              minLength={2}
-              maxLength={40}
-              autoComplete="nickname"
-              value={displayName}
-              onChange={(event) => setDisplayName(event.target.value)}
-              className={inputClass}
-              placeholder="Masukkan nama tampilan"
-            />
-            <p className="mt-2 text-xs text-white/40">
-              Nama ini akan ditampilkan pada ruang dan riwayat simulasi.
-            </p>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label htmlFor="auctionDisplayName" className="mb-2 block text-sm text-white/70">
+                Nama tampilan peserta
+              </label>
+              <input
+                id="auctionDisplayName"
+                name="displayName"
+                type="text"
+                required
+                minLength={2}
+                maxLength={40}
+                autoComplete="off"
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+                className={inputClass}
+                placeholder="Contoh: CrownCollector01"
+              />
+              <p className="mt-2 text-xs text-white/40">
+                Nama ini akan terlihat oleh peserta lain di ruang dan riwayat penawaran.
+              </p>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label htmlFor="legalName" className="mb-2 block text-sm text-white/70">
+                Nama lengkap peserta contoh
+              </label>
+              <input
+                id="legalName"
+                name="legalName"
+                type="text"
+                required
+                minLength={2}
+                maxLength={80}
+                autoComplete="off"
+                value={legalName}
+                onChange={(event) => setLegalName(event.target.value)}
+                className={inputClass}
+                placeholder="Gunakan nama fiktif"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="dateOfBirth" className="mb-2 block text-sm text-white/70">
+                Tanggal lahir contoh
+              </label>
+              <input
+                id="dateOfBirth"
+                name="dateOfBirth"
+                type="date"
+                required
+                value={dateOfBirth}
+                onChange={(event) => setDateOfBirth(event.target.value)}
+                className={inputClass}
+                autoComplete="off"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="identityLast4" className="mb-2 block text-sm text-white/70">
+                4 digit referensi identitas fiktif
+              </label>
+              <input
+                id="identityLast4"
+                name="identityLast4"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]{4}"
+                minLength={4}
+                maxLength={4}
+                required
+                autoComplete="off"
+                value={identityLast4}
+                onChange={(event) =>
+                  setIdentityLast4(event.target.value.replace(/\D/g, "").slice(0, 4))
+                }
+                className={inputClass}
+                placeholder="0000"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label htmlFor="address" className="mb-2 block text-sm text-white/70">
+                Alamat contoh
+              </label>
+              <textarea
+                id="address"
+                name="address"
+                required
+                minLength={5}
+                maxLength={200}
+                rows={3}
+                autoComplete="off"
+                value={address}
+                onChange={(event) => setAddress(event.target.value)}
+                className={inputClass}
+                placeholder="Gunakan alamat fiktif, bukan alamat tempat tinggal asli"
+              />
+            </div>
           </div>
 
-          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <div className="border border-[#c6a56b]/25 bg-[#c6a56b]/[0.06] p-4">
             <p className="text-xs font-semibold tracking-[0.15em] text-[#c6a56b]">
-              SIMULATION NOTICE
+              DOCUMENT REVIEW CHECKLIST
             </p>
-            <p className="mt-2 text-xs leading-6 text-white/55">
-              Fitur ini hanya untuk demonstrasi dan simulasi akademik. Tidak
-              ada transaksi, pembayaran, deposit, atau penawaran yang mengikat.
-              Jangan masukkan data identitas atau informasi keuangan.
+            <div className="mt-3 space-y-2 text-xs leading-5 text-white/55">
+              <p>• Profil peserta: informasi contoh telah diisi.</p>
+              <p>• Referensi identitas: empat digit fiktif tercatat.</p>
+              <p>• Dokumen identitas dan swafoto: tidak diunggah atau dikumpulkan.</p>
+            </div>
+            <p className="mt-3 border-t border-white/10 pt-3 text-[11px] leading-5 text-white/45">
+              Untuk keamanan, jangan masukkan NIK, NPWP, tanggal lahir, alamat,
+              foto KTP, swafoto, atau dokumen pribadi yang sebenarnya. Gunakan
+              data rekaan sepenuhnya. Formulir ini tidak memverifikasi identitas
+              hukum peserta.
             </p>
           </div>
 
@@ -163,8 +254,8 @@ export default function AuctionVerificationForm({
               className="mt-1 accent-[#c6a56b]"
             />
             <span>
-              Saya memahami bahwa ini hanya simulasi dan menyetujui penggunaan
-              nama tampilan di dalam demonstrasi.
+              Saya memastikan seluruh informasi yang dimasukkan adalah data
+              fiktif untuk demonstrasi dan menyetujui pemeriksaan oleh Admin.
             </span>
           </label>
 
