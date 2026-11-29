@@ -10,7 +10,6 @@ const SELFIE_BUCKET = "auction-selfie-documents";
 
 async function authorizeAdmin() {
   const authSupabase = await createSupabaseAuthServer();
-
   const {
     data: { user },
     error,
@@ -19,10 +18,7 @@ async function authorizeAdmin() {
   if (error || !user) {
     return {
       user: null,
-      response: NextResponse.json(
-        { error: "Unauthorized." },
-        { status: 401 }
-      ),
+      response: NextResponse.json({ error: "Unauthorized." }, { status: 401 }),
     };
   }
 
@@ -31,10 +27,7 @@ async function authorizeAdmin() {
     .map((email) => email.trim().toLowerCase())
     .filter(Boolean);
 
-  if (
-    !user.email ||
-    !adminEmails.includes(user.email.toLowerCase())
-  ) {
+  if (!user.email || !adminEmails.includes(user.email.toLowerCase())) {
     return {
       user: null,
       response: NextResponse.json(
@@ -50,13 +43,9 @@ async function authorizeAdmin() {
 export async function GET() {
   try {
     const auth = await authorizeAdmin();
-
-    if (auth.response || !auth.user) {
-      return auth.response;
-    }
+    if (auth.response || !auth.user) return auth.response;
 
     const db = createSupabaseServer();
-
     const { data: submissions, error } = await db
       .from("auction_verification_submissions")
       .select(
@@ -66,9 +55,8 @@ export async function GET() {
 
     if (error) {
       console.error("Verification submissions query:", error);
-
       return NextResponse.json(
-        { error: "Gagal mengambil pengajuan verifikasi." },
+        { error: "Gagal mengambil pengajuan peserta." },
         { status: 500 }
       );
     }
@@ -89,7 +77,6 @@ export async function GET() {
 
     if (customerError) {
       console.error("Verification customers query:", customerError);
-
       return NextResponse.json(
         { error: "Gagal mengambil data pelanggan." },
         { status: 500 }
@@ -102,16 +89,18 @@ export async function GET() {
 
     const result = await Promise.all(
       (submissions ?? []).map(async (submission) => {
+        const identityPath = submission.identity_document_path;
+        const selfiePath = submission.selfie_document_path;
+
         const [identityResult, selfieResult] = await Promise.all([
-          db.storage
-            .from(IDENTITY_BUCKET)
-            .createSignedUrl(submission.identity_document_path, 300),
-          db.storage
-            .from(SELFIE_BUCKET)
-            .createSignedUrl(submission.selfie_document_path, 300),
+          identityPath
+            ? db.storage.from(IDENTITY_BUCKET).createSignedUrl(identityPath, 300)
+            : Promise.resolve({ data: null, error: null }),
+          selfiePath
+            ? db.storage.from(SELFIE_BUCKET).createSignedUrl(selfiePath, 300)
+            : Promise.resolve({ data: null, error: null }),
         ]);
 
-        // Never expose internal Storage object paths to the browser.
         const {
           identity_document_path: _identityPath,
           selfie_document_path: _selfiePath,
@@ -123,19 +112,16 @@ export async function GET() {
           customer: customerMap.get(submission.customer_id) ?? null,
           identity_document_url: identityResult.error
             ? null
-            : identityResult.data.signedUrl,
+            : identityResult.data?.signedUrl ?? null,
           selfie_document_url: selfieResult.error
             ? null
-            : selfieResult.data.signedUrl,
+            : selfieResult.data?.signedUrl ?? null,
         };
       })
     );
 
     return NextResponse.json(
-      {
-        success: true,
-        submissions: result,
-      },
+      { success: true, submissions: result },
       {
         headers: {
           "Cache-Control": "private, no-store, max-age=0",
@@ -144,7 +130,6 @@ export async function GET() {
     );
   } catch (error) {
     console.error("Auction verification GET error:", error);
-
     return NextResponse.json(
       { error: "Terjadi kesalahan pada server." },
       { status: 500 }
@@ -155,24 +140,15 @@ export async function GET() {
 export async function PATCH(request: NextRequest) {
   try {
     const auth = await authorizeAdmin();
-
-    if (auth.response || !auth.user) {
-      return auth.response;
-    }
+    if (auth.response || !auth.user) return auth.response;
 
     const body = await request.json();
-
     const submissionId = body?.submissionId;
     const status = body?.status;
     const adminNote =
-      typeof body?.adminNote === "string"
-        ? body.adminNote.trim()
-        : "";
+      typeof body?.adminNote === "string" ? body.adminNote.trim() : "";
 
-    if (
-      typeof submissionId !== "string" ||
-      !UUID_REGEX.test(submissionId)
-    ) {
+    if (typeof submissionId !== "string" || !UUID_REGEX.test(submissionId)) {
       return NextResponse.json(
         { error: "Submission ID tidak valid." },
         { status: 400 }
@@ -184,46 +160,35 @@ export async function PATCH(request: NextRequest) {
       !["approved", "needs_revision", "rejected"].includes(status)
     ) {
       return NextResponse.json(
-        { error: "Status verifikasi tidak valid." },
+        { error: "Status pemeriksaan tidak valid." },
         { status: 400 }
       );
     }
 
     if (adminNote.length > 2000) {
       return NextResponse.json(
-        { error: "Catatan admin maksimal 2000 karakter." },
+        { error: "Catatan Admin maksimal 2000 karakter." },
         { status: 400 }
       );
     }
 
-    if (
-      (status === "needs_revision" || status === "rejected") &&
-      !adminNote
-    ) {
+    if ((status === "needs_revision" || status === "rejected") && !adminNote) {
       return NextResponse.json(
-        {
-          error:
-            "Catatan admin wajib diisi untuk revisi atau penolakan.",
-        },
+        { error: "Catatan Admin wajib diisi untuk revisi atau penolakan." },
         { status: 400 }
       );
     }
 
     const db = createSupabaseServer();
-
-    // Both status changes happen in one database transaction.
-    const { error } = await db.rpc(
-      "admin_review_auction_verification",
-      {
-        p_submission_id: submissionId,
-        p_status: status,
-        p_admin_note: adminNote || null,
-        p_admin_user_id: auth.user.id,
-      }
-    );
+    const { error } = await db.rpc("admin_review_auction_verification", {
+      p_submission_id: submissionId,
+      p_status: status,
+      p_admin_note: adminNote || null,
+      p_admin_user_id: auth.user.id,
+    });
 
     if (error) {
-      console.error("Atomic verification review RPC:", error);
+      console.error("Atomic participant review RPC:", error);
 
       if (error.code === "P0002") {
         return NextResponse.json(
@@ -244,7 +209,7 @@ export async function PATCH(request: NextRequest) {
           {
             error:
               status === "approved"
-                ? "Pelanggan belum memiliki nama tampilan lelang yang valid."
+                ? "Peserta belum memiliki nama tampilan yang valid."
                 : "Data pemeriksaan tidak valid.",
           },
           { status: 400 }
@@ -252,7 +217,7 @@ export async function PATCH(request: NextRequest) {
       }
 
       return NextResponse.json(
-        { error: "Gagal memperbarui status verifikasi." },
+        { error: "Gagal memperbarui status pengajuan." },
         { status: 500 }
       );
     }
@@ -261,14 +226,13 @@ export async function PATCH(request: NextRequest) {
       success: true,
       message:
         status === "approved"
-          ? "Identitas berhasil diverifikasi. Akses lelang disetujui."
+          ? "Peserta simulasi berhasil disetujui."
           : status === "needs_revision"
             ? "Pengajuan dikembalikan untuk revisi."
-            : "Pengajuan verifikasi ditolak.",
+            : "Pengajuan peserta ditolak.",
     });
   } catch (error) {
     console.error("Auction verification PATCH error:", error);
-
     return NextResponse.json(
       { error: "Terjadi kesalahan pada server." },
       { status: 500 }
