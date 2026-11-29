@@ -110,6 +110,7 @@ async function ConciergeInboxContent() {
     { data: enquiries, error: enquiryError },
     { data: conversations, error: conversationError },
     { data: supportConversations, error: supportError },
+    { data: inventoryVehicles, error: inventoryError },
   ] = await Promise.all([
     supabase
       .from("configuration_requests")
@@ -134,6 +135,11 @@ async function ConciergeInboxContent() {
       .in("request_category", ["auction_support", "account_support", "general_support"])
       .order("created_at", { ascending: false })
       .limit(300),
+
+    supabase
+      .from("vehicles")
+      .select("id, name, brand")
+      .order("name", { ascending: true }),
   ]);
 
   const configurationList = configurations ?? [];
@@ -279,6 +285,7 @@ async function ConciergeInboxContent() {
             enquiryError ||
             conversationError ||
             supportError ||
+            inventoryError ||
             customerError) && (
             <div className="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700">
               <p className="font-semibold">
@@ -297,6 +304,9 @@ async function ConciergeInboxContent() {
                 {supportError && (
                   <p>Support: {supportError.message}</p>
                 )}
+                {inventoryError && (
+                  <p>Inventory: {inventoryError.message}</p>
+                )}
                 {customerError && (
                   <p>Customer: {customerError.message}</p>
                 )}
@@ -304,7 +314,14 @@ async function ConciergeInboxContent() {
             </div>
           )}
 
-          <ConciergeBoard requests={allRequests} />
+          <ConciergeBoard
+            requests={allRequests}
+            vehicleOptions={(inventoryVehicles ?? []).map((vehicle) => ({
+              id: vehicle.id,
+              name: vehicle.name,
+              brand: vehicle.brand,
+            }))}
+          />
           <SupportInbox conversations={supportInboxItems} />
         </div>
       </section>
