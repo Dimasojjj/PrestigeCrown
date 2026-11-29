@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createSupabaseAuthServer } from "../../../../../lib/supabase/auth-server";
-import { createSupabaseServer } from "../../../../../lib/supabase/server";
+import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
+import { createSupabaseServer } from "../../../../lib/supabase/server";
 
 function json(body: Record<string, unknown>, status = 200) {
   return NextResponse.json(body, {
