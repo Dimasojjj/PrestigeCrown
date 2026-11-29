@@ -129,7 +129,7 @@ export async function POST(request: Request) {
     const body = await request.json();
 
     // HANDLE CUSTOMER CHAT MESSAGE
-    if (body.conversationId || body.message) {
+    if (body.conversationId) {
       const { conversationId, message } = body;
 
       if (
