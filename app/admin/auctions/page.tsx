@@ -17,6 +17,7 @@ const adminNavigation = [
   { label: "BID MONITORING", href: "/admin/auctions/bids" },
   { label: "PARTICIPANT MANAGEMENT", href: "/admin/auction-approval" },
   { label: "PARTICIPANT HISTORY", href: "/admin/auction-deposits" },
+  { label: "AUCTION RESULTS", href: "/admin/auction-results" },
 ];
 
 function AdminBrand() {
