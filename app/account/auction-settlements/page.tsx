@@ -71,10 +71,7 @@ function getRemainingTime(value: string) {
 
 export default function AuctionSettlementsPage() {
   const [settlements, setSettlements] = useState<Settlement[]>([]);
-  const [references, setReferences] = useState<Record<string, string>>({});
-  const [notes, setNotes] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
-  const [submittingId, setSubmittingId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -117,52 +114,6 @@ export default function AuctionSettlementsPage() {
     void loadSettlements();
   }, [loadSettlements]);
 
-  async function submitPayment(settlementId: string) {
-    const paymentReference = references[settlementId]?.trim() ?? "";
-    const paymentNote = notes[settlementId]?.trim() ?? "";
-
-    if (paymentReference.length < 3) {
-      setError("Masukkan referensi pembayaran yang valid.");
-      return;
-    }
-
-    setSubmittingId(settlementId);
-    setError("");
-    setSuccess("");
-
-    try {
-      const response = await fetch("/api/account/auction-settlements", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          settlementId,
-          paymentReference,
-          paymentNote,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Gagal mengirim informasi pembayaran."
-        );
-      }
-
-      setSuccess(result.message);
-      await loadSettlements();
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Terjadi kesalahan saat mengirim pembayaran."
-      );
-    } finally {
-      setSubmittingId(null);
-    }
-  }
 
   return (
     <main className="min-h-screen bg-[#090909] px-5 py-10 text-white md:px-10 md:py-14">
@@ -213,8 +164,6 @@ export default function AuctionSettlementsPage() {
             {settlements.map((item) => {
               const expired = new Date(item.due_at).getTime() <= Date.now();
 
-              const canSubmit =
-                item.status === "pending" && !expired;
 
               return (
                 <article
@@ -277,77 +226,16 @@ export default function AuctionSettlementsPage() {
                     </div>
                   </div>
 
-                  {canSubmit && (
+                  {item.status === "pending" && !expired && (
                     <div className="border-t border-white/10 pt-6">
-                      <h2 className="text-sm font-semibold">
-                        KONFIRMASI PEMBAYARAN
-                      </h2>
-
-                      <p className="mt-2 text-xs leading-6 text-white/40">
-                        Masukkan nomor referensi transaksi atau
-                        identitas pembayaran yang dapat diperiksa
-                        oleh admin.
+                      <p className="text-sm font-semibold text-[#d5b77f]">
+                        SIMULATION ONLY
                       </p>
-
-                      <div className="mt-5 space-y-4">
-                        <div>
-                          <label
-                            htmlFor={`reference-${item.id}`}
-                            className="mb-2 block text-[10px] tracking-wider text-white/50"
-                          >
-                            REFERENSI PEMBAYARAN
-                          </label>
-
-                          <input
-                            id={`reference-${item.id}`}
-                            value={references[item.id] ?? ""}
-                            onChange={(event) =>
-                              setReferences((previous) => ({
-                                ...previous,
-                                [item.id]: event.target.value,
-                              }))
-                            }
-                            maxLength={120}
-                            placeholder="Masukkan nomor referensi transaksi"
-                            className="w-full border border-white/10 bg-black px-4 py-3 text-sm outline-none transition placeholder:text-white/20 focus:border-[#c5a46d]"
-                          />
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor={`note-${item.id}`}
-                            className="mb-2 block text-[10px] tracking-wider text-white/50"
-                          >
-                            KETERANGAN TAMBAHAN
-                          </label>
-
-                          <textarea
-                            id={`note-${item.id}`}
-                            value={notes[item.id] ?? ""}
-                            onChange={(event) =>
-                              setNotes((previous) => ({
-                                ...previous,
-                                [item.id]: event.target.value,
-                              }))
-                            }
-                            maxLength={500}
-                            rows={3}
-                            placeholder="Keterangan pembayaran (opsional)"
-                            className="w-full resize-y border border-white/10 bg-black px-4 py-3 text-sm outline-none transition placeholder:text-white/20 focus:border-[#c5a46d]"
-                          />
-                        </div>
-
-                        <button
-                          type="button"
-                          disabled={submittingId === item.id}
-                          onClick={() => void submitPayment(item.id)}
-                          className="w-full bg-[#c5a46d] px-6 py-4 text-[10px] font-bold tracking-[0.2em] text-black transition hover:bg-[#dec18e] disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
-                        >
-                          {submittingId === item.id
-                            ? "MENGIRIM..."
-                            : "KIRIM KONFIRMASI PEMBAYARAN"}
-                        </button>
-                      </div>
+                      <p className="mt-2 text-xs leading-6 text-white/45">
+                        Konfirmasi pembayaran dinonaktifkan. Halaman ini hanya
+                        menampilkan data demonstrasi dan tidak menerima referensi
+                        transaksi atau pembayaran sungguhan.
+                      </p>
                     </div>
                   )}
 
@@ -417,9 +305,7 @@ export default function AuctionSettlementsPage() {
         )}
 
         <p className="mt-10 text-[10px] leading-6 text-white/30">
-          Pengiriman referensi pembayaran bukan bukti bahwa dana
-          telah diterima. Pembayaran baru dianggap lunas setelah
-          diverifikasi oleh PRESTIGE CROWN.
+          Mode simulasi: tidak ada pembayaran, penagihan, atau transaksi finansial yang diproses melalui halaman ini.
         </p>
       </div>
     </main>
