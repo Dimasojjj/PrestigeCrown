@@ -443,6 +443,19 @@ export default function CustomerAccountPage() {
                 </Link>
 
                 <Link
+                  href="/account/auction-activity"
+                  className="group flex items-center justify-between border border-[#D7B76A]/25 bg-[#D7B76A]/[0.05] p-6 transition hover:border-[#D7B76A]/60"
+                >
+                  <div>
+                    <p className="text-sm tracking-wider">Auction Results & Activity</p>
+                    <p className="mt-2 text-xs text-white/40">
+                      Lihat status menang atau kalah, tahap selanjutnya, dan riwayat penawaran Anda
+                    </p>
+                  </div>
+                  <span className="text-xl text-[#D7B76A] transition group-hover:translate-x-1">→</span>
+                </Link>
+
+                <Link
                   href="/account/concierge"
                   className="group flex items-center justify-between border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
                 >
