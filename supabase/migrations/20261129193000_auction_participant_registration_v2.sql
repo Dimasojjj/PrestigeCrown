@@ -59,6 +59,7 @@ BEGIN
      OR p_date_of_birth IS NULL
      OR p_date_of_birth > CURRENT_DATE
      OR p_date_of_birth < DATE '1900-01-01'
+     OR pg_catalog.age(CURRENT_DATE, p_date_of_birth) < INTERVAL '18 years'
      OR p_address IS NULL
      OR pg_catalog.char_length(pg_catalog.btrim(p_address)) < 5
      OR pg_catalog.char_length(pg_catalog.btrim(p_address)) > 200
@@ -67,6 +68,11 @@ BEGIN
      OR p_identity_document_path IS NULL
      OR p_profile_document_path IS NULL
      OR p_consent IS DISTINCT FROM TRUE THEN
+    IF p_date_of_birth IS NOT NULL
+       AND p_date_of_birth <= CURRENT_DATE
+       AND pg_catalog.age(CURRENT_DATE, p_date_of_birth) < INTERVAL '18 years' THEN
+      RAISE EXCEPTION 'Participants must be at least 18 years old' USING ERRCODE = '22023';
+    END IF;
     RAISE EXCEPTION 'Invalid participant registration data' USING ERRCODE = '22023';
   END IF;
 
