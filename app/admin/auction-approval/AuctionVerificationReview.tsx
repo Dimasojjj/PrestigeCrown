@@ -13,9 +13,6 @@ type Submission = {
   reviewed_at: string | null;
   customer: {
     id: string;
-    full_name: string;
-    email: string;
-    phone: string | null;
     auction_display_name: string | null;
     auction_access_status: string;
     auction_verified: boolean;
@@ -279,10 +276,7 @@ export default function AuctionVerificationReview() {
                     <div className="flex flex-wrap items-start justify-between gap-4 p-5">
                       <div>
                         <p className="text-sm font-semibold">
-                          {customer.full_name}
-                        </p>
-                        <p className="mt-1 text-xs text-[#85867f]">
-                          {customer.email}
+                          {customer.auction_display_name || "Peserta simulasi"}
                         </p>
                         <p className="mt-2 text-xs text-[#9b8055]">
                           Auction name:{" "}
@@ -411,12 +405,9 @@ export default function AuctionVerificationReview() {
                   />
                   <div className="border-t border-[#eeede8] pt-4">
                     <Info
-                      label="CUSTOMER ACCOUNT"
-                      value={item.customer?.full_name || "Unknown"}
+                      label="PARTICIPANT ACCOUNT"
+                      value={item.customer?.auction_display_name || "Nama tampilan belum tersedia"}
                     />
-                    <p className="mt-1 break-all text-xs text-[#85867f]">
-                      {item.customer?.email || "No email"}
-                    </p>
                   </div>
                   {item.admin_note && (
                     <div className="border-l-2 border-[#c5a46d] bg-[#f8f7f3] p-4">
