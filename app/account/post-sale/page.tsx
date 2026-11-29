@@ -36,7 +36,7 @@ const depositLabels: Record<string, string> = {
 };
 const money = (v: number | null | undefined) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(v) || 0);
 const date = (v: string) => new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta" }).format(new Date(v));
-const vehicleName = (v: Vehicle) => v ? [v.brand, v.name, v.year].filter(Boolean).join(" ") : "Kendaraan lelang";
+const vehicleName = (v: Vehicle | undefined) => v ? [v.brand, v.name, v.year].filter(Boolean).join(" ") : "Kendaraan lelang";
 const outcomeLabel = (outcome: string) => outcome === "winner" ? "THE WINNER" : outcome === "lost" ? "YOU DID NOT WIN" : outcome === "no_winner" ? "NO WINNER" : outcome === "active" ? "BERLANGSUNG" : outcome === "result_pending" ? "HASIL DIPROSES" : "SELESAI";
 
 export default function PostSaleAccountPage() {
