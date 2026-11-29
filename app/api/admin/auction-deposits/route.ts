@@ -36,7 +36,7 @@ export async function GET() {
     const db = createSupabaseServer();
     const { data: deposits, error } = await db
       .from("auction_deposits")
-      .select("id, auction_id, customer_id, amount, status, payment_note, payment_proof_path, submitted_at, verified_at, created_at")
+      .select("id, auction_id, customer_id, amount, status, payment_note, payment_proof_path, submitted_at, verified_at, created_at, sender_name, sender_account_number")
       .order("created_at", { ascending: false })
       .limit(500);
 
