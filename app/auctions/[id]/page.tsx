@@ -49,7 +49,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
   const { data: auction, error } = await db
     .from("auctions")
     .select(
-      "id, vehicle_id, starting_bid, reserve_price, bid_increment, start_at, end_at, status, result_status, winner_bid_id, ended_at"
+      "id, vehicle_id, starting_bid, reserve_price, bid_increment, deposit_amount, start_at, end_at, status, result_status, winner_bid_id, ended_at"
     )
     .eq("id", id)
     .in("status", ["scheduled", "live", "ended"])
