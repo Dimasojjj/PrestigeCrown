@@ -220,7 +220,7 @@ export async function GET() {
 
     const vehicleIds = [...new Set((auctions ?? []).map((item) => item.vehicle_id))];
     const { data: vehicles, error: vehiclesError } = vehicleIds.length
-      ? await db.from("vehicles").select("id, name, brand, year, image").in("id", vehicleIds)
+      ? await db.from("vehicles").select("id, name, brand, year, image, slug").in("id", vehicleIds)
       : { data: [], error: null };
 
     if (vehiclesError) throw vehiclesError;
