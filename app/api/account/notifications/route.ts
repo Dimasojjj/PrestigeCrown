@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 
@@ -37,6 +37,7 @@ async function getCustomer() {
 }
 
 export async function GET() {
+  await connection();
   try {
     const { customer, message } = await getCustomer();
     if (!customer) return json({ success: false, message }, 401);
@@ -186,7 +187,7 @@ export async function GET() {
         type: "status",
         title: "Status peserta diperbarui",
         message: `Status pendaftaran peserta Anda ${statusText[customer.auction_access_status] ?? "telah diperbarui"}.`,
-        href: "/account/auction-registration",
+        href: "/auctions/register",
         created_at: new Date(now).toISOString(),
         read: false,
       });
