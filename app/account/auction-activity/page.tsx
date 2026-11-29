@@ -1,0 +1,212 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
+
+type Bid = {
+  id: string;
+  auction_id: string;
+  amount: number;
+  bidder_display_name: string;
+  created_at: string;
+};
+
+type Auction = {
+  id: string;
+  vehicle_id: string;
+  status: string;
+  start_at: string;
+  end_at: string;
+  starting_bid: number;
+  bid_increment: number;
+  result_status: string | null;
+  winner_bid_id: string | null;
+  vehicle: { id: string; name: string; brand: string } | null;
+};
+
+function rupiah(value: number) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function date(value: string) {
+  return new Intl.DateTimeFormat("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Jakarta",
+  }).format(new Date(value));
+}
+
+export default function AuctionActivityPage() {
+  const [bids, setBids] = useState<Bid[]>([]);
+  const [auctions, setAuctions] = useState<Auction[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadActivity = useCallback(async () => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/account/auction-activity", {
+        cache: "no-store",
+      });
+      const result = await response.json();
+
+      if (response.status === 401) {
+        window.location.href = "/account/login?next=/account/auction-activity";
+        return;
+      }
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Gagal memuat aktivitas lelang.");
+      }
+
+      setBids(result.bids ?? []);
+      setAuctions(result.auctions ?? []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadActivity();
+  }, [loadActivity]);
+
+  const grouped = useMemo(() => {
+    return auctions.map((auction) => ({
+      auction,
+      bids: bids.filter((bid) => bid.auction_id === auction.id),
+    }));
+  }, [auctions, bids]);
+
+  return (
+    <main className="min-h-screen bg-[#151719] px-5 py-12 text-[#F4F2EC] md:px-10 md:py-16">
+      <div className="mx-auto max-w-5xl">
+        <Link href="/account" className="text-[10px] tracking-[0.2em] text-[#D7B76A] transition hover:text-white">
+          ← BACK TO CUSTOMER PORTAL
+        </Link>
+
+        <header className="mt-9 border-b border-white/10 pb-8">
+          <p className="text-[9px] tracking-[0.35em] text-[#D7B76A]">
+            CUSTOMER AUCTION RECORD
+          </p>
+          <h1 className="mt-4 text-3xl font-light tracking-[0.12em] md:text-5xl">
+            MY AUCTION ACTIVITY
+          </h1>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/45">
+            Riwayat penawaran dan hasil lelang yang terkait dengan akun Anda.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-8">
+            <div>
+              <p className="text-[9px] tracking-[0.2em] text-white/35">TOTAL PENAWARAN</p>
+              <p className="mt-2 text-2xl font-light text-[#D7B76A]">{bids.length}</p>
+            </div>
+            <div>
+              <p className="text-[9px] tracking-[0.2em] text-white/35">LELANG DIIKUTI</p>
+              <p className="mt-2 text-2xl font-light text-[#D7B76A]">{auctions.length}</p>
+            </div>
+          </div>
+        </header>
+
+        {error && (
+          <div className="mt-7 border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-300">
+            {error}
+            <button onClick={() => void loadActivity()} className="ml-3 underline">Coba lagi</button>
+          </div>
+        )}
+
+        {loading ? (
+          <div className="mt-8 space-y-5" aria-label="Memuat aktivitas lelang">
+            {[1, 2, 3].map((item) => (
+              <div key={item} className="animate-pulse border border-white/10 bg-[#202326] p-7">
+                <div className="h-3 w-36 rounded bg-white/10" />
+                <div className="mt-5 h-6 w-2/3 rounded bg-white/10" />
+                <div className="mt-6 h-20 rounded bg-white/5" />
+              </div>
+            ))}
+          </div>
+        ) : grouped.length === 0 ? (
+          <div className="mt-8 border border-white/10 bg-[#202326] px-6 py-16 text-center">
+            <p className="text-lg font-light tracking-wider">BELUM ADA AKTIVITAS LELANG</p>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-white/40">
+              Riwayat lelang yang Anda ikuti akan tampil di halaman ini setelah ada penawaran.
+            </p>
+            <Link href="/auctions" className="mt-7 inline-flex border border-[#D7B76A] px-7 py-4 text-[9px] tracking-[0.2em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">
+              EXPLORE AUCTIONS
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-8 space-y-5">
+            {grouped.map(({ auction, bids: auctionBids }) => {
+              const won = auction.winner_bid_id
+                ? auctionBids.some((bid) => bid.id === auction.winner_bid_id)
+                : false;
+              const highestOwnBid = auctionBids.reduce(
+                (highest, bid) => Math.max(highest, bid.amount), 0
+              );
+
+              return (
+                <article key={auction.id} className="border border-white/10 bg-[#202326] p-6 md:p-8">
+                  <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-start">
+                    <div>
+                      <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
+                        {auction.vehicle?.brand || "PRESTIGE CROWN"}
+                      </p>
+                      <h2 className="mt-2 text-xl font-light tracking-wider">
+                        {auction.vehicle?.name || "Vehicle auction"}
+                      </h2>
+                      <p className="mt-2 text-[10px] text-white/35">
+                        Auction ID: {auction.id}
+                      </p>
+                    </div>
+                    <span className={`w-fit border px-3 py-2 text-[9px] tracking-wider ${won ? "border-[#D7B76A]/40 bg-[#D7B76A]/10 text-[#D7B76A]" : auction.status === "ended" ? "border-white/15 text-white/45" : "border-emerald-400/20 text-emerald-300"}`}>
+                      {won ? "WINNER" : auction.status === "ended" ? "ENDED" : auction.status.toUpperCase()}
+                    </span>
+                  </div>
+
+                  <div className="grid gap-5 py-6 sm:grid-cols-3">
+                    <div>
+                      <p className="text-[9px] tracking-[0.2em] text-white/35">TOTAL PENAWARAN</p>
+                      <p className="mt-2 text-xl font-light">{auctionBids.length}</p>
+                    </div>
+                    <div>
+                      <p className="text-[9px] tracking-[0.2em] text-white/35">PENAWARAN TERTINGGI ANDA</p>
+                      <p className="mt-2 text-lg font-light text-[#D7B76A]">{rupiah(highestOwnBid)}</p>
+                    </div>
+                    <div>
+                      <p className="text-[9px] tracking-[0.2em] text-white/35">PERIODE LELANG</p>
+                      <p className="mt-2 text-xs text-white/65">{date(auction.start_at)}</p>
+                      <p className="mt-1 text-xs text-white/40">s.d. {date(auction.end_at)}</p>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-white/10 pt-5">
+                    <p className="mb-4 text-[9px] tracking-[0.2em] text-white/35">RIWAYAT PENAWARAN ANDA</p>
+                    <div className="space-y-3">
+                      {auctionBids.map((bid) => (
+                        <div key={bid.id} className="flex flex-col justify-between gap-1 border-b border-white/5 pb-3 last:border-0 sm:flex-row sm:items-center">
+                          <span className="text-sm font-medium">{rupiah(bid.amount)}</span>
+                          <span className="text-[10px] text-white/40">{date(bid.created_at)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <Link href={`/auctions/${auction.id}`} className="mt-5 inline-flex text-[9px] tracking-[0.2em] text-[#D7B76A] transition hover:text-white">
+                    VIEW AUCTION DETAILS →
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
