@@ -76,14 +76,6 @@ export default function AuctionVerificationForm({
       return;
     }
 
-    if (
-      !identityDocument.name.toLowerCase().startsWith("participant-") ||
-      !profileDocument.name.toLowerCase().startsWith("participant-")
-    ) {
-      setError("Gunakan berkas peserta yang nama filenya diawali participant-.");
-      return;
-    }
-
     const payload = new FormData();
     payload.set("displayName", displayName.trim());
     payload.set("legalName", legalName.trim());
@@ -162,20 +154,60 @@ export default function AuctionVerificationForm({
             </div>
           </div>
 
-          <div className="space-y-4 border border-[#c6a56b]/25 bg-[#c6a56b]/[0.06] p-4">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.15em] text-[#c6a56b]">DOCUMENT SUBMISSION</p>
-              <p className="mt-2 text-xs leading-5 text-white/55">Unggah dokumen identitas dan foto peserta untuk pemeriksaan Admin. Gunakan berkas dengan nama yang diawali <span className="font-semibold text-white">participant-</span>. Jangan unggah KTP, NPWP, swafoto, atau dokumen identitas pribadi asli.</p>
+          <div className="space-y-5 rounded-xl border border-white/10 bg-white/[0.025] p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
+              <div>
+                <p className="text-[10px] font-semibold tracking-[0.24em] text-[#c6a56b]">DOCUMENT CENTER</p>
+                <h3 className="mt-2 text-base font-medium text-white">Kelengkapan Berkas</h3>
+                <p className="mt-1 text-xs text-white/40">Pilih berkas untuk melengkapi pendaftaran peserta.</p>
+              </div>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#c6a56b]/25 bg-[#c6a56b]/10 text-[#c6a56b]">
+                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true"><path d="M7 3.75h7l4.25 4.5v12A.75.75 0 0 1 17.5 21h-10a.75.75 0 0 1-.75-.75v-16A.5.5 0 0 1 7 3.75Z" stroke="currentColor" strokeWidth="1.4"/><path d="M14 4v4h4M9 13h6M9 16.5h6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>
+              </div>
             </div>
-            <div>
-              <label htmlFor="identityDocument" className="mb-2 block text-sm text-white/70">Dokumen identitas peserta</label>
-              <input id="identityDocument" type="file" required accept=".jpg,.jpeg,.png,.webp,.pdf" onChange={(e) => setIdentityDocument(e.target.files?.[0] ?? null)} className="block w-full text-xs text-white/65 file:mr-3 file:rounded-md file:border-0 file:bg-[#c6a56b] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-black" />
-              <p className="mt-1 text-[10px] text-white/35">JPG, PNG, WEBP, PDF · Maksimal 5 MB</p>
-            </div>
-            <div>
-              <label htmlFor="profileDocument" className="mb-2 block text-sm text-white/70">Foto peserta</label>
-              <input id="profileDocument" type="file" required accept=".jpg,.jpeg,.png,.webp" onChange={(e) => setProfileDocument(e.target.files?.[0] ?? null)} className="block w-full text-xs text-white/65 file:mr-3 file:rounded-md file:border-0 file:bg-[#c6a56b] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-black" />
-              <p className="mt-1 text-[10px] text-white/35">JPG, PNG, WEBP · Maksimal 5 MB</p>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-lg border border-white/10 bg-[#090909]/60 p-4 transition hover:border-[#c6a56b]/40">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-medium text-white">Dokumen peserta</p>
+                    <p className="mt-1 text-[11px] text-white/40">JPG, PNG, WEBP, PDF</p>
+                  </div>
+                  <span className="rounded-full border border-white/10 px-2 py-1 text-[9px] tracking-wider text-white/45">WAJIB</span>
+                </div>
+                <label htmlFor="identityDocument" className="mt-4 flex min-h-[112px] cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-white/15 bg-white/[0.025] px-3 py-4 text-center transition hover:border-[#c6a56b]/60 hover:bg-[#c6a56b]/[0.06]">
+                  <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-[#c6a56b]" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  <span className="mt-2 text-xs font-medium text-white/80">Pilih dokumen</span>
+                  <span className="mt-1 text-[10px] text-white/35">Maksimal 5 MB</span>
+                </label>
+                <input id="identityDocument" type="file" required accept=".jpg,.jpeg,.png,.webp,.pdf" onChange={(e) => setIdentityDocument(e.target.files?.[0] ?? null)} className="sr-only" />
+                <div className="mt-3 flex min-h-8 items-center gap-2 text-[11px]">
+                  <span className={identityDocument ? "text-emerald-400" : "text-white/30"}>{identityDocument ? "✓" : "○"}</span>
+                  <span className={identityDocument ? "min-w-0 flex-1 truncate text-white/75" : "text-white/35"}>{identityDocument ? identityDocument.name : "Belum ada berkas dipilih"}</span>
+                  {identityDocument && <button type="button" onClick={() => setIdentityDocument(null)} className="shrink-0 text-white/40 transition hover:text-red-300">Hapus</button>}
+                </div>
+              </div>
+
+              <div className="rounded-lg border border-white/10 bg-[#090909]/60 p-4 transition hover:border-[#c6a56b]/40">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-medium text-white">Foto peserta</p>
+                    <p className="mt-1 text-[11px] text-white/40">JPG, PNG, WEBP</p>
+                  </div>
+                  <span className="rounded-full border border-white/10 px-2 py-1 text-[9px] tracking-wider text-white/45">WAJIB</span>
+                </div>
+                <label htmlFor="profileDocument" className="mt-4 flex min-h-[112px] cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-white/15 bg-white/[0.025] px-3 py-4 text-center transition hover:border-[#c6a56b]/60 hover:bg-[#c6a56b]/[0.06]">
+                  <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-[#c6a56b]" aria-hidden="true"><path d="M12 12a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM5 19c.7-2.7 3.1-4.25 7-4.25S18.3 16.3 19 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/><path d="M4 4h2M18 4h2M4 20h2M18 20h2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                  <span className="mt-2 text-xs font-medium text-white/80">Pilih foto</span>
+                  <span className="mt-1 text-[10px] text-white/35">Maksimal 5 MB</span>
+                </label>
+                <input id="profileDocument" type="file" required accept=".jpg,.jpeg,.png,.webp" onChange={(e) => setProfileDocument(e.target.files?.[0] ?? null)} className="sr-only" />
+                <div className="mt-3 flex min-h-8 items-center gap-2 text-[11px]">
+                  <span className={profileDocument ? "text-emerald-400" : "text-white/30"}>{profileDocument ? "✓" : "○"}</span>
+                  <span className={profileDocument ? "min-w-0 flex-1 truncate text-white/75" : "text-white/35"}>{profileDocument ? profileDocument.name : "Belum ada berkas dipilih"}</span>
+                  {profileDocument && <button type="button" onClick={() => setProfileDocument(null)} className="shrink-0 text-white/40 transition hover:text-red-300">Hapus</button>}
+                </div>
+              </div>
             </div>
           </div>
 
