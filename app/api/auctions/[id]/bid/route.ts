@@ -1,4 +1,3 @@
-
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "../../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../../lib/supabase/server";
@@ -41,7 +40,6 @@ export async function POST(
       );
     }
 
-    // Periksa persetujuan peserta lelang.
     const db = createSupabaseServer();
 
     const { data: customer, error: customerError } = await db
@@ -149,7 +147,8 @@ export async function POST(
       return NextResponse.json(
         {
           success: false,
-          message: error.message,
+          message:
+            "Penawaran tidak dapat diproses. Periksa kembali status lelang, kelayakan peserta, dan nominal penawaran.",
         },
         { status: 400 }
       );
