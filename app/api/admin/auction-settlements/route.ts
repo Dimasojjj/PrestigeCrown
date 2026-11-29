@@ -124,138 +124,18 @@ export async function GET() {
   }
 }
 
-// PATCH: Verifikasi pembayaran atau tetapkan default.
-export async function PATCH(request: NextRequest) {
-  try {
-    const admin = await verifyAdmin();
-
-    if (!admin) {
-      return json(
-        { success: false, message: "Akses ditolak." },
-        403
-      );
-    }
-
-    let body: {
-      settlementId?: string;
-      action?: string;
-      adminNote?: string;
-    };
-
-    try {
-      body = await request.json();
-    } catch {
-      return json(
-        {
-          success: false,
-          message: "Format permintaan tidak valid.",
-        },
-        400
-      );
-    }
-
-    const settlementId = body.settlementId?.trim();
-    const action = body.action;
-    const adminNote = body.adminNote?.trim() || null;
-
-    if (!settlementId || !UUID_REGEX.test(settlementId)) {
-      return json(
-        {
-          success: false,
-          message: "ID settlement tidak valid.",
-        },
-        400
-      );
-    }
-
-    if (action !== "paid" && action !== "defaulted") {
-      return json(
-        {
-          success: false,
-          message: "Aksi settlement tidak valid.",
-        },
-        400
-      );
-    }
-
-    if (adminNote && adminNote.length > 500) {
-      return json(
-        {
-          success: false,
-          message: "Catatan admin maksimal 500 karakter.",
-        },
-        400
-      );
-    }
-
-    if (action === "defaulted" && !adminNote) {
-      return json(
-        {
-          success: false,
-          message: "Catatan alasan default wajib diisi.",
-        },
-        400
-      );
-    }
-
-    const supabase = createSupabaseServer();
-
-    const { data, error } = await supabase.rpc(
-      "process_auction_settlement_admin",
-      {
-        p_settlement_id: settlementId,
-        p_action: action,
-        p_admin_id: admin.id,
-        p_admin_note: adminNote,
-      }
-    );
-
-    if (error) {
-      console.error("Admin settlement PATCH:", error);
-
-      const message = error.message ?? "";
-
-      if (
-        message.includes("not found") ||
-        message.includes("not awaiting") ||
-        message.includes("not eligible")
-      ) {
-        return json(
-          {
-            success: false,
-            message:
-              "Settlement tidak ditemukan atau statusnya tidak memenuhi syarat.",
-          },
-          409
-        );
-      }
-
-      return json(
-        {
-          success: false,
-          message: "Gagal memproses settlement.",
-        },
-        500
-      );
-    }
-
-    return json({
-      success: true,
+// PATCH dinonaktifkan dalam mode simulasi.
+export async function PATCH() {
+  return NextResponse.json(
+    {
+      success: false,
+      code: "SIMULATION_ONLY",
       message:
-        action === "paid"
-          ? "Pembayaran terverifikasi dan kendaraan ditandai terjual."
-          : "Settlement ditetapkan default oleh admin.",
-      result: data,
-    });
-  } catch (error) {
-    console.error("Admin settlement PATCH:", error);
-
-    return json(
-      {
-        success: false,
-        message: "Terjadi kesalahan pada server.",
-      },
-      500
-    );
-  }
+        "Verifikasi pembayaran dan perubahan status settlement dinonaktifkan. Sistem hanya menyediakan simulasi tanpa transaksi finansial.",
+    },
+    {
+      status: 410,
+      headers: { "Cache-Control": "no-store" },
+    }
+  );
 }
