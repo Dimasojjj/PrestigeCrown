@@ -214,7 +214,7 @@ export async function GET() {
 
     const { data: activeAuctions, error: activeAuctionsError } = await db
       .from("auctions")
-      .select("id, vehicle_id, deposit_amount, status, start_at, end_at")
+      .select("id, vehicle_id, deposit_amount, status, result_status, winner_bid_id, start_at, end_at")
       .in("status", ["scheduled", "live"])
       .order("start_at", { ascending: true });
 
@@ -226,13 +226,20 @@ export async function GET() {
 
     const { data: historicalAuctions, error: historicalAuctionsError } = depositAuctionIds.length
       ? await db.from("auctions")
-          .select("id, vehicle_id, deposit_amount, status, start_at, end_at")
+          .select("id, vehicle_id, deposit_amount, status, result_status, winner_bid_id, start_at, end_at")
           .in("id", depositAuctionIds)
       : { data: [], error: null };
 
     if (historicalAuctionsError) throw historicalAuctionsError;
 
     const allAuctions = [...(activeAuctions ?? []), ...(historicalAuctions ?? [])];
+    const allAuctionIds = allAuctions.map((auction) => auction.id);
+    const { data: ownBids, error: ownBidsError } = allAuctionIds.length
+      ? await db.from("auction_bids").select("id, auction_id").eq("bidder_id", customer.id).in("auction_id", allAuctionIds)
+      : { data: [], error: null };
+    if (ownBidsError) throw ownBidsError;
+
+    const ownBidIds = new Set((ownBids ?? []).map((bid) => bid.id));
     const vehicleIds = [...new Set((allAuctions ?? []).map((item) => item.vehicle_id))];
     const { data: vehicles, error: vehiclesError } = vehicleIds.length
       ? await db.from("vehicles").select("id, name, brand, year, image, slug").in("id", vehicleIds)
@@ -243,7 +250,11 @@ export async function GET() {
     const vehicleMap = new Map((vehicles ?? []).map((vehicle) => [vehicle.id, vehicle]));
     const auctionMap = new Map((allAuctions ?? []).map((auction) => [
       auction.id,
-      { ...auction, vehicle: vehicleMap.get(auction.vehicle_id) ?? null },
+      {
+        ...auction,
+        customer_won: Boolean(auction.winner_bid_id && ownBidIds.has(auction.winner_bid_id)),
+        vehicle: vehicleMap.get(auction.vehicle_id) ?? null,
+      },
     ]));
 
     return json({
