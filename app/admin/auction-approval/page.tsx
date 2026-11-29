@@ -17,7 +17,7 @@ const adminNavigation = [
   { label: "AUCTION", href: "/admin/auctions" },
   { label: "BID MONITORING", href: "/admin/auctions/bids" },
   { label: "PARTICIPANT MANAGEMENT", href: "/admin/auction-approval" },
-  { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits" },
+  { label: "PARTICIPANT HISTORY", href: "/admin/auction-deposits" },
 ];
 
 function AdminBrand() {
@@ -64,7 +64,7 @@ async function ApprovalContent() {
   const { data: customers, error } = await db
     .from("customers")
     .select(
-      "id, full_name, email, phone, display_name, auction_display_name, auction_verified, auction_access_status, created_at"
+      "id, auction_verified, auction_access_status"
     )
     .order("created_at", { ascending: false });
 
@@ -170,7 +170,7 @@ async function ApprovalContent() {
             </h1>
 
             <p className="mt-2 text-xs text-black/45">
-              Review participant verification and manage auction access eligibility.
+              Review simulation registrations and manage participant access.
             </p>
           </header>
 
@@ -202,7 +202,7 @@ async function ApprovalContent() {
               </div>
             </div>
 
-        {/* IDENTITY VERIFICATION REVIEW */}
+        {/* SIMULATION PARTICIPANT REVIEW */}
 <AuctionVerificationReview />
           </div>
         </section>
