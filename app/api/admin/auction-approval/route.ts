@@ -5,9 +5,6 @@ import { createSupabaseServer } from "../../../../lib/supabase/server";
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-const IDENTITY_BUCKET = "auction-identity-documents";
-const SELFIE_BUCKET = "auction-selfie-documents";
-
 async function authorizeAdmin() {
   const authSupabase = await createSupabaseAuthServer();
   const {
@@ -48,9 +45,7 @@ export async function GET() {
     const db = createSupabaseServer();
     const { data: submissions, error } = await db
       .from("auction_verification_submissions")
-      .select(
-        "id, customer_id, legal_name, date_of_birth, address, identity_number_last4, identity_document_path, selfie_document_path, status, admin_note, created_at, reviewed_at"
-      )
+      .select("id, customer_id, status, admin_note, created_at, reviewed_at")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -87,38 +82,10 @@ export async function GET() {
       (customers ?? []).map((customer) => [customer.id, customer])
     );
 
-    const result = await Promise.all(
-      (submissions ?? []).map(async (submission) => {
-        const identityPath = submission.identity_document_path;
-        const selfiePath = submission.selfie_document_path;
-
-        const [identityResult, selfieResult] = await Promise.all([
-          identityPath
-            ? db.storage.from(IDENTITY_BUCKET).createSignedUrl(identityPath, 300)
-            : Promise.resolve({ data: null, error: null }),
-          selfiePath
-            ? db.storage.from(SELFIE_BUCKET).createSignedUrl(selfiePath, 300)
-            : Promise.resolve({ data: null, error: null }),
-        ]);
-
-        const {
-          identity_document_path: _identityPath,
-          selfie_document_path: _selfiePath,
-          ...safeSubmission
-        } = submission;
-
-        return {
-          ...safeSubmission,
-          customer: customerMap.get(submission.customer_id) ?? null,
-          identity_document_url: identityResult.error
-            ? null
-            : identityResult.data?.signedUrl ?? null,
-          selfie_document_url: selfieResult.error
-            ? null
-            : selfieResult.data?.signedUrl ?? null,
-        };
-      })
-    );
+    const result = (submissions ?? []).map((submission) => ({
+      ...submission,
+      customer: customerMap.get(submission.customer_id) ?? null,
+    }));
 
     return NextResponse.json(
       { success: true, submissions: result },
@@ -142,13 +109,30 @@ export async function PATCH(request: NextRequest) {
     const auth = await authorizeAdmin();
     if (auth.response || !auth.user) return auth.response;
 
-    const body = await request.json();
-    const submissionId = body?.submissionId;
-    const status = body?.status;
-    const adminNote =
-      typeof body?.adminNote === "string" ? body.adminNote.trim() : "";
+    let body: {
+      submissionId?: unknown;
+      status?: unknown;
+      adminNote?: unknown;
+    };
 
-    if (typeof submissionId !== "string" || !UUID_REGEX.test(submissionId)) {
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { error: "Format permintaan tidak valid." },
+        { status: 400 }
+      );
+    }
+
+    const submissionId = body.submissionId;
+    const status = body.status;
+    const adminNote =
+      typeof body.adminNote === "string" ? body.adminNote.trim() : "";
+
+    if (
+      typeof submissionId !== "string" ||
+      !UUID_REGEX.test(submissionId)
+    ) {
       return NextResponse.json(
         { error: "Submission ID tidak valid." },
         { status: 400 }
