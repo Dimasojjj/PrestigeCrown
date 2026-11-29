@@ -167,7 +167,7 @@ export async function POST(request: NextRequest) {
       amount,
       status: "payment_submitted",
       payment_proof_path: path,
-      payment_note: "Lampiran diterima untuk pemeriksaan Admin.",
+      payment_note: "Lampiran contoh fiktif diterima untuk pemeriksaan demonstrasi; tidak ada pembayaran nyata.",
       submitted_at: now,
       updated_at: now,
     };
@@ -187,7 +187,7 @@ export async function POST(request: NextRequest) {
 
     return json({
       success: true,
-      message: "Lampiran berhasil dikirim dan menunggu pemeriksaan Admin.",
+      message: "File contoh demonstrasi berhasil dikirim. Tidak ada pembayaran nyata yang dilakukan.",
     });
   } catch (error) {
     console.error("Auction deposit attachment POST:", error);
