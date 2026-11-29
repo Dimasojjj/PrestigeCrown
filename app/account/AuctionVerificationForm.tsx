@@ -58,6 +58,19 @@ export default function AuctionVerificationForm({
     event.preventDefault();
     if (loading || submitted) return;
 
+    const birthDate = dateOfBirth ? new Date(`${dateOfBirth}T00:00:00`) : null;
+    const today = new Date();
+    const eighteenthBirthdayCutoff = new Date(
+      today.getFullYear() - 18,
+      today.getMonth(),
+      today.getDate()
+    );
+
+    if (!birthDate || Number.isNaN(birthDate.getTime()) || birthDate > eighteenthBirthdayCutoff) {
+      setError("Peserta lelang wajib berusia minimal 18 tahun pada tanggal pendaftaran.");
+      return;
+    }
+
     if (!identityDocument || !profileDocument) {
       setError("Unggah kedua dokumen peserta sebelum mengirim pendaftaran.");
       return;
@@ -134,6 +147,7 @@ export default function AuctionVerificationForm({
             <div>
               <label htmlFor="dateOfBirth" className="mb-2 block text-sm text-white/70">Tanggal lahir</label>
               <input id="dateOfBirth" name="dateOfBirth" type="date" required value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} className={inputClass} autoComplete="off" />
+              <p className="mt-2 text-xs text-white/40">Peserta wajib berusia minimal 18 tahun pada tanggal pengajuan.</p>
             </div>
 
             <div>
