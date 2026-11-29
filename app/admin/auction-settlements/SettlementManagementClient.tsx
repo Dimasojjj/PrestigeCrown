@@ -413,7 +413,7 @@ export default function SettlementManagementClient() {
                       <span className="self-center border border-[#c5a46d]/25 bg-[#c5a46d]/10 px-4 py-3 text-[9px] font-semibold tracking-[0.14em] text-[#c5a46d]">
                         READ ONLY · SIMULATION
                       </span>
-                    </div>>
+                    </div>
                   </div>
                 </article>
               );
