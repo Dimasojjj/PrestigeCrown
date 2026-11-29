@@ -14,14 +14,14 @@ function textValue(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function validSampleFile(file: FormDataEntryValue | null, allowed: Set<string>): file is File {
+function validParticipantFile(file: FormDataEntryValue | null, allowed: Set<string>): file is File {
   return (
     typeof File !== "undefined" &&
     file instanceof File &&
     file.size > 0 &&
     file.size <= MAX_FILE_SIZE &&
     allowed.has(file.type) &&
-    file.name.toLowerCase().startsWith("sample-")
+    file.name.toLowerCase().startsWith("participant-")
   );
 }
 
@@ -64,8 +64,8 @@ export async function POST(request: NextRequest) {
     if (!consent) {
       return NextResponse.json({ success: false, error: "Persetujuan wajib diberikan." }, { status: 400 });
     }
-    if (!validSampleFile(identityDocument, ID_TYPES) || !validSampleFile(profileDocument, PROFILE_TYPES)) {
-      return NextResponse.json({ success: false, error: "Unggah dua berkas contoh dengan nama diawali sample-, format yang didukung, dan ukuran maksimal 5 MB." }, { status: 400 });
+    if (!validParticipantFile(identityDocument, ID_TYPES) || !validParticipantFile(profileDocument, PROFILE_TYPES)) {
+      return NextResponse.json({ success: false, error: "Unggah dua berkas dengan nama diawali participant-, format yang didukung, dan ukuran maksimal 5 MB." }, { status: 400 });
     }
 
     const db = createSupabaseServer();
