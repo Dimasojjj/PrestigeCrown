@@ -34,7 +34,7 @@ const formatDate = (date: string | null) => {
 const statusLabel: Record<string, string> = {
   pending: "STATUS LAMA · PENDING",
   payment_submitted: "STATUS LAMA",
-  verified: "TERVERIFIKASI (DEMO)",
+  verified: "STATUS LAMA · VERIFIED",
   refund_pending: "STATUS LAMA · REFUND",
   refunded: "STATUS LAMA · REFUNDED",
   forfeited: "STATUS LAMA · DIBATALKAN",
@@ -174,12 +174,12 @@ export default function DepositVerificationClient() {
           className="border border-black/10 bg-white px-4 py-3 text-xs outline-none focus:border-[#b49768]"
         >
           <option value="all">All Status</option>
-          <option value="pending">Pending Payment</option>
-          <option value="payment_submitted">Awaiting Verification</option>
-          <option value="verified">Verified (Demo)</option>
-          <option value="refund_pending">Refund Pending</option>
-          <option value="refunded">Refunded</option>
-          <option value="forfeited">Forfeited</option>
+          <option value="pending">Legacy: Pending</option>
+          <option value="payment_submitted">Legacy: Submitted</option>
+          <option value="verified">Legacy: Verified</option>
+          <option value="refund_pending">Legacy: Refund Pending</option>
+          <option value="refunded">Legacy: Refunded</option>
+          <option value="forfeited">Legacy: Forfeited</option>
         </select>
 
         <button
@@ -217,7 +217,7 @@ export default function DepositVerificationClient() {
           <SkeletonRows />
         ) : filteredDeposits.length === 0 ? (
           <div className="px-5 py-16 text-center">
-            <p className="text-sm font-light">No deposit records found.</p>
+            <p className="text-sm font-light">No participant history found.</p>
             <p className="mt-2 text-[10px] text-black/40">
               Tidak ada riwayat peserta yang cocok.
             </p>
