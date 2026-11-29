@@ -95,7 +95,7 @@ export default function AuctionVerificationReview() {
       </button>)}</div>
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
       <div><p className="text-[10px] font-semibold tracking-[0.15em]">{activeTab === "approved" ? "APPROVED PARTICIPANTS" : `${activeTab.replace("_", " ").toUpperCase()} SUBMISSIONS`}</p>
-        <p className="mt-1 text-xs text-[#85867f]">{activeTab === "approved" ? "Manage active and suspended auction access." : "Review simulation participant registration requests."}</p></div>
+        <p className="mt-1 text-xs text-[#85867f]">{activeTab === "approved" ? "Manage approved and suspended simulation participants." : "Review simulation participant registration requests."}</p></div>
       <button onClick={load} className="border border-[#dedbd3] bg-white px-4 py-2 text-[9px] tracking-wider hover:border-[#c5a46d]">REFRESH</button>
     </div>
     {error && <div className="mb-5 border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
@@ -155,4 +155,3 @@ export default function AuctionVerificationReview() {
 }
 function Empty({ text }: { text: string }) { return <div className="border border-[#dedbd3] bg-white px-5 py-16 text-center text-sm text-[#85867f]">{text}</div>; }
 function Info({ label, value }: { label: string; value: string }) { return <div><p className="text-[9px] tracking-[0.18em] text-[#85867f]">{label}</p><p className="mt-2 whitespace-pre-wrap text-sm">{value}</p></div>; }
-function Document({ label, url }: { label: string; url: string | null }) { return <div className="mb-3 border border-[#eeede8] p-4"><p className="mb-3 text-xs font-medium">{label}</p>{url ? <a href={url} target="_blank" rel="noopener noreferrer" className="inline-block bg-[#17191b] px-4 py-3 text-[9px] tracking-wider text-white hover:bg-[#9b8055]">OPEN DOCUMENT ↗</a> : <p className="text-xs text-red-600">Document tidak dapat diakses.</p>}</div>; }
