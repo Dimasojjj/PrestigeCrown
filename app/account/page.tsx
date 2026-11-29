@@ -534,6 +534,21 @@ export default function CustomerAccountPage() {
             </Link>
 
             <Link
+              href="/account/auction-deposits"
+              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
+            >
+              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
+                AUCTION ACCOUNT
+              </p>
+              <p className="mt-3 text-sm tracking-wider">
+                Auction Deposit →
+              </p>
+              <p className="mt-2 text-xs text-white/40">
+                Submit an auction attachment and review its status.
+              </p>
+            </Link>
+
+            <Link
               href="/account/auction-settlements"
               className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
             >
