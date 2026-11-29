@@ -11,6 +11,9 @@ type Submission = {
   date_of_birth: string | null;
   address: string | null;
   identity_number_last4: string | null;
+  identity_number_reference: string | null;
+  identity_document_url: string | null;
+  profile_document_url: string | null;
   consent_given: boolean;
   consent_at: string | null;
   status: Status;
@@ -135,8 +138,8 @@ export default function AuctionVerificationReview() {
     if (
       !window.confirm(
         status === "suspended"
-          ? "Nonaktifkan akses simulasi peserta ini?"
-          : "Aktifkan kembali akses simulasi peserta ini?"
+          ? "Nonaktifkan akses peserta ini?"
+          : "Aktifkan kembali akses peserta ini?"
       )
     ) {
       return;
@@ -215,8 +218,8 @@ export default function AuctionVerificationReview() {
           </p>
           <p className="mt-1 text-xs text-[#85867f]">
             {activeTab === "approved"
-              ? "Manage approved simulation participants."
-              : "Review simulation participant registration requests."}
+              ? "Manage approved participants."
+              : "Review participant registration requests."}
           </p>
         </div>
         <button
@@ -282,7 +285,7 @@ export default function AuctionVerificationReview() {
                     <div className="flex flex-wrap items-start justify-between gap-4 p-5">
                       <div>
                         <p className="text-sm font-semibold">
-                          {customer.auction_display_name || "Peserta simulasi"}
+                          {customer.auction_display_name || "Peserta"}
                         </p>
                         <p className="mt-2 text-xs text-[#9b8055]">
                           Auction name:{" "}
@@ -408,16 +411,20 @@ export default function AuctionVerificationReview() {
                     value={item.customer?.auction_display_name || "Not configured"}
                   />
                   <div className="grid gap-4 border-t border-[#eeede8] pt-4 sm:grid-cols-2">
-                    <Info label="FICTIONAL FULL NAME" value={item.legal_name || "Not provided"} />
+                    <Info label="PARTICIPANT FULL NAME" value={item.legal_name || "Not provided"} />
                     <Info
-                      label="FICTIONAL DATE OF BIRTH"
+                      label="DATE OF BIRTH"
                       value={item.date_of_birth ? new Date(item.date_of_birth).toLocaleDateString("id-ID") : "Not provided"}
                     />
-                    <Info label="FICTIONAL ID REFERENCE" value={item.identity_number_last4 ? `•••• ${item.identity_number_last4}` : "Not provided"} />
+                    <Info label="PARTICIPANT REFERENCE" value={item.identity_number_last4 ? `•••• ${item.identity_number_last4}` : "Not provided"} />
                     <Info label="CONSENT" value={item.consent_given ? "Confirmed" : "Not confirmed"} />
                     <div className="sm:col-span-2">
-                      <Info label="FICTIONAL ADDRESS" value={item.address || "Not provided"} />
+                      <Info label="PARTICIPANT ADDRESS" value={item.address || "Not provided"} />
                     </div>
+                  </div>
+                  <div className="grid gap-3 border-t border-[#eeede8] pt-4 sm:grid-cols-2">
+                    <DocumentLink label="IDENTITY DOCUMENT" url={item.identity_document_url} />
+                    <DocumentLink label="PARTICIPANT PHOTO" url={item.profile_document_url} />
                   </div>
                   {item.admin_note && (
                     <div className="border-l-2 border-[#c5a46d] bg-[#f8f7f3] p-4">
@@ -437,7 +444,7 @@ export default function AuctionVerificationReview() {
                   </p>
                   <p className="mt-3 text-xs leading-6 text-[#6f6a60]">
                     Periksa kelengkapan profil contoh, konsistensi nama tampilan,
-                    referensi empat digit, dan persetujuan peserta. Dokumen
+                    nomor referensi 16 digit, dan persetujuan peserta. Dokumen
                     identitas asli tidak dikumpulkan atau diverifikasi pada
                     lingkungan demonstrasi ini.
                   </p>
@@ -464,6 +471,21 @@ export default function AuctionVerificationReview() {
             </article>
           ))}
         </div>
+      )}
+    </div>
+  );
+}
+
+function DocumentLink({ label, url }: { label: string; url: string | null }) {
+  return (
+    <div>
+      <p className="text-[9px] tracking-[0.18em] text-[#85867f]">{label}</p>
+      {url ? (
+        <a href={url} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs text-[#8b7048] underline underline-offset-4 hover:text-black">
+          VIEW DOCUMENT
+        </a>
+      ) : (
+        <p className="mt-2 text-xs text-black/35">Not uploaded</p>
       )}
     </div>
   );
