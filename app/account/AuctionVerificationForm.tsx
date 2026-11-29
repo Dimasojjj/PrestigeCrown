@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -7,38 +6,42 @@ type VerificationMode = "initial" | "revision" | "resubmission";
 
 type AuctionVerificationFormProps = {
   mode?: VerificationMode;
+  initialDisplayName?: string;
 };
 
 const FORM_CONTENT = {
   initial: {
-    eyebrow: "PARTICIPANT REGISTRATION",
-    title: "Auction Identity Verification",
+    eyebrow: "SIMULATION PARTICIPANT",
+    title: "Register for Auction Simulation",
     description:
-      "Lengkapi informasi untuk mengajukan verifikasi peserta lelang. Pengajuan akan diperiksa oleh administrator.",
-    button: "Submit Verification",
+      "Pilih nama tampilan yang akan digunakan pada ruang simulasi. Pengajuan akan diperiksa oleh administrator.",
+    button: "Submit Registration",
     loading: "Mengirim pengajuan...",
   },
   revision: {
-    eyebrow: "REQUIRED CORRECTIONS",
-    title: "Complete Required Revisions",
+    eyebrow: "REGISTRATION REVISION",
+    title: "Update Participant Name",
     description:
-      "Perbaiki informasi atau dokumen berdasarkan catatan administrator. Pengajuan ini merupakan revisi dari pemeriksaan sebelumnya.",
-    button: "Submit Required Revisions",
+      "Perbarui nama tampilan sesuai catatan administrator. Pengajuan revisi akan diperiksa kembali.",
+    button: "Submit Revision",
     loading: "Mengirim revisi...",
   },
   resubmission: {
     eyebrow: "NEW APPLICATION",
-    title: "New Verification Application",
+    title: "Submit a New Application",
     description:
-      "Pengajuan sebelumnya tidak disetujui. Anda dapat memulai pengajuan baru dengan melengkapi kembali informasi yang diperlukan.",
+      "Ajukan kembali nama tampilan peserta untuk simulasi setelah membaca catatan administrator.",
     button: "Submit New Application",
-    loading: "Mengirim pengajuan baru...",
+    loading: "Mengirim pengajuan...",
   },
 } as const;
 
 export default function AuctionVerificationForm({
   mode = "initial",
+  initialDisplayName = "",
 }: AuctionVerificationFormProps) {
+  const [displayName, setDisplayName] = useState(initialDisplayName);
+  const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [message, setMessage] = useState("");
@@ -48,7 +51,6 @@ export default function AuctionVerificationForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     if (loading || submitted) return;
 
     setLoading(true);
@@ -56,26 +58,23 @@ export default function AuctionVerificationForm({
     setError("");
 
     try {
-      const form = event.currentTarget;
-      const formData = new FormData(form);
-
       const response = await fetch("/api/account/auction-verification", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          displayName: displayName.trim(),
+          consent,
+        }),
       });
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Pengajuan verifikasi gagal.");
+        throw new Error(result.error || "Pengajuan gagal dikirim.");
       }
 
-      setMessage(
-        result.message || "Pengajuan verifikasi berhasil dikirim."
-      );
-
+      setMessage(result.message || "Pengajuan berhasil dikirim.");
       setSubmitted(true);
-      form.reset();
     } catch (err) {
       setError(
         err instanceof Error
@@ -87,21 +86,17 @@ export default function AuctionVerificationForm({
     }
   }
 
+  const inputClass =
+    "w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-[#c6a56b]";
+
   return (
     <section className="w-full rounded-2xl border border-white/10 bg-[#111] p-5 text-white sm:p-8">
       <div className="mb-7">
-        <p className="text-xs tracking-[0.3em] text-[#c6a56b]">
-          PRESTIGE CROWN
-        </p>
-
+        <p className="text-xs tracking-[0.3em] text-[#c6a56b]">PRESTIGE CROWN</p>
         <p className="mt-3 text-[10px] tracking-[0.25em] text-[#c6a56b]">
           {content.eyebrow}
         </p>
-
-        <h2 className="mt-3 text-2xl font-semibold">
-          {content.title}
-        </h2>
-
+        <h2 className="mt-3 text-2xl font-semibold">{content.title}</h2>
         <p className="mt-2 text-sm leading-6 text-white/50">
           {content.description}
         </p>
@@ -114,166 +109,80 @@ export default function AuctionVerificationForm({
           className="rounded-xl border border-amber-400/20 bg-amber-400/10 p-6"
         >
           <p className="text-xs font-semibold tracking-[0.2em] text-[#c6a56b]">
-            VERIFICATION IN REVIEW
+            PENDING ADMIN REVIEW
           </p>
-
           <h3 className="mt-3 text-xl font-medium text-white">
             Pengajuan berhasil dikirim
           </h3>
-
-          <p className="mt-3 text-sm leading-6 text-white/60">
-            {message} Anda tidak perlu mengirim ulang dokumen selama
-            pengajuan masih dalam pemeriksaan.
-          </p>
-
+          <p className="mt-3 text-sm leading-6 text-white/60">{message}</p>
           <p className="mt-4 text-xs leading-5 text-white/40">
-            Periksa menu akun untuk melihat pembaruan status dari
-            administrator.
+            Periksa halaman registrasi untuk melihat pembaruan status dari Admin.
           </p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label htmlFor="legalName" className="mb-2 block text-sm text-white/70">
-              Nama lengkap sesuai identitas
+            <label htmlFor="auctionDisplayName" className="mb-2 block text-sm text-white/70">
+              Nama tampilan peserta
             </label>
             <input
-              id="legalName"
-              name="legalName"
+              id="auctionDisplayName"
+              name="displayName"
               type="text"
               required
-              maxLength={150}
-              autoComplete="name"
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#c6a56b]"
-              placeholder="Nama lengkap"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="dateOfBirth" className="mb-2 block text-sm text-white/70">
-              Tanggal lahir
-            </label>
-            <input
-              id="dateOfBirth"
-              name="dateOfBirth"
-              type="date"
-              required
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#c6a56b]"
+              minLength={2}
+              maxLength={40}
+              autoComplete="nickname"
+              value={displayName}
+              onChange={(event) => setDisplayName(event.target.value)}
+              className={inputClass}
+              placeholder="Masukkan nama tampilan"
             />
             <p className="mt-2 text-xs text-white/40">
-              Peserta lelang wajib berusia minimal 18 tahun.
+              Nama ini akan ditampilkan pada ruang dan riwayat simulasi.
             </p>
           </div>
 
-          <div>
-            <label htmlFor="address" className="mb-2 block text-sm text-white/70">
-              Alamat lengkap
-            </label>
-            <textarea
-              id="address"
-              name="address"
-              required
-              maxLength={1000}
-              rows={3}
-              autoComplete="street-address"
-              className="w-full resize-y rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#c6a56b]"
-              placeholder="Alamat sesuai identitas"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="identityNumber" className="mb-2 block text-sm text-white/70">
-              Nomor identitas
-            </label>
-            <input
-              id="identityNumber"
-              name="identityNumber"
-              type="text"
-              inputMode="numeric"
-              pattern="[0-9]{16}"
-              minLength={16}
-              maxLength={16}
-              required
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none focus:border-[#c6a56b]"
-              placeholder="16 digit nomor identitas"
-            />
-            <p className="mt-2 text-xs text-white/40">
-              Sistem hanya menyimpan empat digit terakhir di database.
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <p className="text-xs font-semibold tracking-[0.15em] text-[#c6a56b]">
+              SIMULATION NOTICE
             </p>
-          </div>
-
-          <div>
-            <label htmlFor="identityDocument" className="mb-2 block text-sm text-white/70">
-              Dokumen identitas
-            </label>
-            <input
-              id="identityDocument"
-              name="identityDocument"
-              type="file"
-              accept="image/jpeg,image/png,image/webp,application/pdf"
-              required
-              className="block w-full text-sm text-white/60 file:mr-4 file:rounded-lg file:border-0 file:bg-[#c6a56b] file:px-4 file:py-2 file:text-sm file:font-medium file:text-black"
-            />
-            <p className="mt-2 text-xs text-white/40">
-              JPG, PNG, WEBP, atau PDF. Maksimal 5 MB.
-            </p>
-          </div>
-
-          <div>
-            <label htmlFor="selfieDocument" className="mb-2 block text-sm text-white/70">
-              Foto selfie untuk pemeriksaan
-            </label>
-            <input
-              id="selfieDocument"
-              name="selfieDocument"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              required
-              className="block w-full text-sm text-white/60 file:mr-4 file:rounded-lg file:border-0 file:bg-[#c6a56b] file:px-4 file:py-2 file:text-sm file:font-medium file:text-black"
-            />
-            <p className="mt-2 text-xs text-white/40">
-              JPG, PNG, atau WEBP. Maksimal 5 MB.
+            <p className="mt-2 text-xs leading-6 text-white/55">
+              Fitur ini hanya untuk demonstrasi dan simulasi akademik. Tidak
+              ada transaksi, pembayaran, deposit, atau penawaran yang mengikat.
+              Jangan masukkan data identitas atau informasi keuangan.
             </p>
           </div>
 
           <label className="flex items-start gap-3 text-sm leading-6 text-white/60">
             <input
               type="checkbox"
-              name="consent"
-              value="true"
+              checked={consent}
+              onChange={(event) => setConsent(event.target.checked)}
               required
               className="mt-1 accent-[#c6a56b]"
             />
             <span>
-              Saya menyatakan informasi yang diberikan benar dan
-              menyetujui penggunaan dokumen untuk proses verifikasi
-              peserta lelang.
+              Saya memahami bahwa ini hanya simulasi dan menyetujui penggunaan
+              nama tampilan di dalam demonstrasi.
             </span>
           </label>
 
           {error && (
-            <p
-              role="alert"
-              className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300"
-            >
+            <p role="alert" className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">
               {error}
             </p>
           )}
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || !consent}
             className="w-full rounded-lg bg-[#c6a56b] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#d8bd8e] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? content.loading : content.button}
           </button>
         </form>
       )}
-
-      <p className="mt-5 text-xs leading-5 text-white/35">
-        Dokumen identitas disimpan dalam penyimpanan privat dan hanya
-        boleh diakses oleh pihak berwenang untuk keperluan verifikasi.
-      </p>
     </section>
   );
 }
