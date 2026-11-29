@@ -123,7 +123,7 @@ export default function AuctionDepositsPage() {
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#D7B76A]">PRESTIGE CROWN</p>
           <h1 className="mt-4 text-2xl font-light tracking-wide md:text-4xl">AUCTION DEPOSIT</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">
-            Kirim lampiran untuk pengajuan deposit pada kendaraan lelang. Status akan diperbarui setelah pemeriksaan Admin.
+            Ini adalah deposit demonstrasi dengan nominal fiktif. Hanya gunakan lampiran contoh buatan sendiri; jangan unggah bukti transfer, rekening, mutasi, KTP, atau dokumen keuangan asli. Tidak ada pembayaran atau pengiriman uang.
           </p>
         </header>
 
@@ -155,7 +155,7 @@ export default function AuctionDepositsPage() {
                       <p className="mt-3 text-xs text-white/40">Mulai: {date(auction.start_at)}</p>
                     </div>
                     <div className="md:text-right">
-                      <p className="text-[9px] tracking-[0.2em] text-white/35">NOMINAL DEPOSIT TERCATAT</p>
+                      <p className="text-[9px] tracking-[0.2em] text-white/35">NOMINAL DEMONSTRASI</p>
                       <p className="mt-2 text-xl font-light text-[#D7B76A]">{rupiah(auction.deposit_amount)}</p>
                       {deposit && <span className="mt-3 inline-flex border border-white/15 px-3 py-2 text-[8px] tracking-wider text-white/65">{statusLabels[deposit.status] || deposit.status.toUpperCase()}</span>}
                     </div>
@@ -174,13 +174,13 @@ export default function AuctionDepositsPage() {
                     <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/5 p-4 text-sm text-[#E6D2A7]">Lampiran diterima. Menunggu pemeriksaan Admin.</div>
                   ) : needsFile ? (
                     <div className="mt-6 border-t border-white/10 pt-6">
-                      <label className="block text-[9px] tracking-[0.2em] text-white/45" htmlFor={`proof-${auction.id}`}>PILIH LAMPIRAN (JPG, PNG, WEBP, PDF · MAKS. 5 MB)</label>
+                      <label className="block text-[9px] tracking-[0.2em] text-white/45" htmlFor={`proof-${auction.id}`}>PILIH FILE CONTOH FIKTIF (JPG, PNG, WEBP, PDF · MAKS. 5 MB)</label>
                       <input id={`proof-${auction.id}`} type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
                         onChange={(event) => setFiles((current) => ({ ...current, [auction.id]: event.target.files?.[0] ?? null }))}
                         className="mt-3 block w-full text-xs text-white/55 file:mr-4 file:border-0 file:bg-[#D7B76A] file:px-4 file:py-3 file:text-[9px] file:tracking-wider file:text-[#151719] hover:file:bg-[#e4c983]" />
                       <button onClick={() => submit(auction.id)} disabled={!files[auction.id] || uploadingId === auction.id}
                         className="mt-5 border border-[#D7B76A] bg-[#D7B76A] px-6 py-3 text-[9px] tracking-[0.18em] text-[#151719] transition hover:bg-transparent hover:text-[#D7B76A] disabled:cursor-not-allowed disabled:opacity-40">
-                        {uploadingId === auction.id ? "MENGIRIM..." : "KIRIM LAMPIRAN"}
+                        {uploadingId === auction.id ? "MENGIRIM..." : "KIRIM CONTOH DEMONSTRASI"}
                       </button>
                     </div>
                   ) : (
