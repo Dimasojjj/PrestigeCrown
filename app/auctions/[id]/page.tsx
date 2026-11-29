@@ -275,7 +275,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     : "bg-[#c5a46d]/15 text-[#d7b76a]"
               }`}
             >
-              {isLive ? "● LIVE AUCTION" : isEnded ? "AUCTION ENDED" : "UPCOMING"}
+              {isLive ? "● LIVE AUCTION" : isCurrentUserWinner ? "THE WINNER" : hasAnotherWinner ? "YOU DID NOT WIN" : isEnded ? "AUCTION ENDED" : "UPCOMING"}
             </span>
           </div>
 
@@ -532,7 +532,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                       : "bg-[#f0ede5] text-[#806a3d]"
                 }`}
               >
-                {isLive ? "● LIVE" : isEnded ? "ENDED" : "UPCOMING"}
+                {isLive ? "● LIVE" : isCurrentUserWinner ? "THE WINNER" : hasAnotherWinner ? "NOT WON" : isEnded ? "ENDED" : "UPCOMING"}
               </span>
             </div>
 
