@@ -286,6 +286,7 @@ export default function SiteHeader() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ keys }),
+        keepalive: true,
       });
     } catch {
       // The next refresh will reconcile the read state with the server.
