@@ -56,7 +56,7 @@ export default function DepositVerificationClient() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [workingId, setWorkingId] = useState("");
-  const [filter, setFilter] = useState("all");
+  const [activeTab, setActiveTab] = useState<"pending" | "approved">("pending");
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -114,7 +114,7 @@ export default function DepositVerificationClient() {
   const filteredDeposits = useMemo(() => {
     const query = search.trim().toLowerCase();
     return deposits.filter((deposit) => {
-      const matchesStatus = filter === "all" || deposit.status === filter;
+      const matchesStatus = activeTab === "pending" ? deposit.status === "payment_submitted" || deposit.status === "pending" : deposit.status === "verified";
       const vehicleName = [
         deposit.auction?.vehicle?.brand,
         deposit.auction?.vehicle?.name,
@@ -125,7 +125,7 @@ export default function DepositVerificationClient() {
         participant.toLowerCase().includes(query) ||
         vehicleName.toLowerCase().includes(query));
     });
-  }, [deposits, filter, search]);
+  }, [deposits, activeTab, search]);
 
   const submittedCount = deposits.filter((item) => item.status === "payment_submitted").length;
   const verifiedCount = deposits.filter((item) => item.status === "verified").length;
@@ -146,19 +146,22 @@ export default function DepositVerificationClient() {
         ))}
       </div>
 
+      <div className="mb-5 grid grid-cols-2 border-b border-black/10">
+        <button type="button" onClick={() => setActiveTab("pending")}
+          className={`relative px-4 py-4 text-[9px] font-semibold tracking-[0.15em] transition ${activeTab === "pending" ? "text-[#806a3d]" : "text-black/40 hover:text-black"}`}>
+          MENUNGGU PERSETUJUAN <span className="ml-2 tabular-nums">({submittedCount + pendingCount})</span>
+          {activeTab === "pending" && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#a78b55]" />}
+        </button>
+        <button type="button" onClick={() => setActiveTab("approved")}
+          className={`relative px-4 py-4 text-[9px] font-semibold tracking-[0.15em] transition ${activeTab === "approved" ? "text-[#806a3d]" : "text-black/40 hover:text-black"}`}>
+          SUDAH DISETUJUI <span className="ml-2 tabular-nums">({verifiedCount})</span>
+          {activeTab === "approved" && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#a78b55]" />}
+        </button>
+      </div>
       <div className="mb-5 flex flex-col gap-3 sm:flex-row">
         <input value={search} onChange={(event) => setSearch(event.target.value)}
           placeholder="Cari peserta atau kendaraan..."
           className="min-w-0 flex-1 border border-black/10 bg-white px-4 py-3 text-xs outline-none focus:border-[#b49768]" />
-        <select value={filter} onChange={(event) => setFilter(event.target.value)}
-          className="border border-black/10 bg-white px-4 py-3 text-xs outline-none focus:border-[#b49768]">
-          <option value="all">Semua Status</option>
-          <option value="payment_submitted">Menunggu Pemeriksaan</option>
-          <option value="verified">Disetujui</option>
-          <option value="pending">Perlu Pengajuan Ulang</option>
-          <option value="refunded">Refunded (Legacy)</option>
-          <option value="forfeited">Forfeited (Legacy)</option>
-        </select>
         <button onClick={() => loadDeposits(true)} disabled={refreshing}
           className="border border-[#171817] bg-[#171817] px-5 py-3 text-[9px] tracking-[0.15em] text-white transition hover:border-[#b49768] hover:bg-[#b49768] disabled:opacity-50">
           {refreshing ? "MEMUAT..." : "REFRESH"}
@@ -179,8 +182,8 @@ export default function DepositVerificationClient() {
 
         {loading ? <SkeletonRows /> : filteredDeposits.length === 0 ? (
           <div className="px-5 py-16 text-center">
-            <p className="text-sm font-light">Belum ada pengajuan deposit.</p>
-            <p className="mt-2 text-[10px] text-black/40">Pengajuan deposit demonstrasi akan muncul di halaman ini.</p>
+            <p className="text-sm font-light">{activeTab === "pending" ? "Tidak ada pengajuan yang menunggu persetujuan." : "Belum ada pengajuan yang disetujui."}</p>
+            <p className="mt-2 text-[10px] text-black/40">{activeTab === "pending" ? "Pengajuan baru akan muncul pada tab ini." : "Pengajuan yang telah disetujui akan tersimpan di sini."}</p>
           </div>
         ) : (
           <div className="divide-y divide-black/5">
