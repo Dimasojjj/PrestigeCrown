@@ -82,9 +82,11 @@ export async function POST(
         {
           success: false,
           message:
-            customer.auction_access_status === "pending"
-              ? "Registrasi lelang Anda masih menunggu persetujuan admin."
-              : "Anda belum disetujui sebagai peserta lelang. Silakan registrasi terlebih dahulu.",
+            customer.auction_access_status === "suspended"
+              ? "Akses lelang akun Anda sedang ditangguhkan oleh admin."
+              : customer.auction_access_status === "pending"
+                ? "Registrasi lelang Anda masih menunggu persetujuan admin."
+                : "Anda belum disetujui sebagai peserta lelang. Silakan registrasi terlebih dahulu.",
         },
         { status: 403 }
       );
