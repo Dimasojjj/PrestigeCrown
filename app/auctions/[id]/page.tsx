@@ -49,7 +49,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
   const { data: auction, error } = await db
     .from("auctions")
     .select(
-      "id, vehicle_id, starting_bid, reserve_price, bid_increment, deposit_amount, start_at, end_at, status, result_status, winner_bid_id, ended_at"
+      "id, vehicle_id, starting_bid, reserve_price, bid_increment, start_at, end_at, status, result_status, winner_bid_id, ended_at"
     )
     .eq("id", id)
     .in("status", ["scheduled", "live", "ended"])
@@ -145,8 +145,6 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
     auction_display_name: string | null;
   } | null = null;
 
-  let hasVerifiedDeposit = false;
-
   if (user) {
     const { data: customerData, error: customerError } = await db
       .from("customers")
@@ -161,25 +159,6 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
     } else {
       customer = customerData;
     }
-
-    if (customer) {
-      const { data: deposit, error: depositError } = await db
-        .from("auction_deposits")
-        .select("id, amount")
-        .eq("auction_id", auction.id)
-        .eq("customer_id", customer.id)
-        .eq("status", "verified")
-        .gte("amount", Number(auction.deposit_amount ?? 0))
-        .order("verified_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-
-      if (depositError) {
-        console.error("Auction deposit check error:", depositError);
-      } else {
-        hasVerifiedDeposit = Boolean(deposit);
-      }
-    }
   }
 
   const isApproved =
@@ -191,7 +170,6 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
     Boolean(user) &&
     Boolean(customer) &&
     isApproved &&
-    hasVerifiedDeposit &&
     isLive;
 
   const gallery = [
@@ -358,7 +336,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   No bids have been placed yet.
                 </p>
                 <p className="mt-2 text-[9px] text-[#aaa9a2]">
-                  Be the first to place a bid.
+                  Pratinjau penawaran tersedia setelah akses peserta disetujui.
                 </p>
               </div>
             ) : (
@@ -462,12 +440,8 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               </div>
 
               <div className="flex justify-between gap-4">
-                <span className="text-[10px] text-[#85867f]">
-                  Required deposit
-                </span>
-                <span className="text-xs">
-                  {formatRupiah(Number(auction.deposit_amount ?? 0))}
-                </span>
+                <span className="text-[10px] text-[#85867f]">Participation</span>
+                <span className="text-xs">No deposit</span>
               </div>
             </div>
 
@@ -634,25 +608,6 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     </Link>
                   )}
                 </>
-              ) : !hasVerifiedDeposit ? (
-                <>
-                  <h3 className="mt-3 text-lg font-light">
-                    Deposit verification required
-                  </h3>
-                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Registrasi Anda sudah disetujui. Namun, deposit untuk
-                    lelang ini belum terverifikasi atau belum mencukupi.
-                    Penawaran akan tersedia setelah deposit diverifikasi.
-                  </p>
-                  <div className="mt-5 border border-[#dedbd3] bg-[#f8f7f3] p-4">
-                    <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                      REQUIRED DEPOSIT
-                    </p>
-                    <p className="mt-2 text-lg font-light text-[#806a3d]">
-                      {formatRupiah(Number(auction.deposit_amount ?? 0))}
-                    </p>
-                  </div>
-                </>
               ) : !isLive ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
@@ -663,7 +618,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                     {isEnded
                       ? "Periode penawaran untuk lelang ini telah berakhir."
-                      : "Registrasi dan deposit Anda telah terverifikasi. Penawaran dapat dilakukan ketika lelang dimulai."}
+                      : "Registrasi peserta telah disetujui. Ruang simulasi akan tersedia ketika lelang dimulai."}
                   </p>
                 </>
               ) : (
@@ -672,8 +627,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     You are eligible to bid
                   </h3>
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Registrasi dan deposit Anda telah diverifikasi. Anda
-                    dapat mengikuti penawaran selama lelang berlangsung.
+                    Akses simulasi Anda aktif. Anda dapat mencoba pratinjau penawaran selama lelang berlangsung.
                   </p>
 
                   {canBid && (
@@ -687,9 +641,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               )}
 
               <p className="mt-5 border-t border-[#eeede8] pt-4 text-[9px] leading-5 text-[#999a94]">
-                All bids are subject to auction terms and conditions.
-                Penawaran yang sudah dikirim tidak dapat dibatalkan
-                melalui halaman ini.
+                Seluruh angka penawaran merupakan pratinjau simulasi dan tidak dikirim atau mengikat.
               </p>
             </div>
           </div>
