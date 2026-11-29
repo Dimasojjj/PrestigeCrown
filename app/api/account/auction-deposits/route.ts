@@ -212,15 +212,20 @@ export async function GET() {
 
     if (error) throw error;
 
-    const { data: auctions, error: auctionsError } = await db
-      .from("auctions")
-      .select("id, vehicle_id, deposit_amount, status, start_at, end_at")
-      .in("status", ["scheduled", "live"])
-      .order("start_at", { ascending: true });
+    const depositAuctionIds = [...new Set((data ?? []).map((item) => item.auction_id))];
+    const { data: allAuctions, error: auctionsError } = depositAuctionIds.length
+      ? await db.from("auctions")
+          .select("id, vehicle_id, deposit_amount, status, start_at, end_at")
+          .in("id", depositAuctionIds)
+      : { data: [], error: null };
 
     if (auctionsError) throw auctionsError;
 
-    const vehicleIds = [...new Set((auctions ?? []).map((item) => item.vehicle_id))];
+    const activeAuctions = (allAuctions ?? []).filter(
+      (auction) => auction.status === "scheduled" || auction.status === "live"
+    );
+    const activeAuctionIds = new Set(activeAuctions.map((auction) => auction.id));
+    const vehicleIds = [...new Set((allAuctions ?? []).map((item) => item.vehicle_id))];
     const { data: vehicles, error: vehiclesError } = vehicleIds.length
       ? await db.from("vehicles").select("id, name, brand, year, image, slug").in("id", vehicleIds)
       : { data: [], error: null };
@@ -228,12 +233,23 @@ export async function GET() {
     if (vehiclesError) throw vehiclesError;
 
     const vehicleMap = new Map((vehicles ?? []).map((vehicle) => [vehicle.id, vehicle]));
-    const auctionOptions = (auctions ?? []).map((auction) => ({
-      ...auction,
-      vehicle: vehicleMap.get(auction.vehicle_id) ?? null,
-    }));
+    const auctionMap = new Map((allAuctions ?? []).map((auction) => [
+      auction.id,
+      { ...auction, vehicle: vehicleMap.get(auction.vehicle_id) ?? null },
+    ]));
 
-    return json({ success: true, deposits: data ?? [], auctions: auctionOptions, canSubmit: customer.auction_access_status === "approved" && customer.auction_verified === true });
+    return json({
+      success: true,
+      deposits: (data ?? []).map((deposit) => ({
+        ...deposit,
+        auction: auctionMap.get(deposit.auction_id) ?? null,
+      })),
+      auctions: activeAuctions.map((auction) => ({
+        ...auction,
+        vehicle: vehicleMap.get(auction.vehicle_id) ?? null,
+      })),
+      canSubmit: customer.auction_access_status === "approved" && customer.auction_verified === true,
+    });
   } catch (error) {
     console.error("Auction deposits GET:", error);
     return json({ success: false, message: "Gagal memuat status deposit." }, 500);
