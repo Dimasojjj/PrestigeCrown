@@ -185,6 +185,25 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
   const hasVerifiedDemoDeposit = demoDepositStatus === "verified";
 
+  let customerHighestBid: { id: string; amount: number } | null = null;
+  if (customer) {
+    const { data: ownBid, error: ownBidError } = await db
+      .from("auction_bids")
+      .select("id, amount")
+      .eq("auction_id", auction.id)
+      .eq("bidder_id", customer.id)
+      .order("amount", { ascending: false })
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (ownBidError) {
+      console.error("Customer auction position error:", ownBidError);
+    } else {
+      customerHighestBid = ownBid as { id: string; amount: number } | null;
+    }
+  }
+
   const currentHighestBid = bidRows[0] ?? null;
   const isCurrentUserLeading =
     Boolean(customer) &&
@@ -203,7 +222,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
     Boolean(customer) &&
     winnerBid?.bidder_id !== customer?.id;
 
-  const hasOwnBid = Boolean(customer && bidRows.some((bid) => bid.bidder_id === customer.id));
+  const hasOwnBid = Boolean(customerHighestBid);
 
   const isApproved =
     customer?.auction_access_status === "approved" &&
