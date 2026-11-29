@@ -16,6 +16,8 @@ DECLARE
     v_auction public.auctions%ROWTYPE;
     v_customer_id uuid;
     v_display_name text;
+    v_deposit_status text;
+    v_deposit_amount bigint;
     v_highest_bid bigint;
     v_minimum_bid bigint;
     v_bid public.auction_bids%ROWTYPE;
@@ -51,6 +53,18 @@ BEGIN
 
     IF NOT FOUND OR v_display_name IS NULL OR pg_catalog.btrim(v_display_name) = '' THEN
         RAISE EXCEPTION 'Approved participant access is required' USING ERRCODE = '42501';
+    END IF;
+
+    SELECT d.status, d.amount
+      INTO v_deposit_status, v_deposit_amount
+      FROM public.auction_deposits AS d
+     WHERE d.auction_id = p_auction_id
+       AND d.customer_id = v_customer_id;
+
+    IF NOT FOUND
+       OR v_deposit_status <> 'verified'
+       OR v_deposit_amount <> v_auction.deposit_amount THEN
+        RAISE EXCEPTION 'Verified demonstration deposit is required' USING ERRCODE = '42501';
     END IF;
 
     SELECT b.amount
