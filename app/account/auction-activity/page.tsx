@@ -157,6 +157,8 @@ export default function AuctionActivityPage() {
               const highestOwnBid = auctionBids.reduce(
                 (highest, bid) => Math.max(highest, bid.amount), 0
               );
+              const lost = auction.status === "ended" && Boolean(auction.winner_bid_id) && !won;
+              const reserveNotMet = auction.status === "ended" && auction.result_status === "reserve_not_met";
 
               return (
                 <article key={auction.id} className="border border-white/10 bg-[#202326] p-6 md:p-8">
@@ -172,8 +174,8 @@ export default function AuctionActivityPage() {
                         Auction ID: {auction.id}
                       </p>
                     </div>
-                    <span className={`w-fit border px-3 py-2 text-[9px] tracking-wider ${won ? "border-[#D7B76A]/40 bg-[#D7B76A]/10 text-[#D7B76A]" : auction.status === "ended" ? "border-white/15 text-white/45" : "border-emerald-400/20 text-emerald-300"}`}>
-                      {won ? "WINNER" : auction.status === "ended" ? "ENDED" : auction.status.toUpperCase()}
+                    <span className={`w-fit border px-3 py-2 text-[9px] tracking-wider ${won ? "border-[#D7B76A]/40 bg-[#D7B76A]/10 text-[#D7B76A]" : lost ? "border-red-400/30 bg-red-400/10 text-red-300" : reserveNotMet ? "border-white/15 text-white/50" : auction.status === "ended" ? "border-white/15 text-white/45" : "border-emerald-400/20 text-emerald-300"}`}>
+                      {won ? "MENANG" : lost ? "KALAH" : reserveNotMet ? "HARGA CADANGAN BELUM TERCAPAI" : auction.status === "ended" ? "SELESAI" : auction.status.toUpperCase()}
                     </span>
                   </div>
 
@@ -192,6 +194,28 @@ export default function AuctionActivityPage() {
                       <p className="mt-1 text-xs text-white/40">s.d. {date(auction.end_at)}</p>
                     </div>
                   </div>
+
+                  {won ? (
+                    <div className="border-t border-[#D7B76A]/20 bg-[#D7B76A]/[0.07] px-5 py-5">
+                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">TAHAP SELANJUTNYA</p>
+                      <p className="mt-2 text-sm font-medium text-white">Menunggu informasi tindak lanjut</p>
+                      <p className="mt-2 text-xs leading-6 text-white/45">Periksa pemberitahuan akun dan pesan Concierge untuk pembaruan hasil.</p>
+                      <Link href="/account/concierge" className="mt-4 inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">BUKA CONCIERGE →</Link>
+                    </div>
+                  ) : lost ? (
+                    <div className="border-t border-red-400/15 bg-red-400/[0.04] px-5 py-5">
+                      <p className="text-[9px] tracking-[0.2em] text-red-300">TAHAP SELANJUTNYA</p>
+                      <p className="mt-2 text-sm font-medium text-white">Lihat kendaraan dan lelang lainnya</p>
+                      <p className="mt-2 text-xs leading-6 text-white/45">Penawaran Anda tetap tersimpan pada riwayat akun.</p>
+                      <Link href="/auctions" className="mt-4 inline-flex border border-white/20 px-4 py-3 text-[9px] tracking-[0.15em] text-white/70 transition hover:border-[#D7B76A] hover:text-[#D7B76A]">JELAJAHI LELANG →</Link>
+                    </div>
+                  ) : reserveNotMet ? (
+                    <div className="border-t border-white/10 px-5 py-5">
+                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">TAHAP SELANJUTNYA</p>
+                      <p className="mt-2 text-sm font-medium text-white">Menunggu pembaruan hasil</p>
+                      <p className="mt-2 text-xs leading-6 text-white/45">Harga cadangan belum tercapai. Periksa pemberitahuan akun untuk informasi selanjutnya.</p>
+                    </div>
+                  ) : null}
 
                   <div className="border-t border-white/10 pt-5">
                     <p className="mb-4 text-[9px] tracking-[0.2em] text-white/35">RIWAYAT PENAWARAN ANDA</p>
