@@ -224,7 +224,6 @@ export async function GET() {
     const activeAuctions = (allAuctions ?? []).filter(
       (auction) => auction.status === "scheduled" || auction.status === "live"
     );
-    const activeAuctionIds = new Set(activeAuctions.map((auction) => auction.id));
     const vehicleIds = [...new Set((allAuctions ?? []).map((item) => item.vehicle_id))];
     const { data: vehicles, error: vehiclesError } = vehicleIds.length
       ? await db.from("vehicles").select("id, name, brand, year, image, slug").in("id", vehicleIds)
