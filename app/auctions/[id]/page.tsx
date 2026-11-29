@@ -634,6 +634,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     <BidForm
                       auctionId={auction.id}
                       minimumBid={nextMinimumBid}
+                      bidIncrement={Number(auction.bid_increment)}
                       isLive={isLive}
                     />
                   )}
