@@ -416,7 +416,7 @@ export default function AuctionVerificationReview() {
                       label="DATE OF BIRTH"
                       value={item.date_of_birth ? new Date(item.date_of_birth).toLocaleDateString("id-ID") : "Not provided"}
                     />
-                    <Info label="PARTICIPANT REFERENCE" value={item.identity_number_last4 ? `•••• ${item.identity_number_last4}` : "Not provided"} />
+                    <Info label="PARTICIPANT REFERENCE" value={item.identity_number_reference || (item.identity_number_last4 ? `•••• ${item.identity_number_last4}` : "Not provided")} />
                     <Info label="CONSENT" value={item.consent_given ? "Confirmed" : "Not confirmed"} />
                     <div className="sm:col-span-2">
                       <Info label="PARTICIPANT ADDRESS" value={item.address || "Not provided"} />
@@ -443,10 +443,7 @@ export default function AuctionVerificationReview() {
                     REGISTRATION REVIEW
                   </p>
                   <p className="mt-3 text-xs leading-6 text-[#6f6a60]">
-                    Periksa kelengkapan profil contoh, konsistensi nama tampilan,
-                    nomor referensi 16 digit, dan persetujuan peserta. Dokumen
-                    identitas asli tidak dikumpulkan atau diverifikasi pada
-                    lingkungan demonstrasi ini.
+                    Periksa kesesuaian data peserta, nomor referensi, kelengkapan dokumen, dan persetujuan sebelum menetapkan keputusan pemeriksaan.
                   </p>
                   <p className="mt-4 border-t border-[#e8e1d4] pt-4 text-[10px] leading-5 text-[#8a8377]">
                     Consent recorded: {item.consent_at ? new Date(item.consent_at).toLocaleString("id-ID") : "Not recorded"}
