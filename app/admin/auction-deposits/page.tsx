@@ -15,7 +15,7 @@ const adminNavigation = [
   { label: "AUCTION", href: "/admin/auctions" },
   { label: "BID MONITORING", href: "/admin/auctions/bids" },
   { label: "PARTICIPANT MANAGEMENT", href: "/admin/auction-approval" },
-  { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits" },
+  { label: "AUCTION HISTORY", href: "/admin/auction-deposits" },
 ];
 
 function AdminBrand() {
@@ -130,15 +130,15 @@ async function DepositVerificationContent() {
             <div className="mb-10 flex flex-wrap items-center justify-between gap-5">
               <div>
                 <p className="text-[9px] tracking-[0.3em] text-[#9b8055]">
-                  FINANCIAL CONTROL / AUCTION
+                  AUCTION / PARTICIPANT RECORDS
                 </p>
 
                 <h1 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">
-                  Deposit Verification
+                  Auction Participant History
                 </h1>
 
                 <p className="mt-2 text-xs text-black/45">
-                  Review participant deposit submissions.
+                  Read-only historical participant metadata. No deposits are accepted or verified.
                 </p>
               </div>
 
