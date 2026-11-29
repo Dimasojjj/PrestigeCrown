@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 type SupportConversation = {
   id: string;
@@ -54,7 +54,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
     }
   }
 
-  async function sendReply(event: React.FormEvent<HTMLFormElement>) {
+  async function sendReply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selected || !reply.trim() || sending) return;
     setSending(true);
