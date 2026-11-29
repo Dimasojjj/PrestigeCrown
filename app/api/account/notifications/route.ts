@@ -172,6 +172,24 @@ export async function GET() {
       .limit(30);
     if (postSaleError) throw postSaleError;
 
+    const postSaleCaseIds = (postSaleCases ?? []).map((item) => item.id);
+    const { data: postSaleMessages, error: postSaleMessagesError } = postSaleCaseIds.length
+      ? await db.from("auction_post_sale_messages").select("id, case_id, sender_type, created_at").in("case_id", postSaleCaseIds).eq("sender_type", "admin").order("created_at", { ascending: false }).limit(100)
+      : { data: [], error: null };
+    if (postSaleMessagesError) throw postSaleMessagesError;
+
+    for (const chatMessage of postSaleMessages ?? []) {
+      items.push({
+        key: `post-sale-message:${chatMessage.id}`,
+        type: "message",
+        title: "Pesan baru dari Admin",
+        message: "Admin mengirim pesan pada tindak lanjut lelang Anda.",
+        href: "/account/post-sale",
+        created_at: chatMessage.created_at,
+        read: false,
+      });
+    }
+
     for (const item of postSaleCases ?? []) {
       const winner = item.outcome === "winner";
       const stageLabels: Record<string, string> = {
