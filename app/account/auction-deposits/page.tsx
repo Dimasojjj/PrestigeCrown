@@ -23,6 +23,8 @@ type Deposit = {
   verified_at: string | null;
   sender_name: string | null;
   sender_account_number: string | null;
+  created_at: string;
+  auction?: { id: string; status: string; start_at: string; end_at: string; vehicle: { name: string; brand: string; year: number } | null } | null;
 };
 
 function rupiah(value: number) {
@@ -207,6 +209,46 @@ export default function AuctionDepositsPage() {
           </div>
         )}
 
+        <section id="deposit-history" className="mt-12 scroll-mt-8 border-t border-white/10 pt-10">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">ACCOUNT RECORDS</p>
+              <h2 className="mt-3 text-2xl font-light tracking-wide">RIWAYAT DEPOSIT</h2>
+              <p className="mt-2 text-xs leading-6 text-white/40">Seluruh catatan deposit akun, termasuk lelang yang telah berakhir.</p>
+            </div>
+            <span className="border border-white/10 px-3 py-2 text-[9px] tracking-wider text-white/45">{deposits.length} CATATAN</span>
+          </div>
+          {deposits.length === 0 ? (
+            <div className="border border-white/10 bg-[#202326] px-6 py-12 text-center text-sm text-white/40">Belum ada catatan deposit.</div>
+          ) : (
+            <div className="space-y-3">
+              {deposits.map((item) => (
+                <article key={item.id} className="border border-white/10 bg-[#202326] p-5 md:p-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <p className="text-[8px] tracking-[0.2em] text-[#D7B76A]">{item.auction?.vehicle?.brand || "PRESTIGE CROWN"}</p>
+                      <h3 className="mt-2 text-base font-light">{item.auction?.vehicle?.name || "Auction vehicle"} {item.auction?.vehicle?.year || ""}</h3>
+                      <p className="mt-2 text-[9px] text-white/35">ID: {item.id.slice(0, 8).toUpperCase()} · {date(item.created_at)}</p>
+                    </div>
+                    <div className="text-left sm:text-right">
+                      <p className="text-[8px] tracking-[0.18em] text-white/35">NOMINAL TERCATAT</p>
+                      <p className="mt-2 text-lg text-[#D7B76A]">{rupiah(item.amount)}</p>
+                      <span className={`mt-2 inline-flex border px-3 py-2 text-[8px] tracking-wider ${item.status === "refunded" ? "border-emerald-400/30 text-emerald-300" : item.status === "refund_pending" ? "border-amber-300/30 text-amber-200" : "border-white/15 text-white/55"}`}>{statusLabels[item.status] || item.status.toUpperCase()}</span>
+                    </div>
+                  </div>
+                  <div className="mt-4 grid gap-3 border-t border-white/10 pt-4 sm:grid-cols-2">
+                    <p className="text-[10px] text-white/45">Nama pengirim: <span className="text-white/70">{item.sender_name || "—"}</span></p>
+                    <p className="text-[10px] text-white/45">No. rekening pengirim: <span className="text-white/70">{item.sender_account_number || "—"}</span></p>
+                  </div>
+                  {item.payment_note && <p className="mt-3 border-l border-[#D7B76A]/40 pl-3 text-[10px] leading-6 text-white/40">{item.payment_note}</p>}
+                  {item.status === "refund_pending" && <p className="mt-4 border border-amber-300/20 bg-amber-300/5 p-3 text-xs text-amber-100/75">Status pengembalian tercatat menunggu pembaruan.</p>}
+                  {item.status === "refunded" && <p className="mt-4 border border-emerald-300/20 bg-emerald-300/5 p-3 text-xs text-emerald-100/75">Status catatan pengembalian telah diperbarui.</p>}
+                </article>
+              ))}
+            </div>
+          )}
+          <p className="mt-5 text-[9px] leading-5 text-white/30">Riwayat ini hanya menampilkan catatan status pada akun. Tidak ada transfer atau pengembalian dana yang diproses melalui halaman ini.</p>
+        </section>
       </div>
     </main>
   );
