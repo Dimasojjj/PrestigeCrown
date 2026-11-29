@@ -6,11 +6,11 @@ import { connection } from "next/server";
 import { createSupabaseServer } from "../../../lib/supabase/server";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import ConciergeBoard from "./ConciergeBoard";
-import SupportInbox from "./SupportInbox";
 
 const nav = [
   { label: "OVERVIEW", href: "/admin", mark: "◫" },
-  { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉", active: true },
+  { label: "VEHICLE CONCIERGE", href: "/admin/concierge", mark: "✉", active: true },
+  { label: "CUSTOMER SUPPORT", href: "/admin/customer-support", mark: "◉" },
   { label: "INVENTORY", href: "/admin/inventory", mark: "◇" },
   { label: "ADD VEHICLE", href: "/admin/inventory/new", mark: "+" },
   { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
@@ -109,7 +109,6 @@ async function ConciergeInboxContent() {
     { data: configurations, error: configurationError },
     { data: enquiries, error: enquiryError },
     { data: conversations, error: conversationError },
-    { data: supportConversations, error: supportError },
     { data: inventoryVehicles, error: inventoryError },
   ] = await Promise.all([
     supabase
@@ -130,13 +129,6 @@ async function ConciergeInboxContent() {
       .in("request_category", ["configuration", "enquiry"]),
 
     supabase
-      .from("conversations")
-      .select("id, customer_id, request_category, subject, status, created_at")
-      .in("request_category", ["auction_support", "account_support", "general_support"])
-      .order("created_at", { ascending: false })
-      .limit(300),
-
-    supabase
       .from("vehicles")
       .select("id, name, brand")
       .order("name", { ascending: true }),
@@ -151,7 +143,6 @@ async function ConciergeInboxContent() {
       [
         ...configurationList.map((item) => item.customer_id),
         ...enquiryList.map((item) => item.customer_id),
-        ...(supportConversations ?? []).map((item) => item.customer_id),
       ].filter(Boolean)
     ),
   ];
@@ -226,19 +217,6 @@ async function ConciergeInboxContent() {
     };
   });
 
-  const supportInboxItems = (supportConversations ?? []).map((item) => {
-    const customer = item.customer_id ? customerMap.get(item.customer_id) : undefined;
-    return {
-      id: item.id,
-      category: item.request_category as "auction_support" | "account_support" | "general_support",
-      subject: item.subject ?? "Concierge Support",
-      status: item.status,
-      createdAt: item.created_at,
-      customerName: customer?.full_name ?? undefined,
-      customerEmail: customer?.email ?? undefined,
-    };
-  });
-
   const allRequests = [
     ...configurationRequests,
     ...enquiryRequests,
@@ -259,10 +237,10 @@ async function ConciergeInboxContent() {
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <h1 className="text-xl font-light tracking-[-.03em]">
-              Concierge Inbox
+              Vehicle Concierge
             </h1>
             <span className="text-[9px] tracking-[.15em] text-[#92928c]">
-              {allRequests.length} TOTAL REQUESTS
+              {allRequests.length} VEHICLE REQUESTS
             </span>
           </div>
         </header>
@@ -273,18 +251,16 @@ async function ConciergeInboxContent() {
               CUSTOMER EXPERIENCE
             </p>
             <h2 className="text-3xl font-light tracking-[-.04em]">
-              Manage customer requests.
+              Manage vehicle requests.
             </h2>
             <p className="mt-3 max-w-2xl text-xs leading-6 text-[#777873]">
-              Kelola permintaan konfigurasi kendaraan, vehicle enquiries,
-              dan riwayat percakapan pelanggan melalui satu dashboard.
+              Kelola permintaan konfigurasi kendaraan dan vehicle enquiries dalam inbox khusus.
             </p>
           </div>
 
           {(configurationError ||
             enquiryError ||
             conversationError ||
-            supportError ||
             inventoryError ||
             customerError) && (
             <div className="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700">
@@ -300,9 +276,6 @@ async function ConciergeInboxContent() {
                 )}
                 {conversationError && (
                   <p>Conversation: {conversationError.message}</p>
-                )}
-                {supportError && (
-                  <p>Support: {supportError.message}</p>
                 )}
                 {inventoryError && (
                   <p>Inventory: {inventoryError.message}</p>
