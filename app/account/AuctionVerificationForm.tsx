@@ -64,7 +64,7 @@ export default function AuctionVerificationForm({
     }
 
     if (
-      !identityDocument.name.toLowerCase().startsWith("sample-") ||
+      !identityDocument.name.toLowerCase().startsWith("participant-") ||
       !profileDocument.name.toLowerCase().startsWith("sample-")
     ) {
       setError("Gunakan berkas contoh yang nama filenya diawali sample-.");
@@ -128,7 +128,7 @@ export default function AuctionVerificationForm({
 
             <div className="sm:col-span-2">
               <label htmlFor="legalName" className="mb-2 block text-sm text-white/70">Nama lengkap peserta</label>
-              <input id="legalName" name="legalName" type="text" required minLength={2} maxLength={80} autoComplete="off" value={legalName} onChange={(e) => setLegalName(e.target.value)} className={inputClass} placeholder="Nama pada dokumen peserta contoh" />
+              <input id="legalName" name="legalName" type="text" required minLength={2} maxLength={80} autoComplete="off" value={legalName} onChange={(e) => setLegalName(e.target.value)} className={inputClass} placeholder="Masukkan nama sesuai dokumen pendaftaran" />
             </div>
 
             <div>
@@ -139,19 +139,19 @@ export default function AuctionVerificationForm({
             <div>
               <label htmlFor="identityReference" className="mb-2 block text-sm text-white/70">Nomor referensi peserta (16 digit)</label>
               <input id="identityReference" name="identityReference" type="text" inputMode="numeric" pattern="[0-9]{16}" minLength={16} maxLength={16} required autoComplete="off" value={identityReference} onChange={(e) => setIdentityReference(e.target.value.replace(/\D/g, "").slice(0, 16))} className={inputClass} placeholder="0000000000000000" />
-              <p className="mt-2 text-xs text-white/40">Gunakan nomor referensi yang tercantum pada dokumen contoh, bukan nomor identitas pribadi.</p>
+              <p className="mt-2 text-xs text-white/40">Masukkan nomor referensi peserta yang tercantum pada dokumen pendaftaran.</p>
             </div>
 
             <div className="sm:col-span-2">
               <label htmlFor="address" className="mb-2 block text-sm text-white/70">Alamat peserta</label>
-              <textarea id="address" name="address" required minLength={5} maxLength={200} rows={3} autoComplete="off" value={address} onChange={(e) => setAddress(e.target.value)} className={inputClass} placeholder="Alamat yang tercantum pada dokumen contoh" />
+              <textarea id="address" name="address" required minLength={5} maxLength={200} rows={3} autoComplete="off" value={address} onChange={(e) => setAddress(e.target.value)} className={inputClass} placeholder="Masukkan alamat sesuai data pendaftaran" />
             </div>
           </div>
 
           <div className="space-y-4 border border-[#c6a56b]/25 bg-[#c6a56b]/[0.06] p-4">
             <div>
               <p className="text-xs font-semibold tracking-[0.15em] text-[#c6a56b]">DOCUMENT SUBMISSION</p>
-              <p className="mt-2 text-xs leading-5 text-white/55">Unggah dokumen contoh yang telah Anda siapkan. Berkas harus menggunakan nama yang diawali <span className="font-semibold text-white">sample-</span>. Jangan unggah KTP, NPWP, swafoto, atau dokumen pribadi asli.</p>
+              <p className="mt-2 text-xs leading-5 text-white/55">Unggah dokumen identitas dan foto peserta untuk pemeriksaan Admin. Gunakan berkas dengan nama yang diawali <span className="font-semibold text-white">sample-</span>. Jangan unggah KTP, NPWP, swafoto, atau dokumen identitas pribadi asli.</p>
             </div>
             <div>
               <label htmlFor="identityDocument" className="mb-2 block text-sm text-white/70">Dokumen identitas peserta</label>
@@ -159,7 +159,7 @@ export default function AuctionVerificationForm({
               <p className="mt-1 text-[10px] text-white/35">JPG, PNG, WEBP, PDF · Maksimal 5 MB</p>
             </div>
             <div>
-              <label htmlFor="profileDocument" className="mb-2 block text-sm text-white/70">Foto profil peserta contoh</label>
+              <label htmlFor="profileDocument" className="mb-2 block text-sm text-white/70">Foto peserta</label>
               <input id="profileDocument" type="file" required accept=".jpg,.jpeg,.png,.webp" onChange={(e) => setProfileDocument(e.target.files?.[0] ?? null)} className="block w-full text-xs text-white/65 file:mr-3 file:rounded-md file:border-0 file:bg-[#c6a56b] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-black" />
               <p className="mt-1 text-[10px] text-white/35">JPG, PNG, WEBP · Maksimal 5 MB</p>
             </div>
@@ -167,7 +167,7 @@ export default function AuctionVerificationForm({
 
           <label className="flex items-start gap-3 text-sm leading-6 text-white/60">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-1 accent-[#c6a56b]" />
-            <span>Saya memastikan seluruh data dan berkas yang dikirim merupakan materi contoh yang disiapkan untuk pengujian tampilan, bukan data pribadi atau dokumen identitas asli, dan menyetujui pemeriksaan oleh Admin.</span>
+            <span>Saya menyatakan bahwa seluruh data dan berkas yang dikirim disiapkan khusus untuk kebutuhan PRESTIGE CROWN, tidak memuat dokumen identitas pribadi asli milik saya atau orang lain, dan menyetujui pemeriksaan oleh Admin.</span>
           </label>
 
           {error && <p role="alert" className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
