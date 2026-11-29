@@ -53,7 +53,7 @@ const adminNav = [
   { label: "AUCTION", href: "/admin/auctions" },
   { label: "BID MONITORING", href: "/admin/auctions/bids" },
   { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval" },
-  { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits" },
+  { label: "PARTICIPANT HISTORY", href: "/admin/auction-deposits" },
 ];
 
 const statusOptions: {
