@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 type BidFormProps = {
@@ -30,13 +29,18 @@ export default function BidForm({
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  useEffect(() => {
+    setAmount((current) => {
+      const currentAmount = Number(current);
+      return Number.isSafeInteger(currentAmount) && currentAmount >= minimumBid
+        ? current
+        : String(minimumBid);
+    });
+  }, [minimumBid]);
 
+  async function submitBid(value: number) {
     setMessage("");
     setSuccess(false);
-
-    const numericAmount = Number(amount);
 
     if (!isLive) {
       setMessage("Lelang belum aktif atau sudah berakhir.");
@@ -44,8 +48,8 @@ export default function BidForm({
     }
 
     if (
-      !Number.isSafeInteger(numericAmount) ||
-      numericAmount < minimumBid
+      !Number.isSafeInteger(value) ||
+      value < minimumBid
     ) {
       setMessage(
         `Penawaran minimum adalah ${formatRupiah(minimumBid)}.`
@@ -53,11 +57,12 @@ export default function BidForm({
       return;
     }
 
-    if (
-      !window.confirm(
-        `Konfirmasi penawaran sebesar ${formatRupiah(numericAmount)}?`
-      )
-    ) {
+    const isQuickBid = value === minimumBid;
+    const confirmation = isQuickBid
+      ? `Konfirmasi Quick Bid sebesar ${formatRupiah(value)}?`
+      : `Konfirmasi penawaran sebesar ${formatRupiah(value)}?`;
+
+    if (!window.confirm(confirmation)) {
       return;
     }
 
@@ -71,7 +76,7 @@ export default function BidForm({
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ amount: numericAmount }),
+          body: JSON.stringify({ amount: value }),
         }
       );
 
@@ -84,7 +89,11 @@ export default function BidForm({
       }
 
       setSuccess(true);
-      setMessage("Penawaran berhasil dikirim.");
+      setMessage(
+        isQuickBid
+          ? "Quick Bid berhasil dikirim."
+          : "Penawaran berhasil dikirim."
+      );
 
       router.refresh();
     } catch (error) {
@@ -97,6 +106,11 @@ export default function BidForm({
     } finally {
       setLoading(false);
     }
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void submitBid(Number(amount));
   }
 
   return (
@@ -131,17 +145,37 @@ export default function BidForm({
         Minimum offer: {formatRupiah(minimumBid)}
       </p>
 
-      <button
-        type="submit"
-        disabled={!isLive || loading}
-        className="mt-5 flex w-full items-center justify-center bg-[#171817] px-5 py-5 text-[9px] font-semibold tracking-[0.2em] text-white transition hover:bg-[#806a3d] disabled:cursor-not-allowed disabled:bg-[#999a94]"
-      >
-        {loading ? "SUBMITTING BID..." : "BID NOW →"}
-      </button>
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => void submitBid(minimumBid)}
+          disabled={!isLive || loading}
+          className="flex min-h-14 items-center justify-center border border-[#806a3d] bg-[#f8f6f0] px-4 py-4 text-[9px] font-semibold tracking-[0.16em] text-[#806a3d] transition hover:bg-[#eee8d9] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {loading ? (
+            <span className="h-2 w-20 animate-pulse rounded bg-[#806a3d]/25" />
+          ) : (
+            `QUICK BID · ${formatRupiah(minimumBid)}`
+          )}
+        </button>
+
+        <button
+          type="submit"
+          disabled={!isLive || loading}
+          className="flex min-h-14 items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.2em] text-white transition hover:bg-[#806a3d] disabled:cursor-not-allowed disabled:bg-[#999a94]"
+        >
+          {loading ? (
+            <span className="h-2 w-24 animate-pulse rounded bg-white/30" />
+          ) : (
+            "SUBMIT MANUAL BID →"
+          )}
+        </button>
+      </div>
 
       {message && (
         <p
           role="status"
+          aria-live="polite"
           className={`mt-4 text-center text-xs ${
             success ? "text-green-700" : "text-red-700"
           }`}
