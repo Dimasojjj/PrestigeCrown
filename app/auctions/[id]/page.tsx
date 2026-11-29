@@ -317,7 +317,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             <div className="flex items-center justify-between border-b border-[#e8e7e2] px-6 py-5">
               <div>
                 <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
-                  RECORDED AUCTION ACTIVITY
+                  DEMONSTRATION BID ACTIVITY
                 </p>
                 <h2 className="mt-2 text-xl font-light">
                   Bid history
@@ -336,7 +336,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   No bids have been placed yet.
                 </p>
                 <p className="mt-2 text-[9px] text-[#aaa9a2]">
-                  Pratinjau penawaran tersedia setelah akses peserta disetujui.
+                  Penawaran demonstrasi akan tercatat setelah akses peserta disetujui.
                 </p>
               </div>
             ) : (
@@ -441,7 +441,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
               <div className="flex justify-between gap-4">
                 <span className="text-[10px] text-[#85867f]">Participation</span>
-                <span className="text-xs">No deposit</span>
+                <span className="text-xs">Demo access</span>
               </div>
             </div>
 
@@ -618,16 +618,16 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                     {isEnded
                       ? "Periode penawaran untuk lelang ini telah berakhir."
-                      : "Registrasi peserta telah disetujui. Ruang simulasi akan tersedia ketika lelang dimulai."}
+                      : "Registrasi peserta telah disetujui. Ruang demonstrasi akan tersedia ketika lelang dimulai."}
                   </p>
                 </>
               ) : (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Simulation access is active
+                    Demonstration access is active
                   </h3>
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Akses simulasi Anda aktif. Anda dapat mencoba pratinjau penawaran selama lelang berlangsung.
+                    Akses demonstrasi Anda aktif. Penawaran yang dikirim akan tercatat pada riwayat website, tetapi tidak mengikat dan bukan transaksi kendaraan.
                   </p>
 
                   {canBid && (
@@ -642,7 +642,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               )}
 
               <p className="mt-5 border-t border-[#eeede8] pt-4 text-[9px] leading-5 text-[#999a94]">
-                Seluruh angka penawaran merupakan pratinjau simulasi dan tidak dikirim atau mengikat.
+                Seluruh nominal dan identitas peserta pada ruang ini bersifat fiktif. Penawaran hanya dicatat untuk demonstrasi proyek dan tidak mengikat atau menimbulkan transaksi kendaraan.
               </p>
             </div>
           </div>
