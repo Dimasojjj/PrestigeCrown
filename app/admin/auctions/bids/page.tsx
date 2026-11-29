@@ -63,7 +63,7 @@ async function BidMonitoringContent() {
               href="/admin/auctions/bids"
               className="block rounded-lg border border-[#c5a46d]/20 bg-[#c5a46d]/10 px-4 py-3 text-xs tracking-widest text-[#c5a46d]"
             >
-              BID HISTORY
+              BID MONITORING
             </Link>
           </div>
 
@@ -79,10 +79,10 @@ async function BidMonitoringContent() {
                 AUCTION MANAGEMENT
               </p>
               <h1 className="mt-2 text-2xl font-light tracking-wide sm:text-3xl">
-                Bid History
+                Bid Monitoring
               </h1>
               <p className="mt-2 text-sm text-white/40">
-                Read-only history of previously recorded auction activity. No new bids are accepted or submitted.
+                Pantau setiap lelang secara terpisah, lihat penawaran tertinggi, dan buka riwayat aktivitas per lelang.
               </p>
             </div>
 
