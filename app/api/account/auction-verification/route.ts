@@ -56,147 +56,72 @@ export async function POST(request: NextRequest) {
     }
 
     const db = createSupabaseServer();
+    const { data: submissionId, error } = await db.rpc(
+      "submit_auction_simulation_registration",
+      {
+        p_auth_user_id: user.id,
+        p_display_name: displayName,
+        p_consent: true,
+      }
+    );
 
-    const { data: customer, error: customerError } = await db
-      .from("customers")
-      .select("id, auction_verified, auction_access_status")
-      .eq("auth_user_id", user.id)
-      .maybeSingle();
+    if (error) {
+      console.error("Auction simulation registration RPC:", error);
 
-    if (customerError) {
-      console.error("Auction simulation registration customer:", customerError);
-      throw customerError;
-    }
+      if (error.code === "P0002") {
+        return NextResponse.json(
+          { success: false, error: "Profil peserta tidak ditemukan." },
+          { status: 404 }
+        );
+      }
 
-    if (!customer) {
-      return NextResponse.json(
-        { success: false, error: "Profil peserta tidak ditemukan." },
-        { status: 404 }
-      );
-    }
-
-    if (customer.auction_access_status === "suspended") {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Akses simulasi akun ini sedang ditangguhkan. Hubungi Concierge.",
-        },
-        { status: 403 }
-      );
-    }
-
-    if (
-      customer.auction_verified === true ||
-      customer.auction_access_status === "approved"
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Akun Anda sudah disetujui sebagai peserta simulasi.",
-        },
-        { status: 409 }
-      );
-    }
-
-    const { data: existing, error: existingError } = await db
-      .from("auction_verification_submissions")
-      .select("id, status")
-      .eq("customer_id", customer.id)
-      .in("status", ["pending", "needs_revision"])
-      .order("created_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (existingError) throw existingError;
-
-    if (existing?.status === "pending") {
-      return NextResponse.json(
-        {
-          success: false,
-          error: "Pengajuan Anda sedang menunggu pemeriksaan Admin.",
-        },
-        { status: 409 }
-      );
-    }
-
-    const now = new Date().toISOString();
-
-    // The display name is the only participant detail collected by this
-    // simulation flow. No identity number, address, birth date, or files
-    // are accepted or stored.
-    const { error: nameError } = await db
-      .from("customers")
-      .update({ auction_display_name: displayName })
-      .eq("id", customer.id);
-
-    if (nameError) throw nameError;
-
-    const submissionData = {
-      customer_id: customer.id,
-      legal_name: null,
-      date_of_birth: null,
-      address: null,
-      identity_number_last4: null,
-      identity_document_path: null,
-      selfie_document_path: null,
-      consent_given: true,
-      consent_at: now,
-      status: "pending",
-      admin_note: null,
-      reviewed_by: null,
-      reviewed_at: null,
-      updated_at: now,
-    };
-
-    if (existing?.status === "needs_revision") {
-      const { data: updated, error: updateError } = await db
-        .from("auction_verification_submissions")
-        .update(submissionData)
-        .eq("id", existing.id)
-        .eq("customer_id", customer.id)
-        .eq("status", "needs_revision")
-        .select("id")
-        .maybeSingle();
-
-      if (updateError) throw updateError;
-
-      // A concurrent Admin review may have changed the status after we read it.
-      if (!updated) {
+      if (error.code === "55000") {
         return NextResponse.json(
           {
             success: false,
-            error: "Status pengajuan berubah. Muat ulang halaman sebelum mencoba lagi.",
+            error:
+              "Pengajuan sedang diproses, akses ditangguhkan, atau akun sudah disetujui. Muat ulang halaman untuk melihat status terbaru.",
           },
           { status: 409 }
         );
       }
 
-      return NextResponse.json({
-        success: true,
-        message: "Revisi simulasi berhasil dikirim dan menunggu pemeriksaan Admin.",
-        submissionId: updated.id,
-      });
+      if (error.code === "22023" || error.code === "23514") {
+        return NextResponse.json(
+          { success: false, error: "Data pengajuan simulasi tidak valid." },
+          { status: 400 }
+        );
+      }
+
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Pengajuan simulasi gagal diproses. Silakan coba kembali.",
+        },
+        { status: 500 }
+      );
     }
 
-    const { data: inserted, error: insertError } = await db
-      .from("auction_verification_submissions")
-      .insert(submissionData)
-      .select("id")
-      .single();
-
-    if (insertError) throw insertError;
-
-    return NextResponse.json({
-      success: true,
-      message: "Pengajuan peserta simulasi berhasil dikirim dan menunggu persetujuan Admin.",
-      submissionId: inserted.id,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        message:
+          "Pengajuan peserta simulasi berhasil dikirim dan menunggu persetujuan Admin.",
+        submissionId,
+      },
+      {
+        headers: {
+          "Cache-Control": "private, no-store, max-age=0",
+        },
+      }
+    );
   } catch (error) {
     console.error("Auction simulation registration error:", error);
     return NextResponse.json(
       {
         success: false,
-        error: "Pengajuan simulasi gagal diproses. Silakan muat ulang dan coba kembali.",
+        error:
+          "Pengajuan simulasi gagal diproses. Silakan muat ulang dan coba kembali.",
       },
       { status: 500 }
     );
