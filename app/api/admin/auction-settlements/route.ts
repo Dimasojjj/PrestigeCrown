@@ -56,22 +56,12 @@ export async function GET() {
         auction_id,
         winning_bid_id,
         customer_id,
-        amount,
         status,
-        due_at,
-        payment_reference,
-        payment_note,
-        payment_submitted_at,
-        verified_at,
-        verified_by,
         admin_note,
         created_at,
         updated_at,
         customers (
           id,
-          full_name,
-          email,
-          phone,
           auction_display_name
         ),
         auctions (
