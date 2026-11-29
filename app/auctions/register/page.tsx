@@ -74,8 +74,8 @@ async function AuctionRegistrationContent() {
   }
 
   const accessApproved =
-    customer.auction_verified === true ||
-    customer.auction_access_status === "approved";
+    customer.auction_access_status === "approved" &&
+    customer.auction_verified === true;
 
   const submissionStatus = submission?.status ?? "";
 
