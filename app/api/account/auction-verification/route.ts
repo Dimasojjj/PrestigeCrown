@@ -104,6 +104,8 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error("Auction participant registration RPC:", error);
+      await db.storage.from(BUCKET).remove(uploadedPaths);
+      uploadedPaths = [];
       if (error.code === "P0002") return NextResponse.json({ success: false, error: "Profil peserta tidak ditemukan." }, { status: 404 });
       if (error.code === "55000") return NextResponse.json({ success: false, error: "Pengajuan sedang diperiksa, akses ditangguhkan, atau akun sudah disetujui. Muat ulang halaman untuk melihat status terbaru." }, { status: 409 });
       if (error.code === "22023" || error.code === "23514") return NextResponse.json({ success: false, error: "Data pendaftaran tidak valid." }, { status: 400 });
