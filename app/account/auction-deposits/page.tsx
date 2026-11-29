@@ -233,7 +233,7 @@ export default function AuctionDepositsPage() {
                     <div className="text-left sm:text-right">
                       <p className="text-[8px] tracking-[0.18em] text-white/35">NOMINAL TERCATAT</p>
                       <p className="mt-2 text-lg text-[#D7B76A]">{rupiah(item.amount)}</p>
-                      <span className={`mt-2 inline-flex border px-3 py-2 text-[8px] tracking-wider ${item.status === "refunded" ? "border-emerald-400/30 text-emerald-300" : item.status === "refund_pending" || (item.status === "verified" && item.auction?.status === "ended" && !item.auction.customer_won) ? "border-amber-300/30 text-amber-200" : "border-white/15 text-white/55"}`}>{item.status === "verified" && item.auction?.status === "ended" && !item.auction.customer_won ? "PENGEMBALIAN MENUNGGU PEMBARUAN" : statusLabels[item.status] || item.status.toUpperCase()}</span>
+                      <span className={`mt-2 inline-flex border px-3 py-2 text-[8px] tracking-wider ${item.status === "refunded" ? "border-emerald-400/30 text-emerald-300" : item.status === "refund_pending" || (item.status === "verified" && item.auction?.status === "ended" && !item.auction.customer_won && ["winner_selected", "reserve_not_met", "no_bids"].includes(item.auction.result_status || "")) ? "border-amber-300/30 text-amber-200" : "border-white/15 text-white/55"}`}>{item.status === "verified" && item.auction?.status === "ended" && !item.auction.customer_won && ["winner_selected", "reserve_not_met", "no_bids"].includes(item.auction.result_status || "") ? "PENGEMBALIAN MENUNGGU PEMBARUAN" : statusLabels[item.status] || item.status.toUpperCase()}</span>
                     </div>
                   </div>
                   <div className="mt-4 grid gap-3 border-t border-white/10 pt-4 sm:grid-cols-2">
@@ -242,7 +242,7 @@ export default function AuctionDepositsPage() {
                   </div>
                   {item.payment_note && <p className="mt-3 border-l border-[#D7B76A]/40 pl-3 text-[10px] leading-6 text-white/40">{item.payment_note}</p>}
                   {item.status === "refund_pending" && <p className="mt-4 border border-amber-300/20 bg-amber-300/5 p-3 text-xs text-amber-100/75">Status pengembalian tercatat menunggu pembaruan.</p>}
-                  {item.status === "verified" && item.auction?.status === "ended" && !item.auction.customer_won && <p className="mt-4 border border-amber-300/20 bg-amber-300/5 p-3 text-xs leading-6 text-amber-100/75">Akun Anda tidak tercatat sebagai pemenang. Status pengembalian deposit belum diperbarui pada catatan ini.</p>}
+                  {item.status === "verified" && item.auction?.status === "ended" && !item.auction.customer_won && ["winner_selected", "reserve_not_met", "no_bids"].includes(item.auction.result_status || "") && <p className="mt-4 border border-amber-300/20 bg-amber-300/5 p-3 text-xs leading-6 text-amber-100/75">Akun Anda tidak tercatat sebagai pemenang. Status pengembalian deposit belum diperbarui pada catatan ini.</p>}
                   {item.status === "refunded" && <p className="mt-4 border border-emerald-300/20 bg-emerald-300/5 p-3 text-xs text-emerald-100/75">Status catatan pengembalian telah diperbarui.</p>}
                 </article>
               ))}
