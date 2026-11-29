@@ -235,6 +235,95 @@ export async function POST(request: Request) {
       });
     }
 
+    // SUPPORT CONVERSATIONS (not linked to a vehicle request).
+    const supportCategories = [
+      "auction_support",
+      "account_support",
+      "general_support",
+    ] as const;
+
+    if (supportCategories.includes(body.category)) {
+      const supportMessage =
+        typeof body.message === "string" ? body.message.trim() : "";
+
+      if (!supportMessage || supportMessage.length > 3000) {
+        return NextResponse.json(
+          { success: false, message: "Please enter a message up to 3000 characters." },
+          { status: 400 }
+        );
+      }
+
+      const authSupabase = await createSupabaseAuthServer();
+      const {
+        data: { user },
+        error: authError,
+      } = await authSupabase.auth.getUser();
+
+      if (authError || !user) {
+        return NextResponse.json(
+          { success: false, message: "Please login to contact Concierge." },
+          { status: 401 }
+        );
+      }
+
+      const supabase = createSupabaseServer();
+      const { data: customer, error: customerError } = await supabase
+        .from("customers")
+        .select("id")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+
+      if (customerError) throw customerError;
+
+      if (!customer) {
+        return NextResponse.json(
+          { success: false, message: "Customer profile not found." },
+          { status: 404 }
+        );
+      }
+
+      const categoryLabels: Record<(typeof supportCategories)[number], string> = {
+        auction_support: "Auction Support",
+        account_support: "Account Support",
+        general_support: "General Support",
+      };
+      const category = body.category as (typeof supportCategories)[number];
+
+      const { data: conversation, error: conversationError } = await supabase
+        .from("conversations")
+        .insert({
+          customer_id: customer.id,
+          conversation_type: "live_chat",
+          subject: categoryLabels[category],
+          status: "open",
+          request_id: null,
+          request_category: category,
+        })
+        .select("id")
+        .single();
+
+      if (conversationError) throw conversationError;
+
+      const { error: messageError } = await supabase
+        .from("messages")
+        .insert({
+          conversation_id: conversation.id,
+          sender_type: "customer",
+          message: supportMessage,
+        });
+
+      if (messageError) {
+        await supabase.from("conversations").delete().eq("id", conversation.id);
+        throw messageError;
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: "Your Concierge message has been submitted.",
+        data: { conversation_id: conversation.id, category },
+      });
+    }
+
     // EXISTING VEHICLE REQUEST HANDLER CONTINUES BELOW
     const {
       type,
