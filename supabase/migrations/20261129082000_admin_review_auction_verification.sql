@@ -15,7 +15,7 @@ DECLARE
     v_auction_display_name text;
     v_customer_status text;
 BEGIN
-    IF p_status NOT IN ('approved', 'needs_revision', 'rejected') THEN
+    IF p_status IS NULL OR p_status NOT IN ('approved', 'needs_revision', 'rejected') THEN
         RAISE EXCEPTION 'Invalid verification status'
             USING ERRCODE = '22023';
     END IF;
