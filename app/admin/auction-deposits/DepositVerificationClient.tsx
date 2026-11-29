@@ -73,7 +73,6 @@ export default function DepositVerificationClient() {
   const [deposits, setDeposits] = useState<Deposit[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [verifyingId, setVerifyingId] = useState<string | null>(null);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
@@ -148,40 +147,6 @@ export default function DepositVerificationClient() {
     (item) => item.status === "verified"
   ).length;
 
-  async function verifyDeposit(depositId: string) {
-    const confirmed = window.confirm(
-      "Tandai referensi deposit ini sebagai terverifikasi dalam simulasi?"
-    );
-
-    if (!confirmed) return;
-
-    setVerifyingId(depositId);
-    setError("");
-
-    try {
-      const response = await fetch("/api/admin/auction-deposits", {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ depositId }),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || "Verifikasi gagal.");
-      }
-
-      await loadDeposits(true);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Terjadi kesalahan."
-      );
-    } finally {
-      setVerifyingId(null);
-    }
-  }
 
   return (
     <div>
@@ -252,7 +217,7 @@ export default function DepositVerificationClient() {
               DEPOSIT SUBMISSIONS
             </p>
             <p className="mt-1 text-[10px] text-black/40">
-              Review participant references and demo verification status.
+              Read-only historical records. Payment verification is disabled.
             </p>
           </div>
 
@@ -279,7 +244,6 @@ export default function DepositVerificationClient() {
                 "Unknown participant";
 
               const vehicle = deposit.auction?.vehicle;
-              const canVerify = deposit.status === "payment_submitted";
 
               return (
                 <article
@@ -336,16 +300,10 @@ export default function DepositVerificationClient() {
                       {statusLabel[deposit.status] || deposit.status}
                     </span>
 
-                    {canVerify && (
-                      <button
-                        onClick={() => verifyDeposit(deposit.id)}
-                        disabled={verifyingId !== null}
-                        className="min-w-[130px] bg-[#171817] px-4 py-3 text-[9px] tracking-[0.12em] text-white transition hover:bg-[#b49768] disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        {verifyingId === deposit.id
-                          ? "VERIFYING..."
-                          : "VERIFY DEMO"}
-                      </button>
+                    {deposit.status === "payment_submitted" && (
+                      <span className="text-[8px] tracking-[0.12em] text-[#9b8252]">
+                        READ ONLY · SIMULATION
+                      </span>
                     )}
                   </div>
                 </article>
@@ -356,9 +314,7 @@ export default function DepositVerificationClient() {
       </div>
 
       <p className="mt-4 text-[10px] leading-5 text-black/40">
-        Demo notice: verification only changes the application status. It
-        does not confirm receipt of funds or connect to a bank or payment
-        provider.
+        Simulation notice: this page is read-only. No deposits are accepted, verified, refunded, or connected to a payment provider.
       </p>
     </div>
   );
