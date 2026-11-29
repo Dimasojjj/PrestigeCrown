@@ -65,9 +65,9 @@ export default function AuctionVerificationForm({
 
     if (
       !identityDocument.name.toLowerCase().startsWith("participant-") ||
-      !profileDocument.name.toLowerCase().startsWith("sample-")
+      !profileDocument.name.toLowerCase().startsWith("participant-")
     ) {
-      setError("Gunakan berkas contoh yang nama filenya diawali sample-.");
+      setError("Gunakan berkas peserta yang nama filenya diawali participant-.");
       return;
     }
 
@@ -151,7 +151,7 @@ export default function AuctionVerificationForm({
           <div className="space-y-4 border border-[#c6a56b]/25 bg-[#c6a56b]/[0.06] p-4">
             <div>
               <p className="text-xs font-semibold tracking-[0.15em] text-[#c6a56b]">DOCUMENT SUBMISSION</p>
-              <p className="mt-2 text-xs leading-5 text-white/55">Unggah dokumen identitas dan foto peserta untuk pemeriksaan Admin. Gunakan berkas dengan nama yang diawali <span className="font-semibold text-white">sample-</span>. Jangan unggah KTP, NPWP, swafoto, atau dokumen identitas pribadi asli.</p>
+              <p className="mt-2 text-xs leading-5 text-white/55">Unggah dokumen identitas dan foto peserta untuk pemeriksaan Admin. Gunakan berkas dengan nama yang diawali <span className="font-semibold text-white">participant-</span>. Jangan unggah KTP, NPWP, swafoto, atau dokumen identitas pribadi asli.</p>
             </div>
             <div>
               <label htmlFor="identityDocument" className="mb-2 block text-sm text-white/70">Dokumen identitas peserta</label>
