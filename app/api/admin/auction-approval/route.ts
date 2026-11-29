@@ -45,7 +45,7 @@ export async function GET() {
     const db = createSupabaseServer();
     const { data: submissions, error } = await db
       .from("auction_verification_submissions")
-      .select("id, customer_id, status, admin_note, created_at, reviewed_at")
+      .select("id, customer_id, legal_name, date_of_birth, address, identity_number_last4, consent_given, consent_at, status, admin_note, created_at, reviewed_at")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -210,7 +210,7 @@ export async function PATCH(request: NextRequest) {
       success: true,
       message:
         status === "approved"
-          ? "Peserta simulasi berhasil disetujui."
+          ? "Peserta berhasil disetujui."
           : status === "needs_revision"
             ? "Pengajuan dikembalikan untuk revisi."
             : "Pengajuan peserta ditolak.",
