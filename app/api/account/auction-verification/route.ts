@@ -178,6 +178,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Suspended participants cannot submit a new verification application.
+    if (customer.auction_access_status === "suspended") {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Akses lelang akun Anda sedang ditangguhkan. Silakan hubungi Concierge.",
+        },
+        { status: 403 }
+      );
+    }
+
     // Already approved customers must not register again.
     if (
       customer.auction_verified === true ||
