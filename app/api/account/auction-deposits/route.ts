@@ -231,7 +231,7 @@ export async function GET() {
       vehicle: vehicleMap.get(auction.vehicle_id) ?? null,
     }));
 
-    return json({ success: true, deposits: data ?? [], auctions: auctionOptions });
+    return json({ success: true, deposits: data ?? [], auctions: auctionOptions, canSubmit: customer.auction_access_status === "approved" && customer.auction_verified === true });
   } catch (error) {
     console.error("Auction deposits GET:", error);
     return json({ success: false, message: "Gagal memuat status deposit." }, 500);
