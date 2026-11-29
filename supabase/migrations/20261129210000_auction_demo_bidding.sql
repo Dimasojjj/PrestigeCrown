@@ -74,6 +74,10 @@ BEGIN
         RAISE EXCEPTION 'Bid must meet the current minimum and increment' USING ERRCODE = '22023';
     END IF;
 
+    IF p_amount > 9223372036854775807 - v_auction.bid_increment THEN
+        RAISE EXCEPTION 'Bid increment exceeds supported range' USING ERRCODE = '22003';
+    END IF;
+
     INSERT INTO public.auction_bids (
         auction_id,
         bidder_id,
