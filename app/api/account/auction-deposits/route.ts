@@ -174,7 +174,29 @@ export async function GET() {
       .order("created_at", { ascending: false });
 
     if (error) throw error;
-    return json({ success: true, deposits: data ?? [] });
+
+    const { data: auctions, error: auctionsError } = await db
+      .from("auctions")
+      .select("id, vehicle_id, deposit_amount, status, start_at, end_at")
+      .in("status", ["scheduled", "live"])
+      .order("start_at", { ascending: true });
+
+    if (auctionsError) throw auctionsError;
+
+    const vehicleIds = [...new Set((auctions ?? []).map((item) => item.vehicle_id))];
+    const { data: vehicles, error: vehiclesError } = vehicleIds.length
+      ? await db.from("vehicles").select("id, name, brand, year, image").in("id", vehicleIds)
+      : { data: [], error: null };
+
+    if (vehiclesError) throw vehiclesError;
+
+    const vehicleMap = new Map((vehicles ?? []).map((vehicle) => [vehicle.id, vehicle]));
+    const auctionOptions = (auctions ?? []).map((auction) => ({
+      ...auction,
+      vehicle: vehicleMap.get(auction.vehicle_id) ?? null,
+    }));
+
+    return json({ success: true, deposits: data ?? [], auctions: auctionOptions });
   } catch (error) {
     console.error("Auction deposits GET:", error);
     return json({ success: false, message: "Gagal memuat status deposit." }, 500);
