@@ -1,24 +1,184 @@
-import { NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
+import { NextRequest, NextResponse } from "next/server";
+import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
+import { createSupabaseServer } from "../../../../lib/supabase/server";
 
-function simulationOnlyResponse() {
-  return NextResponse.json(
-    {
-      success: false,
-      code: "SIMULATION_ONLY",
-      message:
-        "Fitur deposit dan pengiriman referensi pembayaran dinonaktifkan. PRESTIGE CROWN saat ini hanya menyediakan simulasi tanpa pembayaran atau transaksi finansial.",
-    },
-    {
-      status: 410,
-      headers: { "Cache-Control": "no-store" },
+export const runtime = "nodejs";
+
+const BUCKET = "auction-payment-proofs";
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+const ALLOWED_TYPES = new Set([
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "application/pdf",
+]);
+const EXTENSIONS: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "application/pdf": "pdf",
+};
+
+function json(body: Record<string, unknown>, status = 200) {
+  return NextResponse.json(body, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
+async function getCustomer() {
+  const auth = await createSupabaseAuthServer();
+  const {
+    data: { user },
+    error: authError,
+  } = await auth.auth.getUser();
+
+  if (authError || !user) {
+    return { customer: null, message: "Silakan login terlebih dahulu." };
+  }
+
+  const db = createSupabaseServer();
+  const { data: customer, error } = await db
+    .from("customers")
+    .select("id, auth_user_id")
+    .eq("auth_user_id", user.id)
+    .maybeSingle();
+
+  if (error || !customer) {
+    return { customer: null, message: "Profil peserta tidak ditemukan." };
+  }
+
+  return { customer, message: null };
+}
+
+// POST accepts a demonstration attachment only. No payment is collected or verified.
+export async function POST(request: NextRequest) {
+  try {
+    const { customer, message } = await getCustomer();
+    if (!customer) return json({ success: false, message }, 401);
+
+    const form = await request.formData();
+    const auctionId = String(form.get("auctionId") || "").trim();
+    const file = form.get("file");
+
+    if (
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(auctionId)
+    ) {
+      return json({ success: false, message: "Data lelang tidak valid." }, 400);
     }
-  );
+
+    if (!(file instanceof File)) {
+      return json({ success: false, message: "Lampiran belum dipilih." }, 400);
+    }
+
+    if (!ALLOWED_TYPES.has(file.type)) {
+      return json(
+        { success: false, message: "Format file harus JPG, PNG, WEBP, atau PDF." },
+        400
+      );
+    }
+
+    if (file.size <= 0 || file.size > MAX_FILE_SIZE) {
+      return json({ success: false, message: "Ukuran file maksimal 5 MB." }, 400);
+    }
+
+    const db = createSupabaseServer();
+    const { data: auction, error: auctionError } = await db
+      .from("auctions")
+      .select("id, status, deposit_amount")
+      .eq("id", auctionId)
+      .in("status", ["scheduled", "live"])
+      .maybeSingle();
+
+    if (auctionError) throw auctionError;
+    if (!auction) {
+      return json({ success: false, message: "Lelang tidak tersedia untuk pengajuan deposit." }, 404);
+    }
+
+    const amount = Number(auction.deposit_amount);
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+      return json({ success: false, message: "Nominal deposit lelang belum dikonfigurasi." }, 409);
+    }
+
+    const { data: existing, error: existingError } = await db
+      .from("auction_deposits")
+      .select("id, status, payment_proof_path")
+      .eq("auction_id", auctionId)
+      .eq("customer_id", customer.id)
+      .maybeSingle();
+
+    if (existingError) throw existingError;
+
+    if (existing?.status === "verified") {
+      return json({ success: false, message: "Deposit untuk lelang ini sudah diverifikasi." }, 409);
+    }
+    if (existing?.status === "payment_submitted") {
+      return json({ success: false, message: "Lampiran Anda sedang menunggu pemeriksaan Admin." }, 409);
+    }
+
+    const extension = EXTENSIONS[file.type];
+    const path = `${customer.id}/${auctionId}/${randomUUID()}.${extension}`;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+
+    const { error: uploadError } = await db.storage
+      .from(BUCKET)
+      .upload(path, bytes, {
+        contentType: file.type,
+        upsert: false,
+        cacheControl: "3600",
+      });
+
+    if (uploadError) throw uploadError;
+
+    const now = new Date().toISOString();
+    const depositPayload = {
+      auction_id: auctionId,
+      customer_id: customer.id,
+      amount,
+      status: "payment_submitted",
+      payment_proof_path: path,
+      payment_note: "Lampiran demonstrasi diterima untuk pemeriksaan admin.",
+      submitted_at: now,
+      updated_at: now,
+    };
+
+    const saveResult = existing
+      ? await db.from("auction_deposits").update(depositPayload).eq("id", existing.id)
+      : await db.from("auction_deposits").insert(depositPayload);
+
+    if (saveResult.error) {
+      await db.storage.from(BUCKET).remove([path]);
+      throw saveResult.error;
+    }
+
+    return json({
+      success: true,
+      message: "Lampiran berhasil dikirim dan menunggu pemeriksaan Admin.",
+    });
+  } catch (error) {
+    console.error("Auction deposit attachment POST:", error);
+    return json({ success: false, message: "Lampiran gagal dikirim. Silakan coba kembali." }, 500);
+  }
 }
 
-export async function POST() {
-  return simulationOnlyResponse();
-}
+// Participants can view only their own deposit status; proof files remain private.
+export async function GET() {
+  try {
+    const { customer, message } = await getCustomer();
+    if (!customer) return json({ success: false, message }, 401);
 
-export async function PATCH() {
-  return simulationOnlyResponse();
+    const db = createSupabaseServer();
+    const { data, error } = await db
+      .from("auction_deposits")
+      .select("id, auction_id, amount, status, payment_note, submitted_at, verified_at, created_at")
+      .eq("customer_id", customer.id)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    return json({ success: true, deposits: data ?? [] });
+  } catch (error) {
+    console.error("Auction deposits GET:", error);
+    return json({ success: false, message: "Gagal memuat status deposit." }, 500);
+  }
 }
