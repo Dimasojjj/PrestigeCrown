@@ -317,7 +317,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             <div className="flex items-center justify-between border-b border-[#e8e7e2] px-6 py-5">
               <div>
                 <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
-                  LIVE AUCTION ACTIVITY
+                  RECORDED AUCTION ACTIVITY
                 </p>
                 <h2 className="mt-2 text-xl font-light">
                   Bid history
@@ -364,7 +364,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     <div className="shrink-0 text-right">
                       {index === 0 && (
                         <p className="mb-1 text-[8px] tracking-widest text-[#9b8252]">
-                          HIGHEST BID
+                          HIGHEST RECORDED BID
                         </p>
                       )}
                       <p className="text-sm font-medium">
@@ -400,7 +400,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             </div>
 
             <p className="mt-9 text-[8px] tracking-[0.2em] text-[#999a94]">
-              {bidRows.length > 0 ? "CURRENT HIGHEST BID" : "STARTING BID"}
+              {bidRows.length > 0 ? "HIGHEST RECORDED BID" : "STARTING BID"}
             </p>
 
             <p className="mt-3 break-words text-3xl font-light tracking-tight text-[#806a3d]">
@@ -585,7 +585,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                     {customer.auction_access_status === "suspended"
-                      ? "Akses lelang akun Anda sedang ditangguhkan oleh admin. Anda tidak dapat mengirim penawaran atau membuat permintaan deposit selama status ini berlaku. Hubungi Concierge untuk informasi lebih lanjut."
+                      ? "Akses simulasi akun Anda sedang ditangguhkan oleh Admin. Hubungi Concierge untuk informasi lebih lanjut."
                       : customer.auction_access_status === "pending"
                         ? "Registrasi Anda sedang menunggu pemeriksaan dan persetujuan admin. Anda belum dapat melakukan penawaran."
                         : customer.auction_access_status === "rejected"
@@ -624,7 +624,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               ) : (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    You are eligible to bid
+                    Simulation access is active
                   </h3>
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                     Akses simulasi Anda aktif. Anda dapat mencoba pratinjau penawaran selama lelang berlangsung.
