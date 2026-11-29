@@ -216,13 +216,14 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
     Boolean(winnerBid) &&
     winnerBid?.bidder_id === customer?.id;
 
+  const hasOwnBid = Boolean(customerHighestBid);
+
   const hasAnotherWinner =
     isEnded &&
+    hasOwnBid &&
     Boolean(winnerBid) &&
     Boolean(customer) &&
     winnerBid?.bidder_id !== customer?.id;
-
-  const hasOwnBid = Boolean(customerHighestBid);
 
   const isApproved =
     customer?.auction_access_status === "approved" &&
