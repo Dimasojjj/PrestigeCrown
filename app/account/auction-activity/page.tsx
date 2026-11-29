@@ -175,7 +175,7 @@ export default function AuctionActivityPage() {
                       </p>
                     </div>
                     <span className={`w-fit border px-3 py-2 text-[9px] tracking-wider ${won ? "border-[#D7B76A]/40 bg-[#D7B76A]/10 text-[#D7B76A]" : lost ? "border-red-400/30 bg-red-400/10 text-red-300" : reserveNotMet ? "border-white/15 text-white/50" : auction.status === "ended" ? "border-white/15 text-white/45" : "border-emerald-400/20 text-emerald-300"}`}>
-                      {won ? "MENANG" : lost ? "KALAH" : reserveNotMet ? "HARGA CADANGAN BELUM TERCAPAI" : auction.status === "ended" ? "SELESAI" : auction.status.toUpperCase()}
+                      {won ? "THE WINNER" : lost ? "YOU DID NOT WIN" : reserveNotMet ? "HARGA CADANGAN BELUM TERCAPAI" : auction.status === "ended" ? "SELESAI" : auction.status.toUpperCase()}
                     </span>
                   </div>
 
@@ -198,21 +198,21 @@ export default function AuctionActivityPage() {
                   {won ? (
                     <div className="border-t border-[#D7B76A]/20 bg-[#D7B76A]/[0.07] px-5 py-5">
                       <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium text-white">Menunggu informasi tindak lanjut</p>
-                      <p className="mt-2 text-xs leading-6 text-white/45">Periksa pemberitahuan akun dan pesan Concierge untuk pembaruan hasil.</p>
+                      <p className="mt-2 text-sm font-medium text-white">Lanjut ke menu pelunasan</p>
+                      <p className="mt-2 text-xs leading-6 text-white/45">Buka halaman Pelunasan untuk melihat catatan hasil dan status tahap berikutnya.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <Link href={`/auctions/${auction.id}`} className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">LIHAT HASIL LELANG →</Link>
-                        <Link href="/account/concierge" className="inline-flex border border-white/20 px-4 py-3 text-[9px] tracking-[0.15em] text-white/70 transition hover:border-[#D7B76A] hover:text-[#D7B76A]">HUBUNGI CONCIERGE</Link>
+                        <Link href="/account/auction-settlements" className="inline-flex border border-[#D7B76A] bg-[#D7B76A] px-4 py-3 text-[9px] tracking-[0.15em] text-[#151719] transition hover:bg-transparent hover:text-[#D7B76A]">BUKA MENU PELUNASAN →</Link>
                       </div>
                     </div>
                   ) : lost ? (
                     <div className="border-t border-red-400/15 bg-red-400/[0.04] px-5 py-5">
                       <p className="text-[9px] tracking-[0.2em] text-red-300">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium text-white">Lihat kendaraan dan lelang lainnya</p>
-                      <p className="mt-2 text-xs leading-6 text-white/45">Penawaran Anda tetap tersimpan pada riwayat akun.</p>
+                      <p className="mt-2 text-sm font-medium text-white">Lihat status deposit dan riwayat lelang</p>
+                      <p className="mt-2 text-xs leading-6 text-white/45">Riwayat penawaran tetap tersimpan. Buka riwayat deposit untuk melihat catatan status pengembalian yang tersedia.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <Link href={`/auctions/${auction.id}`} className="inline-flex border border-white/20 px-4 py-3 text-[9px] tracking-[0.15em] text-white/70 transition hover:border-[#D7B76A] hover:text-[#D7B76A]">LIHAT HASIL LELANG</Link>
-                        <Link href="/auctions" className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">JELAJAHI LELANG →</Link>
+                        <Link href="/account/auction-deposits#deposit-history" className="inline-flex border border-red-300/40 px-4 py-3 text-[9px] tracking-[0.15em] text-red-300 transition hover:bg-red-300 hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link><Link href="/auctions" className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">JELAJAHI LELANG</Link>
                       </div>
                     </div>
                   ) : reserveNotMet ? (
