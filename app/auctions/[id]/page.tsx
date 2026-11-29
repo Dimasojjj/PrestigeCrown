@@ -364,7 +364,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     <div className="shrink-0 text-right">
                       {index === 0 && (
                         <p className="mb-1 text-[8px] tracking-widest text-[#9b8252]">
-                          HIGHEST RECORDED BID
+                          HIGHEST DEMO BID
                         </p>
                       )}
                       <p className="text-sm font-medium">
@@ -400,7 +400,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             </div>
 
             <p className="mt-9 text-[8px] tracking-[0.2em] text-[#999a94]">
-              {bidRows.length > 0 ? "HIGHEST RECORDED BID" : "STARTING BID"}
+              {bidRows.length > 0 ? "HIGHEST DEMO BID" : "STARTING BID"}
             </p>
 
             <p className="mt-3 break-words text-3xl font-light tracking-tight text-[#806a3d]">
@@ -469,18 +469,18 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             {isEnded && (
               <div className="mt-7 border border-[#dedbd3] bg-[#f8f7f3] p-5">
                 <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
-                  OFFICIAL AUCTION RESULT
+                  DEMONSTRATION OUTCOME
                 </p>
 
                 {auction.result_status === "winner_selected" && winnerBid ? (
                   <>
                     <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      WINNER SELECTED
+                      TOP DEMO BID RECORDED
                     </p>
                     <div className="mt-4 space-y-3">
                       <div>
                         <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                          WINNING BIDDER
+                          TOP DEMO PARTICIPANT
                         </p>
                         <p className="mt-1 text-sm font-medium">
                           {winnerBid.bidder_display_name}
@@ -488,7 +488,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                       </div>
                       <div>
                         <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                          FINAL BID
+                          FINAL DEMO BID
                         </p>
                         <p className="mt-1 text-xl font-semibold text-[#806a3d]">
                           {formatRupiah(Number(winnerBid.amount))}
@@ -517,7 +517,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 ) : (
                   <>
                     <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      RESULT PROCESSING
+                      DEMO RESULT PROCESSING
                     </p>
                     <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                       Lelang telah melewati waktu berakhir. Hasil resmi sedang menunggu pemrosesan sistem.
