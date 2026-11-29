@@ -91,9 +91,7 @@ export default function SettlementManagementClient() {
   const [refreshing, setRefreshing] = useState(false);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
-  const [processingId, setProcessingId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
 
   const loadSettlements = useCallback(async (silent = false) => {
     if (silent) {
@@ -187,81 +185,6 @@ export default function SettlementManagementClient() {
     };
   }, [settlements]);
 
-  async function processSettlement(
-    settlement: Settlement,
-    action: "paid" | "defaulted"
-  ) {
-    const customer = getRelation(settlement.customers);
-    const auction = getRelation(settlement.auctions);
-    const vehicle = getRelation(auction?.vehicles);
-
-    if (action === "paid") {
-      const confirmed = window.confirm(
-        [
-          "KONFIRMASI PEMBAYARAN",
-          "",
-          `Peserta: ${customer?.full_name ?? "-"}`,
-          `Kendaraan: ${vehicle?.name ?? "-"}`,
-          `Nominal: ${formatRupiah(settlement.amount)}`,
-          "",
-          "Pastikan dana benar-benar sudah diterima dan cocok dengan referensi pembayaran.",
-          "Setelah dikonfirmasi, kendaraan akan ditandai SOLD.",
-        ].join("\n")
-      );
-
-      if (!confirmed) return;
-    }
-
-    let adminNote: string | null = null;
-
-    if (action === "defaulted") {
-      adminNote = window.prompt(
-        "Masukkan alasan peserta ditetapkan default:"
-      )?.trim() ?? null;
-
-      if (!adminNote) {
-        setErrorMessage("Alasan default wajib diisi.");
-        return;
-      }
-    }
-
-    setProcessingId(settlement.id);
-    setErrorMessage("");
-    setSuccessMessage("");
-
-    try {
-      const response = await fetch("/api/admin/auction-settlements", {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          settlementId: settlement.id,
-          action,
-          adminNote,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Gagal memproses settlement."
-        );
-      }
-
-      setSuccessMessage(result.message);
-      await loadSettlements(true);
-    } catch (error) {
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Terjadi kesalahan saat memproses settlement."
-      );
-    } finally {
-      setProcessingId(null);
-    }
-  }
 
   const filterOptions = [
     { value: "all", label: "SEMUA" },
@@ -305,12 +228,6 @@ export default function SettlementManagementClient() {
         </div>
       )}
 
-      {successMessage && (
-        <div className="border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
-          {successMessage}
-        </div>
-      )}
-
       <section className="space-y-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
@@ -321,7 +238,7 @@ export default function SettlementManagementClient() {
               Settlement Registry
             </h2>
             <p className="mt-1 text-xs text-white/40">
-              Kelola kewajiban pembayaran pemenang lelang.
+              Read-only historical records. Settlement actions are disabled in simulation mode.
             </p>
           </div>
 
@@ -376,7 +293,6 @@ export default function SettlementManagementClient() {
               const auction = getRelation(item.auctions);
               const vehicle = getRelation(auction?.vehicles);
 
-              const isProcessing = processingId === item.id;
 
               return (
                 <article
@@ -494,54 +410,10 @@ export default function SettlementManagementClient() {
                     </p>
 
                     <div className="flex flex-wrap gap-2">
-                      {item.status === "payment_submitted" && (
-                        <button
-                          type="button"
-                          disabled={isProcessing}
-                          onClick={() =>
-                            void processSettlement(item, "paid")
-                          }
-                          className="bg-[#c5a46d] px-5 py-3 text-[10px] font-bold tracking-[0.14em] text-black transition hover:bg-[#dec18e] disabled:opacity-40"
-                        >
-                          {isProcessing
-                            ? "MEMPROSES..."
-                            : "VERIFIKASI PEMBAYARAN"}
-                        </button>
-                      )}
-
-                      {(item.status === "overdue" ||
-                        (item.status === "pending" &&
-                          new Date(item.due_at).getTime() <= Date.now())) && (
-                        <button
-                          type="button"
-                          disabled={isProcessing}
-                          onClick={() =>
-                            void processSettlement(item, "defaulted")
-                          }
-                          className="border border-red-400/30 px-5 py-3 text-[10px] font-semibold tracking-[0.14em] text-red-300 transition hover:bg-red-400/10 disabled:opacity-40"
-                        >
-                          TETAPKAN DEFAULT
-                        </button>
-                      )}
-
-                      {item.status === "pending" && (
-                        <span className="self-center text-[10px] text-white/30">
-                          Menunggu pembayaran peserta
-                        </span>
-                      )}
-
-                      {item.status === "paid" && (
-                        <span className="self-center text-[10px] font-semibold tracking-wider text-emerald-300">
-                          PEMBAYARAN TERVERIFIKASI
-                        </span>
-                      )}
-
-                      {item.status === "defaulted" && (
-                        <span className="self-center text-[10px] font-semibold tracking-wider text-red-300">
-                          DEFAULT DITETAPKAN
-                        </span>
-                      )}
-                    </div>
+                      <span className="self-center border border-[#c5a46d]/25 bg-[#c5a46d]/10 px-4 py-3 text-[9px] font-semibold tracking-[0.14em] text-[#c5a46d]">
+                        READ ONLY · SIMULATION
+                      </span>
+                    </div>>
                   </div>
                 </article>
               );
@@ -550,10 +422,7 @@ export default function SettlementManagementClient() {
         )}
 
         <p className="text-[10px] leading-relaxed text-white/30">
-          Catatan: Verifikasi pembayaran hanya dilakukan setelah admin
-          memastikan dana benar-benar diterima. Pengiriman referensi
-          pembayaran oleh peserta bukan bukti bahwa dana telah masuk.
-          Sistem saat ini belum terhubung ke payment gateway.
+          Mode simulasi: data settlement hanya ditampilkan sebagai catatan. Tidak ada pembayaran, verifikasi dana, penagihan, atau perubahan status finansial yang diproses.
         </p>
       </section>
     </div>
