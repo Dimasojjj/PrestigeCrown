@@ -600,22 +600,30 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               ) : !isApproved ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    {customer.auction_access_status === "pending"
-                      ? "Application under review"
-                      : customer.auction_access_status === "rejected"
-                        ? "Registration not approved"
-                        : "Complete your registration"}
+                    {customer.auction_access_status === "suspended"
+                      ? "Auction access suspended"
+                      : customer.auction_access_status === "pending"
+                        ? "Application under review"
+                        : customer.auction_access_status === "rejected"
+                          ? "Registration not approved"
+                          : "Complete your registration"}
                   </h3>
 
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    {customer.auction_access_status === "pending"
-                      ? "Registrasi Anda sedang menunggu pemeriksaan dan persetujuan admin. Anda belum dapat melakukan penawaran."
-                      : customer.auction_access_status === "rejected"
-                        ? "Registrasi peserta Anda belum disetujui. Silakan periksa kembali informasi registrasi."
-                        : "Anda perlu menyelesaikan registrasi dan mendapatkan persetujuan admin sebelum dapat melakukan penawaran."}
+                    {customer.auction_access_status === "suspended"
+                      ? "Akses lelang akun Anda sedang ditangguhkan oleh admin. Anda tidak dapat mengirim penawaran atau membuat permintaan deposit selama status ini berlaku. Hubungi Concierge untuk informasi lebih lanjut."
+                      : customer.auction_access_status === "pending"
+                        ? "Registrasi Anda sedang menunggu pemeriksaan dan persetujuan admin. Anda belum dapat melakukan penawaran."
+                        : customer.auction_access_status === "rejected"
+                          ? "Registrasi peserta Anda belum disetujui. Silakan periksa kembali informasi registrasi."
+                          : "Anda perlu menyelesaikan registrasi dan mendapatkan persetujuan admin sebelum dapat melakukan penawaran."}
                   </p>
 
-                  {customer.auction_access_status !== "pending" && (
+                  {customer.auction_access_status === "suspended" ? (
+                    <Link href="/account/concierge" className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]">
+                      CONTACT CONCIERGE →
+                    </Link>
+                  ) : customer.auction_access_status !== "pending" && (
                     <Link
                       href="/auctions/register"
                       className="mt-6 flex items-center justify-center border border-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] transition hover:bg-[#171817] hover:text-white"
