@@ -3,8 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 
-export const runtime = "nodejs";
-
 const BUCKET = "auction-payment-proofs";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = new Set([
