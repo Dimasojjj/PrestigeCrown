@@ -7,6 +7,12 @@ type Status = "pending" | "needs_revision" | "approved" | "rejected";
 type Submission = {
   id: string;
   customer_id: string;
+  legal_name: string | null;
+  date_of_birth: string | null;
+  address: string | null;
+  identity_number_last4: string | null;
+  consent_given: boolean;
+  consent_at: string | null;
   status: Status;
   admin_note: string | null;
   created_at: string;
@@ -399,15 +405,19 @@ export default function AuctionVerificationReview() {
                 <div className="space-y-4">
                   <Info
                     label="PARTICIPANT DISPLAY NAME"
-                    value={
-                      item.customer?.auction_display_name || "Not configured"
-                    }
+                    value={item.customer?.auction_display_name || "Not configured"}
                   />
-                  <div className="border-t border-[#eeede8] pt-4">
+                  <div className="grid gap-4 border-t border-[#eeede8] pt-4 sm:grid-cols-2">
+                    <Info label="FICTIONAL FULL NAME" value={item.legal_name || "Not provided"} />
                     <Info
-                      label="PARTICIPANT ACCOUNT"
-                      value={item.customer?.auction_display_name || "Nama tampilan belum tersedia"}
+                      label="FICTIONAL DATE OF BIRTH"
+                      value={item.date_of_birth ? new Date(item.date_of_birth).toLocaleDateString("id-ID") : "Not provided"}
                     />
+                    <Info label="FICTIONAL ID REFERENCE" value={item.identity_number_last4 ? `•••• ${item.identity_number_last4}` : "Not provided"} />
+                    <Info label="CONSENT" value={item.consent_given ? "Confirmed" : "Not confirmed"} />
+                    <div className="sm:col-span-2">
+                      <Info label="FICTIONAL ADDRESS" value={item.address || "Not provided"} />
+                    </div>
                   </div>
                   {item.admin_note && (
                     <div className="border-l-2 border-[#c5a46d] bg-[#f8f7f3] p-4">
@@ -423,12 +433,16 @@ export default function AuctionVerificationReview() {
 
                 <div className="rounded-xl border border-[#e8e1d4] bg-[#faf8f4] p-5">
                   <p className="text-[9px] font-semibold tracking-[0.18em] text-[#9b8055]">
-                    SIMULATION REGISTRATION
+                    REGISTRATION REVIEW
                   </p>
                   <p className="mt-3 text-xs leading-6 text-[#6f6a60]">
-                    Pengajuan ini hanya berisi nama tampilan peserta dan
-                    persetujuan simulasi. Tidak ada dokumen identitas, data
-                    keuangan, pembayaran, atau deposit yang dikumpulkan.
+                    Periksa kelengkapan profil contoh, konsistensi nama tampilan,
+                    referensi empat digit, dan persetujuan peserta. Dokumen
+                    identitas asli tidak dikumpulkan atau diverifikasi pada
+                    lingkungan demonstrasi ini.
+                  </p>
+                  <p className="mt-4 border-t border-[#e8e1d4] pt-4 text-[10px] leading-5 text-[#8a8377]">
+                    Consent recorded: {item.consent_at ? new Date(item.consent_at).toLocaleString("id-ID") : "Not recorded"}
                   </p>
                 </div>
               </div>
