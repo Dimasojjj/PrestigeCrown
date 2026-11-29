@@ -172,7 +172,7 @@ export default function DepositVerificationClient() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 px-5 py-5">
           <div>
             <p className="text-[10px] tracking-[0.2em]">AUCTION DEPOSIT REVIEW</p>
-            <p className="mt-1 text-[10px] text-black/40">Periksa lampiran dan tetapkan status pengajuan peserta.</p>
+            <p className="mt-1 text-[10px] text-black/40">Periksa file contoh fiktif. Jangan gunakan halaman ini untuk memverifikasi transfer atau dokumen keuangan sungguhan.</p>
           </div>
           <span className="text-[10px] text-black/40">{filteredDeposits.length} RECORDS</span>
         </div>
@@ -180,7 +180,7 @@ export default function DepositVerificationClient() {
         {loading ? <SkeletonRows /> : filteredDeposits.length === 0 ? (
           <div className="px-5 py-16 text-center">
             <p className="text-sm font-light">Belum ada pengajuan deposit.</p>
-            <p className="mt-2 text-[10px] text-black/40">Pengajuan peserta akan muncul di halaman ini.</p>
+            <p className="mt-2 text-[10px] text-black/40">Pengajuan deposit demonstrasi akan muncul di halaman ini.</p>
           </div>
         ) : (
           <div className="divide-y divide-black/5">
@@ -215,7 +215,7 @@ export default function DepositVerificationClient() {
                     {deposit.proof_url ? (
                       <a href={deposit.proof_url} target="_blank" rel="noreferrer"
                         className="border border-black/15 px-4 py-3 text-[9px] tracking-wider transition hover:border-[#b49768] hover:bg-[#b49768] hover:text-white">
-                        LIHAT LAMPIRAN
+                        LIHAT FILE CONTOH
                       </a>
                     ) : <span className="self-center text-[9px] text-black/35">TIDAK ADA LAMPIRAN</span>}
                     {waiting && (
