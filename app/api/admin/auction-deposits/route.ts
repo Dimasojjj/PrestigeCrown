@@ -137,7 +137,7 @@ export async function PATCH(request: NextRequest) {
           status: "verified",
           verified_at: new Date().toISOString(),
           verified_by: admin.id,
-          payment_note: "Lampiran demonstrasi disetujui oleh Admin.",
+          payment_note: "Lampiran disetujui oleh Admin.",
           updated_at: new Date().toISOString(),
         }
       : {
