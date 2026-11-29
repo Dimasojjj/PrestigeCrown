@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 
@@ -10,6 +10,8 @@ function json(body: Record<string, unknown>, status = 200) {
 }
 
 export async function GET() {
+  await connection();
+
   try {
     const auth = await createSupabaseAuthServer();
     const { data: { user }, error: authError } = await auth.auth.getUser();
