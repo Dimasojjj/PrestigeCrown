@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import AdminLogoutButton from "../components/AdminLogoutButton";
+import AuctionAdminActions from "./AuctionAdminActions";
 import { createSupabaseServer } from "../../../lib/supabase/server";
 
 const adminNavigation = [
@@ -581,6 +582,18 @@ async function AuctionManagementContent() {
                         <p className="text-[9px] text-[#85867f]">
                           ID: {auction.id.slice(0, 8)}
                         </p>
+
+                        <AuctionAdminActions
+                          auction={{
+                            id: auction.id,
+                            status: auction.status,
+                            starting_bid: auction.starting_bid,
+                            reserve_price: auction.reserve_price,
+                            bid_increment: auction.bid_increment,
+                            start_at: auction.start_at,
+                            end_at: auction.end_at,
+                          }}
+                        />
                       </div>
                     </div>
                   ))}
