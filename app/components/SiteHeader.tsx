@@ -9,6 +9,16 @@ const WISHLIST_KEY = "prestige-crown-wishlist";
 const COMPARE_KEY = "prestige-crown-compare";
 const UPDATE_EVENT = "prestige-crown-vehicles-updated";
 
+type HeaderNotification = {
+  key: string;
+  type: string;
+  title: string;
+  message: string;
+  href: string;
+  created_at: string;
+  read: boolean;
+};
+
 const menuItems = [
   {
     number: "01",
@@ -207,6 +217,10 @@ export default function SiteHeader() {
   const [activeMenu, setActiveMenu] = useState(0);
   const [wishlistCount, setWishlistCount] = useState(0);
   const [compareCount, setCompareCount] = useState(0);
+  const [notificationOpen, setNotificationOpen] = useState(false);
+  const [notifications, setNotifications] = useState<HeaderNotification[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [notificationLoading, setNotificationLoading] = useState(false);
 
   useEffect(() => {
     const updateCounts = () => {
@@ -224,6 +238,60 @@ export default function SiteHeader() {
       window.removeEventListener(UPDATE_EVENT, updateCounts);
     };
   }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    const loadNotifications = async () => {
+      try {
+        const response = await fetch("/api/account/notifications", {
+          cache: "no-store",
+        });
+        if (response.status === 401) {
+          if (active) {
+            setNotifications([]);
+            setUnreadCount(0);
+          }
+          return;
+        }
+        const result = await response.json();
+        if (!active || !response.ok || !result.success) return;
+        setNotifications(result.notifications ?? []);
+        setUnreadCount(result.unread_count ?? 0);
+      } catch {
+        // Keep the header usable when the notification endpoint is unavailable.
+      }
+    };
+
+    void loadNotifications();
+    const interval = window.setInterval(loadNotifications, 60000);
+
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
+  }, []);
+
+  const markNotificationsRead = async (keys: string[]) => {
+    if (keys.length === 0) return;
+
+    setNotifications((current) =>
+      current.map((item) => keys.includes(item.key) ? { ...item, read: true } : item)
+    );
+    setUnreadCount((count) => Math.max(0, count - notifications.filter(
+      (item) => keys.includes(item.key) && !item.read
+    ).length));
+
+    try {
+      await fetch("/api/account/notifications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keys }),
+      });
+    } catch {
+      // The next refresh will reconcile the read state with the server.
+    }
+  };
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -296,6 +364,97 @@ export default function SiteHeader() {
               <CompareIcon />
               <CountBadge count={compareCount} />
             </Link>
+<div className="relative">
+  <button
+    type="button"
+    aria-label={`Pemberitahuan, ${unreadCount} belum dibaca`}
+    aria-expanded={notificationOpen}
+    onClick={() => setNotificationOpen((open) => !open)}
+    className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#D7B76A]"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    <CountBadge count={unreadCount} />
+  </button>
+
+  <AnimatePresence>
+    {notificationOpen && (
+      <>
+        <button
+          type="button"
+          aria-label="Tutup pemberitahuan"
+          onClick={() => setNotificationOpen(false)}
+          className="fixed inset-0 z-[70] cursor-default"
+        />
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 8 }}
+          transition={{ duration: 0.18 }}
+          className="absolute right-0 top-14 z-[80] w-[min( calc(100vw - 32px), 390px)] overflow-hidden border border-white/10 bg-[#171a1c] shadow-2xl shadow-black/40"
+        >
+          <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <div>
+              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">PRESTIGE CROWN</p>
+              <h3 className="mt-1 text-sm tracking-[0.12em] text-white">PEMBERITAHUAN</h3>
+            </div>
+            <button
+              type="button"
+              disabled={unreadCount === 0}
+              onClick={() => void markNotificationsRead(notifications.filter((item) => !item.read).map((item) => item.key))}
+              className="text-[9px] tracking-wider text-[#D7B76A] transition hover:text-white disabled:cursor-default disabled:opacity-30"
+            >
+              TANDAI DIBACA
+            </button>
+          </div>
+
+          <div className="max-h-[min(65vh, 440px)] overflow-y-auto">
+            {notificationLoading ? (
+              <div className="space-y-3 p-5">
+                {[1, 2, 3].map((item) => (
+                  <div key={item} className="animate-pulse border-b border-white/5 pb-4">
+                    <div className="h-3 w-36 rounded bg-white/10" />
+                    <div className="mt-3 h-3 w-full rounded bg-white/5" />
+                  </div>
+                ))}
+              </div>
+            ) : notifications.length === 0 ? (
+              <div className="px-6 py-12 text-center">
+                <p className="text-sm text-white/75">Belum ada pemberitahuan</p>
+                <p className="mt-2 text-xs leading-6 text-white/35">Pembaruan lelang dan Concierge akan tampil di sini.</p>
+              </div>
+            ) : (
+              notifications.map((item) => (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => {
+                    void markNotificationsRead([item.key]);
+                    setNotificationOpen(false);
+                  }}
+                  className={`block border-b border-white/[0.06] px-5 py-4 transition hover:bg-white/[0.04] ${item.read ? "opacity-55" : "bg-[#D7B76A]/[0.045]"}`}
+                >
+                  <div className="flex items-start gap-3">
+                    <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${item.read ? "bg-white/20" : "bg-[#D7B76A]"}`} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-medium text-white">{item.title}</span>
+                      <span className="mt-1 block text-[11px] leading-5 text-white/45">{item.message}</span>
+                      <span className="mt-2 block text-[9px] tracking-wider text-white/25">
+                        {new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.created_at))}
+                      </span>
+                    </span>
+                  </div>
+                </Link>
+              ))
+            )}
+          </div>
+        </motion.div>
+      </>
+    )}
+  </AnimatePresence>
+</div>
+
 <Link
   href="/login"
   className="hidden items-center justify-center border border-[#D7B76A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-[#D7B76A] transition-all duration-300 hover:bg-[#D7B76A] hover:text-[#151719] md:inline-flex"
