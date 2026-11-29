@@ -17,7 +17,7 @@ DECLARE
     v_customer_id uuid;
     v_display_name text;
     v_deposit_status text;
-    v_deposit_amount bigint;
+    v_deposit_amount numeric;
     v_highest_bid bigint;
     v_minimum_bid bigint;
     v_bid public.auction_bids%ROWTYPE;
