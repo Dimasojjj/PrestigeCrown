@@ -219,7 +219,8 @@ export default function AuctionActivityPage() {
                     <div className="border-t border-white/10 px-5 py-5">
                       <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">TAHAP SELANJUTNYA</p>
                       <p className="mt-2 text-sm font-medium text-white">Menunggu pembaruan hasil</p>
-                      <p className="mt-2 text-xs leading-6 text-white/45">Harga cadangan belum tercapai. Periksa pemberitahuan akun untuk informasi selanjutnya.</p>
+                      <p className="mt-2 text-xs leading-6 text-white/45">Harga cadangan belum tercapai sehingga belum ada pemenang. Lihat riwayat deposit untuk memeriksa catatan status akun.</p>
+                      <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link>
                     </div>
                   ) : null}
 
