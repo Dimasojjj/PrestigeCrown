@@ -108,16 +108,37 @@ export async function POST(request: NextRequest) {
 
     if (existingError) throw existingError;
 
-    if (existing?.status === "verified") {
-      return json({ success: false, message: "Deposit untuk lelang ini sudah diverifikasi." }, 409);
-    }
-    if (existing?.status === "payment_submitted") {
-      return json({ success: false, message: "Lampiran Anda sedang menunggu pemeriksaan Admin." }, 409);
+    if (existing && existing.status !== "pending") {
+      return json({
+        success: false,
+        message: existing.status === "verified"
+          ? "Deposit untuk lelang ini sudah disetujui."
+          : existing.status === "payment_submitted"
+            ? "Lampiran Anda sedang menunggu pemeriksaan Admin."
+            : "Pengajuan untuk lelang ini tidak dapat diubah.",
+      }, 409);
     }
 
     const extension = EXTENSIONS[file.type];
     const path = `${customer.id}/${auctionId}/${randomUUID()}.${extension}`;
     const bytes = new Uint8Array(await file.arrayBuffer());
+
+    const startsWith = (...signature: number[]) =>
+      signature.every((byte, index) => bytes[index] === byte);
+    const validSignature =
+      file.type === "image/jpeg" ? startsWith(0xff, 0xd8, 0xff)
+      : file.type === "image/png" ? startsWith(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
+      : file.type === "image/webp"
+        ? bytes.length >= 12 &&
+          String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
+          String.fromCharCode(...bytes.slice(8, 12)) === "WEBP"
+      : file.type === "application/pdf"
+        ? String.fromCharCode(...bytes.slice(0, 5)) === "%PDF-"
+        : false;
+
+    if (!validSignature) {
+      return json({ success: false, message: "Isi file tidak sesuai dengan format yang dipilih." }, 400);
+    }
 
     const { error: uploadError } = await db.storage
       .from(BUCKET)
@@ -136,7 +157,7 @@ export async function POST(request: NextRequest) {
       amount,
       status: "payment_submitted",
       payment_proof_path: path,
-      payment_note: "Lampiran demonstrasi diterima untuk pemeriksaan admin.",
+      payment_note: "Lampiran diterima untuk pemeriksaan Admin.",
       submitted_at: now,
       updated_at: now,
     };
