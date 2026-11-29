@@ -214,10 +214,10 @@ export default function DepositVerificationClient() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 px-5 py-5">
           <div>
             <p className="text-[10px] tracking-[0.2em]">
-              DEPOSIT SUBMISSIONS
+              AUCTION PARTICIPANT HISTORY
             </p>
             <p className="mt-1 text-[10px] text-black/40">
-              Read-only historical records. Payment verification is disabled.
+              Ringkasan status lama. Tidak ada pembayaran yang diterima atau diverifikasi.
             </p>
           </div>
 
@@ -276,7 +276,7 @@ export default function DepositVerificationClient() {
 
                   <div>
                     <p className="text-[9px] tracking-[0.15em] text-black/35">
-                      DEPOSIT AMOUNT
+                      CATATAN RIWAYAT
                     </p>
                     <p className="mt-2 text-sm">
                       {formatRupiah(Number(deposit.amount))}
@@ -285,7 +285,7 @@ export default function DepositVerificationClient() {
 
                   <div>
                     <p className="text-[9px] tracking-[0.15em] text-black/35">
-                      PAYMENT REFERENCE
+                      REFERENSI PEMBAYARAN (DISEMBUNYIKAN)
                     </p>
                     <p className="mt-2 break-all text-xs">
                       {deposit.payment_reference || "Not submitted"}
@@ -314,7 +314,7 @@ export default function DepositVerificationClient() {
       </div>
 
       <p className="mt-4 text-[10px] leading-5 text-black/40">
-        Simulation notice: this page is read-only. No deposits are accepted, verified, refunded, or connected to a payment provider.
+        Halaman ini hanya menampilkan status historis. Tidak menerima deposit, referensi pembayaran, refund, atau koneksi penyedia pembayaran.
       </p>
     </div>
   );
