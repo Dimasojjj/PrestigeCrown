@@ -102,8 +102,9 @@ async function AuctionRegistrationContent() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#85867f]">
-            Registrasi ini hanya mengaktifkan akses ke demonstrasi simulasi. Tidak ada
-            transaksi, pembayaran, deposit, atau penawaran yang mengikat.
+            Lengkapi profil peserta untuk demonstrasi alur lelang. Gunakan data fiktif saja;
+            identitas asli dan dokumen pribadi tidak dikumpulkan. Tidak ada pembayaran
+            atau transaksi keuangan sungguhan.
           </p>
         </div>
 
@@ -119,11 +120,11 @@ async function AuctionRegistrationContent() {
               </p>
 
               <h2 className="mt-3 text-2xl font-light text-[#25231f]">
-                Simulation Access Approved
+                Participant Access Approved
               </h2>
 
               <p className="mt-4 text-sm leading-6 text-[#85867f]">
-                Nama tampilan Anda telah disetujui untuk demonstrasi simulasi.
+                Pendaftaran peserta Anda telah disetujui.
               </p>
 
               <div className="mt-7 border-y border-[#eeeae2] py-5 text-left">
@@ -176,7 +177,7 @@ async function AuctionRegistrationContent() {
                 </p>
 
                 <p className="mt-2 text-xs leading-5 text-[#85867f]">
-                  Akses demonstrasi akan tersedia setelah nama tampilan disetujui Admin.
+                  Akses peserta akan tersedia setelah profil disetujui Admin.
                 </p>
               </div>
 
