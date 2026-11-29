@@ -211,7 +211,14 @@ async function AuctionContent() {
             >
               EXPLORE AUCTIONS ↓
             </a>
-            {participantStatus === "approved" ? (
+            {participantStatus === "suspended" ? (
+              <Link
+                href="/account/concierge"
+                className="inline-flex border border-red-300/40 bg-red-900/30 px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-red-100 transition hover:bg-red-900/50"
+              >
+                AUCTION ACCESS SUSPENDED · CONTACT CONCIERGE →
+              </Link>
+            ) : participantStatus === "approved" ? (
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-2 border border-[#9ebc9a]/40 bg-[#9ebc9a]/10 px-5 py-4 text-[9px] font-semibold tracking-[0.16em] text-[#c5d9bd]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#a8c99e]" />
