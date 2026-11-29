@@ -5,8 +5,8 @@ import AuctionApprovalActions from "./AuctionApprovalActions";
 
 type Status = "pending" | "needs_revision" | "approved" | "rejected";
 type Submission = {
-  id: string; customer_id: string; legal_name: string; date_of_birth: string;
-  address: string; identity_number_last4: string; status: Status;
+  id: string; customer_id: string; legal_name: string | null; date_of_birth: string | null;
+  address: string | null; identity_number_last4: string | null; status: Status;
   admin_note: string | null; created_at: string; reviewed_at: string | null;
   identity_document_url: string | null; selfie_document_url: string | null;
   customer: { id: string; full_name: string; email: string; phone: string | null;
@@ -95,7 +95,7 @@ export default function AuctionVerificationReview() {
       </button>)}</div>
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
       <div><p className="text-[10px] font-semibold tracking-[0.15em]">{activeTab === "approved" ? "APPROVED PARTICIPANTS" : `${activeTab.replace("_", " ").toUpperCase()} SUBMISSIONS`}</p>
-        <p className="mt-1 text-xs text-[#85867f]">{activeTab === "approved" ? "Manage active and suspended auction access." : "Review verification submissions by status."}</p></div>
+        <p className="mt-1 text-xs text-[#85867f]">{activeTab === "approved" ? "Manage active and suspended auction access." : "Review simulation participant registration requests."}</p></div>
       <button onClick={load} className="border border-[#dedbd3] bg-white px-4 py-2 text-[9px] tracking-wider hover:border-[#c5a46d]">REFRESH</button>
     </div>
     {error && <div className="mb-5 border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
@@ -135,14 +135,17 @@ export default function AuctionVerificationReview() {
           <span className="border border-[#dedbd3] bg-[#f8f7f3] px-3 py-2 text-[9px] uppercase tracking-wider">{item.status.replace("_", " ")}</span>
         </div>
         <div className="grid gap-7 p-5 lg:grid-cols-2 lg:p-7"><div className="space-y-4">
-          <Info label="LEGAL NAME" value={item.legal_name} /><Info label="DATE OF BIRTH" value={item.date_of_birth} />
-          <Info label="ADDRESS" value={item.address} /><Info label="IDENTITY NUMBER" value={`••••••••••••${item.identity_number_last4}`} />
+          <Info label="PARTICIPANT DISPLAY NAME" value={item.customer?.auction_display_name || "Not configured"} />
           <div className="border-t border-[#eeede8] pt-4"><Info label="CUSTOMER ACCOUNT" value={item.customer?.full_name || "Unknown"} />
             <p className="mt-1 break-all text-xs text-[#85867f]">{item.customer?.email || "No email"}</p><p className="mt-1 text-xs text-[#9b8055]">Auction name: {item.customer?.auction_display_name || "Not configured"}</p></div>
           {item.admin_note && <div className="border-l-2 border-[#c5a46d] bg-[#f8f7f3] p-4"><p className="text-[9px] tracking-wider text-[#9b8055]">ADMIN NOTE</p><p className="mt-2 whitespace-pre-wrap text-xs leading-5">{item.admin_note}</p></div>}
-        </div><div><p className="mb-3 text-[9px] tracking-[0.18em] text-[#85867f]">SUBMITTED DOCUMENTS</p>
-          <Document label="IDENTITY DOCUMENT" url={item.identity_document_url} /><Document label="SELFIE DOCUMENT" url={item.selfie_document_url} />
-          <p className="mt-3 text-[10px] leading-5 text-[#85867f]">Signed document links expire after five minutes.</p></div></div>
+        </div><div className="rounded-xl border border-[#e8e1d4] bg-[#faf8f4] p-5">
+          <p className="text-[9px] font-semibold tracking-[0.18em] text-[#9b8055]">SIMULATION REGISTRATION</p>
+          <p className="mt-3 text-xs leading-6 text-[#6f6a60]">
+            Pengajuan ini hanya berisi nama tampilan peserta dan persetujuan simulasi.
+            Tidak ada dokumen identitas, data keuangan, pembayaran, atau deposit yang dikumpulkan.
+          </p>
+        </div></div>
         <div className="flex flex-col gap-4 border-t border-[#e8e7e2] bg-[#faf9f6] p-5 sm:flex-row sm:items-center sm:justify-between">
           <div><p className="text-[9px] tracking-wider text-[#85867f]">SUBMITTED AT</p><p className="mt-1 text-xs">{new Date(item.created_at).toLocaleString("id-ID")}</p></div>
           <AuctionApprovalActions submissionId={item.id} status={item.status} />
