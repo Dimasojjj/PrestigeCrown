@@ -21,6 +21,8 @@ type Deposit = {
   payment_note: string | null;
   submitted_at: string | null;
   verified_at: string | null;
+  sender_name: string | null;
+  sender_account_number: string | null;
 };
 
 function rupiah(value: number) {
@@ -158,10 +160,13 @@ export default function AuctionDepositsPage() {
                       <p className="text-[9px] tracking-[0.2em] text-white/35">NOMINAL DEMONSTRASI</p>
                       <p className="mt-2 text-xl font-light text-[#D7B76A]">{rupiah(auction.deposit_amount)}</p>
                       {deposit && <span className="mt-3 inline-flex border border-white/15 px-3 py-2 text-[8px] tracking-wider text-white/65">{statusLabels[deposit.status] || deposit.status.toUpperCase()}</span>}
+                      {deposit && <div className="mt-4 space-y-2 text-left md:text-right"><p className="text-[9px] tracking-[0.16em] text-white/35">DATA PENGIRIM (DUMMY)</p><p className="text-xs text-white/70">Nama Pengirim: {deposit.sender_name || "Pengirim Dummy"}</p><p className="text-xs text-white/70">No. Rekening Pengirim: {deposit.sender_account_number || "000000000000"}</p></div>}
                     </div>
                   </div>
 
                   {deposit?.payment_note && <p className="mt-5 border-l border-[#D7B76A]/50 pl-4 text-xs leading-6 text-white/50">{deposit.payment_note}</p>}
+
+                  <div className="mt-6 grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-2"><div><label className="block text-[9px] tracking-[0.18em] text-white/40">NAMA PENGIRIM (DUMMY)</label><input readOnly value={deposit?.sender_name || "Pengirim Dummy"} className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs text-white/65 outline-none" /></div><div><label className="block text-[9px] tracking-[0.18em] text-white/40">NO. REKENING PENGIRIM (DUMMY)</label><input readOnly value={deposit?.sender_account_number || "000000000000"} className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs tracking-wider text-white/65 outline-none" /></div></div>
 
                   {!canSubmit ? (
                     <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/5 p-4">
