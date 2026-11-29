@@ -118,140 +118,15 @@ export async function GET() {
   }
 }
 
-// POST: Mengirim referensi pembayaran settlement.
-export async function POST(request: NextRequest) {
-  try {
-    const { customer, error: authError } =
-      await getAuthenticatedCustomer();
-
-    if (authError || !customer) {
-      return response(
-        { success: false, message: authError },
-        401
-      );
-    }
-
-    let body: {
-      settlementId?: string;
-      paymentReference?: string;
-      paymentNote?: string;
-    };
-
-    try {
-      body = await request.json();
-    } catch {
-      return response(
-        {
-          success: false,
-          message: "Format permintaan tidak valid.",
-        },
-        400
-      );
-    }
-
-    const settlementId = body.settlementId?.trim();
-    const paymentReference = body.paymentReference?.trim();
-    const paymentNote = body.paymentNote?.trim() || null;
-
-    if (!settlementId || !UUID_REGEX.test(settlementId)) {
-      return response(
-        {
-          success: false,
-          message: "ID settlement tidak valid.",
-        },
-        400
-      );
-    }
-
-    if (
-      !paymentReference ||
-      paymentReference.length < 3 ||
-      paymentReference.length > 120
-    ) {
-      return response(
-        {
-          success: false,
-          message: "Referensi pembayaran wajib diisi (3–120 karakter).",
-        },
-        400
-      );
-    }
-
-    if (paymentNote && paymentNote.length > 500) {
-      return response(
-        {
-          success: false,
-          message: "Keterangan pembayaran maksimal 500 karakter.",
-        },
-        400
-      );
-    }
-
-    const supabase = createSupabaseServer();
-    const now = new Date().toISOString();
-
-    const { data, error } = await supabase
-      .from("auction_settlements")
-      .update({
-        status: "payment_submitted",
-        payment_reference: paymentReference,
-        payment_note: paymentNote,
-        payment_submitted_at: now,
-        updated_at: now,
-      })
-      .eq("id", settlementId)
-      .eq("customer_id", customer.id)
-      .eq("status", "pending")
-      .gt("due_at", now)
-      .select(`
-        id,
-        auction_id,
-        amount,
-        status,
-        due_at,
-        payment_reference,
-        payment_submitted_at
-      `)
-      .maybeSingle();
-
-    if (error) {
-      console.error("POST auction settlement:", error);
-
-      return response(
-        {
-          success: false,
-          message: "Gagal mengirim informasi pembayaran.",
-        },
-        500
-      );
-    }
-
-    if (!data) {
-      return response(
-        {
-          success: false,
-          message:
-            "Settlement tidak ditemukan, sudah diproses, atau batas pembayaran telah berakhir.",
-        },
-        409
-      );
-    }
-
-    return response({
-      success: true,
+// POST dinonaktifkan: aplikasi hanya menyediakan simulasi tanpa pembayaran.
+export async function POST() {
+  return response(
+    {
+      success: false,
+      code: "SIMULATION_ONLY",
       message:
-        "Informasi pembayaran berhasil dikirim dan menunggu verifikasi admin.",
-      settlement: data,
-    });
-  } catch (error) {
-    console.error("Auction settlements POST:", error);
-
-    return response(
-      {
-        success: false,
-        message: "Terjadi kesalahan pada server.",
-      },
-      500
-    );
-  }
+        "Pengiriman pembayaran settlement dinonaktifkan. Tidak ada transaksi finansial dalam simulasi PRESTIGE CROWN.",
+    },
+    410
+  );
 }
