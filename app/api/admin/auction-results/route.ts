@@ -1,4 +1,4 @@
-import { connection, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 
@@ -24,7 +24,6 @@ async function verifyAdmin() {
 
 export async function GET() {
   try {
-    await connection();
     if (!(await verifyAdmin())) {
       return json({ success: false, message: "Akses ditolak." }, 403);
     }
@@ -73,12 +72,12 @@ export async function GET() {
       }>();
 
       for (const bid of auctionBids) {
-        const current = grouped.get(bid.bidder_id);
         const outcome = auction.result_status === "winner_selected" && winnerBid
           ? (bid.bidder_id === winnerBid.bidder_id ? "winner" : "lost")
           : auction.result_status === "reserve_not_met" || auction.result_status === "no_bids"
             ? "no_winner"
             : "pending";
+        const current = grouped.get(bid.bidder_id);
 
         if (!current) {
           grouped.set(bid.bidder_id, {
