@@ -228,6 +228,12 @@ export async function POST(request: Request) {
 
       if (messageError) throw messageError;
 
+      await supabase
+        .from("conversations")
+        .update({ status: "open" })
+        .eq("id", conversationId)
+        .eq("customer_id", customer.id);
+
       return NextResponse.json({
         success: true,
         message: "Message sent successfully.",
