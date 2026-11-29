@@ -224,7 +224,7 @@ async function ConciergeInboxContent() {
     const customer = customerMap.get(item.customer_id);
     return {
       id: item.id,
-      category: item.request_category,
+      category: item.request_category as "auction_support" | "account_support" | "general_support",
       subject: item.subject ?? "Concierge Support",
       status: item.status,
       createdAt: item.created_at,
