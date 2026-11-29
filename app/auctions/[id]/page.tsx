@@ -14,6 +14,7 @@ type AuctionPageProps = {
 
 type AuctionBid = {
   id: string;
+  bidder_id: string;
   bidder_display_name: string;
   amount: number;
   created_at: string;
@@ -79,7 +80,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
   const { data: bids, error: bidError } = await db
     .from("auction_bids")
-    .select("id, bidder_display_name, amount, created_at")
+    .select("id, bidder_id, bidder_display_name, amount, created_at")
     .eq("auction_id", auction.id)
     .order("amount", { ascending: false })
     .order("created_at", { ascending: false })
@@ -97,7 +98,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
   if (auction.winner_bid_id) {
     const { data: winnerBidData, error: winnerBidError } = await db
       .from("auction_bids")
-      .select("id, bidder_display_name, amount, created_at")
+      .select("id, bidder_id, bidder_display_name, amount, created_at")
       .eq("id", auction.winner_bid_id)
       .eq("auction_id", auction.id)
       .maybeSingle();
@@ -183,6 +184,26 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
   }
 
   const hasVerifiedDemoDeposit = demoDepositStatus === "verified";
+
+  const currentHighestBid = bidRows[0] ?? null;
+  const isCurrentUserLeading =
+    Boolean(customer) &&
+    Boolean(currentHighestBid) &&
+    currentHighestBid.bidder_id === customer?.id;
+
+  const isCurrentUserWinner =
+    isEnded &&
+    Boolean(customer) &&
+    Boolean(winnerBid) &&
+    winnerBid?.bidder_id === customer?.id;
+
+  const hasAnotherWinner =
+    isEnded &&
+    Boolean(winnerBid) &&
+    Boolean(customer) &&
+    winnerBid?.bidder_id !== customer?.id;
+
+  const hasOwnBid = Boolean(customer && bidRows.some((bid) => bid.bidder_id === customer.id));
 
   const isApproved =
     customer?.auction_access_status === "approved" &&
@@ -336,6 +357,77 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             </div>
           </div>
 
+          {/* PERSONAL AUCTION POSITION */}
+          {customer && (
+            <section className={`mt-10 border p-6 sm:p-7 ${
+              isEnded
+                ? isCurrentUserWinner
+                  ? "border-[#b89b5e] bg-[#f7f2e6]"
+                  : hasAnotherWinner
+                    ? "border-[#d9b9b4] bg-[#faf1ef]"
+                    : "border-[#dedbd3] bg-white"
+                : isCurrentUserLeading
+                  ? "border-[#b89b5e] bg-[#f7f2e6]"
+                  : hasOwnBid
+                    ? "border-[#d9b9b4] bg-[#faf1ef]"
+                    : "border-[#dedbd3] bg-white"
+            }`}>
+              <p className="text-[9px] tracking-[0.22em] text-[#9b8252]">YOUR AUCTION POSITION</p>
+              {isEnded ? (
+                isCurrentUserWinner ? (
+                  <>
+                    <p className="mt-3 text-xl font-medium text-[#806a3d]">YOU ARE THE WINNER</p>
+                    <p className="mt-2 text-xs leading-6 text-[#777873]">Nama akun Anda tercatat sebagai pemilik penawaran tertinggi yang dipilih pada hasil lelang ini.</p>
+                    <div className="mt-5 border-t border-[#b89b5e]/30 pt-4">
+                      <p className="text-[8px] tracking-[0.18em] text-[#9b8252]">TAHAP SELANJUTNYA</p>
+                      <p className="mt-2 text-sm font-medium">Menunggu informasi tindak lanjut dari Admin</p>
+                      <p className="mt-2 text-[10px] leading-6 text-[#777873]">Periksa pemberitahuan akun dan kotak masuk Concierge untuk pembaruan hasil serta informasi berikutnya. Tidak ada pembayaran yang diproses melalui halaman ini.</p>
+                      <Link href="/account/concierge" className="mt-4 inline-flex border border-[#806a3d] px-5 py-3 text-[9px] tracking-[0.16em] text-[#806a3d] transition hover:bg-[#806a3d] hover:text-white">HUBUNGI CONCIERGE →</Link>
+                    </div>
+                  </>
+                ) : hasAnotherWinner ? (
+                  <>
+                    <p className="mt-3 text-xl font-medium text-[#963f35]">LELANG DIMENANGKAN PESERTA LAIN</p>
+                    <p className="mt-2 text-xs leading-6 text-[#777873]">Akun Anda tidak tercatat sebagai pemenang pada hasil akhir lelang ini.</p>
+                    <div className="mt-5 border-t border-[#d9b9b4] pt-4">
+                      <p className="text-[8px] tracking-[0.18em] text-[#963f35]">TAHAP SELANJUTNYA</p>
+                      <p className="mt-2 text-sm font-medium">Lihat hasil dan temukan kendaraan lainnya</p>
+                      <p className="mt-2 text-[10px] leading-6 text-[#777873]">Riwayat penawaran tetap tersimpan pada aktivitas akun Anda. Anda dapat melihat koleksi lelang lainnya.</p>
+                      <Link href="/auctions" className="mt-4 inline-flex border border-[#171817] px-5 py-3 text-[9px] tracking-[0.16em] transition hover:bg-[#171817] hover:text-white">JELAJAHI LELANG LAIN →</Link>
+                    </div>
+                  </>
+                ) : auction.result_status === "reserve_not_met" ? (
+                  <>
+                    <p className="mt-3 text-xl font-medium text-[#806a3d]">BELUM ADA HASIL PEMENANG</p>
+                    <p className="mt-2 text-xs leading-6 text-[#777873]">Harga cadangan belum tercapai. Hasil lelang menunggu tindak lanjut Admin.</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-3 text-xl font-medium">LELANG TELAH BERAKHIR</p>
+                    <p className="mt-2 text-xs leading-6 text-[#777873]">Tidak ada penawaran dari akun Anda pada lelang ini.</p>
+                  </>
+                )
+              ) : isCurrentUserLeading ? (
+                <>
+                  <p className="mt-3 text-xl font-medium text-[#806a3d]">ANDA MEMIMPIN PENAWARAN</p>
+                  <p className="mt-2 text-xs leading-6 text-[#777873]">Penawaran akun Anda saat ini berada di posisi tertinggi. Posisi dapat berubah jika ada penawaran berikutnya sebelum waktu berakhir.</p>
+                  <p className="mt-4 text-lg font-medium text-[#806a3d]">{formatRupiah(highestBid)}</p>
+                </>
+              ) : hasOwnBid ? (
+                <>
+                  <p className="mt-3 text-xl font-medium text-[#963f35]">PENAWARAN ANDA TELAH TERLAMPAUI</p>
+                  <p className="mt-2 text-xs leading-6 text-[#777873]">Peserta lain telah mengajukan penawaran yang lebih tinggi. Anda masih dapat mengirim penawaran baru selama lelang berlangsung.</p>
+                  <p className="mt-4 text-lg font-medium text-[#963f35]">Penawaran tertinggi: {formatRupiah(highestBid)}</p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-3 text-xl font-medium">ANDA BELUM MENAWAR</p>
+                  <p className="mt-2 text-xs leading-6 text-[#777873]">Status akun Anda akan diperbarui setelah penawaran pertama tercatat.</p>
+                </>
+              )}
+            </section>
+          )}
+
           {/* BID HISTORY */}
           <div className="mt-12 border border-[#dedbd3] bg-white">
             <div className="flex items-center justify-between border-b border-[#e8e7e2] px-6 py-5">
@@ -368,7 +460,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 {bidRows.map((bid, index) => (
                   <div
                     key={bid.id}
-                    className="flex items-center justify-between gap-4 px-6 py-5"
+                    className={`flex items-center justify-between gap-4 px-6 py-5 ${customer && bid.bidder_id === customer.id ? "bg-[#f7f2e6]" : ""}`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#f4f2ed] text-[10px] text-[#9b8252]">
