@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -6,48 +5,41 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 type Deposit = {
   id: string;
   auction_id: string;
+  amount: number;
   status: string;
+  payment_note: string | null;
+  payment_proof_path: string | null;
+  proof_url: string | null;
   submitted_at: string | null;
   created_at: string;
-  customer: {
-    auction_display_name: string | null;
-  } | null;
+  customer: { auction_display_name: string | null } | null;
   auction: {
     status: string;
-    vehicle: {
-      name: string;
-      brand: string;
-      year: number;
-    } | null;
+    vehicle: { name: string; brand: string; year: number } | null;
   } | null;
 };
 
-const formatDate = (date: string | null) => {
-  if (!date) return "-";
-
+const formatDate = (value: string | null) => {
+  if (!value) return "—";
   return new Intl.DateTimeFormat("id-ID", {
     dateStyle: "medium",
     timeStyle: "short",
-  }).format(new Date(date));
+    timeZone: "Asia/Jakarta",
+  }).format(new Date(value));
 };
 
-const statusLabel: Record<string, string> = {
-  pending: "STATUS LAMA · PENDING",
-  payment_submitted: "STATUS LAMA",
-  verified: "STATUS LAMA · VERIFIED",
-  refund_pending: "STATUS LAMA · REFUND",
-  refunded: "STATUS LAMA · REFUNDED",
-  forfeited: "STATUS LAMA · DIBATALKAN",
-};
+const formatRupiah = (value: number) =>
+  new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(Number(value) || 0);
 
 function SkeletonRows() {
   return (
     <div className="animate-pulse space-y-4 p-5">
       {[1, 2, 3, 4].map((item) => (
-        <div
-          key={item}
-          className="grid grid-cols-1 gap-4 border-b border-black/5 pb-5 md:grid-cols-5"
-        >
+        <div key={item} className="grid grid-cols-1 gap-4 border-b border-black/5 pb-5 md:grid-cols-5">
           <div className="h-4 rounded bg-black/10" />
           <div className="h-4 rounded bg-black/10" />
           <div className="h-4 rounded bg-black/10" />
@@ -63,220 +55,180 @@ export default function DepositVerificationClient() {
   const [deposits, setDeposits] = useState<Deposit[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [workingId, setWorkingId] = useState("");
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
 
   const loadDeposits = useCallback(async (silent = false) => {
     if (silent) setRefreshing(true);
     else setLoading(true);
-
     setError("");
-
     try {
-      const response = await fetch("/api/admin/auction-deposits", {
-        cache: "no-store",
-      });
-
+      const response = await fetch("/api/admin/auction-deposits", { cache: "no-store" });
       const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.error || "Gagal memuat deposit.");
-      }
-
+      if (!response.ok) throw new Error(result.error || "Gagal memuat deposit.");
       setDeposits(result.deposits ?? []);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Terjadi kesalahan."
-      );
+      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
   }, []);
 
-  useEffect(() => {
-    void loadDeposits();
-  }, [loadDeposits]);
+  useEffect(() => { void loadDeposits(); }, [loadDeposits]);
+
+  const review = async (depositId: string, decision: "approve" | "reject") => {
+    let note = "";
+    if (decision === "reject") {
+      const entered = window.prompt("Masukkan catatan perbaikan untuk peserta:");
+      if (entered === null) return;
+      note = entered.trim();
+      if (note.length < 3) {
+        setError("Catatan penolakan minimal 3 karakter.");
+        return;
+      }
+    }
+    setWorkingId(depositId);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/admin/auction-deposits", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ depositId, decision, note }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Gagal memperbarui deposit.");
+      setNotice(result.message || "Status deposit diperbarui.");
+      await loadDeposits(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
+    } finally {
+      setWorkingId("");
+    }
+  };
 
   const filteredDeposits = useMemo(() => {
     const query = search.trim().toLowerCase();
-
     return deposits.filter((deposit) => {
-      const matchesStatus =
-        filter === "all" || deposit.status === filter;
-
+      const matchesStatus = filter === "all" || deposit.status === filter;
       const vehicleName = [
         deposit.auction?.vehicle?.brand,
         deposit.auction?.vehicle?.name,
         deposit.auction?.vehicle?.year,
-      ]
-        .filter(Boolean)
-        .join(" ");
-
-      const customerName =
-        deposit.customer?.auction_display_name || "";
-
-      const matchesSearch =
-        !query ||
-        customerName.toLowerCase().includes(query) ||
-        vehicleName.toLowerCase().includes(query);
-
-      return matchesStatus && matchesSearch;
+      ].filter(Boolean).join(" ");
+      const participant = deposit.customer?.auction_display_name || "";
+      return matchesStatus && (!query ||
+        participant.toLowerCase().includes(query) ||
+        vehicleName.toLowerCase().includes(query));
     });
   }, [deposits, filter, search]);
 
-  const pendingCount = deposits.filter(
-    (item) => item.status === "payment_submitted"
-  ).length;
-
-  const verifiedCount = deposits.filter(
-    (item) => item.status === "verified"
-  ).length;
-
+  const submittedCount = deposits.filter((item) => item.status === "payment_submitted").length;
+  const verifiedCount = deposits.filter((item) => item.status === "verified").length;
+  const pendingCount = deposits.filter((item) => item.status === "pending").length;
 
   return (
     <div>
       <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="border border-black/5 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
-          <p className="text-[9px] tracking-[0.2em] text-black/40">
-            TOTAL RIWAYAT
-          </p>
-          <p className="mt-3 text-3xl font-light">{deposits.length}</p>
-        </div>
-
-        <div className="border border-[#c5a46d]/30 bg-[#c5a46d]/10 p-6 transition hover:-translate-y-1">
-          <p className="text-[9px] tracking-[0.2em] text-[#8d7044]">
-            STATUS LAMA · SUBMITTED
-          </p>
-          <p className="mt-3 text-3xl font-light">{pendingCount}</p>
-        </div>
-
-        <div className="border border-black/5 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
-          <p className="text-[9px] tracking-[0.2em] text-black/40">
-            STATUS VERIFIED LAMA
-          </p>
-          <p className="mt-3 text-3xl font-light">{verifiedCount}</p>
-        </div>
+        {[
+          ["MENUNGGU PEMERIKSAAN", submittedCount],
+          ["DISETUJUI", verifiedCount],
+          ["PERLU PENGAJUAN ULANG", pendingCount],
+        ].map(([label, value]) => (
+          <div key={String(label)} className="border border-black/5 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
+            <p className="text-[9px] tracking-[0.2em] text-black/40">{label}</p>
+            <p className="mt-3 text-3xl font-light">{value}</p>
+          </div>
+        ))}
       </div>
 
       <div className="mb-5 flex flex-col gap-3 sm:flex-row">
-        <input
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search participant or vehicle..."
-          className="min-w-0 flex-1 border border-black/10 bg-white px-4 py-3 text-xs outline-none transition focus:border-[#b49768]"
-        />
-
-        <select
-          value={filter}
-          onChange={(event) => setFilter(event.target.value)}
-          className="border border-black/10 bg-white px-4 py-3 text-xs outline-none focus:border-[#b49768]"
-        >
-          <option value="all">All Status</option>
-          <option value="pending">Legacy: Pending</option>
-          <option value="payment_submitted">Legacy: Submitted</option>
-          <option value="verified">Legacy: Verified</option>
-          <option value="refund_pending">Legacy: Refund Pending</option>
-          <option value="refunded">Legacy: Refunded</option>
-          <option value="forfeited">Legacy: Forfeited</option>
+        <input value={search} onChange={(event) => setSearch(event.target.value)}
+          placeholder="Cari peserta atau kendaraan..."
+          className="min-w-0 flex-1 border border-black/10 bg-white px-4 py-3 text-xs outline-none focus:border-[#b49768]" />
+        <select value={filter} onChange={(event) => setFilter(event.target.value)}
+          className="border border-black/10 bg-white px-4 py-3 text-xs outline-none focus:border-[#b49768]">
+          <option value="all">Semua Status</option>
+          <option value="payment_submitted">Menunggu Pemeriksaan</option>
+          <option value="verified">Disetujui</option>
+          <option value="pending">Perlu Pengajuan Ulang</option>
+          <option value="refunded">Refunded (Legacy)</option>
+          <option value="forfeited">Forfeited (Legacy)</option>
         </select>
-
-        <button
-          onClick={() => loadDeposits(true)}
-          disabled={refreshing}
-          className="border border-[#171817] bg-[#171817] px-5 py-3 text-[9px] tracking-[0.15em] text-white transition hover:bg-[#b49768] hover:border-[#b49768] disabled:opacity-50"
-        >
-          {refreshing ? "REFRESHING..." : "REFRESH"}
+        <button onClick={() => loadDeposits(true)} disabled={refreshing}
+          className="border border-[#171817] bg-[#171817] px-5 py-3 text-[9px] tracking-[0.15em] text-white transition hover:border-[#b49768] hover:bg-[#b49768] disabled:opacity-50">
+          {refreshing ? "MEMUAT..." : "REFRESH"}
         </button>
       </div>
 
-      {error && (
-        <div className="mb-5 border border-red-200 bg-red-50 p-4 text-xs text-red-700">
-          {error}
-        </div>
-      )}
+      {error && <div className="mb-5 border border-red-200 bg-red-50 p-4 text-xs text-red-700">{error}</div>}
+      {notice && <div className="mb-5 border border-green-200 bg-green-50 p-4 text-xs text-green-800">{notice}</div>}
 
       <div className="overflow-hidden border border-black/5 bg-white">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 px-5 py-5">
           <div>
-            <p className="text-[10px] tracking-[0.2em]">
-              AUCTION PARTICIPANT HISTORY
-            </p>
-            <p className="mt-1 text-[10px] text-black/40">
-              Ringkasan status lama. Tidak ada pembayaran yang diterima atau diverifikasi.
-            </p>
+            <p className="text-[10px] tracking-[0.2em]">AUCTION DEPOSIT REVIEW</p>
+            <p className="mt-1 text-[10px] text-black/40">Periksa lampiran dan tetapkan status pengajuan peserta.</p>
           </div>
-
-          <span className="text-[10px] text-black/40">
-            {filteredDeposits.length} RECORDS
-          </span>
+          <span className="text-[10px] text-black/40">{filteredDeposits.length} RECORDS</span>
         </div>
 
-        {loading ? (
-          <SkeletonRows />
-        ) : filteredDeposits.length === 0 ? (
+        {loading ? <SkeletonRows /> : filteredDeposits.length === 0 ? (
           <div className="px-5 py-16 text-center">
-            <p className="text-sm font-light">No participant history found.</p>
-            <p className="mt-2 text-[10px] text-black/40">
-              Tidak ada riwayat peserta yang cocok.
-            </p>
+            <p className="text-sm font-light">Belum ada pengajuan deposit.</p>
+            <p className="mt-2 text-[10px] text-black/40">Pengajuan peserta akan muncul di halaman ini.</p>
           </div>
         ) : (
           <div className="divide-y divide-black/5">
             {filteredDeposits.map((deposit) => {
-              const customerName =
-                deposit.customer?.auction_display_name ||
-                "Unknown participant";
-
               const vehicle = deposit.auction?.vehicle;
+              const waiting = deposit.status === "payment_submitted";
+              const statusText = deposit.status === "verified"
+                ? "DISETUJUI"
+                : waiting ? "MENUNGGU PEMERIKSAAN"
+                : deposit.status === "pending" ? "PERLU PENGAJUAN ULANG"
+                : deposit.status.toUpperCase();
 
               return (
-                <article
-                  key={deposit.id}
-                  className="grid gap-5 p-5 transition-colors hover:bg-[#faf9f6] lg:grid-cols-[1.2fr_1.3fr_1fr_1fr_auto] lg:items-center"
-                >
+                <article key={deposit.id} className="grid gap-5 p-5 lg:grid-cols-[1fr_1.2fr_1fr_1fr] lg:items-center">
                   <div>
-                    <p className="text-[9px] tracking-[0.15em] text-black/35">
-                      PARTICIPANT
-                    </p>
-                    <p className="mt-2 text-sm">{customerName}</p>
-                    <p className="mt-1 text-[9px] text-black/40">
-                      {deposit.id.slice(0, 8).toUpperCase()}
-                    </p>
+                    <p className="text-[9px] tracking-[0.15em] text-black/35">PESERTA</p>
+                    <p className="mt-2 text-sm">{deposit.customer?.auction_display_name || "Unknown participant"}</p>
+                    <p className="mt-1 text-[9px] text-black/40">{deposit.id.slice(0, 8).toUpperCase()}</p>
                   </div>
-
                   <div>
-                    <p className="text-[9px] tracking-[0.15em] text-black/35">
-                      VEHICLE
-                    </p>
-                    <p className="mt-2 text-xs">
-                      {vehicle
-                        ? `${vehicle.brand} ${vehicle.name} ${vehicle.year}`
-                        : "Vehicle unavailable"}
-                    </p>
-                    <p className="mt-1 text-[9px] text-black/40">
-                      Auction: {deposit.auction?.status || "Unknown"}
-                    </p>
+                    <p className="text-[9px] tracking-[0.15em] text-black/35">KENDARAAN & NOMINAL</p>
+                    <p className="mt-2 text-xs">{vehicle ? `${vehicle.brand} ${vehicle.name} ${vehicle.year}` : "Vehicle unavailable"}</p>
+                    <p className="mt-1 text-xs text-[#927648]">{formatRupiah(deposit.amount)}</p>
                   </div>
-
                   <div>
-                    <p className="text-[9px] tracking-[0.15em] text-black/35">
-                      RIWAYAT PENGAJUAN
-                    </p>
+                    <p className="text-[9px] tracking-[0.15em] text-black/35">PENGAJUAN</p>
                     <p className="mt-2 text-xs">{formatDate(deposit.submitted_at)}</p>
-                    <p className="mt-1 text-[9px] text-black/40">Metadata historis saja</p>
+                    <span className="mt-2 inline-flex border border-black/10 px-3 py-2 text-[8px] tracking-[0.1em]">{statusText}</span>
+                    {deposit.payment_note && <p className="mt-2 max-w-sm text-[10px] leading-5 text-black/45">{deposit.payment_note}</p>}
                   </div>
-
-                  <div className="flex flex-col items-start gap-3 lg:items-end">
-                    <span className="border border-black/10 px-3 py-2 text-[8px] tracking-[0.1em] text-black/60">
-                      {statusLabel[deposit.status] || deposit.status}
-                    </span>
-
-                    {deposit.status === "payment_submitted" && (
-                      <span className="text-[8px] tracking-[0.12em] text-[#9b8252]">
-                        READ ONLY · SIMULATION
-                      </span>
+                  <div className="flex flex-wrap gap-2 lg:justify-end">
+                    {deposit.proof_url ? (
+                      <a href={deposit.proof_url} target="_blank" rel="noreferrer"
+                        className="border border-black/15 px-4 py-3 text-[9px] tracking-wider transition hover:border-[#b49768] hover:bg-[#b49768] hover:text-white">
+                        LIHAT LAMPIRAN
+                      </a>
+                    ) : <span className="self-center text-[9px] text-black/35">TIDAK ADA LAMPIRAN</span>}
+                    {waiting && (
+                      <>
+                        <button onClick={() => review(deposit.id, "approve")} disabled={workingId === deposit.id}
+                          className="border border-[#9a8050] bg-[#9a8050] px-4 py-3 text-[9px] tracking-wider text-white transition hover:bg-[#75613d] disabled:opacity-50">
+                          {workingId === deposit.id ? "MEMPROSES..." : "SETUJUI"}
+                        </button>
+                        <button onClick={() => review(deposit.id, "reject")} disabled={workingId === deposit.id}
+                          className="border border-red-200 px-4 py-3 text-[9px] tracking-wider text-red-700 transition hover:bg-red-50 disabled:opacity-50">
+                          TOLAK
+                        </button>
+                      </>
                     )}
                   </div>
                 </article>
@@ -285,10 +237,6 @@ export default function DepositVerificationClient() {
           </div>
         )}
       </div>
-
-      <p className="mt-4 text-[10px] leading-5 text-black/40">
-        Halaman ini hanya menampilkan status historis. Tidak menerima deposit, referensi pembayaran, refund, atau koneksi penyedia pembayaran.
-      </p>
     </div>
   );
 }
