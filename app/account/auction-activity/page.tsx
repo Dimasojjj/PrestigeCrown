@@ -97,7 +97,7 @@ export default function AuctionActivityPage() {
             CUSTOMER AUCTION RECORD
           </p>
           <h1 className="mt-4 text-3xl font-light tracking-[0.12em] md:text-5xl">
-            MY AUCTION ACTIVITY
+            MY AUCTION HISTORY
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/45">
             Catatan historis penawaran dan hasil lelang yang terkait dengan akun Anda.
