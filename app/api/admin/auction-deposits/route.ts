@@ -39,7 +39,7 @@ export async function GET() {
     const { data: deposits, error } = await db
       .from("auction_deposits")
       .select(
-        "id, auction_id, customer_id, amount, status, payment_reference, payment_note, submitted_at, verified_at, created_at"
+        "id, auction_id, customer_id, status, submitted_at, created_at"
       )
       .order("created_at", { ascending: false })
       .limit(500);
@@ -61,7 +61,7 @@ export async function GET() {
     const { data: customers, error: customerError } = customerIds.length
       ? await db
           .from("customers")
-          .select("id, full_name, auction_display_name")
+          .select("id, auction_display_name")
           .in("id", customerIds)
       : { data: [], error: null };
 
