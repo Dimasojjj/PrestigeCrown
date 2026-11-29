@@ -187,9 +187,6 @@ export default function AuctionDepositsPage() {
           </div>
         )}
 
-        <p className="mt-8 text-[10px] leading-6 text-white/30">
-          Gunakan hanya lampiran contoh yang tidak memuat data pribadi atau informasi rekening asli.
-        </p>
       </div>
     </main>
   );
