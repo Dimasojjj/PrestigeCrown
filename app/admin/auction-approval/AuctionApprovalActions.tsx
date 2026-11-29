@@ -30,7 +30,7 @@ export default function AuctionApprovalActions({
     if (nextStatus !== "approved") {
       adminNote = window.prompt(
         nextStatus === "needs_revision"
-          ? "Tuliskan dokumen atau informasi yang perlu diperbaiki:"
+          ? "Tuliskan perbaikan nama tampilan atau informasi pengajuan simulasi:"
           : "Tuliskan alasan penolakan pengajuan:"
       )?.trim() || "";
 
@@ -42,10 +42,10 @@ export default function AuctionApprovalActions({
 
     const confirmation = window.confirm(
       nextStatus === "approved"
-        ? "Apakah dokumen identitas ini sudah diperiksa dan ingin disetujui?"
+        ? "Setujui pendaftaran nama tampilan peserta simulasi ini?"
         : nextStatus === "needs_revision"
-          ? "Kembalikan pengajuan ini untuk diperbaiki?"
-          : "Tolak pengajuan verifikasi ini?"
+          ? "Kembalikan pendaftaran nama tampilan untuk diperbaiki?"
+          : "Tolak pendaftaran peserta simulasi ini?"
     );
 
     if (!confirmation) return;
