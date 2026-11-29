@@ -30,6 +30,10 @@ export async function GET() {
     if (cError) throw cError;
     const ids = (auctions ?? []).map((x) => x.id);
     const caseIds = (cases ?? []).map((x) => x.id);
+    const { data: caseMessages, error: messagesError } = caseIds.length
+      ? await db.from("auction_post_sale_messages").select("id, case_id, sender_type, message, created_at").in("case_id", caseIds).order("created_at", { ascending: true }).limit(10000)
+      : { data: [], error: null };
+    if (messagesError) throw messagesError;
     const { data: caseHistory, error: historyError } = caseIds.length
       ? await db.from("auction_post_sale_history").select("id, case_id, stage, admin_note, created_at").in("case_id", caseIds).order("created_at", { ascending: false }).limit(5000)
       : { data: [], error: null };
@@ -67,7 +71,7 @@ export async function GET() {
           bid_count: 1,
           outcome,
           deposit: depositMap.get(auction.id + ":" + bid.bidder_id) ?? null,
-          followup: (() => { const item = caseMap.get(auction.id + ":" + bid.bidder_id); return item ? { ...item, history: (caseHistory ?? []).filter((row) => row.case_id === item.id) } : null; })()
+          followup: (() => { const item = caseMap.get(auction.id + ":" + bid.bidder_id); return item ? { ...item, history: (caseHistory ?? []).filter((row) => row.case_id === item.id), messages: (caseMessages ?? []).filter((row) => row.case_id === item.id) } : null; })()
         });
         else {
           existing.highest_bid = Math.max(existing.highest_bid, Number(bid.amount));
@@ -115,5 +119,26 @@ export async function PATCH(request: NextRequest) {
   } catch (error) {
     console.error("Post-sale PATCH:", error);
     return json({ success: false, message: "Gagal menyimpan tindak lanjut." }, 500);
+  }
+}
+
+export async function POST(request: NextRequest) {
+  try {
+    const admin = await adminUser();
+    if (!admin) return json({ success: false, message: "Akses ditolak." }, 403);
+    const body = await request.json().catch(() => null);
+    const caseId = typeof body?.case_id === "string" ? body.case_id : "";
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
+    if (!UUID.test(caseId) || !message || message.length > 3000) return json({ success: false, message: "Pesan tidak valid (maksimal 3000 karakter)." }, 400);
+    const db = createSupabaseServer();
+    const { data: record, error: recordError } = await db.from("auction_post_sale_cases").select("id").eq("id", caseId).maybeSingle();
+    if (recordError) throw recordError;
+    if (!record) return json({ success: false, message: "Kasus tidak ditemukan." }, 404);
+    const { data, error } = await db.from("auction_post_sale_messages").insert({ case_id: caseId, sender_type: "admin", message }).select("id, case_id, sender_type, message, created_at").single();
+    if (error) throw error;
+    return json({ success: true, data });
+  } catch (error) {
+    console.error("Post-sale admin message:", error);
+    return json({ success: false, message: "Gagal mengirim pesan." }, 500);
   }
 }
