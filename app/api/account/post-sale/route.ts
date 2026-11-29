@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 
@@ -8,6 +8,7 @@ function json(body: Record<string, unknown>, status = 200) {
 
 export async function GET() {
   try {
+    await connection();
     const auth = await createSupabaseAuthServer();
     const { data: { user }, error: authError } = await auth.auth.getUser();
     if (authError || !user) return json({ success: false, message: "Silakan login terlebih dahulu." }, 401);
@@ -106,6 +107,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    await connection();
     const auth = await createSupabaseAuthServer();
     const { data: { user }, error: authError } = await auth.auth.getUser();
     if (authError || !user) return json({ success: false, message: "Silakan login terlebih dahulu." }, 401);
