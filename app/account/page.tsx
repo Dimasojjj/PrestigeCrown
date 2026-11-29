@@ -449,7 +449,7 @@ export default function CustomerAccountPage() {
                   <div>
                     <p className="text-sm tracking-wider">Auction Results & Activity</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Lihat status menang atau kalah, tahap selanjutnya, dan riwayat penawaran Anda
+                      Lihat riwayat lelang, hasil akhir, serta status kemenangan atau kekalahan Anda
                     </p>
                   </div>
                   <span className="text-xl text-[#D7B76A] transition group-hover:translate-x-1">→</span>
@@ -557,7 +557,7 @@ export default function CustomerAccountPage() {
                 Auction Deposit →
               </p>
               <p className="mt-2 text-xs text-white/40">
-                Submit an auction attachment and review its status.
+                Review deposit records and any recorded refund status.
               </p>
             </Link>
 
@@ -572,7 +572,7 @@ export default function CustomerAccountPage() {
                 Auction Settlements →
               </p>
               <p className="mt-2 text-xs text-white/40">
-                View historical auction results. No payments or settlements are processed.
+                View winning auction records and next-step status.
               </p>
             </Link>
 
