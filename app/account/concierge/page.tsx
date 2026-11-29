@@ -118,6 +118,7 @@ export default function CustomerConciergePage() {
 >("checking");
   const [error, setError] = useState("");
   const [selectedId, setSelectedId] = useState("");
+  const [conversationFilter, setConversationFilter] = useState("all");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -209,6 +210,16 @@ const loadData = useCallback(async (silent = false) => {
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  const visibleConversations = useMemo(() => {
+    return data.conversations.filter((conversation) => {
+      if (conversationFilter === "all") return true;
+      if (conversationFilter === "vehicle") {
+        return ["configuration", "enquiry"].includes(conversation.request_category);
+      }
+      return conversation.request_category === conversationFilter;
+    });
+  }, [data.conversations, conversationFilter]);
 
   const selectedConversation = useMemo(
     () =>
@@ -592,17 +603,42 @@ const loadData = useCallback(async (silent = false) => {
                     <p className="text-[10px] tracking-[0.25em] text-white/40">
                       YOUR CONVERSATIONS
                     </p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {[
+                        ["all", "All"],
+                        ["vehicle", "Vehicle"],
+                        ["auction_support", "Auction"],
+                        ["account_support", "Account"],
+                        ["general_support", "General"],
+                      ].map(([value, label]) => (
+                        <button
+                          key={value}
+                          type="button"
+                          onClick={() => {
+                            setConversationFilter(value);
+                            setSelectedId("");
+                          }}
+                          className={`rounded-full px-3 py-2 text-[9px] transition ${
+                            conversationFilter === value
+                              ? "bg-[#D7B76A] text-[#151719]"
+                              : "border border-white/10 text-white/50 hover:text-white"
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="max-h-[500px] overflow-y-auto">
-                    {data.conversations.length === 0 ? (
+                    {visibleConversations.length === 0 ? (
                       <div className="p-8 text-center">
                         <p className="text-sm text-white/40">
                           No conversations available.
                         </p>
                       </div>
                     ) : (
-                      data.conversations.map((conversation) => (
+                      visibleConversations.map((conversation) => (
                         <button
                           key={conversation.id}
                           onClick={() => setSelectedId(conversation.id)}
