@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { createSupabaseServer } from "../../../lib/supabase/server";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import ConciergeBoard from "./ConciergeBoard";
+import SupportInbox from "./SupportInbox";
 
 const nav = [
   { label: "OVERVIEW", href: "/admin", mark: "◫" },
@@ -108,6 +109,7 @@ async function ConciergeInboxContent() {
     { data: configurations, error: configurationError },
     { data: enquiries, error: enquiryError },
     { data: conversations, error: conversationError },
+    { data: supportConversations, error: supportError },
   ] = await Promise.all([
     supabase
       .from("configuration_requests")
@@ -125,6 +127,13 @@ async function ConciergeInboxContent() {
       .from("conversations")
       .select("id, request_id, request_category")
       .in("request_category", ["configuration", "enquiry"]),
+
+    supabase
+      .from("conversations")
+      .select("id, customer_id, request_category, subject, status, created_at")
+      .in("request_category", ["auction_support", "account_support", "general_support"])
+      .order("created_at", { ascending: false })
+      .limit(300),
   ]);
 
   const configurationList = configurations ?? [];
@@ -136,6 +145,7 @@ async function ConciergeInboxContent() {
       [
         ...configurationList.map((item) => item.customer_id),
         ...enquiryList.map((item) => item.customer_id),
+        ...(supportConversations ?? []).map((item) => item.customer_id),
       ].filter(Boolean)
     ),
   ];
@@ -210,6 +220,19 @@ async function ConciergeInboxContent() {
     };
   });
 
+  const supportInboxItems = (supportConversations ?? []).map((item) => {
+    const customer = customerMap.get(item.customer_id);
+    return {
+      id: item.id,
+      category: item.request_category,
+      subject: item.subject ?? "Concierge Support",
+      status: item.status,
+      createdAt: item.created_at,
+      customerName: customer?.full_name ?? undefined,
+      customerEmail: customer?.email ?? undefined,
+    };
+  });
+
   const allRequests = [
     ...configurationRequests,
     ...enquiryRequests,
@@ -255,6 +278,7 @@ async function ConciergeInboxContent() {
           {(configurationError ||
             enquiryError ||
             conversationError ||
+            supportError ||
             customerError) && (
             <div className="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700">
               <p className="font-semibold">
@@ -270,6 +294,9 @@ async function ConciergeInboxContent() {
                 {conversationError && (
                   <p>Conversation: {conversationError.message}</p>
                 )}
+                {supportError && (
+                  <p>Support: {supportError.message}</p>
+                )}
                 {customerError && (
                   <p>Customer: {customerError.message}</p>
                 )}
@@ -278,6 +305,7 @@ async function ConciergeInboxContent() {
           )}
 
           <ConciergeBoard requests={allRequests} />
+          <SupportInbox conversations={supportInboxItems} />
         </div>
       </section>
     </main>
