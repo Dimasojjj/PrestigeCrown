@@ -252,7 +252,7 @@ export async function GET() {
         ...deposit,
         auction: auctionMap.get(deposit.auction_id) ?? null,
       })),
-      auctions: activeAuctions.map((auction) => ({
+      auctions: (activeAuctions ?? []).map((auction) => ({
         ...auction,
         vehicle: vehicleMap.get(auction.vehicle_id) ?? null,
       })),
