@@ -396,24 +396,24 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               {isEnded ? (
                 isCurrentUserWinner ? (
                   <>
-                    <p className="mt-3 text-xl font-medium text-[#806a3d]">YOU ARE THE WINNER</p>
-                    <p className="mt-2 text-xs leading-6 text-[#777873]">Nama akun Anda tercatat sebagai pemilik penawaran tertinggi yang dipilih pada hasil lelang ini.</p>
+                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#806a3d]">THE WINNER</p>
+                    <p className="mt-2 text-xs leading-6 text-[#777873]">Selamat, akun Anda tercatat sebagai pemenang pada hasil akhir lelang ini.</p>
                     <div className="mt-5 border-t border-[#b89b5e]/30 pt-4">
                       <p className="text-[8px] tracking-[0.18em] text-[#9b8252]">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium">Menunggu informasi tindak lanjut dari Admin</p>
-                      <p className="mt-2 text-[10px] leading-6 text-[#777873]">Periksa pemberitahuan akun dan kotak masuk Concierge untuk pembaruan hasil serta informasi berikutnya. Tidak ada pembayaran yang diproses melalui halaman ini.</p>
-                      <Link href="/account/concierge" className="mt-4 inline-flex border border-[#806a3d] px-5 py-3 text-[9px] tracking-[0.16em] text-[#806a3d] transition hover:bg-[#806a3d] hover:text-white">HUBUNGI CONCIERGE →</Link>
+                      <p className="mt-2 text-sm font-medium">Lanjut ke menu pelunasan</p>
+                      <p className="mt-2 text-[10px] leading-6 text-[#777873]">Lihat catatan hasil dan status tahap berikutnya melalui halaman Pelunasan di akun Anda.</p>
+                      <Link href="/account/auction-settlements" className="mt-4 inline-flex border border-[#806a3d] bg-[#806a3d] px-5 py-3 text-[9px] tracking-[0.16em] text-white transition hover:bg-[#171817]">BUKA MENU PELUNASAN →</Link>
                     </div>
                   </>
                 ) : hasAnotherWinner ? (
                   <>
-                    <p className="mt-3 text-xl font-medium text-[#963f35]">LELANG DIMENANGKAN PESERTA LAIN</p>
+                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#963f35]">YOU DID NOT WIN</p>
                     <p className="mt-2 text-xs leading-6 text-[#777873]">Akun Anda tidak tercatat sebagai pemenang pada hasil akhir lelang ini.</p>
                     <div className="mt-5 border-t border-[#d9b9b4] pt-4">
                       <p className="text-[8px] tracking-[0.18em] text-[#963f35]">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium">Lihat hasil dan temukan kendaraan lainnya</p>
-                      <p className="mt-2 text-[10px] leading-6 text-[#777873]">Riwayat penawaran tetap tersimpan pada aktivitas akun Anda. Anda dapat melihat koleksi lelang lainnya.</p>
-                      <Link href="/auctions" className="mt-4 inline-flex border border-[#171817] px-5 py-3 text-[9px] tracking-[0.16em] transition hover:bg-[#171817] hover:text-white">JELAJAHI LELANG LAIN →</Link>
+                      <p className="mt-2 text-sm font-medium">Lihat status deposit dan riwayat lelang Anda</p>
+                      <p className="mt-2 text-[10px] leading-6 text-[#777873]">Hasil lelang ini tersimpan pada riwayat akun. Buka riwayat deposit untuk melihat catatan status pengembalian yang tersedia.</p>
+                      <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#963f35] px-5 py-3 text-[9px] tracking-[0.16em] text-[#963f35] transition hover:bg-[#963f35] hover:text-white">LIHAT RIWAYAT DEPOSIT →</Link><Link href="/auctions" className="mt-4 inline-flex border border-[#171817] px-5 py-3 text-[9px] tracking-[0.16em] transition hover:bg-[#171817] hover:text-white">JELAJAHI LELANG LAIN</Link>
                     </div>
                   </>
                 ) : auction.result_status === "reserve_not_met" ? (
