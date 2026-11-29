@@ -102,9 +102,8 @@ async function AuctionRegistrationContent() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#85867f]">
-            Registrasi peserta dilakukan satu kali. Setelah identitas
-            disetujui, Anda dapat mengikuti lelang berikutnya dengan
-            memenuhi persyaratan deposit masing-masing lelang.
+            Registrasi ini hanya mengaktifkan akses ke demonstrasi simulasi. Tidak ada
+            transaksi, pembayaran, deposit, atau penawaran yang mengikat.
           </p>
         </div>
 
@@ -120,12 +119,11 @@ async function AuctionRegistrationContent() {
               </p>
 
               <h2 className="mt-3 text-2xl font-light text-[#25231f]">
-                Verification Approved
+                Simulation Access Approved
               </h2>
 
               <p className="mt-4 text-sm leading-6 text-[#85867f]">
-                Identitas Anda telah disetujui. Anda tidak perlu melakukan
-                registrasi ulang untuk mengikuti lelang berikutnya.
+                Nama tampilan Anda telah disetujui untuk demonstrasi simulasi.
               </p>
 
               <div className="mt-7 border-y border-[#eeeae2] py-5 text-left">
@@ -164,11 +162,11 @@ async function AuctionRegistrationContent() {
               </p>
 
               <h2 className="mt-4 text-2xl font-light text-[#25231f]">
-                Verification In Review
+                Registration In Review
               </h2>
 
               <p className="mt-4 text-sm leading-6 text-[#85867f]">
-                Pengajuan identitas Anda sudah diterima dan sedang diperiksa
+                Pengajuan nama tampilan Anda sudah diterima dan sedang diperiksa
                 oleh administrator PRESTIGE CROWN.
               </p>
 
@@ -178,8 +176,7 @@ async function AuctionRegistrationContent() {
                 </p>
 
                 <p className="mt-2 text-xs leading-5 text-[#85867f]">
-                  Anda akan mendapatkan akses lelang setelah verifikasi
-                  disetujui.
+                  Akses demonstrasi akan tersedia setelah nama tampilan disetujui Admin.
                 </p>
               </div>
 
@@ -234,11 +231,11 @@ async function AuctionRegistrationContent() {
                 </p>
                 <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#5f574b]">
                   {submission?.admin_note ||
-                    "Administrator belum memberikan catatan tambahan. Silakan periksa kembali informasi dan dokumen yang dikirim."}
+                    "Administrator belum memberikan catatan tambahan. Silakan periksa kembali nama tampilan yang diajukan."}
                 </p>
               </div>
             </section>
-            <AuctionVerificationForm mode="revision" />
+            <AuctionVerificationForm mode="revision" initialDisplayName={customer.auction_display_name || ""} />
             <Link
               href="/account/concierge"
               className="inline-flex w-full items-center justify-center border border-[#d8d1c3] px-6 py-4 text-xs tracking-widest text-[#806a3d] transition hover:border-[#806a3d] hover:bg-white"
@@ -269,7 +266,7 @@ async function AuctionRegistrationContent() {
                 </div>
               )}
               <div className="mt-7">
-                <AuctionVerificationForm mode="resubmission" />
+                <AuctionVerificationForm mode="resubmission" initialDisplayName={customer.auction_display_name || ""} />
               </div>
               <Link
                 href="/account/concierge"
@@ -281,7 +278,7 @@ async function AuctionRegistrationContent() {
           </section>
         ) : (
           <div>
-            <AuctionVerificationForm mode={formMode} />
+            <AuctionVerificationForm mode={formMode} initialDisplayName={customer.auction_display_name || ""} />
           </div>
         )}
 
