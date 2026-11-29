@@ -10,7 +10,7 @@ type AuctionOption = {
   status: string;
   start_at: string;
   end_at: string;
-  vehicle: { name: string; brand: string; year: number; image: string | null } | null;
+  vehicle: { id: string; name: string; brand: string; year: number; image: string | null; slug: string } | null;
 };
 
 type Deposit = {
@@ -169,7 +169,15 @@ export default function AuctionDepositsPage() {
                       <Link href="/auctions/register" className="mt-4 inline-flex border border-[#D7B76A] px-5 py-3 text-[9px] tracking-wider text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">REGISTRASI PESERTA LELANG</Link>
                     </div>
                   ) : verified ? (
-                    <div className="mt-6 border border-emerald-400/20 bg-emerald-400/5 p-4 text-sm text-emerald-200">Pengajuan deposit telah disetujui Admin.</div>
+                    <div className="mt-6 border border-emerald-400/20 bg-emerald-400/5 p-5">
+                      <p className="text-sm text-emerald-200">Pengajuan telah disetujui.</p>
+                      <p className="mt-2 text-xs text-white/45">Status untuk kendaraan ini sudah diperbarui.</p>
+                      {auction.vehicle?.slug && (
+                        <Link href={`/shop/${auction.vehicle.slug}`} className="mt-4 inline-flex border border-[#D7B76A] px-5 py-3 text-[9px] tracking-[0.16em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">
+                          KEMBALI KE KENDARAAN →
+                        </Link>
+                      )}
+                    </div>
                   ) : waiting ? (
                     <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/5 p-4 text-sm text-[#E6D2A7]">Lampiran diterima. Menunggu pemeriksaan Admin.</div>
                   ) : needsFile ? (
