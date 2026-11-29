@@ -214,19 +214,19 @@ export default function CustomerAccountPage() {
     },
     pending: {
       title: "PENDING REVIEW",
-      description: "Your identity verification is being reviewed by our administrator.",
+      description: "Your simulation participant registration is being reviewed by our administrator.",
       action: "VIEW REGISTRATION",
       color: "text-amber-400",
     },
     needs_revision: {
       title: "REVISION REQUIRED",
-      description: "Your verification requires additional information or document corrections.",
+      description: "Your participant name or registration details need an update.",
       action: "COMPLETE VERIFICATION",
       color: "text-amber-400",
     },
     approved: {
       title: "APPROVED",
-      description: "Your participant verification has been approved. You can proceed to auction registration and deposits.",
+      description: "Your simulation participant access has been approved. You can explore the auction room.",
       action: "EXPLORE AUCTIONS",
       color: "text-[#D7B76A]",
     },
@@ -544,7 +544,7 @@ export default function CustomerAccountPage() {
                 Auction Settlements →
               </p>
               <p className="mt-2 text-xs text-white/40">
-                View your winning bids and payment obligations.
+                View historical auction results. No payments or settlements are processed.
               </p>
             </Link>
 
