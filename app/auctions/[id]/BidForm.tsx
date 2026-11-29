@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 type BidFormProps = {
   auctionId: string;
   minimumBid: number;
+  bidIncrement: number;
   isLive: boolean;
 };
 
@@ -18,6 +19,7 @@ function formatRupiah(value: number) {
 
 export default function BidForm({
   minimumBid,
+  bidIncrement,
   isLive,
 }: BidFormProps) {
   const [amount, setAmount] = useState(String(minimumBid));
@@ -41,8 +43,13 @@ export default function BidForm({
       return;
     }
 
-    if (!Number.isSafeInteger(value) || value < minimumBid) {
-      setMessage(`Penawaran minimum adalah ${formatRupiah(minimumBid)}.`);
+    if (
+      !Number.isSafeInteger(value) ||
+      value < minimumBid ||
+      bidIncrement <= 0 ||
+      (value - minimumBid) % bidIncrement !== 0
+    ) {
+      setMessage(`Masukkan nilai mulai ${formatRupiah(minimumBid)} dengan kelipatan ${formatRupiah(bidIncrement)}.`);
       return;
     }
 
@@ -86,7 +93,7 @@ export default function BidForm({
           id="bid-amount"
           type="number"
           min={minimumBid}
-          step="1"
+          step={bidIncrement}
           value={amount}
           onChange={(event) => setAmount(event.target.value)}
           disabled={!isLive}
@@ -97,7 +104,7 @@ export default function BidForm({
       </div>
 
       <p className="mt-3 text-[9px] text-white/40">
-        Minimum offer: {formatRupiah(minimumBid)}
+        Minimum offer: {formatRupiah(minimumBid)} · Increment: {formatRupiah(bidIncrement)}
       </p>
 
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
