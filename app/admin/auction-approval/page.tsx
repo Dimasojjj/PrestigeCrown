@@ -170,7 +170,7 @@ async function ApprovalContent() {
             </h1>
 
             <p className="mt-2 text-xs text-black/45">
-              Review simulation registrations and manage participant access.
+              Review participant profiles and manage auction access.
             </p>
           </header>
 
@@ -202,7 +202,7 @@ async function ApprovalContent() {
               </div>
             </div>
 
-        {/* SIMULATION PARTICIPANT REVIEW */}
+        {/* PARTICIPANT REGISTRATION REVIEW */}
 <AuctionVerificationReview />
           </div>
         </section>
