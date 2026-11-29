@@ -221,7 +221,7 @@ async function ConciergeInboxContent() {
   });
 
   const supportInboxItems = (supportConversations ?? []).map((item) => {
-    const customer = customerMap.get(item.customer_id);
+    const customer = item.customer_id ? customerMap.get(item.customer_id) : undefined;
     return {
       id: item.id,
       category: item.request_category as "auction_support" | "account_support" | "general_support",
