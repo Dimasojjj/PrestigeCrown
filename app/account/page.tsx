@@ -562,6 +562,15 @@ export default function CustomerAccountPage() {
             </Link>
 
             <Link
+              href="/account/post-sale"
+              className="border border-[#D7B76A]/25 bg-[#D7B76A]/[0.05] p-6 transition hover:border-[#D7B76A]/60"
+            >
+              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">AUCTION ACCOUNT</p>
+              <p className="mt-3 text-sm tracking-wider">Post-Sale Status →</p>
+              <p className="mt-2 text-xs text-white/40">View follow-up stages, administrator notes, and status history.</p>
+            </Link>
+
+            <Link
               href="/account/auction-settlements"
               className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
             >
