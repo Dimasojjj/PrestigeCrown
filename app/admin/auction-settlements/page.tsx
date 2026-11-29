@@ -55,10 +55,10 @@ async function AuctionSettlementsContent() {
               PRESTIGE CROWN
             </p>
             <h1 className="mt-2 text-xl font-semibold tracking-wide md:text-2xl">
-              AUCTION SETTLEMENTS
+              AUCTION HISTORY
             </h1>
             <p className="mt-1 text-xs text-white/40">
-              Winner payment verification and settlement management
+              Read-only historical auction results. No payment or settlement processing.
             </p>
           </div>
 
