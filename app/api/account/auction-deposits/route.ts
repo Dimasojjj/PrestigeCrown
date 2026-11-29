@@ -150,6 +150,10 @@ export async function POST(request: NextRequest) {
       throw saveResult.error;
     }
 
+    if (existing?.payment_proof_path && existing.payment_proof_path !== path) {
+      await db.storage.from(BUCKET).remove([existing.payment_proof_path]);
+    }
+
     return json({
       success: true,
       message: "Lampiran berhasil dikirim dan menunggu pemeriksaan Admin.",
