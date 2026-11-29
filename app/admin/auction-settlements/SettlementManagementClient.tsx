@@ -1,128 +1,61 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-type SettlementStatus =
-  | "pending"
-  | "payment_submitted"
-  | "paid"
-  | "overdue"
-  | "defaulted"
-  | "cancelled";
-
 type Settlement = {
   id: string;
   auction_id: string;
-  winning_bid_id: string;
-  customer_id: string;
   amount: number;
-  status: SettlementStatus;
-  due_at: string;
-  payment_reference: string | null;
-  payment_note: string | null;
-  payment_submitted_at: string | null;
-  verified_at: string | null;
+  status: string;
   admin_note: string | null;
   created_at: string;
-  customers?: {
-    full_name?: string;
-    email?: string | null;
-    phone?: string | null;
-    auction_display_name?: string | null;
-  } | null;
+  customers?: { auction_display_name?: string | null } | { auction_display_name?: string | null }[] | null;
   auctions?: {
-    vehicle_id?: string;
-    start_at?: string;
-    end_at?: string;
-    result_status?: string | null;
-    vehicles?: {
-      name?: string;
-      brand?: string;
-      year?: number;
-      image?: string | null;
-    } | null;
-  } | null;
+    vehicles?: { name?: string; brand?: string; year?: number } | { name?: string; brand?: string; year?: number }[] | null;
+  } | {
+    vehicles?: { name?: string; brand?: string; year?: number } | { name?: string; brand?: string; year?: number }[] | null;
+  }[] | null;
 };
 
-const STATUS_LABELS: Record<SettlementStatus, string> = {
-  pending: "MENUNGGU PEMBAYARAN",
-  payment_submitted: "MENUNGGU VERIFIKASI",
-  paid: "LUNAS",
-  overdue: "TERLAMBAT",
-  defaulted: "DEFAULTED",
-  cancelled: "DIBATALKAN",
-};
+function relation<T>(value: T | T[] | null | undefined): T | null {
+  return Array.isArray(value) ? value[0] ?? null : (value as T | null | undefined) ?? null;
+}
 
-const STATUS_STYLES: Record<SettlementStatus, string> = {
-  pending: "border-white/15 bg-white/5 text-white/60",
-  payment_submitted: "border-amber-400/30 bg-amber-400/10 text-amber-300",
-  paid: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
-  overdue: "border-red-400/30 bg-red-400/10 text-red-300",
-  defaulted: "border-red-500/30 bg-red-500/10 text-red-300",
-  cancelled: "border-white/10 bg-white/5 text-white/35",
-};
-
-const formatRupiah = (value: number) =>
-  new Intl.NumberFormat("id-ID", {
+function formatRupiah(value: number) {
+  return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
     maximumFractionDigits: 0,
   }).format(value);
+}
 
-const formatDate = (value: string | null) => {
-  if (!value) return "-";
-
+function formatDate(value: string) {
   return new Intl.DateTimeFormat("id-ID", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "Asia/Jakarta",
   }).format(new Date(value));
-};
-
-const getRelation = <T,>(value: T | T[] | null | undefined): T | null => {
-  if (Array.isArray(value)) return value[0] ?? null;
-  return value ?? null;
-};
+}
 
 export default function SettlementManagementClient() {
   const [settlements, setSettlements] = useState<Settlement[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [error, setError] = useState("");
 
-  const loadSettlements = useCallback(async (silent = false) => {
-    if (silent) {
-      setRefreshing(true);
-    } else {
-      setLoading(true);
-    }
-
-    setErrorMessage("");
-
+  const load = useCallback(async (silent = false) => {
+    silent ? setRefreshing(true) : setLoading(true);
+    setError("");
     try {
-      const response = await fetch("/api/admin/auction-settlements", {
-        method: "GET",
-        cache: "no-store",
-      });
-
+      const response = await fetch("/api/admin/auction-settlements", { cache: "no-store" });
       const result = await response.json();
-
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Gagal mengambil data settlement."
-        );
+        throw new Error(result.message || "Gagal memuat riwayat lelang.");
       }
-
       setSettlements(result.settlements ?? []);
-    } catch (error) {
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "Terjadi kesalahan saat mengambil data."
-      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -130,299 +63,111 @@ export default function SettlementManagementClient() {
   }, []);
 
   useEffect(() => {
-    void loadSettlements();
-  }, [loadSettlements]);
+    void load();
+  }, [load]);
 
-  const filteredSettlements = useMemo(() => {
-    const keyword = search.trim().toLowerCase();
-
+  const filtered = useMemo(() => {
+    const query = search.trim().toLowerCase();
     return settlements.filter((item) => {
-      const customer = getRelation(item.customers);
-      const auction = getRelation(item.auctions);
-      const vehicle = getRelation(auction?.vehicles);
-
-      const matchesFilter =
-        filter === "all" || item.status === filter;
-
+      const customer = relation(item.customers);
+      const auction = relation(item.auctions);
+      const vehicle = relation(auction?.vehicles);
       const searchable = [
-        customer?.full_name,
-        customer?.email,
         customer?.auction_display_name,
         vehicle?.name,
         vehicle?.brand,
-        item.payment_reference,
         item.auction_id,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-
-      return matchesFilter && searchable.includes(keyword);
+      ].filter(Boolean).join(" ").toLowerCase();
+      return searchable.includes(query);
     });
-  }, [settlements, filter, search]);
-
-  const statistics = useMemo(() => {
-    return {
-      total: settlements.length,
-      submitted: settlements.filter(
-        (item) => item.status === "payment_submitted"
-      ).length,
-      pending: settlements.filter(
-        (item) => item.status === "pending"
-      ).length,
-      overdue: settlements.filter(
-        (item) => item.status === "overdue"
-      ).length,
-      paid: settlements.filter(
-        (item) => item.status === "paid"
-      ).length,
-      defaulted: settlements.filter(
-        (item) => item.status === "defaulted"
-      ).length,
-      cancelled: settlements.filter(
-        (item) => item.status === "cancelled"
-      ).length,
-    };
-  }, [settlements]);
-
-
-  const filterOptions = [
-    { value: "all", label: "SEMUA" },
-    { value: "payment_submitted", label: "MENUNGGU VERIFIKASI" },
-    { value: "pending", label: "PENDING" },
-    { value: "overdue", label: "OVERDUE" },
-    { value: "paid", label: "LUNAS" },
-    { value: "defaulted", label: "DEFAULTED" },
-    { value: "cancelled", label: "DIBATALKAN" },
-  ];
+  }, [settlements, search]);
 
   return (
-    <div className="space-y-8">
-      <section className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
+    <div className="space-y-7">
+      <section className="grid gap-4 sm:grid-cols-3">
         {[
-          { label: "TOTAL SETTLEMENT", value: statistics.total },
-          { label: "MENUNGGU VERIFIKASI", value: statistics.submitted },
-          { label: "MENUNGGU BAYAR", value: statistics.pending },
-          { label: "TERLAMBAT", value: statistics.overdue },
-          { label: "LUNAS", value: statistics.paid },
-          { label: "DEFAULTED", value: statistics.defaulted },
-          { label: "DIBATALKAN", value: statistics.cancelled },
+          { label: "TOTAL CATATAN", value: settlements.length },
+          { label: "HASIL DITAMPILKAN", value: settlements.length },
+          { label: "MODE", value: "READ ONLY" },
         ].map((item) => (
-          <div
-            key={item.label}
-            className="border border-white/10 bg-[#111] p-4 md:p-5"
-          >
-            <p className="text-[9px] font-semibold tracking-[0.18em] text-white/40">
-              {item.label}
-            </p>
-            <p className="mt-3 text-2xl font-semibold tracking-tight">
-              {item.value}
-            </p>
+          <div key={item.label} className="border border-white/10 bg-[#111] p-5">
+            <p className="text-[9px] tracking-[0.18em] text-white/40">{item.label}</p>
+            <p className="mt-3 text-2xl font-light text-[#d5b77f]">{item.value}</p>
           </div>
         ))}
       </section>
 
-      {errorMessage && (
-        <div className="border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-300">
-          {errorMessage}
-        </div>
-      )}
-
       <section className="space-y-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[10px] tracking-[0.3em] text-[#c5a46d]">
-              FINANCIAL CONTROL
-            </p>
-            <h2 className="mt-2 text-xl font-semibold">
-              Settlement Registry
-            </h2>
+            <p className="text-[10px] tracking-[0.3em] text-[#c5a46d]">AUCTION RECORDS</p>
+            <h2 className="mt-2 text-xl font-semibold">Auction History</h2>
             <p className="mt-1 text-xs text-white/40">
-              Ringkasan hasil lelang terdahulu. Tidak ada tagihan atau pembayaran yang diproses.
+              Catatan hasil lelang lama. Tidak ada penagihan atau transaksi finansial.
             </p>
           </div>
-
-          <button
-            type="button"
-            onClick={() => void loadSettlements(true)}
-            disabled={refreshing}
-            className="border border-white/15 px-5 py-3 text-[10px] font-semibold tracking-[0.18em] transition hover:border-[#c5a46d] hover:text-[#c5a46d] disabled:opacity-40"
-          >
-            {refreshing ? "MEMUAT..." : "↻ REFRESH DATA"}
+          <button type="button" onClick={() => void load(true)} disabled={refreshing}
+            className="border border-white/15 px-5 py-3 text-[10px] font-semibold tracking-[0.18em] transition hover:border-[#c5a46d] hover:text-[#c5a46d] disabled:opacity-40">
+            {refreshing ? "MEMUAT..." : "REFRESH DATA"}
           </button>
         </div>
 
-        <div className="flex flex-col gap-3 lg:flex-row">
-          <input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Cari peserta, kendaraan, email, atau referensi..."
-            className="min-w-0 flex-1 border border-white/10 bg-[#111] px-4 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-[#c5a46d]"
-          />
+        <input value={search} onChange={(event) => setSearch(event.target.value)}
+          placeholder="Cari nama peserta atau kendaraan..."
+          className="w-full border border-white/10 bg-[#111] px-4 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-[#c5a46d]" />
 
-          <select
-            value={filter}
-            onChange={(event) => setFilter(event.target.value)}
-            className="border border-white/10 bg-[#111] px-4 py-3 text-xs text-white outline-none focus:border-[#c5a46d]"
-          >
-            {filterOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        {error && <p className="border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-300">{error}</p>}
 
         {loading ? (
-          <div className="border border-white/10 bg-[#111] px-5 py-16 text-center text-sm text-white/40">
-            Memuat data settlement...
+          <div className="animate-pulse space-y-4">
+            {[1, 2, 3].map((item) => <div key={item} className="h-36 border border-white/10 bg-[#111]" />)}
           </div>
-        ) : filteredSettlements.length === 0 ? (
-          <div className="border border-white/10 bg-[#111] px-5 py-16 text-center">
-            <p className="text-sm text-white/60">
-              Tidak ada settlement ditemukan.
-            </p>
-            <p className="mt-2 text-xs text-white/30">
-              Coba ubah filter atau kata kunci pencarian.
-            </p>
+        ) : filtered.length === 0 ? (
+          <div className="border border-white/10 bg-[#111] px-5 py-16 text-center text-sm text-white/50">
+            Tidak ada catatan lelang ditemukan.
           </div>
         ) : (
           <div className="space-y-4">
-            {filteredSettlements.map((item) => {
-              const customer = getRelation(item.customers);
-              const auction = getRelation(item.auctions);
-              const vehicle = getRelation(auction?.vehicles);
-
-
+            {filtered.map((item) => {
+              const customer = relation(item.customers);
+              const auction = relation(item.auctions);
+              const vehicle = relation(auction?.vehicles);
               return (
-                <article
-                  key={item.id}
-                  className="border border-white/10 bg-[#111] p-5 md:p-6"
-                >
-                  <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 md:flex-row md:items-start">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`border px-2.5 py-1 text-[9px] font-semibold tracking-wider ${
-                            STATUS_STYLES[item.status]
-                          }`}
-                        >
-                          {STATUS_LABELS[item.status]}
-                        </span>
-
-                        <span className="text-[10px] text-white/30">
-                          ID: {item.id.slice(0, 8).toUpperCase()}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-4 text-lg font-semibold">
-                        {vehicle?.name ?? "Kendaraan tidak ditemukan"}
-                      </h3>
-
-                      <p className="mt-1 text-xs text-white/40">
-                        {[vehicle?.brand, vehicle?.year]
-                          .filter(Boolean)
-                          .join(" · ") || "PRESTIGE CROWN AUCTION"}
-                      </p>
+                <article key={item.id} className="border border-white/10 bg-[#111] p-5 md:p-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
+                    <div>
+                      <span className="border border-[#c5a46d]/25 bg-[#c5a46d]/10 px-3 py-2 text-[9px] tracking-wider text-[#d5b77f]">READ ONLY · SIMULATION</span>
+                      <h3 className="mt-5 text-lg font-semibold">{vehicle?.name ?? "Kendaraan tidak ditemukan"}</h3>
+                      <p className="mt-1 text-xs text-white/40">{[vehicle?.brand, vehicle?.year].filter(Boolean).join(" · ")}</p>
                     </div>
-
-                    <div className="md:text-right">
-                      <p className="text-[9px] tracking-[0.2em] text-white/35">
-                        NILAI BID TERCATAT
-                      </p>
-                      <p className="mt-2 text-xl font-semibold text-[#d5b77f]">
-                        {formatRupiah(item.amount)}
-                      </p>
+                    <div className="text-left sm:text-right">
+                      <p className="text-[9px] tracking-[0.2em] text-white/35">NILAI BID TERCATAT</p>
+                      <p className="mt-2 text-xl font-semibold text-[#d5b77f]">{formatRupiah(Number(item.amount) || 0)}</p>
                     </div>
                   </div>
-
-                  <div className="grid gap-6 py-5 md:grid-cols-2 xl:grid-cols-4">
+                  <div className="grid gap-5 py-5 sm:grid-cols-2">
                     <div>
-                      <p className="text-[9px] tracking-[0.18em] text-white/35">
-                        PEMENANG
-                      </p>
-                      <p className="mt-2 text-sm font-medium">
-                        {customer?.full_name ?? "-"}
-                      </p>
-                      <p className="mt-1 break-all text-xs text-white/40">
-                        {customer?.email ?? "-"}
-                      </p>
-                      <p className="mt-1 text-xs text-white/40">
-                        {customer?.phone ?? "-"}
-                      </p>
-                      {customer?.auction_display_name && (
-                        <p className="mt-2 text-[10px] text-[#c5a46d]">
-                          Alias: {customer.auction_display_name}
-                        </p>
-                      )}
+                      <p className="text-[9px] tracking-[0.18em] text-white/35">NAMA TAMPILAN PESERTA</p>
+                      <p className="mt-2 text-sm">{customer?.auction_display_name || "Peserta"}</p>
                     </div>
-
                     <div>
-                      <p className="text-[9px] tracking-[0.18em] text-white/35">
-                        BATAS PEMBAYARAN
-                      </p>
-                      <p className="mt-2 text-sm">
-                        {formatDate(item.due_at)}
-                      </p>
-                      <p className="mt-1 text-[10px] text-white/35">
-                        Zona waktu WIB
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-[9px] tracking-[0.18em] text-white/35">
-                        REFERENSI PEMBAYARAN (DISEMBUNYIKAN)
-                      </p>
-                      <p className="mt-2 break-all text-sm text-white/80">
-                        {item.payment_reference || "Belum dikirim"}
-                      </p>
-                      <p className="mt-1 text-xs text-white/35">
-                        {item.payment_submitted_at
-                          ? formatDate(item.payment_submitted_at)
-                          : "Belum ada pengajuan"}
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="text-[9px] tracking-[0.18em] text-white/35">
-                        KETERANGAN PESERTA
-                      </p>
-                      <p className="mt-2 whitespace-pre-wrap text-sm text-white/65">
-                        {item.payment_note || "-"}
-                      </p>
+                      <p className="text-[9px] tracking-[0.18em] text-white/35">WAKTU CATATAN</p>
+                      <p className="mt-2 text-sm">{formatDate(item.created_at)}</p>
                     </div>
                   </div>
-
                   {item.admin_note && (
-                    <div className="mb-5 border-l-2 border-[#c5a46d] bg-white/[0.03] px-4 py-3">
-                      <p className="text-[9px] tracking-[0.15em] text-white/35">
-                        CATATAN ADMIN
-                      </p>
-                      <p className="mt-1 text-xs text-white/65">
-                        {item.admin_note}
-                      </p>
+                    <div className="border-t border-white/10 pt-4">
+                      <p className="text-[9px] tracking-[0.18em] text-white/35">CATATAN ADMIN</p>
+                      <p className="mt-2 whitespace-pre-wrap text-xs leading-6 text-white/55">{item.admin_note}</p>
                     </div>
                   )}
-
-                  <div className="flex flex-col justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
-                    <p className="text-[10px] text-white/30">
-                      Dibuat: {formatDate(item.created_at)}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2">
-                      <span className="self-center border border-[#c5a46d]/25 bg-[#c5a46d]/10 px-4 py-3 text-[9px] font-semibold tracking-[0.14em] text-[#c5a46d]">
-                        READ ONLY · SIMULATION
-                      </span>
-                    </div>
-                  </div>
                 </article>
               );
             })}
           </div>
         )}
-
         <p className="text-[10px] leading-relaxed text-white/30">
-          Ringkasan ini bukan tagihan dan tidak menimbulkan kewajiban pembayaran. Tidak ada verifikasi dana, penagihan, atau transaksi finansial yang diproses.
+          Riwayat ini hanya metadata demonstrasi. Nilai bid bukan tagihan dan tidak menimbulkan kewajiban pembayaran.
         </p>
       </section>
     </div>
