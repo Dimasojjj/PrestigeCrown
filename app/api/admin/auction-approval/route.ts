@@ -111,8 +111,15 @@ export async function GET() {
             .createSignedUrl(submission.selfie_document_path, 300),
         ]);
 
+        // Never expose internal Storage object paths to the browser.
+        const {
+          identity_document_path: _identityPath,
+          selfie_document_path: _selfiePath,
+          ...safeSubmission
+        } = submission;
+
         return {
-          ...submission,
+          ...safeSubmission,
           customer: customerMap.get(submission.customer_id) ?? null,
           identity_document_url: identityResult.error
             ? null
@@ -124,10 +131,17 @@ export async function GET() {
       })
     );
 
-    return NextResponse.json({
-      success: true,
-      submissions: result,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        submissions: result,
+      },
+      {
+        headers: {
+          "Cache-Control": "private, no-store, max-age=0",
+        },
+      }
+    );
   } catch (error) {
     console.error("Auction verification GET error:", error);
 
@@ -148,10 +162,10 @@ export async function PATCH(request: NextRequest) {
 
     const body = await request.json();
 
-    const submissionId = body.submissionId;
-    const status = body.status;
+    const submissionId = body?.submissionId;
+    const status = body?.status;
     const adminNote =
-      typeof body.adminNote === "string"
+      typeof body?.adminNote === "string"
         ? body.adminNote.trim()
         : "";
 
@@ -166,6 +180,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     if (
+      typeof status !== "string" ||
       !["approved", "needs_revision", "rejected"].includes(status)
     ) {
       return NextResponse.json(
@@ -196,102 +211,48 @@ export async function PATCH(request: NextRequest) {
 
     const db = createSupabaseServer();
 
-    const { data: submission, error: submissionError } = await db
-      .from("auction_verification_submissions")
-      .select("id, customer_id, status")
-      .eq("id", submissionId)
-      .maybeSingle();
+    // Both status changes happen in one database transaction.
+    const { error } = await db.rpc(
+      "admin_review_auction_verification",
+      {
+        p_submission_id: submissionId,
+        p_status: status,
+        p_admin_note: adminNote || null,
+        p_admin_user_id: auth.user.id,
+      }
+    );
 
-    if (submissionError || !submission) {
-      return NextResponse.json(
-        { error: "Pengajuan verifikasi tidak ditemukan." },
-        { status: 404 }
-      );
-    }
+    if (error) {
+      console.error("Atomic verification review RPC:", error);
 
-    if (!["pending", "needs_revision"].includes(submission.status)) {
-      return NextResponse.json(
-        { error: "Pengajuan ini sudah tidak dapat diproses." },
-        { status: 409 }
-      );
-    }
+      if (error.code === "P0002") {
+        return NextResponse.json(
+          { error: "Pengajuan atau pelanggan tidak ditemukan." },
+          { status: 404 }
+        );
+      }
 
-    const { data: customer, error: customerError } = await db
-      .from("customers")
-      .select("id, auction_display_name")
-      .eq("id", submission.customer_id)
-      .maybeSingle();
+      if (error.code === "55000") {
+        return NextResponse.json(
+          { error: "Pengajuan ini sudah tidak dapat diproses." },
+          { status: 409 }
+        );
+      }
 
-    if (customerError || !customer) {
-      return NextResponse.json(
-        { error: "Pelanggan tidak ditemukan." },
-        { status: 404 }
-      );
-    }
-
-    if (
-      status === "approved" &&
-      (!customer.auction_display_name ||
-        !customer.auction_display_name.trim())
-    ) {
-      return NextResponse.json(
-        {
-          error:
-            "Pelanggan belum memiliki nama tampilan lelang.",
-        },
-        { status: 400 }
-      );
-    }
-
-    const { error: updateSubmissionError } = await db
-      .from("auction_verification_submissions")
-      .update({
-        status,
-        admin_note: adminNote || null,
-        reviewed_by: auth.user.id,
-        reviewed_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", submissionId);
-
-    if (updateSubmissionError) {
-      console.error(
-        "Verification submission update:",
-        updateSubmissionError
-      );
+      if (error.code === "22023" || error.code === "23514") {
+        return NextResponse.json(
+          {
+            error:
+              status === "approved"
+                ? "Pelanggan belum memiliki nama tampilan lelang yang valid."
+                : "Data pemeriksaan tidak valid.",
+          },
+          { status: 400 }
+        );
+      }
 
       return NextResponse.json(
-        { error: "Gagal memperbarui pengajuan verifikasi." },
-        { status: 500 }
-      );
-    }
-
-    const customerStatus =
-      status === "approved"
-        ? "approved"
-        : status === "rejected"
-          ? "rejected"
-          : "pending";
-
-    const { error: updateCustomerError } = await db
-      .from("customers")
-      .update({
-        auction_access_status: customerStatus,
-        auction_verified: status === "approved",
-      })
-      .eq("id", submission.customer_id);
-
-    if (updateCustomerError) {
-      console.error(
-        "Customer auction status update:",
-        updateCustomerError
-      );
-
-      return NextResponse.json(
-        {
-          error:
-            "Status pengajuan tersimpan, tetapi status pelanggan gagal diperbarui. Periksa kembali data pelanggan.",
-        },
+        { error: "Gagal memperbarui status verifikasi." },
         { status: 500 }
       );
     }
