@@ -8,6 +8,8 @@ type Deposit = {
   amount: number;
   status: string;
   payment_note: string | null;
+  sender_name: string | null;
+  sender_account_number: string | null;
   payment_proof_path: string | null;
   proof_url: string | null;
   submitted_at: string | null;
@@ -207,6 +209,11 @@ export default function DepositVerificationClient() {
                     <p className="text-[9px] tracking-[0.15em] text-black/35">KENDARAAN & NOMINAL</p>
                     <p className="mt-2 text-xs">{vehicle ? `${vehicle.brand} ${vehicle.name} ${vehicle.year}` : "Vehicle unavailable"}</p>
                     <p className="mt-1 text-xs text-[#927648]">{formatRupiah(deposit.amount)}</p>
+                  </div>
+                  <div>
+                    <p className="text-[9px] tracking-[0.15em] text-black/35">DATA PENGIRIM (DUMMY)</p>
+                    <p className="mt-2 text-xs">{deposit.sender_name || "Pengirim Dummy"}</p>
+                    <p className="mt-1 text-xs tracking-wider text-black/55">{deposit.sender_account_number || "000000000000"}</p>
                   </div>
                   <div>
                     <p className="text-[9px] tracking-[0.15em] text-black/35">PENGAJUAN</p>
