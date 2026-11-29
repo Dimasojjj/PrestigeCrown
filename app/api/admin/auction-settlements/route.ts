@@ -54,38 +54,18 @@ export async function GET() {
       .select(`
         id,
         auction_id,
-        winning_bid_id,
-        customer_id,
         amount,
         status,
-        due_at,
-        payment_reference,
-        payment_note,
-        payment_submitted_at,
-        verified_at,
-        verified_by,
         admin_note,
         created_at,
-        updated_at,
         customers (
-          id,
-          full_name,
-          email,
-          phone,
           auction_display_name
         ),
         auctions (
-          id,
-          vehicle_id,
-          start_at,
-          end_at,
-          result_status,
           vehicles (
-            id,
             name,
             brand,
-            year,
-            image
+            year
           )
         )
       `)
