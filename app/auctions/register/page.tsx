@@ -102,9 +102,7 @@ async function AuctionRegistrationContent() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#85867f]">
-            Lengkapi profil peserta untuk demonstrasi alur lelang. Gunakan data fiktif saja;
-            identitas asli dan dokumen pribadi tidak dikumpulkan. Tidak ada pembayaran
-            atau transaksi keuangan sungguhan.
+            Lengkapi data peserta dan kirim dokumen untuk pemeriksaan administrator PRESTIGE CROWN.
           </p>
         </div>
 
