@@ -76,7 +76,7 @@ const nav = [
   { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
   { label: "BID MONITORING", href: "/admin/auctions/bids", mark: "↗" },
   { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval", mark: "✓" },
-  { label: "DEPOSIT VERIFICATION", href: "/admin/auction-deposits", mark: "◈" },
+  { label: "PARTICIPANT HISTORY", href: "/admin/auction-deposits", mark: "◈" },
 ];
 
 function FormField({
