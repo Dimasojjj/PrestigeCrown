@@ -29,6 +29,11 @@ export async function GET() {
     if (aError) throw aError;
     if (cError) throw cError;
     const ids = (auctions ?? []).map((x) => x.id);
+    const caseIds = (cases ?? []).map((x) => x.id);
+    const { data: caseHistory, error: historyError } = caseIds.length
+      ? await db.from("auction_post_sale_history").select("id, case_id, stage, admin_note, created_at").in("case_id", caseIds).order("created_at", { ascending: false }).limit(5000)
+      : { data: [], error: null };
+    if (historyError) throw historyError;
     const vehicleIds = [...new Set((auctions ?? []).map((x) => x.vehicle_id))];
     const [{ data: bids, error: bError }, { data: vehicles, error: vError }] = await Promise.all([
       ids.length ? db.from("auction_bids").select("id, auction_id, bidder_id, bidder_display_name, amount, created_at").in("auction_id", ids).order("amount", { ascending: false }).limit(12000) : Promise.resolve({ data: [], error: null }),
@@ -62,7 +67,7 @@ export async function GET() {
           bid_count: 1,
           outcome,
           deposit: depositMap.get(auction.id + ":" + bid.bidder_id) ?? null,
-          followup: caseMap.get(auction.id + ":" + bid.bidder_id) ?? null
+          followup: (() => { const item = caseMap.get(auction.id + ":" + bid.bidder_id); return item ? { ...item, history: (caseHistory ?? []).filter((row) => row.case_id === item.id) } : null; })()
         });
         else {
           existing.highest_bid = Math.max(existing.highest_bid, Number(bid.amount));
