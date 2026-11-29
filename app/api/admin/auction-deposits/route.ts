@@ -110,79 +110,17 @@ export async function GET() {
   }
 }
 
-export async function PATCH(request: NextRequest) {
-  try {
-    const admin = await verifyAdmin();
-
-    if (!admin) {
-      return NextResponse.json(
-        { error: "Akses hanya untuk Admin." },
-        { status: 403 }
-      );
+export async function PATCH() {
+  return NextResponse.json(
+    {
+      success: false,
+      code: "SIMULATION_ONLY",
+      error:
+        "Verifikasi deposit dinonaktifkan. Sistem saat ini tidak menerima atau memverifikasi pembayaran sungguhan.",
+    },
+    {
+      status: 410,
+      headers: { "Cache-Control": "no-store" },
     }
-
-    const body = await request.json();
-    const depositId = body.depositId;
-
-    if (
-      typeof depositId !== "string" ||
-      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        depositId
-      )
-    ) {
-      return NextResponse.json(
-        { error: "ID deposit tidak valid." },
-        { status: 400 }
-      );
-    }
-
-    const db = createSupabaseServer();
-
-    const { data: deposit, error: depositError } = await db
-      .from("auction_deposits")
-      .select("id, status")
-      .eq("id", depositId)
-      .maybeSingle();
-
-    if (depositError || !deposit) {
-      return NextResponse.json(
-        { error: "Data deposit tidak ditemukan." },
-        { status: 404 }
-      );
-    }
-
-    if (deposit.status !== "payment_submitted") {
-      return NextResponse.json(
-        { error: "Deposit belum memiliki referensi yang dapat diperiksa." },
-        { status: 400 }
-      );
-    }
-
-    const now = new Date().toISOString();
-
-    const { error: updateError } = await db
-      .from("auction_deposits")
-      .update({
-        status: "verified",
-        verified_at: now,
-        verified_by: admin.id,
-        updated_at: now,
-      })
-      .eq("id", depositId)
-      .eq("status", "payment_submitted");
-
-    if (updateError) throw updateError;
-
-    return NextResponse.json({
-      success: true,
-      message: "Referensi deposit berhasil ditandai sebagai terverifikasi dalam simulasi.",
-    });
-  } catch (error) {
-    console.error("Admin auction deposits PATCH error:", error);
-
-    return NextResponse.json(
-      { error: "Gagal memperbarui status deposit." },
-      { status: 500 }
-    );
-  }
+  );
 }
