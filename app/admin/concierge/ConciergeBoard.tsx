@@ -23,6 +23,7 @@ type RequestItem = {
 
 type Props = {
   requests: RequestItem[];
+  vehicleOptions: { id: string; name: string; brand: string | null }[];
 };
 
 const activeStatuses = ["pending", "processing", "replied"];
@@ -36,12 +37,15 @@ const statusLabels: Record<string, string> = {
   cancelled: "Cancelled",
 };
 
-export default function ConciergeBoard({ requests }: Props) {
+export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [activeTab, setActiveTab] = useState<"active" | "history">("active");
-  const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
+  const [sortOrder, setSortOrder] = useState<"priority" | "newest" | "oldest">("priority");
+  const [vehicleFilter, setVehicleFilter] = useState("all");
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
 
   const activeTotal = requests.filter((item) =>
     activeStatuses.includes(item.status)
@@ -91,6 +95,9 @@ export default function ConciergeBoard({ requests }: Props) {
         const matchesCategory =
           categoryFilter === "all" || item.category === categoryFilter;
 
+        const matchesVehicle =
+          vehicleFilter === "all" || item.vehicleName === vehicleFilter;
+
         const searchableText = [
           item.id,
           item.vehicleName,
@@ -116,6 +123,7 @@ export default function ConciergeBoard({ requests }: Props) {
           isCorrectTab &&
           matchesStatus &&
           matchesCategory &&
+          matchesVehicle &&
           matchesSearch
         );
       })
@@ -123,9 +131,12 @@ export default function ConciergeBoard({ requests }: Props) {
         const dateA = new Date(a.createdAt).getTime();
         const dateB = new Date(b.createdAt).getTime();
 
-        return sortOrder === "newest"
-          ? dateB - dateA
-          : dateA - dateB;
+        if (sortOrder === "priority") {
+          const priority = (status: string) => status === "pending" ? 0 : status === "processing" ? 1 : status === "replied" ? 2 : 3;
+          const difference = priority(a.status) - priority(b.status);
+          if (difference !== 0) return difference;
+        }
+        return sortOrder === "oldest" ? dateA - dateB : dateB - dateA;
       });
   }, [
     requests,
@@ -134,19 +145,26 @@ export default function ConciergeBoard({ requests }: Props) {
     categoryFilter,
     activeTab,
     sortOrder,
+    vehicleFilter,
   ]);
 
   function resetFilters() {
     setSearch("");
     setStatusFilter("all");
     setCategoryFilter("all");
-    setSortOrder("newest");
+    setSortOrder("priority");
+    setVehicleFilter("all");
+    setPage(1);
   }
 
   function changeTab(tab: "active" | "history") {
     setActiveTab(tab);
     setStatusFilter("all");
+    setPage(1);
   }
+
+  const pageCount = Math.max(1, Math.ceil(filteredRequests.length / pageSize));
+  const paginatedRequests = filteredRequests.slice((page - 1) * pageSize, page * pageSize);
 
   function renderRequest(item: RequestItem) {
     const isConfiguration = item.category === "configuration";
@@ -379,14 +397,14 @@ export default function ConciergeBoard({ requests }: Props) {
           <input
             type="search"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => { setSearch(event.target.value); setPage(1); }}
             placeholder="Search customer, vehicle, email..."
             className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#D7B76A]/60"
           />
 
           <select
             value={categoryFilter}
-            onChange={(event) => setCategoryFilter(event.target.value)}
+            onChange={(event) => { setCategoryFilter(event.target.value); setPage(1); }}
             className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/60"
           >
             <option value="all">All Categories</option>
@@ -396,7 +414,7 @@ export default function ConciergeBoard({ requests }: Props) {
 
           <select
             value={statusFilter}
-            onChange={(event) => setStatusFilter(event.target.value)}
+            onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }}
             className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/60"
           >
             <option value="all">All Statuses</option>
@@ -415,12 +433,24 @@ export default function ConciergeBoard({ requests }: Props) {
           </select>
 
           <select
-            value={sortOrder}
-            onChange={(event) =>
-              setSortOrder(event.target.value as "newest" | "oldest")
-            }
+            value={vehicleFilter}
+            onChange={(event) => { setVehicleFilter(event.target.value); setPage(1); }}
             className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/60"
           >
+            <option value="all">All Vehicles</option>
+            {vehicleOptions.map((vehicle) => (
+              <option key={vehicle.id} value={vehicle.name}>
+                {vehicle.brand ? `${vehicle.brand} · ` : ""}{vehicle.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={sortOrder}
+            onChange={(event) => { setSortOrder(event.target.value as "priority" | "newest" | "oldest"); setPage(1); }}
+            className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/60"
+          >
+            <option value="priority">Needs Reply First</option>
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
           </select>
@@ -498,9 +528,19 @@ export default function ConciergeBoard({ requests }: Props) {
               </button>
             </div>
           ) : (
-            filteredRequests.map(renderRequest)
+            paginatedRequests.map(renderRequest)
           )}
         </div>
+
+        {filteredRequests.length > pageSize && (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#202326] px-4 py-3">
+            <p className="text-xs text-white/45">Page {page} of {pageCount} · {filteredRequests.length} results</p>
+            <div className="flex gap-2">
+              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 transition hover:border-[#D7B76A]/50 disabled:opacity-30">Previous</button>
+              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page === pageCount} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 transition hover:border-[#D7B76A]/50 disabled:opacity-30">Next</button>
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );
