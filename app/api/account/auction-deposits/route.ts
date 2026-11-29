@@ -212,18 +212,27 @@ export async function GET() {
 
     if (error) throw error;
 
-    const depositAuctionIds = [...new Set((data ?? []).map((item) => item.auction_id))];
-    const { data: allAuctions, error: auctionsError } = depositAuctionIds.length
+    const { data: activeAuctions, error: activeAuctionsError } = await db
+      .from("auctions")
+      .select("id, vehicle_id, deposit_amount, status, start_at, end_at")
+      .in("status", ["scheduled", "live"])
+      .order("start_at", { ascending: true });
+
+    if (activeAuctionsError) throw activeAuctionsError;
+
+    const activeIds = new Set((activeAuctions ?? []).map((auction) => auction.id));
+    const depositAuctionIds = [...new Set((data ?? []).map((item) => item.auction_id))]
+      .filter((id) => !activeIds.has(id));
+
+    const { data: historicalAuctions, error: historicalAuctionsError } = depositAuctionIds.length
       ? await db.from("auctions")
           .select("id, vehicle_id, deposit_amount, status, start_at, end_at")
           .in("id", depositAuctionIds)
       : { data: [], error: null };
 
-    if (auctionsError) throw auctionsError;
+    if (historicalAuctionsError) throw historicalAuctionsError;
 
-    const activeAuctions = (allAuctions ?? []).filter(
-      (auction) => auction.status === "scheduled" || auction.status === "live"
-    );
+    const allAuctions = [...(activeAuctions ?? []), ...(historicalAuctions ?? [])];
     const vehicleIds = [...new Set((allAuctions ?? []).map((item) => item.vehicle_id))];
     const { data: vehicles, error: vehiclesError } = vehicleIds.length
       ? await db.from("vehicles").select("id, name, brand, year, image, slug").in("id", vehicleIds)
