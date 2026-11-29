@@ -95,10 +95,10 @@ export async function PATCH(request: NextRequest) {
     const { data: auction, error: auctionError } = await db.from("auctions").select("id, status, result_status, winner_bid_id").eq("id", auctionId).eq("status", "ended").maybeSingle();
     if (auctionError) throw auctionError;
     if (!auction) return json({ success: false, message: "Lelang belum berakhir atau tidak ditemukan." }, 404);
-    const { data: bid, error: bidError } = await db.from("auction_bids").select("id, bidder_id").eq("auction_id", auctionId).eq("bidder_id", customerId).limit(1).maybeSingle();
+    const { data: bid, error: bidError } = await db.from("auction_bids").select("id, bidder_id").eq("auction_id", auctionId).eq("bidder_id", customerId);
     if (bidError) throw bidError;
-    if (!bid) return json({ success: false, message: "Peserta tidak terdaftar pada lelang ini." }, 404);
-    const actualOutcome = auction.winner_bid_id === bid.id ? "winner" : "lost";
+    if (!bid || bid.length === 0) return json({ success: false, message: "Peserta tidak terdaftar pada lelang ini." }, 404);
+    const actualOutcome = (bid as Array<{ id: string }>).some((row) => row.id === auction.winner_bid_id) ? "winner" : "lost";
     if (actualOutcome !== outcome) return json({ success: false, message: "Kategori peserta tidak sesuai hasil lelang." }, 409);
     const now = new Date().toISOString();
     const payload = { auction_id: auctionId, customer_id: customerId, outcome, stage, admin_note: note || null, updated_by: admin.id, updated_at: now };
