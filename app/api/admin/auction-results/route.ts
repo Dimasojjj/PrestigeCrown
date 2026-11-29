@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 
@@ -24,6 +24,7 @@ async function verifyAdmin() {
 
 export async function GET() {
   try {
+    await connection();
     if (!(await verifyAdmin())) {
       return json({ success: false, message: "Akses ditolak." }, 403);
     }
