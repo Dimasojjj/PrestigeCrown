@@ -6,13 +6,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 type Deposit = {
   id: string;
   auction_id: string;
-  amount: number;
   status: string;
-  payment_reference: string | null;
   submitted_at: string | null;
   created_at: string;
   customer: {
-    full_name: string | null;
     auction_display_name: string | null;
   } | null;
   auction: {
@@ -25,13 +22,6 @@ type Deposit = {
   } | null;
 };
 
-const formatRupiah = (amount: number) =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
-
 const formatDate = (date: string | null) => {
   if (!date) return "-";
 
@@ -43,7 +33,7 @@ const formatDate = (date: string | null) => {
 
 const statusLabel: Record<string, string> = {
   pending: "MENUNGGU PEMBAYARAN",
-  payment_submitted: "MENUNGGU VERIFIKASI",
+  payment_submitted: "STATUS LAMA",
   verified: "TERVERIFIKASI (DEMO)",
   refund_pending: "MENUNGGU REFUND",
   refunded: "SUDAH DIREFUND",
@@ -125,15 +115,13 @@ export default function DepositVerificationClient() {
         .join(" ");
 
       const customerName =
-        deposit.customer?.auction_display_name ||
-        deposit.customer?.full_name ||
-        "";
+        deposit.customer?.auction_display_name || "";
 
       const matchesSearch =
         !query ||
         customerName.toLowerCase().includes(query) ||
         vehicleName.toLowerCase().includes(query) ||
-        (deposit.payment_reference || "").toLowerCase().includes(query);
+
 
       return matchesStatus && matchesSearch;
     });
@@ -153,7 +141,7 @@ export default function DepositVerificationClient() {
       <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="border border-black/5 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
           <p className="text-[9px] tracking-[0.2em] text-black/40">
-            TOTAL DEPOSIT
+            TOTAL RIWAYAT
           </p>
           <p className="mt-3 text-3xl font-light">{deposits.length}</p>
         </div>
@@ -167,7 +155,7 @@ export default function DepositVerificationClient() {
 
         <div className="border border-black/5 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
           <p className="text-[9px] tracking-[0.2em] text-black/40">
-            VERIFIED (DEMO)
+            STATUS VERIFIED LAMA
           </p>
           <p className="mt-3 text-3xl font-light">{verifiedCount}</p>
         </div>
@@ -177,7 +165,7 @@ export default function DepositVerificationClient() {
         <input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search participant, vehicle, or reference..."
+          placeholder="Search participant or vehicle..."
           className="min-w-0 flex-1 border border-black/10 bg-white px-4 py-3 text-xs outline-none transition focus:border-[#b49768]"
         />
 
@@ -232,7 +220,7 @@ export default function DepositVerificationClient() {
           <div className="px-5 py-16 text-center">
             <p className="text-sm font-light">No deposit records found.</p>
             <p className="mt-2 text-[10px] text-black/40">
-              Deposit submissions will appear here.
+              Tidak ada riwayat peserta yang cocok.
             </p>
           </div>
         ) : (
@@ -240,7 +228,6 @@ export default function DepositVerificationClient() {
             {filteredDeposits.map((deposit) => {
               const customerName =
                 deposit.customer?.auction_display_name ||
-                deposit.customer?.full_name ||
                 "Unknown participant";
 
               const vehicle = deposit.auction?.vehicle;
@@ -276,23 +263,10 @@ export default function DepositVerificationClient() {
 
                   <div>
                     <p className="text-[9px] tracking-[0.15em] text-black/35">
-                      CATATAN RIWAYAT
+                      RIWAYAT PENGAJUAN
                     </p>
-                    <p className="mt-2 text-sm">
-                      {formatRupiah(Number(deposit.amount))}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-[9px] tracking-[0.15em] text-black/35">
-                      REFERENSI PEMBAYARAN (DISEMBUNYIKAN)
-                    </p>
-                    <p className="mt-2 break-all text-xs">
-                      {deposit.payment_reference || "Not submitted"}
-                    </p>
-                    <p className="mt-1 text-[9px] text-black/40">
-                      {formatDate(deposit.submitted_at)}
-                    </p>
+                    <p className="mt-2 text-xs">{formatDate(deposit.submitted_at)}</p>
+                    <p className="mt-1 text-[9px] text-black/40">Metadata historis saja</p>
                   </div>
 
                   <div className="flex flex-col items-start gap-3 lg:items-end">
