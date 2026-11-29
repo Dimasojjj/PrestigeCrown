@@ -77,6 +77,7 @@ export async function POST(request: Request, context: RouteContext) {
       const status =
         normalized.includes("not found") ? 404 :
         normalized.includes("approved participant") ? 403 :
+        normalized.includes("demonstration deposit") ? 403 :
         normalized.includes("not accepting bids") ? 409 :
         normalized.includes("minimum and increment") ? 409 :
         normalized.includes("supported range") ? 400 :
