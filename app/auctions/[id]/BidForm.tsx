@@ -38,7 +38,7 @@ export default function BidForm({
     });
   }, [minimumBid]);
 
-  async function submitBid(value: number) {
+  async function submitBid(value: number, mode: "quick" | "manual") {
     setMessage("");
     setSuccess(false);
 
@@ -57,7 +57,7 @@ export default function BidForm({
       return;
     }
 
-    const isQuickBid = value === minimumBid;
+    const isQuickBid = mode === "quick";
     const confirmation = isQuickBid
       ? `Konfirmasi Quick Bid sebesar ${formatRupiah(value)}?`
       : `Konfirmasi penawaran sebesar ${formatRupiah(value)}?`;
@@ -110,7 +110,7 @@ export default function BidForm({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void submitBid(Number(amount));
+    void submitBid(Number(amount), "manual");
   }
 
   return (
@@ -148,7 +148,7 @@ export default function BidForm({
       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <button
           type="button"
-          onClick={() => void submitBid(minimumBid)}
+          onClick={() => void submitBid(minimumBid, "quick")}
           disabled={!isLive || loading}
           className="flex min-h-14 items-center justify-center border border-[#806a3d] bg-[#f8f6f0] px-4 py-4 text-[9px] font-semibold tracking-[0.16em] text-[#806a3d] transition hover:bg-[#eee8d9] disabled:cursor-not-allowed disabled:opacity-50"
         >
