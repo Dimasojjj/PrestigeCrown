@@ -52,9 +52,9 @@ export async function GET(request: NextRequest) {
     if (vehicleError) throw vehicleError;
 
     const vehicleMap = new Map((vehicles ?? []).map((vehicle) => [vehicle.id, vehicle]));
-    const bidsByAuction = new Map<string, NonNullable<typeof bids>>();
+    const bidsByAuction = new Map<string, Array<{ id: string; auction_id: string; bidder_display_name: string; amount: number; created_at: string }>>();
     for (const bid of bids ?? []) {
-      const rows = bidsByAuction.get(bid.auction_id) ?? [];
+      const rows: Array<{ id: string; auction_id: string; bidder_display_name: string; amount: number; created_at: string }> = bidsByAuction.get(bid.auction_id) ?? [];
       rows.push(bid);
       bidsByAuction.set(bid.auction_id, rows);
     }
