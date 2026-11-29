@@ -56,7 +56,11 @@ export async function POST(request: NextRequest) {
       customer.auction_access_status !== "approved"
     ) {
       return NextResponse.json(
-        { error: "Akun belum disetujui untuk mengikuti lelang." },
+        {
+          error: customer.auction_access_status === "suspended"
+            ? "Akses lelang akun Anda sedang ditangguhkan. Permintaan deposit tidak dapat dibuat."
+            : "Akun belum disetujui untuk mengikuti lelang.",
+        },
         { status: 403 }
       );
     }
@@ -193,7 +197,11 @@ export async function PATCH(request: NextRequest) {
       customer.auction_access_status !== "approved"
     ) {
       return NextResponse.json(
-        { error: "Akun tidak memiliki akses lelang." },
+        {
+          error: customer?.auction_access_status === "suspended"
+            ? "Akses lelang akun Anda sedang ditangguhkan. Referensi deposit tidak dapat dikirim."
+            : "Akun tidak memiliki akses lelang.",
+        },
         { status: 403 }
       );
     }
