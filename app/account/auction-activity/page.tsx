@@ -100,19 +100,26 @@ export default function AuctionActivityPage() {
             MY AUCTION ACTIVITY
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/45">
-            Riwayat penawaran dan hasil lelang yang terkait dengan akun Anda.
+            Catatan historis penawaran dan hasil lelang yang terkait dengan akun Anda.
           </p>
           <div className="mt-6 flex flex-wrap gap-8">
             <div>
-              <p className="text-[9px] tracking-[0.2em] text-white/35">TOTAL PENAWARAN</p>
+              <p className="text-[9px] tracking-[0.2em] text-white/35">PENAWARAN TERCATAT</p>
               <p className="mt-2 text-2xl font-light text-[#D7B76A]">{bids.length}</p>
             </div>
             <div>
-              <p className="text-[9px] tracking-[0.2em] text-white/35">LELANG DIIKUTI</p>
+              <p className="text-[9px] tracking-[0.2em] text-white/35">LELANG DALAM RIWAYAT</p>
               <p className="mt-2 text-2xl font-light text-[#D7B76A]">{auctions.length}</p>
             </div>
           </div>
         </header>
+
+        <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/[0.06] p-5">
+          <p className="text-[9px] font-semibold tracking-[0.2em] text-[#D7B76A]">READ-ONLY AUCTION HISTORY</p>
+          <p className="mt-2 text-xs leading-6 text-white/50">
+            Catatan ini merupakan riwayat yang sudah tersimpan. Pratinjau penawaran saat ini tidak dikirim, tidak disimpan, dan tidak mengikat.
+          </p>
+        </div>
 
         {error && (
           <div className="mt-7 border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-300">
@@ -135,7 +142,7 @@ export default function AuctionActivityPage() {
           <div className="mt-8 border border-white/10 bg-[#202326] px-6 py-16 text-center">
             <p className="text-lg font-light tracking-wider">BELUM ADA AKTIVITAS LELANG</p>
             <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-white/40">
-              Riwayat lelang yang Anda ikuti akan tampil di halaman ini setelah ada penawaran.
+              Catatan lelang historis yang terkait dengan akun Anda akan tampil di halaman ini jika tersedia.
             </p>
             <Link href="/auctions" className="mt-7 inline-flex border border-[#D7B76A] px-7 py-4 text-[9px] tracking-[0.2em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">
               EXPLORE AUCTIONS
