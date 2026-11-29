@@ -295,7 +295,6 @@ async function ConciergeInboxContent() {
               brand: vehicle.brand,
             }))}
           />
-          <SupportInbox conversations={supportInboxItems} />
         </div>
       </section>
     </main>
