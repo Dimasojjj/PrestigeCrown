@@ -517,7 +517,22 @@ export default function CustomerAccountPage() {
             </div>
           </section>
 
-          <section className="mt-8 grid gap-4 sm:grid-cols-2">
+          <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Link
+              href="/account/auction-activity"
+              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
+            >
+              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
+                AUCTION ACCOUNT
+              </p>
+              <p className="mt-3 text-sm tracking-wider">
+                My Auction Activity →
+              </p>
+              <p className="mt-2 text-xs text-white/40">
+                View your bids, participated auctions, and results.
+              </p>
+            </Link>
+
             <Link
               href="/account/auction-settlements"
               className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
