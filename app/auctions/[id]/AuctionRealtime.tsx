@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { createSupabaseAuthBrowser } from "../../../lib/supabase/auth-browser";
 
 type AuctionRealtimeProps = {
   auctionId: string;
@@ -13,17 +14,36 @@ export default function AuctionRealtime({
   const router = useRouter();
 
   useEffect(() => {
-    // Refresh through the server so private auction tables stay protected by RLS.
-    const refreshAuction = () => {
+    const supabase = createSupabaseAuthBrowser();
+    const topic = `auction:${auctionId}`;
+
+    const channel = supabase
+      .channel(topic, {
+        config: {
+          private: true,
+        },
+      })
+      .on("broadcast", { event: "bid_update" }, () => {
+        if (document.visibilityState === "visible") {
+          router.refresh();
+        }
+      })
+      .subscribe();
+
+    const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
         router.refresh();
       }
     };
 
-    const intervalId = window.setInterval(refreshAuction, 5000);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
-      window.clearInterval(intervalId);
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+      void supabase.removeChannel(channel);
     };
   }, [auctionId, router]);
 
