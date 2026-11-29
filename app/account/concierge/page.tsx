@@ -9,6 +9,7 @@ import {
   type FormEvent,
 } from "react";
 import Link from "next/link";
+import SupportContactForm from "./SupportContactForm";
 
 type RequestItem = {
   id: string;
@@ -373,6 +374,10 @@ const loadData = useCallback(async (silent = false) => {
           </div>
         ) : (
           <>
+            {authStatus === "authenticated" && (
+              <SupportContactForm onSubmitted={() => loadData(true)} />
+            )}
+
             {/* STATISTICS */}
             <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {[
