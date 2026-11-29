@@ -164,6 +164,39 @@ export async function GET() {
       }
     }
 
+    const { data: postSaleCases, error: postSaleError } = await db
+      .from("auction_post_sale_cases")
+      .select("id, outcome, stage, updated_at")
+      .eq("customer_id", customer.id)
+      .order("updated_at", { ascending: false })
+      .limit(30);
+    if (postSaleError) throw postSaleError;
+
+    for (const item of postSaleCases ?? []) {
+      const winner = item.outcome === "winner";
+      const stageLabels: Record<string, string> = {
+        winner_review: "pemeriksaan pemenang",
+        settlement_followup: "tindak lanjut pelunasan",
+        payment_review: "pemeriksaan catatan pembayaran",
+        handover_followup: "persiapan serah terima",
+        handover_recorded: "serah terima tercatat",
+        result_review: "pemeriksaan hasil lelang",
+        deposit_review: "pemeriksaan catatan deposit",
+        return_followup: "tindak lanjut pengembalian deposit",
+        return_status_recorded: "status pengembalian deposit diperbarui",
+        administration_complete: "administrasi dinyatakan selesai",
+      };
+      items.push({
+        key: `post-sale:${item.id}:${item.updated_at}`,
+        type: "status",
+        title: winner ? "Pembaruan tindak lanjut kemenangan" : "Pembaruan pengembalian deposit",
+        message: `Tahap Anda: ${stageLabels[item.stage] ?? "diperbarui"}. Buka untuk melihat catatan Admin.`,
+        href: "/account/post-sale",
+        created_at: item.updated_at,
+        read: false,
+      });
+    }
+
     for (const deposit of deposits ?? []) {
       const statusText: Record<string, string> = {
         pending: "menunggu pemeriksaan",
