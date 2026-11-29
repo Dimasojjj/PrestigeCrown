@@ -1,319 +1,155 @@
-
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import AuctionApprovalActions from "./AuctionApprovalActions";
 
+type Status = "pending" | "needs_revision" | "approved" | "rejected";
 type Submission = {
-  id: string;
-  customer_id: string;
-  legal_name: string;
-  date_of_birth: string;
-  address: string;
-  identity_number_last4: string;
-  status: "pending" | "needs_revision" | "approved" | "rejected";
-  admin_note: string | null;
-  created_at: string;
-  reviewed_at: string | null;
-  identity_document_url: string | null;
-  selfie_document_url: string | null;
-  customer: {
-    id: string;
-    full_name: string;
-    email: string;
-    phone: string | null;
-    auction_display_name: string | null;
-    auction_access_status: string;
-    auction_verified: boolean;
-  } | null;
+  id: string; customer_id: string; legal_name: string; date_of_birth: string;
+  address: string; identity_number_last4: string; status: Status;
+  admin_note: string | null; created_at: string; reviewed_at: string | null;
+  identity_document_url: string | null; selfie_document_url: string | null;
+  customer: { id: string; full_name: string; email: string; phone: string | null;
+    auction_display_name: string | null; auction_access_status: string; auction_verified: boolean; } | null;
 };
+type History = { id: string; customer_id: string; previous_status: string; new_status: string;
+  reason: string; changed_by_email: string | null; created_at: string; };
+const tabs: { key: Status; label: string }[] = [
+  { key: "pending", label: "Pending" }, { key: "needs_revision", label: "Needs Revision" },
+  { key: "rejected", label: "Rejected" }, { key: "approved", label: "Approved" },
+];
 
 export default function AuctionVerificationReview() {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [history, setHistory] = useState<History[]>([]);
+  const [activeTab, setActiveTab] = useState<Status>("pending");
+  const [accessTab, setAccessTab] = useState<"active" | "suspended">("active");
+  const [expanded, setExpanded] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState<string | null>(null);
 
-  const loadSubmissions = useCallback(async () => {
-    setLoading(true);
-    setError("");
-
+  const load = useCallback(async () => {
+    setLoading(true); setError("");
     try {
-      const response = await fetch("/api/admin/auction-approval", {
-        cache: "no-store",
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.error || "Gagal mengambil pengajuan verifikasi."
-        );
-      }
-
-      setSubmissions(result.submissions || []);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Terjadi kesalahan."
-      );
-    } finally {
-      setLoading(false);
-    }
+      const [a, b] = await Promise.all([
+        fetch("/api/admin/auction-approval", { cache: "no-store" }),
+        fetch("/api/admin/participant-access", { cache: "no-store" }),
+      ]);
+      const review = await a.json(); const access = await b.json();
+      if (!a.ok) throw new Error(review.error || "Gagal mengambil pengajuan.");
+      if (!b.ok) throw new Error(access.error || "Gagal mengambil riwayat akses. Jalankan migrasi database terlebih dahulu.");
+      setSubmissions(review.submissions || []); setHistory(access.history || []);
+    } catch (e) { setError(e instanceof Error ? e.message : "Terjadi kesalahan."); }
+    finally { setLoading(false); }
   }, []);
+  useEffect(() => { load(); }, [load]);
 
-  useEffect(() => {
-    loadSubmissions();
-  }, [loadSubmissions]);
+  const counts = useMemo(() => ({
+    pending: submissions.filter(x => x.status === "pending").length,
+    needs_revision: submissions.filter(x => x.status === "needs_revision").length,
+    rejected: submissions.filter(x => x.status === "rejected").length,
+    approved: submissions.filter(x => x.status === "approved").length,
+  }), [submissions]);
+  const approved = useMemo(() => {
+    const map = new Map<string, Submission>();
+    submissions.filter(x => x.status === "approved").forEach(x => {
+      const old = map.get(x.customer_id);
+      if (!old || Date.parse(x.created_at) > Date.parse(old.created_at)) map.set(x.customer_id, x);
+    });
+    return [...map.values()].filter(x => x.customer);
+  }, [submissions]);
+  const visible = submissions.filter(x => x.status === activeTab);
+  const participants = approved.filter(x => accessTab === "suspended"
+    ? x.customer?.auction_access_status === "suspended"
+    : x.customer?.auction_access_status !== "suspended");
 
-  const pendingCount = submissions.filter(
-    (item) =>
-      item.status === "pending" ||
-      item.status === "needs_revision"
-  ).length;
-
-  const approvedCount = submissions.filter(
-    (item) => item.status === "approved"
-  ).length;
-
-  if (loading) {
-    return (
-      <div className="border border-[#dedbd3] bg-white p-10 text-center">
-        <p className="text-xs tracking-[0.2em] text-[#9b8055]">
-          LOADING VERIFICATION SUBMISSIONS...
-        </p>
-      </div>
-    );
+  async function changeAccess(item: Submission, status: "approved" | "suspended") {
+    const reason = window.prompt(status === "suspended" ? "Alasan penangguhan akses:" : "Alasan pengaktifan kembali akses:")?.trim() || "";
+    if (!reason) { window.alert("Alasan wajib diisi."); return; }
+    if (!window.confirm(status === "suspended" ? "Nonaktifkan akses lelang peserta ini?" : "Aktifkan kembali akses lelang peserta ini?")) return;
+    setBusy(item.customer_id);
+    try {
+      const response = await fetch("/api/admin/participant-access", {
+        method: "PATCH", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ customerId: item.customer_id, status, reason }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Gagal mengubah akses.");
+      await load();
+    } catch (e) { window.alert(e instanceof Error ? e.message : "Terjadi kesalahan."); }
+    finally { setBusy(null); }
   }
 
-  return (
-    <div>
-      <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        <div className="border border-[#dedbd3] bg-white p-6">
-          <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
-            TOTAL SUBMISSIONS
-          </p>
-          <p className="mt-3 text-4xl font-light">
-            {submissions.length}
-          </p>
-        </div>
+  if (loading) return <div className="animate-pulse space-y-4">
+    <div className="grid gap-3 sm:grid-cols-4">{[1,2,3,4].map(n => <div key={n} className="h-20 bg-black/[0.06]" />)}</div>
+    <div className="h-12 bg-black/[0.06]" />{[1,2,3].map(n => <div key={n} className="h-36 bg-black/[0.06]" />)}
+  </div>;
 
-        <div className="border border-[#dedbd3] bg-white p-6">
-          <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
-            AWAITING REVIEW
-          </p>
-          <p className="mt-3 text-4xl font-light">
-            {pendingCount}
-          </p>
-        </div>
-
-        <div className="border border-[#dedbd3] bg-white p-6">
-          <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
-            APPROVED SUBMISSIONS
-          </p>
-          <p className="mt-3 text-4xl font-light">
-            {approvedCount}
-          </p>
-        </div>
-      </div>
-
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-[10px] font-semibold tracking-[0.15em]">
-            IDENTITY VERIFICATION REVIEW
-          </p>
-          <p className="mt-2 text-xs text-[#85867f]">
-            Review submitted identity information and documents.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={loadSubmissions}
-          className="border border-[#dedbd3] bg-white px-4 py-2 text-[9px] tracking-wider transition hover:border-[#c5a46d]"
-        >
-          REFRESH
-        </button>
-      </div>
-
-      {error && (
-        <div className="mb-5 border border-red-200 bg-red-50 p-5 text-sm text-red-700">
-          {error}
-        </div>
-      )}
-
-      {!error && submissions.length === 0 && (
-        <div className="border border-[#dedbd3] bg-white px-5 py-16 text-center">
-          <p className="text-sm text-[#85867f]">
-            Belum ada pengajuan verifikasi identitas.
-          </p>
-        </div>
-      )}
-
-      <div className="space-y-5">
-        {submissions.map((item) => (
-          <article
-            key={item.id}
-            className="border border-[#dedbd3] bg-white"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e7e2] px-5 py-4">
-              <div>
-                <p className="text-[9px] tracking-[0.2em] text-[#9b8055]">
-                  SUBMISSION
-                </p>
-                <p className="mt-1 break-all font-mono text-[10px] text-black/45">
-                  {item.id}
-                </p>
-              </div>
-
-              <span className="border border-[#dedbd3] bg-[#f8f7f3] px-3 py-2 text-[9px] uppercase tracking-wider">
-                {item.status.replace("_", " ")}
-              </span>
-            </div>
-
-            <div className="grid gap-7 p-5 lg:grid-cols-2 lg:p-7">
-              <div className="space-y-5">
-                <div>
-                  <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
-                    LEGAL NAME
-                  </p>
-                  <p className="mt-2 text-sm font-semibold">
-                    {item.legal_name}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
-                    DATE OF BIRTH
-                  </p>
-                  <p className="mt-2 text-sm">
-                    {item.date_of_birth}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
-                    ADDRESS
-                  </p>
-                  <p className="mt-2 whitespace-pre-wrap text-sm leading-6">
-                    {item.address}
-                  </p>
-                </div>
-
-                <div>
-                  <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
-                    IDENTITY NUMBER
-                  </p>
-                  <p className="mt-2 font-mono text-sm">
-                    ••••••••••••{item.identity_number_last4}
-                  </p>
-                </div>
-
-                <div className="border-t border-[#eeede8] pt-5">
-                  <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
-                    CUSTOMER ACCOUNT
-                  </p>
-                  <p className="mt-2 text-sm">
-                    {item.customer?.full_name || "Unknown"}
-                  </p>
-                  <p className="mt-1 break-all text-xs text-[#85867f]">
-                    {item.customer?.email || "No email"}
-                  </p>
-                  <p className="mt-1 text-xs text-[#85867f]">
-                    {item.customer?.phone || "No phone"}
-                  </p>
-                  <p className="mt-2 text-xs text-[#9b8055]">
-                    Auction name:{" "}
-                    {item.customer?.auction_display_name || "Not configured"}
-                  </p>
-                </div>
-
-                {item.admin_note && (
-                  <div className="border-l-2 border-[#c5a46d] bg-[#f8f7f3] p-4">
-                    <p className="text-[9px] tracking-wider text-[#9b8055]">
-                      PREVIOUS ADMIN NOTE
-                    </p>
-                    <p className="mt-2 whitespace-pre-wrap text-xs leading-5">
-                      {item.admin_note}
-                    </p>
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <p className="mb-3 text-[9px] tracking-[0.18em] text-[#85867f]">
-                  SUBMITTED DOCUMENTS
-                </p>
-
-                <div className="space-y-4">
-                  <div className="border border-[#eeede8] p-4">
-                    <p className="mb-3 text-xs font-medium">
-                      Identity Document
-                    </p>
-
-                    {item.identity_document_url ? (
-                      <a
-                        href={item.identity_document_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block bg-[#17191b] px-4 py-3 text-[9px] tracking-wider text-white hover:bg-[#9b8055]"
-                      >
-                        OPEN IDENTITY DOCUMENT ↗
-                      </a>
-                    ) : (
-                      <p className="text-xs text-red-600">
-                        Document tidak dapat diakses.
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="border border-[#eeede8] p-4">
-                    <p className="mb-3 text-xs font-medium">
-                      Selfie Document
-                    </p>
-
-                    {item.selfie_document_url ? (
-                      <a
-                        href={item.selfie_document_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block bg-[#17191b] px-4 py-3 text-[9px] tracking-wider text-white hover:bg-[#9b8055]"
-                      >
-                        OPEN SELFIE DOCUMENT ↗
-                      </a>
-                    ) : (
-                      <p className="text-xs text-red-600">
-                        Document tidak dapat diakses.
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <p className="mt-4 text-[10px] leading-5 text-[#85867f]">
-                  Signed document links expire after five minutes.
-                  Review the documents before making a decision.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-4 border-t border-[#e8e7e2] bg-[#faf9f6] p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-[9px] tracking-wider text-[#85867f]">
-                  SUBMITTED AT
-                </p>
-                <p className="mt-1 text-xs">
-                  {new Date(item.created_at).toLocaleString("id-ID")}
-                </p>
-              </div>
-
-              <AuctionApprovalActions
-                submissionId={item.id}
-                status={item.status}
-              />
-            </div>
-          </article>
-        ))}
-      </div>
+  return <div>
+    <div className="mb-7 grid gap-3 sm:grid-cols-4">{tabs.map(t =>
+      <button key={t.key} onClick={() => setActiveTab(t.key)}
+        className={`border p-4 text-left transition ${activeTab === t.key ? "border-[#b89a68] bg-[#c5a46d]/10" : "border-[#dedbd3] bg-white hover:border-[#c5a46d]"}`}>
+        <span className="block text-[9px] uppercase tracking-[0.16em] text-[#85867f]">{t.label}</span>
+        <span className="mt-2 block text-2xl font-light tabular-nums">{counts[t.key]}</span>
+      </button>)}</div>
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div><p className="text-[10px] font-semibold tracking-[0.15em]">{activeTab === "approved" ? "APPROVED PARTICIPANTS" : `${activeTab.replace("_", " ").toUpperCase()} SUBMISSIONS`}</p>
+        <p className="mt-1 text-xs text-[#85867f]">{activeTab === "approved" ? "Manage active and suspended auction access." : "Review verification submissions by status."}</p></div>
+      <button onClick={load} className="border border-[#dedbd3] bg-white px-4 py-2 text-[9px] tracking-wider hover:border-[#c5a46d]">REFRESH</button>
     </div>
-  );
+    {error && <div className="mb-5 border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+
+    {activeTab === "approved" ? <>
+      <div className="mb-5 flex gap-2 border-b border-[#dedbd3]">{(["active", "suspended"] as const).map(key => {
+        const count = approved.filter(x => key === "suspended" ? x.customer?.auction_access_status === "suspended" : x.customer?.auction_access_status !== "suspended").length;
+        return <button key={key} onClick={() => setAccessTab(key)}
+          className={`border-b-2 px-4 py-3 text-[10px] uppercase tracking-wider ${accessTab === key ? "border-[#b89a68] text-[#8b7048]" : "border-transparent text-black/45"}`}>{key} ({count})</button>;
+      })}</div>
+      {participants.length === 0 ? <Empty text={accessTab === "active" ? "Tidak ada peserta dengan akses aktif." : "Tidak ada peserta yang sedang ditangguhkan."} /> :
+        <div className="space-y-4">{participants.map(item => {
+          const c = item.customer!; const rows = history.filter(h => h.customer_id === item.customer_id);
+          return <article key={item.customer_id} className="border border-[#dedbd3] bg-white">
+            <div className="flex flex-wrap items-start justify-between gap-4 p-5">
+              <div><p className="text-sm font-semibold">{c.full_name}</p><p className="mt-1 text-xs text-[#85867f]">{c.email}</p>
+                <p className="mt-2 text-xs text-[#9b8055]">Auction name: {c.auction_display_name || "Not configured"}</p>
+                <p className="mt-2 text-[10px] text-black/40">Verification: Approved</p></div>
+              <span className={`border px-3 py-2 text-[9px] uppercase tracking-wider ${accessTab === "suspended" ? "border-red-200 bg-red-50 text-red-700" : "border-emerald-200 bg-emerald-50 text-emerald-800"}`}>{accessTab === "suspended" ? "ACCESS SUSPENDED" : "ACCESS ACTIVE"}</span>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#eeede8] bg-[#faf9f6] p-4">
+              <button onClick={() => setExpanded(expanded === item.customer_id ? null : item.customer_id)} className="text-[10px] tracking-wider text-[#8b7048] underline underline-offset-4">{expanded === item.customer_id ? "HIDE" : "VIEW"} ACCESS HISTORY ({rows.length})</button>
+              <button disabled={busy === item.customer_id} onClick={() => changeAccess(item, accessTab === "active" ? "suspended" : "approved")}
+                className={`px-4 py-3 text-[9px] tracking-wider text-white disabled:opacity-40 ${accessTab === "active" ? "bg-red-700 hover:bg-red-800" : "bg-[#17191b] hover:bg-[#9b8055]"}`}>{busy === item.customer_id ? "PROCESSING..." : accessTab === "active" ? "SUSPEND ACCESS" : "REACTIVATE ACCESS"}</button>
+            </div>
+            {expanded === item.customer_id && <div className="border-t border-[#eeede8] p-5">{rows.length === 0 ? <p className="text-xs text-[#85867f]">Belum ada riwayat perubahan akses.</p> :
+              <div className="space-y-3">{rows.map(row => <div key={row.id} className="border-l-2 border-[#c5a46d] pl-4">
+                <p className="text-[10px] font-semibold uppercase">{row.previous_status} → {row.new_status}</p><p className="mt-1 whitespace-pre-wrap text-xs">{row.reason}</p>
+                <p className="mt-1 text-[10px] text-[#85867f]">{new Date(row.created_at).toLocaleString("id-ID")} · {row.changed_by_email || "Admin"}</p>
+              </div>)}</div>}</div>}
+          </article>;
+        })}</div>}
+    </> : visible.length === 0 ? <Empty text="Tidak ada pengajuan pada tab ini." /> :
+      <div className="space-y-5">{visible.map(item => <article key={item.id} className="border border-[#dedbd3] bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e7e2] px-5 py-4">
+          <div><p className="text-[9px] tracking-[0.2em] text-[#9b8055]">SUBMISSION</p><p className="mt-1 break-all font-mono text-[10px] text-black/45">{item.id}</p></div>
+          <span className="border border-[#dedbd3] bg-[#f8f7f3] px-3 py-2 text-[9px] uppercase tracking-wider">{item.status.replace("_", " ")}</span>
+        </div>
+        <div className="grid gap-7 p-5 lg:grid-cols-2 lg:p-7"><div className="space-y-4">
+          <Info label="LEGAL NAME" value={item.legal_name} /><Info label="DATE OF BIRTH" value={item.date_of_birth} />
+          <Info label="ADDRESS" value={item.address} /><Info label="IDENTITY NUMBER" value={`••••••••••••${item.identity_number_last4}`} />
+          <div className="border-t border-[#eeede8] pt-4"><Info label="CUSTOMER ACCOUNT" value={item.customer?.full_name || "Unknown"} />
+            <p className="mt-1 break-all text-xs text-[#85867f]">{item.customer?.email || "No email"}</p><p className="mt-1 text-xs text-[#9b8055]">Auction name: {item.customer?.auction_display_name || "Not configured"}</p></div>
+          {item.admin_note && <div className="border-l-2 border-[#c5a46d] bg-[#f8f7f3] p-4"><p className="text-[9px] tracking-wider text-[#9b8055]">ADMIN NOTE</p><p className="mt-2 whitespace-pre-wrap text-xs leading-5">{item.admin_note}</p></div>}
+        </div><div><p className="mb-3 text-[9px] tracking-[0.18em] text-[#85867f]">SUBMITTED DOCUMENTS</p>
+          <Document label="IDENTITY DOCUMENT" url={item.identity_document_url} /><Document label="SELFIE DOCUMENT" url={item.selfie_document_url} />
+          <p className="mt-3 text-[10px] leading-5 text-[#85867f]">Signed document links expire after five minutes.</p></div></div>
+        <div className="flex flex-col gap-4 border-t border-[#e8e7e2] bg-[#faf9f6] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div><p className="text-[9px] tracking-wider text-[#85867f]">SUBMITTED AT</p><p className="mt-1 text-xs">{new Date(item.created_at).toLocaleString("id-ID")}</p></div>
+          <AuctionApprovalActions submissionId={item.id} status={item.status} />
+        </div>
+      </article>)}</div>}
+  </div>;
 }
+function Empty({ text }: { text: string }) { return <div className="border border-[#dedbd3] bg-white px-5 py-16 text-center text-sm text-[#85867f]">{text}</div>; }
+function Info({ label, value }: { label: string; value: string }) { return <div><p className="text-[9px] tracking-[0.18em] text-[#85867f]">{label}</p><p className="mt-2 whitespace-pre-wrap text-sm">{value}</p></div>; }
+function Document({ label, url }: { label: string; url: string | null }) { return <div className="mb-3 border border-[#eeede8] p-4"><p className="mb-3 text-xs font-medium">{label}</p>{url ? <a href={url} target="_blank" rel="noopener noreferrer" className="inline-block bg-[#17191b] px-4 py-3 text-[9px] tracking-wider text-white hover:bg-[#9b8055]">OPEN DOCUMENT ↗</a> : <p className="text-xs text-red-600">Document tidak dapat diakses.</p>}</div>; }
