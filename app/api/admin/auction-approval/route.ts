@@ -65,7 +65,7 @@ export async function GET() {
         ? await db
             .from("customers")
             .select(
-              "id, full_name, email, phone, auction_display_name, auction_access_status, auction_verified"
+              "id, auction_display_name, auction_access_status, auction_verified"
             )
             .in("id", customerIds)
         : { data: [], error: null };
