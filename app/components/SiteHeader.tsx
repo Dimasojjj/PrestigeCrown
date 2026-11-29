@@ -220,7 +220,6 @@ export default function SiteHeader() {
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [notifications, setNotifications] = useState<HeaderNotification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [notificationLoading, setNotificationLoading] = useState(false);
 
   useEffect(() => {
     const updateCounts = () => {
@@ -392,7 +391,7 @@ export default function SiteHeader() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.18 }}
-          className="absolute right-0 top-14 z-[80] w-[min( calc(100vw - 32px), 390px)] overflow-hidden border border-white/10 bg-[#171a1c] shadow-2xl shadow-black/40"
+          className="absolute right-0 top-14 z-[80] w-[min(390px,calc(100vw-32px))] overflow-hidden border border-white/10 bg-[#171a1c] shadow-2xl shadow-black/40"
         >
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
             <div>
@@ -409,8 +408,8 @@ export default function SiteHeader() {
             </button>
           </div>
 
-          <div className="max-h-[min(65vh, 440px)] overflow-y-auto">
-            {notificationLoading ? (
+          <div className="max-h-[min(65vh,440px)] overflow-y-auto">
+            {false ? (
               <div className="space-y-3 p-5">
                 {[1, 2, 3].map((item) => (
                   <div key={item} className="animate-pulse border-b border-white/5 pb-4">
