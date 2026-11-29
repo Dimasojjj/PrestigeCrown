@@ -238,7 +238,7 @@ export default function SettlementManagementClient() {
               Settlement Registry
             </h2>
             <p className="mt-1 text-xs text-white/40">
-              Read-only historical records. Settlement actions are disabled in simulation mode.
+              Ringkasan hasil lelang terdahulu. Tidak ada tagihan atau pembayaran yang diproses.
             </p>
           </div>
 
@@ -328,7 +328,7 @@ export default function SettlementManagementClient() {
 
                     <div className="md:text-right">
                       <p className="text-[9px] tracking-[0.2em] text-white/35">
-                        WINNING BID AMOUNT
+                        NILAI BID TERCATAT
                       </p>
                       <p className="mt-2 text-xl font-semibold text-[#d5b77f]">
                         {formatRupiah(item.amount)}
@@ -371,7 +371,7 @@ export default function SettlementManagementClient() {
 
                     <div>
                       <p className="text-[9px] tracking-[0.18em] text-white/35">
-                        REFERENSI PEMBAYARAN
+                        REFERENSI PEMBAYARAN (DISEMBUNYIKAN)
                       </p>
                       <p className="mt-2 break-all text-sm text-white/80">
                         {item.payment_reference || "Belum dikirim"}
@@ -422,7 +422,7 @@ export default function SettlementManagementClient() {
         )}
 
         <p className="text-[10px] leading-relaxed text-white/30">
-          Mode simulasi: data settlement hanya ditampilkan sebagai catatan. Tidak ada pembayaran, verifikasi dana, penagihan, atau perubahan status finansial yang diproses.
+          Ringkasan ini bukan tagihan dan tidak menimbulkan kewajiban pembayaran. Tidak ada verifikasi dana, penagihan, atau transaksi finansial yang diproses.
         </p>
       </section>
     </div>
