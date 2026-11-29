@@ -409,16 +409,7 @@ export default function SiteHeader() {
           </div>
 
           <div className="max-h-[min(65vh,440px)] overflow-y-auto">
-            {false ? (
-              <div className="space-y-3 p-5">
-                {[1, 2, 3].map((item) => (
-                  <div key={item} className="animate-pulse border-b border-white/5 pb-4">
-                    <div className="h-3 w-36 rounded bg-white/10" />
-                    <div className="mt-3 h-3 w-full rounded bg-white/5" />
-                  </div>
-                ))}
-              </div>
-            ) : notifications.length === 0 ? (
+            {notifications.length === 0 ? (
               <div className="px-6 py-12 text-center">
                 <p className="text-sm text-white/75">Belum ada pemberitahuan</p>
                 <p className="mt-2 text-xs leading-6 text-white/35">Pembaruan lelang dan Concierge akan tampil di sini.</p>
