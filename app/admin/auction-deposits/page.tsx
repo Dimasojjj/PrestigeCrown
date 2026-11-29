@@ -134,11 +134,11 @@ async function DepositVerificationContent() {
                 </p>
 
                 <h1 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">
-                  Auction Deposit Verification
+                  Demonstration Deposit Review
                 </h1>
 
                 <p className="mt-2 text-xs text-black/45">
-                  Review participant attachments and update their deposit status.
+                  Tinjau file contoh fiktif. Persetujuan ini hanya untuk demonstrasi dan bukan verifikasi pembayaran nyata.
                 </p>
               </div>
 
