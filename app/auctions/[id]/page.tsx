@@ -419,7 +419,8 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 ) : auction.result_status === "reserve_not_met" ? (
                   <>
                     <p className="mt-3 text-xl font-medium text-[#806a3d]">BELUM ADA HASIL PEMENANG</p>
-                    <p className="mt-2 text-xs leading-6 text-[#777873]">Harga cadangan belum tercapai. Hasil lelang menunggu tindak lanjut Admin.</p>
+                    <p className="mt-2 text-xs leading-6 text-[#777873]">Harga cadangan belum tercapai sehingga belum ada pemenang yang ditetapkan. Periksa riwayat deposit untuk melihat catatan status akun Anda.</p>
+                    <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#806a3d] px-5 py-3 text-[9px] tracking-[0.16em] text-[#806a3d] transition hover:bg-[#806a3d] hover:text-white">LIHAT RIWAYAT DEPOSIT →</Link>
                   </>
                 ) : (
                   <>
