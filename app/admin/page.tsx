@@ -108,19 +108,14 @@ async function getInventoryStats() {
 
     const [
       totalResult,
-      newResult,
       preOwnedResult,
       publishedResult,
       recentResult,
     ] = await Promise.all([
       supabase
         .from("vehicles")
-        .select("*", { count: "exact", head: true }),
-
-      supabase
-        .from("vehicles")
         .select("*", { count: "exact", head: true })
-        .eq("condition", "New"),
+        .eq("condition", "Pre-Owned"),
 
       supabase
         .from("vehicles")
@@ -130,6 +125,7 @@ async function getInventoryStats() {
       supabase
         .from("vehicles")
         .select("*", { count: "exact", head: true })
+        .eq("condition", "Pre-Owned")
         .eq("status", "published"),
 
       supabase
@@ -137,13 +133,13 @@ async function getInventoryStats() {
         .select(
           "id, slug, name, brand, year, condition, price, image, status"
         )
+        .eq("condition", "Pre-Owned")
         .order("created_at", { ascending: false })
         .limit(5),
     ]);
 
     const hasError =
       totalResult.error ||
-      newResult.error ||
       preOwnedResult.error ||
       publishedResult.error ||
       recentResult.error;
@@ -151,7 +147,6 @@ async function getInventoryStats() {
     if (hasError) {
       console.error("Admin inventory dashboard error:", {
         total: totalResult.error,
-        new: newResult.error,
         preOwned: preOwnedResult.error,
         published: publishedResult.error,
         recent: recentResult.error,
@@ -160,7 +155,6 @@ async function getInventoryStats() {
       return {
         connected: false,
         total: 0,
-        newVehicles: 0,
         preOwned: 0,
         published: 0,
         recentVehicles: [] as DashboardVehicle[],
@@ -170,7 +164,6 @@ async function getInventoryStats() {
     return {
       connected: true,
       total: totalResult.count ?? 0,
-      newVehicles: newResult.count ?? 0,
       preOwned: preOwnedResult.count ?? 0,
       published: publishedResult.count ?? 0,
       recentVehicles: (recentResult.data ?? []) as DashboardVehicle[],
@@ -181,7 +174,6 @@ async function getInventoryStats() {
     return {
       connected: false,
       total: 0,
-      newVehicles: 0,
       preOwned: 0,
       published: 0,
       recentVehicles: [] as DashboardVehicle[],
@@ -226,21 +218,7 @@ async function AdminDashboardContent() {
       value: inventory.connected
         ? String(inventory.total).padStart(2, "0")
         : "—",
-      note: "Total vehicles in inventory",
-    },
-    {
-      label: "NEW VEHICLES",
-      value: inventory.connected
-        ? String(inventory.newVehicles).padStart(2, "0")
-        : "—",
-      note: "Listed as new",
-    },
-    {
-      label: "PRE-OWNED",
-      value: inventory.connected
-        ? String(inventory.preOwned).padStart(2, "0")
-        : "—",
-      note: "Listed as pre-owned",
+      note: "Pre-owned vehicles in inventory",
     },
     {
       label: "PUBLISHED",
