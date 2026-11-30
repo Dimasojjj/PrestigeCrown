@@ -12,6 +12,7 @@ import { useParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import SiteHeader from "../../components/SiteHeader";
 import VehicleConcierge from "../../components/VehicleConcierge";
+import VehicleModelViewer from "../../components/VehicleModelViewer";
 type VehicleDetail = {
   slug: string;
   name: string;
@@ -181,6 +182,7 @@ function VehicleDetailContent() {
   const [vehicleLoading, setVehicleLoading] = useState(true);
 
   const [activeImage, setActiveImage] = useState(0);
+  const [show3d, setShow3d] = useState(false);
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
   const [storageReady, setStorageReady] = useState(false);
@@ -192,6 +194,7 @@ function VehicleDetailContent() {
     async function loadVehicle() {
       setVehicleLoading(true);
       setCar(null);
+      setShow3d(false);
 
       try {
         const response = await fetch("/api/vehicles", {
@@ -247,6 +250,7 @@ function VehicleDetailContent() {
             model_3d_url: String(vehicle.model_3d_url || ""),
             status: String(vehicle.status || "unavailable"),
           });
+          setShow3d(Boolean(vehicle.model_3d_url));
         }
       } catch {
         if (active) setCar(null);
@@ -332,12 +336,14 @@ function VehicleDetailContent() {
   }, [car, compare, isCompared, wishlist]);
 
   const showPreviousImage = () => {
+    setShow3d(false);
     setActiveImage((current) =>
       current === 0 ? gallery.length - 1 : current - 1
     );
   };
 
   const showNextImage = () => {
+    setShow3d(false);
     setActiveImage((current) =>
       current === gallery.length - 1 ? 0 : current + 1
     );
@@ -560,19 +566,50 @@ function VehicleDetailContent() {
           transition={{ duration: 0.8, delay: 0.12 }}
           className="mt-8"
         >
-          <div className="group relative overflow-hidden bg-[#f0f0ed]">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={gallery[activeImage] || car.image}
-                src={gallery[activeImage] || car.image}
-                alt={`${car.brand} ${car.name}`}
-                initial={{ opacity: 0, scale: 1.025 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.015 }}
-                transition={{ duration: 0.45 }}
-                className="aspect-[1.65/1] max-h-[760px] w-full object-cover"
-              />
-            </AnimatePresence>
+          {car.model_3d_url && (
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShow3d(true)}
+                  aria-pressed={show3d}
+                  className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${show3d ? "border-[#17191b] bg-[#17191b] text-white" : "border-[#dedbd4] text-[#555]"}`}
+                >
+                  INTERACTIVE 3D
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setShow3d(false); setActiveImage(0); }}
+                  aria-pressed={!show3d}
+                  className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${!show3d ? "border-[#17191b] bg-[#17191b] text-white" : "border-[#dedbd4] text-[#555]"}`}
+                >
+                  PHOTOS
+                </button>
+              </div>
+            )}
+            <div className="group relative overflow-hidden bg-[#f0f0ed]">
+              {show3d && car.model_3d_url ? (
+                <div className="aspect-[1.65/1] max-h-[760px] w-full">
+                  <VehicleModelViewer
+                    modelUrl={car.model_3d_url}
+                    imageUrl={gallery[0] || car.image}
+                    alt={`${car.brand} ${car.name} interactive 3D model`}
+                  />
+                </div>
+              ) : (
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={gallery[activeImage] || car.image}
+                    src={gallery[activeImage] || car.image}
+                    alt={`${car.brand} ${car.name}`}
+                    initial={{ opacity: 0, scale: 1.025 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 1.015 }}
+                    transition={{ duration: 0.45 }}
+                    className="aspect-[1.65/1] max-h-[760px] w-full object-cover"
+                  />
+                </AnimatePresence>
+              )}
+            </div>
 
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
@@ -616,7 +653,7 @@ function VehicleDetailContent() {
               <button
                 key={`${image}-${index}`}
                 type="button"
-                onClick={() => setActiveImage(index)}
+                onClick={() => { setShow3d(false); setActiveImage(index); }}
                 aria-label={`View image ${index + 1}`}
                 aria-pressed={activeImage === index}
                 className={`relative w-24 shrink-0 overflow-hidden bg-[#f0f0ed] transition md:w-32 ${
