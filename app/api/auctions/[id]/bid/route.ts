@@ -6,7 +6,7 @@ type RouteContext = {
   params: Promise<{ id: string }>;
 };
 
-const MAX_BIGINT = 9223372036854775807n;
+const MAX_BIGINT = BigInt("9223372036854775807");
 
 export async function POST(request: Request, context: RouteContext) {
   try {
