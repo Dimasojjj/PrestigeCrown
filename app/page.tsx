@@ -28,6 +28,21 @@ type HomeVehicle = {
   model3dUrl: string;
 };
 
+type HomeAuctionPreview = {
+  id: string;
+  status: "live" | "scheduled";
+  start_at: string;
+  end_at: string;
+  starting_bid: number;
+  current_bid: number;
+  vehicle: {
+    name: string;
+    brand: string;
+    year: number;
+    image: string | null;
+  };
+};
+
 function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -151,6 +166,8 @@ export default function Home() {
   const [cars, setCars] = useState<HomeVehicle[]>([]);
   const [vehiclesLoading, setVehiclesLoading] = useState(true);
   const [activeCar, setActiveCar] = useState(0);
+  const [auctionPreview, setAuctionPreview] = useState<HomeAuctionPreview | null>(null);
+  const [auctionNow, setAuctionNow] = useState(0);
   const heroRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
 
@@ -205,6 +222,43 @@ export default function Home() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadAuctionPreview() {
+      try {
+        const response = await fetch("/api/auctions", { cache: "no-store" });
+        const result = await response.json();
+        if (!active || !response.ok || !result.success || !Array.isArray(result.auctions)) return;
+
+        const available = result.auctions.filter(
+          (auction: HomeAuctionPreview) =>
+            auction.status === "live" || auction.status === "scheduled"
+        );
+        const selected = available.find(
+          (auction: HomeAuctionPreview) => auction.status === "live"
+        ) ?? available[0] ?? null;
+
+        setAuctionPreview(selected);
+      } catch {
+        if (active) setAuctionPreview(null);
+      }
+    }
+
+    void loadAuctionPreview();
+    const refresh = window.setInterval(() => void loadAuctionPreview(), 30000);
+    return () => {
+      active = false;
+      window.clearInterval(refresh);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!auctionPreview) return;
+    const clock = window.setInterval(() => setAuctionNow(Date.now()), 1000);
+    return () => window.clearInterval(clock);
+  }, [auctionPreview]);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -560,6 +614,114 @@ export default function Home() {
               LIHAT SEMUA KOLEKSI <ArrowIcon diagonal />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* LIVE AUCTION PREVIEW */}
+      <section className="bg-[#0D0E11] px-5 py-16 text-[#F3F0E8] sm:px-8 sm:py-20 md:px-12 lg:px-20">
+        <div className="mx-auto max-w-[1400px]">
+          <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-7 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="pc-display max-w-2xl text-4xl leading-[1.02] tracking-[-0.03em] sm:text-5xl md:text-6xl">
+                Agenda lelang
+                <span className="text-[#C8A96E]"> Prestige Crown.</span>
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-white/60">
+                Periksa kendaraan, waktu penawaran, dan riwayat lelang sebelum mengikuti sesi.
+              </p>
+            </div>
+            <Link href="/auctions" className="pc-text-link text-[#E4D1A5]">
+              LIHAT SEMUA LELANG <ArrowIcon diagonal />
+            </Link>
+          </div>
+
+          {auctionPreview ? (
+            <div className="mt-8 grid overflow-hidden border border-white/10 md:grid-cols-[1.1fr_0.9fr]">
+              <Link href={"/auctions/" + auctionPreview.id} className="group relative block min-h-[250px] overflow-hidden bg-[#16181D] sm:min-h-[360px]">
+                {auctionPreview.vehicle.image ? (
+                  <img
+                    src={auctionPreview.vehicle.image}
+                    alt={auctionPreview.vehicle.name}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-sm tracking-[0.2em] text-white/45">
+                    PRESTIGE CROWN
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
+                <div className="absolute bottom-6 left-6 right-6 sm:bottom-8 sm:left-8">
+                  <span className="inline-flex border border-white/30 bg-black/30 px-3 py-2 text-[9px] font-semibold tracking-[0.15em] text-white backdrop-blur-sm">
+                    {auctionPreview.status === "live" ? "LELANG BERLANGSUNG" : "LELANG MENDATANG"}
+                  </span>
+                  <h3 className="mt-4 text-3xl font-medium text-white sm:text-4xl">
+                    {auctionPreview.vehicle.name}
+                  </h3>
+                  <p className="mt-2 text-xs tracking-[0.14em] text-white/70">
+                    {auctionPreview.vehicle.brand} / {auctionPreview.vehicle.year}
+                  </p>
+                </div>
+              </Link>
+
+              <div className="flex flex-col justify-between bg-[#16181D] p-6 sm:p-9">
+                <div>
+                  <p className="text-[9px] font-semibold tracking-[0.2em] text-[#C8A96E]">
+                    {auctionPreview.status === "live" ? "WAKTU TERSISA" : "DIMULAI DALAM"}
+                  </p>
+                  <div className="mt-4 grid grid-cols-4 gap-2" aria-live="off">
+                    {(() => {
+                      const target = new Date(
+                        auctionPreview.status === "live" ? auctionPreview.end_at : auctionPreview.start_at
+                      ).getTime();
+                      const remaining = auctionNow > 0 ? Math.max(0, target - auctionNow) : 0;
+                      const units = [
+                        { label: "HARI", value: Math.floor(remaining / 86400000) },
+                        { label: "JAM", value: Math.floor((remaining % 86400000) / 3600000) },
+                        { label: "MENIT", value: Math.floor((remaining % 3600000) / 60000) },
+                        { label: "DETIK", value: Math.floor((remaining % 60000) / 1000) },
+                      ];
+                      return units.map((unit) => (
+                        <div key={unit.label} className="border border-white/10 px-2 py-3 text-center">
+                          <p className="text-xl font-medium tabular-nums text-white sm:text-2xl">
+                            {auctionNow > 0 ? String(unit.value).padStart(2, "0") : "—"}
+                          </p>
+                          <p className="mt-1 text-[8px] tracking-[0.12em] text-white/45">{unit.label}</p>
+                        </div>
+                      ));
+                    })()}
+                  </div>
+
+                  <div className="mt-8 border-t border-white/10 pt-6">
+                    <p className="text-[9px] tracking-[0.16em] text-white/45">
+                      {auctionPreview.current_bid > auctionPreview.starting_bid ? "PENAWARAN TERTINGGI" : "HARGA PEMBUKA"}
+                    </p>
+                    <p className="mt-2 text-2xl font-semibold tabular-nums text-[#E4D1A5] sm:text-3xl">
+                      {new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(
+                        auctionPreview.current_bid || auctionPreview.starting_bid
+                      )}
+                    </p>
+                  </div>
+                </div>
+
+                <Link href={"/auctions/" + auctionPreview.id} className="pc-gold-button mt-8 w-full">
+                  LIHAT LOT LELANG <ArrowIcon diagonal />
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-8 flex flex-col justify-between gap-6 border border-white/10 p-7 sm:flex-row sm:items-center sm:p-9">
+              <div>
+                <h3 className="text-2xl font-medium">Belum ada sesi lelang aktif.</h3>
+                <p className="mt-2 max-w-lg text-sm leading-6 text-white/55">
+                  Jadwal berikutnya akan ditampilkan di halaman lelang setelah diterbitkan.
+                </p>
+              </div>
+              <Link href="/auctions" className="pc-outline-button w-fit">
+                BUKA HALAMAN LELANG <ArrowIcon diagonal />
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 
