@@ -181,7 +181,7 @@ export default function Home() {
               transmission: String(vehicle.transmission || "—"),
               price: price > 0
                 ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(price)
-                : "Price on request",
+                : "Hubungi kami",
               image: String(vehicle.image || ""),
               model3dUrl: String(vehicle.model_3d_url || ""),
             };
@@ -408,8 +408,13 @@ export default function Home() {
                 )}
               </AnimatePresence>
 
-              <div className="absolute left-5 top-5 text-[8px] tracking-[0.2em] text-white sm:left-8 sm:top-8 sm:text-[9px]">
-                PILIHAN PRESTIGE / {String(activeCar + 1).padStart(2, "0")}
+              <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2 sm:left-8 sm:top-8">
+                <span className="text-[8px] tracking-[0.16em] text-white sm:text-[9px]">
+                  PILIHAN PRESTIGE / {String(activeCar + 1).padStart(2, "0")}
+                </span>
+                <span className="border border-white/35 bg-black/35 px-2.5 py-1.5 text-[8px] font-semibold tracking-[0.12em] text-white backdrop-blur-sm">
+                  {activeVehicle.model3dUrl ? "TAMPILAN 3D" : "GALERI FOTO 2D"}
+                </span>
               </div>
 
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between sm:bottom-8 sm:left-8 sm:right-8">
@@ -478,7 +483,7 @@ export default function Home() {
                   HARGA
                 </p>
 
-                <p className="mt-2 text-xl font-semibold sm:text-2xl">
+                <p className="mt-2 text-xl font-semibold tabular-nums sm:text-2xl">
                   {activeVehicle.price}
                 </p>
               </div>
