@@ -47,7 +47,7 @@ export default function BidMonitoringClient() {
 
   const load = useCallback(async () => {
     setError("");
-    setRefreshing(true);
+    // Refresh indicator is cleared when the request completes.
     try {
       const response = await fetch("/api/admin/auctions/bids", { cache: "no-store" });
       const result = await response.json();
