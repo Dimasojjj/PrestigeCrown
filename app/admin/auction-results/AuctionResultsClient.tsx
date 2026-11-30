@@ -61,7 +61,10 @@ export default function AuctionResultsClient() {
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- results state is updated after the asynchronous request.
+    void load();
+  }, [load]);
 
   const counts = useMemo(() => ({
     winner: auctions.filter((auction) => auction.participants.some((p) => p.outcome === "winner")).length,
