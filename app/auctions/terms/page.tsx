@@ -4,58 +4,71 @@ import SiteHeader from "../../components/SiteHeader";
 const sections = [
   {
     number: "01",
-    title: "Status dan kelayakan peserta",
+    title: "Pendaftaran dan kelayakan peserta",
     body: [
-      "Halaman lelang pada PRESTIGE CROWN merupakan bagian dari prototipe demonstrasi. Status akun dan persetujuan peserta yang ditampilkan adalah data demonstrasi.",
-      "Untuk penyelenggaraan lelang nyata, penyelenggara wajib menetapkan persyaratan usia, identitas, kewenangan, dan kepatuhan hukum yang berlaku. Prototipe ini tidak meminta atau menyimpan dokumen identitas asli.",
+      "Peserta wajib memiliki akun PRESTIGE CROWN dan melengkapi informasi pendaftaran yang diminta. Setiap peserta bertanggung jawab atas keakuratan informasi yang disampaikan.",
+      "Penyelenggara berhak melakukan verifikasi kelayakan, meminta klarifikasi, serta menyetujui atau menolak pendaftaran berdasarkan persyaratan yang berlaku. Akses penawaran hanya diberikan kepada peserta yang telah memperoleh persetujuan.",
     ],
   },
   {
     number: "02",
-    title: "Informasi dan kondisi kendaraan",
+    title: "Informasi lot dan kondisi kendaraan",
     body: [
-      "Setiap kendaraan ditampilkan dengan informasi yang tersedia, seperti merek, model, tahun, jarak tempuh, transmisi, foto, dan keterangan kondisi.",
-      "Peserta perlu membaca seluruh deskripsi, foto, catatan inspeksi, serta pengungkapan kekurangan yang dicantumkan. Model 3D, jika tersedia, hanya alat visualisasi dan bukan bukti kondisi aktual kendaraan.",
+      "Informasi setiap lot dapat mencakup merek, model, tahun, jarak tempuh, transmisi, spesifikasi, foto, riwayat, serta keterangan kondisi kendaraan.",
+      "Peserta wajib menelaah deskripsi, foto, catatan inspeksi, kelengkapan dokumen, dan pengungkapan kondisi sebelum mengajukan penawaran. Kendaraan ditawarkan berdasarkan kondisi dan keterangan yang dicantumkan pada lot. Visualisasi 3D, apabila tersedia, merupakan referensi tampilan dan bukan pengganti pemeriksaan kendaraan.",
+      "Peserta disarankan melakukan pemeriksaan langsung atau meminta klarifikasi melalui Concierge sebelum sesi penawaran dimulai.",
     ],
   },
   {
     number: "03",
-    title: "Harga awal, kenaikan, dan batas penawaran",
+    title: "Harga awal, kenaikan, dan harga cadangan",
     body: [
-      "Setiap sesi menampilkan harga awal, nilai kenaikan minimum, waktu mulai, dan waktu berakhir. Penawaran berikutnya harus memenuhi nilai minimum yang ditentukan sistem.",
-      "Harga batas atau reserve price, apabila ditetapkan, menentukan apakah hasil tertinggi memenuhi ketentuan penjualan. Penawaran tertinggi tidak otomatis berarti kendaraan terjual apabila reserve belum terpenuhi.",
+      "Setiap lot menampilkan harga awal, kenaikan minimum, jadwal sesi, serta harga cadangan apabila ditetapkan. Nilai penawaran harus memenuhi batas minimum yang ditampilkan pada ruang lelang.",
+      "Penawaran berikutnya wajib mengikuti kelipatan kenaikan yang berlaku. Sistem dapat menolak penawaran yang berada di bawah batas minimum, tidak sesuai kelipatan, atau diterima setelah sesi berakhir.",
+      "Apabila harga cadangan belum tercapai, penawaran tertinggi tidak otomatis menetapkan penjualan kendaraan.",
     ],
   },
   {
     number: "04",
-    title: "Pencatatan waktu dan riwayat penawaran",
+    title: "Penyampaian dan pencatatan penawaran",
     body: [
-      "Urutan penawaran pada prototipe mengacu pada waktu yang dicatat server. Riwayat penawaran digunakan untuk menampilkan nilai dan urutan aktivitas pada sesi.",
-      "Jika terdapat penawaran dengan nilai sama, catatan waktu server menjadi referensi urutan. Peserta tidak boleh mencoba mengganggu sistem atau memanipulasi waktu perangkat.",
+      "Penawaran disampaikan melalui ruang lelang pada lot terkait. Peserta dapat memasukkan nilai penawaran atau menggunakan fitur Quick Bid sesuai kenaikan minimum yang tersedia.",
+      "Waktu penerimaan yang tercatat pada server menjadi acuan urutan penawaran. Jam pada perangkat peserta tidak digunakan sebagai dasar penentuan urutan.",
+      "Peserta bertanggung jawab memeriksa kembali nominal sebelum mengirimkan penawaran. Riwayat penawaran menampilkan nama tampilan peserta, nilai, dan waktu pencatatan.",
     ],
   },
   {
     number: "05",
-    title: "Penutupan sesi dan hasil",
+    title: "Penutupan sesi dan penetapan hasil",
     body: [
-      "Sesi berakhir berdasarkan waktu akhir yang tercatat pada sistem. Hasil yang tampil dapat memerlukan pemeriksaan administratif sebelum ditandai final.",
-      "Status pemenang, belum memenuhi reserve, atau tidak ada penawaran harus ditampilkan dengan jelas pada halaman hasil dan pusat aktivitas peserta.",
+      "Sesi lelang ditutup berdasarkan jadwal yang tercantum pada lot dan status waktu yang dicatat sistem. Penawaran yang diterima setelah batas waktu tidak termasuk dalam urutan penawaran.",
+      "Penawaran tertinggi menjadi dasar evaluasi hasil sepanjang memenuhi harga cadangan dan persyaratan lelang. Penetapan pemenang dapat melalui pemeriksaan administratif sebelum hasil dinyatakan final.",
+      "Hasil sesi dapat berupa pemenang ditetapkan, harga cadangan belum tercapai, atau tidak terdapat penawaran yang memenuhi ketentuan.",
     ],
   },
   {
     number: "06",
-    title: "Tindak lanjut setelah sesi",
+    title: "Administrasi pemenang dan penyelesaian",
     body: [
-      "Pusat aktivitas dapat menampilkan status tindak lanjut secara informatif, termasuk status yang menunggu pemeriksaan atau pembaruan dari administrator.",
-      "Seluruh tampilan deposit, pengembalian, dan pelunasan pada prototipe ini hanya status demonstrasi. Tidak ada pembayaran, transfer, pengembalian dana, atau pemrosesan rekening nyata yang dilakukan melalui website ini.",
+      "Peserta yang ditetapkan sebagai pemenang akan menerima informasi tindak lanjut melalui kanal komunikasi resmi PRESTIGE CROWN. Informasi tersebut dapat mencakup dokumen administrasi, jadwal penyelesaian, dan persiapan serah terima.",
+      "Ketentuan pembayaran, batas waktu, biaya yang berlaku, serta mekanisme penyelesaian wajib mengikuti instruksi tertulis resmi penyelenggara untuk lot terkait. Peserta harus memastikan keaslian instruksi dan tidak mengirimkan dana ke rekening pribadi atau tujuan yang tidak terverifikasi.",
+      "Pencatatan penawaran pada situs ini merupakan catatan aktivitas. Kewajiban jual beli dan penyelesaian transaksi hanya timbul setelah konfirmasi resmi serta dokumen transaksi yang sah dari penyelenggara.",
     ],
   },
   {
     number: "07",
-    title: "Gangguan sistem dan koreksi data",
+    title: "Jaminan peserta dan pengembalian",
     body: [
-      "Jika informasi kendaraan atau status sesi terlihat tidak konsisten, pengguna dapat menghubungi Concierge melalui kanal kontak yang tersedia.",
-      "Penyelenggara nyata perlu memiliki prosedur tertulis untuk gangguan teknis, koreksi hasil, pengaduan, pembatalan, dan penyelesaian sengketa sebelum sistem digunakan secara operasional.",
+      "Apabila suatu lot mensyaratkan jaminan partisipasi, besaran, tenggat, ketentuan penggunaan, dan mekanisme pengembaliannya wajib diinformasikan secara tertulis oleh penyelenggara sebelum peserta mengikuti sesi.",
+      "Ketentuan pengembalian bagi peserta yang tidak ditetapkan sebagai pemenang, pembatalan sesi, atau kondisi khusus mengikuti kebijakan tertulis untuk lot terkait. Status administrasi yang tampil pada akun bukan bukti penerimaan atau pengembalian dana.",
+    ],
+  },
+  {
+    number: "08",
+    title: "Gangguan sistem, pembatalan, dan pengaduan",
+    body: [
+      "Apabila terjadi gangguan teknis, perbedaan informasi, atau dugaan ketidaksesuaian pencatatan, peserta dapat menghubungi Concierge dengan menyertakan nomor lot dan kronologi kejadian.",
+      "Penyelenggara dapat menunda, membatalkan, atau mengoreksi sesi apabila ditemukan gangguan sistem, kesalahan data material, pelanggaran ketentuan, atau keadaan lain yang memengaruhi keabsahan proses. Setiap keputusan dan tindak lanjut disampaikan melalui kanal resmi.",
     ],
   },
 ];
@@ -75,8 +88,8 @@ export default function AuctionTermsPage() {
             <span className="block text-[#d7b76a]">dan tata cara lelang.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-xs leading-6 text-white/60 sm:text-sm sm:leading-7">
-            Pelajari prinsip informasi kendaraan, penawaran, pencatatan hasil,
-            dan tahapan setelah sesi sebelum menggunakan fitur demonstrasi.
+            Panduan pendaftaran peserta, pemeriksaan lot, tata cara penawaran,
+            penetapan hasil, serta administrasi setelah sesi lelang.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
@@ -99,7 +112,7 @@ export default function AuctionTermsPage() {
         <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-14">
           <aside className="h-fit border-y border-[#d8d5cc] py-5 lg:sticky lg:top-28 lg:border-y-0 lg:border-r lg:pr-7">
             <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
-              ON THIS PAGE
+              DAFTAR KETENTUAN
             </p>
             <ol className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-1">
               {sections.map((section) => (
@@ -119,14 +132,14 @@ export default function AuctionTermsPage() {
           <div className="min-w-0">
             <div className="mb-7 border-l-2 border-[#b49a62] bg-[#ebe7dc] px-4 py-4 sm:px-5">
               <p className="text-[9px] font-semibold tracking-[.18em] text-[#806a3d]">
-                CATATAN PENTING — PROTOTIPE
+                INFORMASI PENYELENGGARAAN
               </p>
               <p className="mt-2 text-xs leading-6 text-[#686861]">
-                Dokumen ini merupakan materi informasi untuk demonstrasi proyek,
-                bukan nasihat hukum atau dasar transaksi nyata. Jangan masukkan
-                data rekening, kredensial pembayaran, atau dokumen identitas asli.
-                Ketentuan operasional wajib ditinjau oleh pihak yang berwenang
-                sebelum penggunaan di dunia nyata.
+                Ketentuan khusus setiap lot, termasuk persyaratan administrasi,
+                jaminan partisipasi, jadwal, dan penyelesaian, mengikuti
+                pemberitahuan tertulis resmi dari penyelenggara. Pencatatan
+                aktivitas pada situs ini tidak dengan sendirinya menjadi bukti
+                pembayaran, pengembalian dana, atau perjanjian jual beli.
               </p>
             </div>
 
@@ -162,8 +175,7 @@ export default function AuctionTermsPage() {
             </div>
 
             <p className="mt-6 text-[10px] leading-5 text-[#92918a]">
-              Versi demonstrasi PRESTIGE CROWN · Informasi dapat diperbarui
-              sebagai bagian dari pengembangan proyek.
+              PRESTIGE CROWN · Ketentuan umum lelang kendaraan
             </p>
           </div>
         </div>
