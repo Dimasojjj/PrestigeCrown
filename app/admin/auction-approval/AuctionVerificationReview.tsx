@@ -82,6 +82,7 @@ export default function AuctionVerificationReview() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- review data is applied after both asynchronous requests resolve.
     void load();
   }, [load]);
 
