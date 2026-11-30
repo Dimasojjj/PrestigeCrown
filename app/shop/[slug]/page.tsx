@@ -9,7 +9,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import SiteHeader from "../../components/SiteHeader";
 import VehicleConcierge from "../../components/VehicleConcierge";
 import VehicleModelViewer from "../../components/VehicleModelViewer";
@@ -177,6 +177,7 @@ function SpecItem({
 function VehicleDetailContent() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
+  const reduceMotion = useReducedMotion();
 
   const [car, setCar] = useState<VehicleDetail | null>(null);
   const [vehicleLoading, setVehicleLoading] = useState(true);
@@ -587,29 +588,35 @@ function VehicleDetailContent() {
               </div>
             )}
             <div className="group relative overflow-hidden bg-[#f0f0ed]">
-              {show3d && car.model_3d_url ? (
-                <div className="aspect-[4/3] max-h-[640px] w-full sm:aspect-[16/10]">
-                  <VehicleModelViewer
-                    modelUrl={car.model_3d_url}
-                    imageUrl={gallery[0] || car.image}
-                    alt={`${car.brand} ${car.name} interactive 3D model`}
-                  />
-                </div>
-              ) : (
-                <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
+                {show3d && car.model_3d_url ? (
+                  <motion.div
+                    key="vehicle-model-viewer"
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                    transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    className="aspect-[4/3] max-h-[640px] w-full sm:aspect-[16/10]"
+                  >
+                    <VehicleModelViewer
+                      modelUrl={car.model_3d_url}
+                      imageUrl={gallery[0] || car.image}
+                      alt={`${car.brand} ${car.name} interactive 3D model`}
+                    />
+                  </motion.div>
+                ) : (
                   <motion.img
-                    key={gallery[activeImage] || car.image}
+                    key={`vehicle-photo-${gallery[activeImage] || car.image}`}
                     src={gallery[activeImage] || car.image}
                     alt={`${car.brand} ${car.name}`}
-                    initial={{ opacity: 0, scale: 1.025 }}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.015 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.015 }}
-                    transition={{ duration: 0.45 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
                     className="aspect-[4/3] max-h-[640px] w-full object-cover sm:aspect-[16/10]"
                   />
-                </AnimatePresence>
-              )}
-
+                )}
+              </AnimatePresence>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
             <div className="absolute bottom-5 left-5 flex items-center gap-3 md:bottom-8 md:left-8">
