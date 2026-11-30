@@ -71,7 +71,7 @@ export default function AuctionDepositsPage() {
       const response = await fetch("/api/account/auction-deposits", { cache: "no-store" });
       const result = await response.json();
       if (response.status === 401) {
-        window.location.href = "/account/login?next=/account/auction-deposits";
+        window.location.href = "/account/login?next=/auctions/deposits";
         return;
       }
       if (!response.ok || !result.success) throw new Error(result.message || "Gagal memuat data deposit.");
@@ -133,8 +133,8 @@ export default function AuctionDepositsPage() {
   return (
     <main className="min-h-screen bg-[#151719] px-5 py-10 text-[#F4F2EC] md:px-10 md:py-14">
       <div className="mx-auto max-w-5xl">
-        <Link href="/account" className="text-[9px] tracking-[0.25em] text-[#D7B76A] transition hover:text-white">
-          ← MY ACCOUNT
+        <Link href="/auctions/account" className="text-[9px] tracking-[0.25em] text-[#D7B76A] transition hover:text-white">
+          ← AUCTION CENTER
         </Link>
 
         <header className="mb-10 mt-8">
