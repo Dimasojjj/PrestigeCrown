@@ -87,7 +87,8 @@ export default function AuctionActivityPage() {
 
   return (
     <main className="relative min-h-screen overflow-x-clip bg-[#101416] px-5 pb-16 pt-8 text-[#F4F2EC] sm:px-8 sm:pb-20 sm:pt-10 lg:px-14">
-      <div className="pointer-events-none absolute -right-28 -top-20 h-80 w-80 rounded-full border border-[#D7B76A]/10" />\n      <div className="relative mx-auto max-w-[1200px]">
+      <div className="pointer-events-none absolute -right-28 -top-20 h-80 w-80 rounded-full border border-[#D7B76A]/10" />
+      <div className="relative mx-auto max-w-[1200px]">
         <Link href="/auctions/account" className="text-[10px] tracking-[0.2em] text-[#D7B76A] transition hover:text-white">
           ← BACK TO AUCTION CENTER
         </Link>
