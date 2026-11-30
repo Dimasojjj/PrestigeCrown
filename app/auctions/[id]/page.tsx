@@ -7,6 +7,7 @@ import { createSupabaseServer } from "../../../lib/supabase/server";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import BidForm from "./BidForm";
 import AuctionRealtime from "./AuctionRealtime";
+import AuctionBidHistory from "./AuctionBidHistory";
 
 type AuctionPageProps = {
   params: Promise<{ id: string }>;
@@ -458,70 +459,10 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             </section>
           )}
 
-          {/* BID HISTORY */}
-          <div className="mt-9 overflow-hidden border border-[#dedbd3] bg-white sm:mt-12">
-            <div className="flex items-center justify-between border-b border-[#e8e7e2] px-6 py-5">
-              <div>
-                <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
-                  AKTIVITAS PENAWARAN
-                </p>
-                <h2 className="mt-2 text-xl font-light">
-                  Riwayat penawaran
-                </h2>
-              </div>
-
-              <span className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                {bidRows.length} PENAWARAN TERBARU
-              </span>
-            </div>
-
-            {bidRows.length === 0 ? (
-              <div className="px-6 py-12 text-center">
-                <p className="text-2xl text-[#b3975c]">PRESTIGE CROWN</p>
-                <p className="mt-3 text-xs text-[#85867f]">
-                  Belum ada penawaran.
-                </p>
-                <p className="mt-2 text-[9px] text-[#aaa9a2]">
-                  Penawaran akan tercatat setelah akses peserta disetujui.
-                </p>
-              </div>
-            ) : (
-              <div className="divide-y divide-[#eeede8]">
-                {bidRows.map((bid, index) => (
-                  <div
-                    key={bid.id}
-                    className={`flex items-center justify-between gap-4 px-6 py-5 ${customer && bid.bidder_id === customer.id ? "bg-[#f7f2e6]" : ""}`}
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#f4f2ed] text-[10px] text-[#9b8252]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-medium">
-                          {bid.bidder_display_name}
-                        </p>
-                        <p className="mt-1 text-[9px] text-[#999a94]">
-                          {formatDate(bid.created_at)}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="shrink-0 text-right">
-                      {index === 0 && (
-                        <p className="mb-1 text-[8px] tracking-widest text-[#9b8252]">
-                          PENAWARAN TERTINGGI
-                        </p>
-                      )}
-                      <p className="text-sm font-medium">
-                        {formatRupiah(Number(bid.amount))}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <AuctionBidHistory
+            bids={bidRows}
+            customerId={customer?.id ?? null}
+          />
         </div>
 
         {/* AUCTION PANEL */}
