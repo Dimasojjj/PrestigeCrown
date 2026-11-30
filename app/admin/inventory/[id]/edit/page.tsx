@@ -46,6 +46,8 @@ type Vehicle = {
   exterior_color?: string | null;
   wheel_design?: string | null;
   interior_trim?: string | null;
+  model_3d_url?: string | null;
+  model_3d_file_name?: string | null;
 };
 
 const adminNav = [
@@ -283,6 +285,7 @@ function EditVehicleAdminContent() {
   const [exteriorColor, setExteriorColor] = useState("");
   const [wheelDesign, setWheelDesign] = useState("");
   const [interiorTrim, setInteriorTrim] = useState("");
+  const [modelFile, setModelFile] = useState<File | null>(null);
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<VehicleStatus>("draft");
 
@@ -502,6 +505,7 @@ function EditVehicleAdminContent() {
     formData.append("exterior_color", exteriorColor.trim());
     formData.append("wheel_design", wheelDesign.trim());
     formData.append("interior_trim", interiorTrim.trim());
+    if (modelFile) formData.append("model_3d", modelFile);
     formData.append("description", description.trim());
     formData.append("status", status);
 
@@ -817,6 +821,35 @@ function EditVehicleAdminContent() {
                 </FormField>
                 <FormField label="INTERIOR TRIM">
                   <input value={interiorTrim} onChange={(e) => setInteriorTrim(e.target.value)} placeholder="e.g. Black Leather" className={inputClass} maxLength={100} disabled={isSaving} />
+                </FormField>
+                <FormField label="OPTIONAL 3D VEHICLE MODEL (.GLB)">
+                  <div className="border border-dashed border-[#c9c8c1] bg-[#fafaf8] p-4">
+                    <p className="mb-3 text-[10px] text-[#777873]">
+                      {modelFile?.name || vehicle?.model_3d_file_name || (vehicle?.model_3d_url ? "3D model already assigned" : "Belum ada model 3D.")}
+                    </p>
+                    <input
+                      type="file"
+                      accept=".glb,model/gltf-binary,application/octet-stream"
+                      disabled={isSaving}
+                      onChange={(event) => {
+                        const file = event.target.files?.[0] ?? null;
+                        if (file && !file.name.toLowerCase().endsWith(".glb")) {
+                          setFeedback({ type: "error", message: "Gunakan model kendaraan berformat GLB." });
+                          event.target.value = "";
+                          return;
+                        }
+                        if (file && file.size > 25 * 1024 * 1024) {
+                          setFeedback({ type: "error", message: "Ukuran model 3D maksimal 25 MB." });
+                          event.target.value = "";
+                          return;
+                        }
+                        setModelFile(file);
+                        event.target.value = "";
+                      }}
+                      className="block w-full text-xs"
+                    />
+                    <p className="mt-2 text-[9px] text-[#999a94]">Pilih file baru untuk mengganti model yang terpasang · GLB · Maks. 25 MB</p>
+                  </div>
                 </FormField>
               </div>
             </div>
