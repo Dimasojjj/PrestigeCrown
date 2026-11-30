@@ -30,14 +30,6 @@ const menuItems = [
   },
   {
     number: "02",
-    title: "New Arrivals",
-    subtitle: "The latest expressions of performance",
-    href: "/new-cars",
-    image:
-      "https://images.unsplash.com/photo-1503376780353-7e669276b70?auto=format&fit=crop&w=1800&q=85",
-  },
-  {
-    number: "03",
     title: "Pre-Owned",
     subtitle: "Exceptional cars, carefully selected",
     href: "/used-cars",
@@ -45,7 +37,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "04",
+    number: "03",
     title: "Our Story",
     subtitle: "Discover the Prestige experience",
     href: "/about",
@@ -53,7 +45,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "05",
+    number: "04",
     title: "Wishlist",
     subtitle: "Your personally selected collection",
     href: "/wishlist",
@@ -61,7 +53,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1503376780353-7e669276b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "06",
+    number: "05",
     title: "Compare Vehicles",
     subtitle: "Discover the differences between vehicles",
     href: "/compare",
@@ -69,7 +61,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "07",
+    number: "06",
     title: "Auctions",
     subtitle: "Explore exclusive vehicle auctions",
     href: "/auctions",
@@ -316,9 +308,6 @@ export default function SiteHeader() {
             </Link>
             <Link href="/shop" className="pc-nav-link">
               SHOP
-            </Link>
-            <Link href="/new-cars" className="pc-nav-link">
-              NEW CARS
             </Link>
             <Link href="/used-cars" className="pc-nav-link">
               PRE-OWNED
