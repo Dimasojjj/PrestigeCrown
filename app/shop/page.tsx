@@ -13,7 +13,7 @@ import {
   AnimatePresence,
   motion,
   useReducedMotion,
-} from "motion/react";
+} from "framer-motion";
 import { useRouter } from "next/navigation";
 import SiteHeader from "../components/SiteHeader";
 
