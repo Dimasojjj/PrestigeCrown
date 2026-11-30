@@ -73,7 +73,7 @@ async function submitOffer(value: number) {
       const recordedAmount = Number(result.bid?.amount ?? value);
       setLatestOffer(recordedAmount);
       setAmount(String(recordedAmount + bidIncrement));
-      setMessage("Penawaran demonstrasi berhasil dicatat. Riwayat lelang akan diperbarui.");
+      setMessage("Penawaran berhasil dicatat. Riwayat lelang telah diperbarui.");
     } catch {
       setMessage("Koneksi terganggu. Periksa riwayat sebelum mengirim ulang.");
     } finally {
@@ -90,10 +90,10 @@ async function submitOffer(value: number) {
     <form onSubmit={handleSubmit} className="mt-7">
       <div className="mb-5 border border-[#c5a46d]/30 bg-[#c5a46d]/[0.07] px-4 py-3">
         <p className="text-[9px] font-semibold tracking-[0.16em] text-[#c5a46d]">
-          DEMONSTRATION BIDDING
+          BID SUBMISSION
         </p>
         <p className="mt-1 text-xs leading-5 text-white/55">
-          Penawaran dicatat ke riwayat website untuk demonstrasi proyek. Semua nominal dan data peserta bersifat fiktif, tidak mengikat, dan bukan transaksi kendaraan sungguhan.
+          Pastikan nominal telah sesuai sebelum dikirim. Penawaran yang tercatat menjadi bagian dari riwayat aktivitas; penetapan hasil dan tindak lanjut mengikuti konfirmasi resmi penyelenggara.
         </p>
       </div>
 
@@ -141,7 +141,7 @@ async function submitOffer(value: number) {
           disabled={!isLive || isSubmitting}
           className="flex min-h-14 items-center justify-center bg-[#c5a46d] px-5 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#171817] transition hover:bg-[#dec18e] disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/35"
         >
-          {isSubmitting ? "RECORDING..." : "SUBMIT DEMO BID →"}
+          {isSubmitting ? "RECORDING..." : "SUBMIT BID →"}
         </button>
       </div>
 
