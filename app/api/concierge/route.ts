@@ -106,11 +106,25 @@ if (
   throw authError;
 }
 
-    if (type === "enquiry" && enquiry_type === "test_drive" && !user) {
-      return NextResponse.json(
-        { success: false, message: "Silakan masuk ke akun customer untuk mengatur jadwal test drive." },
-        { status: 401 }
-      );
+    if (type === "enquiry" && enquiry_type === "test_drive") {
+      if (!user) {
+        return NextResponse.json(
+          { success: false, message: "Silakan masuk ke akun customer untuk mengatur jadwal test drive." },
+          { status: 401 }
+        );
+      }
+
+      const adminEmails = (process.env.ADMIN_EMAIL || "")
+        .split(",")
+        .map((value) => value.trim().toLowerCase())
+        .filter(Boolean);
+
+      if (user.email && adminEmails.includes(user.email.toLowerCase())) {
+        return NextResponse.json(
+          { success: false, message: "Penjadwalan test drive hanya tersedia untuk akun customer." },
+          { status: 403 }
+        );
+      }
     }
 
     let customerId: string;
