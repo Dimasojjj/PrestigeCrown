@@ -554,16 +554,6 @@ time,
   font-variant-numeric: tabular-nums lining-nums;
 }
 
-:where(input, select, textarea) {
-  color: var(--pc-text-on-dark);
-  border-color: var(--pc-border-dark);
-}
-
-:where(input, select, textarea)::placeholder {
-  color: #a8adb7;
-  opacity: 0.78;
-}
-
 :where(button, a, input, select, textarea) {
   -webkit-tap-highlight-color: transparent;
 }
