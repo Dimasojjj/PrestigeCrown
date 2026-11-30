@@ -57,9 +57,7 @@ export default function VehicleModelViewer({
             poster: imageUrl || undefined,
             alt,
             "camera-controls": "true",
-            "touch-action": "pan-y",
             "interaction-prompt": "auto",
-            "disable-zoom": undefined,
             "shadow-intensity": "0.65",
             "exposure": "0.95",
             "environment-image": "neutral",
@@ -71,6 +69,7 @@ export default function VehicleModelViewer({
               width: "100%",
               height: "100%",
               background: "transparent",
+              touchAction: "pan-y",
             },
           })
         : (
