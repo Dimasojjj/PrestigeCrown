@@ -27,7 +27,7 @@ function createSlug(value: string) {
   const base = value
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 80);
@@ -37,8 +37,8 @@ function createSlug(value: string) {
 
 function validUploadPath(value: unknown, userId: string, kind: "image" | "model") {
   if (typeof value !== "string" || !value.startsWith(`admin-uploads/${userId}/`)) return false;
-  if (kind === "model") return /^[a-zA-Z0-9/_-]+\\.glb$/.test(value);
-  return /^[a-zA-Z0-9/_-]+\\.(jpg|png|webp)$/.test(value);
+  if (kind === "model") return /^[a-zA-Z0-9/_-]+\.glb$/.test(value);
+  return /^[a-zA-Z0-9/_-]+\.(jpg|png|webp)$/.test(value);
 }
 
 export async function POST(request: Request) {
@@ -54,7 +54,6 @@ export async function POST(request: Request) {
   const supabase = createSupabaseServer();
   const uploadedImagePaths: string[] = [];
   let uploadedModelPath: string | null = null;
-  let createdVehicleId: string | null = null;
 
   try {
     const body = await request.json();
@@ -163,8 +162,6 @@ export async function POST(request: Request) {
       throw new Error(`Gagal menyimpan kendaraan: ${insertError?.message || "Data kendaraan tidak ditemukan setelah disimpan."}`);
     }
 
-    createdVehicleId = vehicle.id;
-
     const { error: historyError } = await supabase
       .from("vehicle_status_history")
       .insert({
@@ -177,7 +174,6 @@ export async function POST(request: Request) {
 
     if (historyError) {
       await supabase.from("vehicles").delete().eq("id", vehicle.id);
-      createdVehicleId = null;
       throw new Error(`Riwayat status gagal dicatat: ${historyError.message}`);
     }
 
