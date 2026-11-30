@@ -95,7 +95,7 @@ export default function AuctionDepositsPage() {
       setError("Nama pengirim wajib diisi.");
       return;
     }
-    if (!/^000\\d{9,13}$/.test(senderAccountNumber)) {
+    if (!/^000\d{9,13}$/.test(senderAccountNumber)) {
       setError("Nomor rekening uji harus diawali 000 dan berisi 12–16 digit. Jangan masukkan nomor rekening asli.");
       return;
     }
@@ -209,7 +209,7 @@ export default function AuctionDepositsPage() {
                       </div>
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div><label className="block text-[9px] tracking-[0.18em] text-white/45" htmlFor={`sender-name-${auction.id}`}>NAMA PENGIRIM</label><input id={`sender-name-${auction.id}`} value={senderNames[auction.id] ?? deposit?.sender_name ?? ""} onChange={(event) => setSenderNames((current) => ({ ...current, [auction.id]: event.target.value }))} maxLength={80} placeholder="Masukkan nama contoh" className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs text-white outline-none focus:border-[#D7B76A]" /></div>
-                        <div><label className="block text-[9px] tracking-[0.18em] text-white/45" htmlFor={`sender-account-${auction.id}`}>NOMOR REKENING CONTOH</label><input id={`sender-account-${auction.id}`} inputMode="numeric" value={senderAccounts[auction.id] ?? deposit?.sender_account_number ?? "000000000000"} onChange={(event) => setSenderAccounts((current) => ({ ...current, [auction.id]: event.target.value.replace(/\\D/g, "").slice(0, 16) }))} maxLength={16} placeholder="000000000000" className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs tracking-wider text-white outline-none focus:border-[#D7B76A]" /></div>
+                        <div><label className="block text-[9px] tracking-[0.18em] text-white/45" htmlFor={`sender-account-${auction.id}`}>NOMOR REKENING CONTOH</label><input id={`sender-account-${auction.id}`} inputMode="numeric" value={senderAccounts[auction.id] ?? deposit?.sender_account_number ?? "000000000000"} onChange={(event) => setSenderAccounts((current) => ({ ...current, [auction.id]: event.target.value.replace(/\D/g, "").slice(0, 16) }))} maxLength={16} placeholder="000000000000" className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs tracking-wider text-white outline-none focus:border-[#D7B76A]" /></div>
                       </div>
                       <label className="mt-5 block text-[9px] tracking-[0.2em] text-white/45" htmlFor={`proof-${auction.id}`}>PILIH LAMPIRAN UJI (JPG, PNG, WEBP, PDF · MAKS. 5 MB)</label>
                       <input id={`proof-${auction.id}`} type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
