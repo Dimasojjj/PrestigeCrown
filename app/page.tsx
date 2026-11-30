@@ -269,23 +269,16 @@ export default function Home() {
               ? undefined
               : { y: heroImageY, scale: heroImageScale }
           }
-          className="hero-image-layer absolute inset-0"
+          className="absolute inset-0"
         >
           <div
-            className="hero-background-image absolute inset-0 bg-cover bg-center"
+            className="absolute inset-0 bg-cover bg-center"
             style={{
              backgroundImage: "url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85')",
             }}
           />
         </motion.div>
 
-        <div className="hero-spatial-shell" aria-hidden="true">
-          <div className="hero-spatial-shell__portal" />
-          <div className="hero-spatial-shell__floor" />
-          <div className="hero-spatial-shell__light hero-spatial-shell__light--left" />
-          <div className="hero-spatial-shell__light hero-spatial-shell__light--right" />
-          <div className="hero-spatial-shell__reflection" />
-        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#090B0D]/35 via-transparent to-[#090B0D]/15" />
         <div className="hero-grain absolute inset-0 opacity-[0.12]" />
       </section>
