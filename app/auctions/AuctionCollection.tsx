@@ -100,7 +100,7 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
             <p className="mt-2 break-words text-sm font-medium text-[#E4D1A5] sm:text-base">{formatRupiah(hasCurrentBid ? auction.current_bid : auction.starting_bid)}</p>
           </div>
           <div className="min-w-0">
-            <p className="text-[8px] tracking-[0.15em] text-[#A8ADB7]">BID INCREMENT</p>
+            <p className="text-[8px] tracking-[0.15em] text-[#A8ADB7]">KELIPATAN PENAWARAN</p>
             <p className="mt-2 break-words text-sm text-[#F3F0E8] sm:text-base">{formatRupiah(auction.bid_increment)}</p>
           </div>
         </div>
@@ -215,12 +215,12 @@ export default function AuctionCollection({
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               {activeTab !== "upcoming" && counts.upcoming > 0 && (
-                <button type="button" onClick={() => setActiveTab("upcoming")} className="min-h-11 border border-white/30 px-5 py-3 text-[8px] font-semibold tracking-[0.14em] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]">VIEW UPCOMING</button>
+                <button type="button" onClick={() => setActiveTab("upcoming")} className="min-h-11 border border-white/30 px-5 py-3 text-[8px] font-semibold tracking-[0.14em] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]">LIHAT JADWAL</button>
               )}
               {activeTab === "past" && counts.live > 0 && (
-                <button type="button" onClick={() => setActiveTab("live")} className="min-h-11 border border-white/30 px-5 py-3 text-[8px] font-semibold tracking-[0.14em] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]">VIEW LIVE LOTS</button>
+                <button type="button" onClick={() => setActiveTab("live")} className="min-h-11 border border-white/30 px-5 py-3 text-[8px] font-semibold tracking-[0.14em] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]">LIHAT LELANG AKTIF</button>
               )}
-              <Link href="/shop" className="inline-flex min-h-11 items-center bg-[#C8A96E] px-5 py-3 text-[8px] font-semibold tracking-[0.14em] text-[#0D0E11] transition hover:bg-[#E4D1A5]">EXPLORE COLLECTION ↗</Link>
+              <Link href="/shop" className="inline-flex min-h-11 items-center bg-[#C8A96E] px-5 py-3 text-[8px] font-semibold tracking-[0.14em] text-[#0D0E11] transition hover:bg-[#E4D1A5]">JELAJAHI KOLEKSI ↗</Link>
             </div>
           </div>
         ) : (
