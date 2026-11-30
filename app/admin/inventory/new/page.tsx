@@ -304,6 +304,7 @@ export default function NewVehicleAdminPage() {
   const [exteriorColor, setExteriorColor] = useState("");
   const [wheelDesign, setWheelDesign] = useState("");
   const [interiorTrim, setInteriorTrim] = useState("");
+  const [modelFile, setModelFile] = useState<File | null>(null);
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<VehicleStatus>("draft");
 
@@ -402,6 +403,7 @@ export default function NewVehicleAdminPage() {
     formData.append("exterior_color", exteriorColor.trim());
     formData.append("wheel_design", wheelDesign.trim());
     formData.append("interior_trim", interiorTrim.trim());
+    if (modelFile) formData.append("model_3d", modelFile);
     formData.append("description", description.trim());
     formData.append("status", status);
 
@@ -643,6 +645,35 @@ export default function NewVehicleAdminPage() {
                   </FormField>
                   <FormField label="INTERIOR TRIM">
                     <input value={interiorTrim} onChange={(e) => setInteriorTrim(e.target.value)} placeholder="e.g. Black Leather" className={inputClass} maxLength={100} disabled={isSaving} />
+                  </FormField>
+                  <FormField label="OPTIONAL 3D VEHICLE MODEL (.GLB)">
+                    <div className="border border-dashed border-[#c9c8c1] bg-[#fafaf8] p-4">
+                      <input
+                        type="file"
+                        accept=".glb,model/gltf-binary,application/octet-stream"
+                        disabled={isSaving}
+                        onChange={(event) => {
+                          const file = event.target.files?.[0] ?? null;
+                          if (file && !file.name.toLowerCase().endsWith(".glb")) {
+                            setFeedback({ type: "error", message: "Gunakan model kendaraan berformat GLB." });
+                            event.target.value = "";
+                            return;
+                          }
+                          if (file && file.size > 25 * 1024 * 1024) {
+                            setFeedback({ type: "error", message: "Ukuran model 3D maksimal 25 MB." });
+                            event.target.value = "";
+                            return;
+                          }
+                          setModelFile(file);
+                          event.target.value = "";
+                        }}
+                        className="block w-full text-xs"
+                      />
+                      <p className="mt-3 text-[10px] text-[#777873]">
+                        {modelFile?.name || "Belum ada model 3D dipilih. Kendaraan tetap dapat dipublikasikan dengan galeri foto."}
+                      </p>
+                      <p className="mt-1 text-[9px] text-[#999a94]">GLB · Maksimal 25 MB · Opsional</p>
+                    </div>
                   </FormField>
                 </div>
               </div>
