@@ -8,10 +8,10 @@ import { createSupabaseAuthServer } from "../../lib/supabase/auth-server";
 import AdminLogoutButton from "./components/AdminLogoutButton";
 
 const nav = [
-  { label: "OVERVIEW", href: "/admin", mark: "◫", active: true },
-  { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉" },
-  { label: "INVENTORY", href: "/admin/inventory", mark: "◇" },
-  { label: "AUCTION CENTER", href: "/admin/auctions", mark: "♛" },
+  { label: "RINGKASAN", href: "/admin", mark: "◫", active: true },
+  { label: "PESAN PELANGGAN", href: "/admin/concierge", mark: "✉" },
+  { label: "INVENTARIS", href: "/admin/inventory", mark: "◇" },
+  { label: "PUSAT LELANG", href: "/admin/auctions", mark: "♛" },
 ];
 
 type DashboardVehicle = {
@@ -181,6 +181,69 @@ async function getInventoryStats() {
   }
 }
 
+async function getOperationsStats() {
+  try {
+    const supabase = createSupabaseServer();
+    const [inventoryValueResult, liveAuctionsResult, bidsResult, testDriveResult] =
+      await Promise.all([
+        supabase
+          .from("vehicles")
+          .select("price")
+          .eq("condition", "Pre-Owned"),
+        supabase
+          .from("auctions")
+          .select("*", { count: "exact", head: true })
+          .eq("status", "live"),
+        supabase
+          .from("auction_bids")
+          .select("*", { count: "exact", head: true }),
+        supabase
+          .from("vehicle_enquiries")
+          .select("*", { count: "exact", head: true })
+          .eq("enquiry_type", "test_drive"),
+      ]);
+
+    const hasError =
+      inventoryValueResult.error ||
+      liveAuctionsResult.error ||
+      bidsResult.error ||
+      testDriveResult.error;
+
+    if (hasError) {
+      console.error("Admin operations dashboard error:", hasError);
+      return {
+        connected: false,
+        inventoryValue: 0,
+        liveAuctions: 0,
+        totalBids: 0,
+        testDrives: 0,
+      };
+    }
+
+    const inventoryValue = (inventoryValueResult.data ?? []).reduce(
+      (total, vehicle) => total + Math.max(0, Number(vehicle.price) || 0),
+      0
+    );
+
+    return {
+      connected: true,
+      inventoryValue,
+      liveAuctions: liveAuctionsResult.count ?? 0,
+      totalBids: bidsResult.count ?? 0,
+      testDrives: testDriveResult.count ?? 0,
+    };
+  } catch (error) {
+    console.error("Admin operations dashboard error:", error);
+    return {
+      connected: false,
+      inventoryValue: 0,
+      liveAuctions: 0,
+      totalBids: 0,
+      testDrives: 0,
+    };
+  }
+}
+
 async function AdminDashboardContent() {
   await connection();
 
@@ -207,46 +270,67 @@ async function AdminDashboardContent() {
     redirect("/admin/login?error=unauthorized");
   }
 
-  const [inventory, concierge] = await Promise.all([
+  const [inventory, concierge, operations] = await Promise.all([
     getInventoryStats(),
     getConciergeStats(),
+    getOperationsStats(),
   ]);
 
   const stats = [
     {
-      label: "TOTAL VEHICLES",
+      label: "TOTAL KENDARAAN",
       value: inventory.connected
         ? String(inventory.total).padStart(2, "0")
         : "—",
-      note: "Pre-owned vehicles in inventory",
+      note: "Unit mobil bekas dalam inventaris",
     },
     {
-      label: "PUBLISHED",
+      label: "DITAYANGKAN",
       value: inventory.connected
         ? String(inventory.published).padStart(2, "0")
         : "—",
-      note: "Currently visible in Shop",
+      note: "Terlihat pada halaman Shop",
     },
     {
-      label: "CONFIGURATION REQUESTS",
+      label: "PERMINTAAN KONFIGURASI",
       value: concierge.connected
         ? String(concierge.configurations).padStart(2, "0")
         : "—",
-      note: "Customer configuration submissions",
+      note: "Permintaan konfigurasi pelanggan",
     },
     {
-      label: "VEHICLE ENQUIRIES",
+      label: "PERTANYAAN KENDARAAN",
       value: concierge.connected
         ? String(concierge.enquiries).padStart(2, "0")
         : "—",
-      note: "Customer vehicle enquiries",
+      note: "Pertanyaan pelanggan tentang kendaraan",
     },
     {
-      label: "PENDING REQUESTS",
+      label: "PERMINTAAN TERTUNDA",
       value: concierge.connected
         ? String(concierge.pending).padStart(2, "0")
         : "—",
-      note: "Waiting for administrator",
+      note: "Menunggu tindak lanjut Admin",
+    },
+    {
+      label: "NILAI INVENTARIS",
+      value: operations.connected ? formatPrice(operations.inventoryValue) : "—",
+      note: "Akumulasi harga seluruh unit terdata",
+    },
+    {
+      label: "LELANG BERLANGSUNG",
+      value: operations.connected ? String(operations.liveAuctions).padStart(2, "0") : "—",
+      note: "Sesi dengan status aktif",
+    },
+    {
+      label: "TOTAL CATATAN BID",
+      value: operations.connected ? String(operations.totalBids).padStart(2, "0") : "—",
+      note: "Riwayat penawaran demonstrasi",
+    },
+    {
+      label: "JADWAL TEST DRIVE",
+      value: operations.connected ? String(operations.testDrives).padStart(2, "0") : "—",
+      note: "Permintaan test drive tercatat",
     },
   ];
 
@@ -259,7 +343,7 @@ async function AdminDashboardContent() {
             PRESTIGE CROWN
           </p>
           <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
-            ADMINISTRATION
+            ADMINISTRASI
           </p>
         </div>
 
@@ -278,7 +362,7 @@ async function AdminDashboardContent() {
               <span className="text-base">{item.mark}</span>
               {item.label}
 
-              {item.label === "CONCIERGE INBOX" &&
+              {item.label === "PESAN PELANGGAN" &&
                 concierge.connected &&
                 concierge.pending > 0 && (
                   <span className="ml-auto rounded-full bg-[#d7b76a] px-2 py-1 text-[8px] text-[#17191b]">
@@ -291,19 +375,19 @@ async function AdminDashboardContent() {
 
         <div className="mt-auto border-t border-white/10 p-5">
           <p className="text-[8px] tracking-[.18em] text-white/35">
-            STORE STATUS
+            STATUS SISTEM
           </p>
 
           <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
             <span className="h-1.5 w-1.5 rounded-full bg-[#9eae83]" />
-            Preview environment
+            Lingkungan pratinjau
           </p>
 
           <Link
             href="/"
             className="mt-6 block text-[9px] tracking-[.15em] text-[#d7b76a] transition hover:text-white"
           >
-            ← BACK TO WEBSITE
+            ← KEMBALI KE WEBSITE
           </Link>
 
           <AdminLogoutButton />
@@ -315,16 +399,16 @@ async function AdminDashboardContent() {
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#deddd7] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
           <div>
             <p className="text-[9px] tracking-[.2em] text-[#9b8252]">
-              PRESTIGE CROWN / CONTROL CENTER
+              PRESTIGE CROWN / PUSAT KENDALI
             </p>
             <h1 className="mt-2 text-2xl font-light tracking-[-.04em]">
-              Overview
+              Ringkasan
             </h1>
           </div>
 
           <div className="flex items-center gap-3">
             <span className="hidden text-[9px] tracking-[.12em] text-[#777873] sm:inline">
-              ADMIN WORKSPACE
+              RUANG KERJA ADMIN
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#deddd7] text-xs">
               PC
@@ -337,16 +421,15 @@ async function AdminDashboardContent() {
           <div className="flex flex-col justify-between gap-5 border-b border-[#d9d8d1] pb-7 sm:flex-row sm:items-end">
             <div>
               <p className="text-[9px] font-semibold tracking-[.22em] text-[#9b8252]">
-                GOOD DAY, ADMINISTRATOR
+                SELAMAT DATANG, ADMIN
               </p>
 
               <h2 className="mt-3 text-3xl font-light tracking-[-.045em] md:text-4xl">
-                Your showroom, <span className="italic">at a glance.</span>
+                Showroom Anda, <span className="italic">dalam satu ringkasan.</span>
               </h2>
 
               <p className="mt-3 max-w-xl text-xs leading-6 text-[#777873]">
-                Kelola inventaris kendaraan, pantau permintaan pelanggan, dan
-                persiapkan koleksi pilihan untuk ditampilkan kepada pelanggan.
+                Kelola inventaris kendaraan, pantau permintaan pelanggan, dan tinjau aktivitas lelang serta jadwal test drive.
               </p>
             </div>
 
@@ -355,13 +438,13 @@ async function AdminDashboardContent() {
                 href="/admin/inventory/new"
                 className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg"
               >
-                ＋ ADD NEW VEHICLE
+                ＋ TAMBAH KENDARAAN
               </Link>
               <Link
                 href="/admin/3d-models"
                 className="pc-button-motion inline-flex w-fit items-center gap-3 border border-[#c9c8c1] bg-white px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-[#17191b] transition duration-300 hover:border-[#b3975c] hover:bg-[#f7f5ef]"
               >
-                ◈ 3D MODEL LIBRARY
+                ◈ PUSTAKA MODEL 3D
               </Link>
             </div>
           </div>
@@ -406,7 +489,7 @@ async function AdminDashboardContent() {
                   href="/admin/inventory"
                   className="text-[8px] font-semibold tracking-[.14em] text-[#806a3d] transition hover:underline"
                 >
-                  VIEW INVENTORY ↗
+                  VIEW INVENTARIS ↗
                 </Link>
               </div>
 
@@ -493,7 +576,7 @@ async function AdminDashboardContent() {
                     href="/admin/concierge"
                     className="flex items-center justify-between border border-[#d7b76a]/50 px-4 py-3 text-[9px] tracking-[.14em] text-[#d7b76a] transition hover:bg-[#d7b76a] hover:text-[#17191b]"
                   >
-                    <span>OPEN CONCIERGE INBOX</span>
+                    <span>OPEN PESAN PELANGGAN</span>
                     <span>↗</span>
                   </Link>
 
@@ -501,7 +584,7 @@ async function AdminDashboardContent() {
                     href="/admin/inventory"
                     className="flex items-center justify-between border border-white/20 px-4 py-3 text-[9px] tracking-[.14em] transition hover:border-[#d7b76a] hover:text-[#d7b76a]"
                   >
-                    <span>MANAGE INVENTORY</span>
+                    <span>MANAGE INVENTARIS</span>
                     <span>↗</span>
                   </Link>
 
