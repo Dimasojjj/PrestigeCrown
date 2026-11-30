@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion } from "framer-motion";
 import { createSupabaseAuthBrowser } from "@/lib/supabase/auth-browser";
 
 const WISHLIST_KEY = "prestige-crown-wishlist";
