@@ -21,6 +21,7 @@ const allowedImageTypes = [
 ];
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+const MAX_MODEL_SIZE = 25 * 1024 * 1024;
 
 const imageColumns = [
   "image",
@@ -126,6 +127,41 @@ function validateImage(file: File) {
   return null;
 }
 
+function validateModel(file: File) {
+  if (!file.name.toLowerCase().endsWith(".glb")) {
+    return "Model kendaraan harus menggunakan format GLB.";
+  }
+
+  if (file.size > MAX_MODEL_SIZE) {
+    return "Ukuran model 3D maksimal 25 MB.";
+  }
+
+  if (
+    file.type &&
+    !["model/gltf-binary", "application/octet-stream"].includes(file.type)
+  ) {
+    return "Tipe file model 3D tidak didukung.";
+  }
+
+  return null;
+}
+
+function getModelStoragePath(url: string | null) {
+  if (!url) return null;
+
+  try {
+    const parsed = new URL(url);
+    const marker = "/storage/v1/object/public/vehicle-models/";
+
+    if (!parsed.pathname.includes(marker)) return null;
+
+    const path = parsed.pathname.split(marker)[1];
+    return path ? decodeURIComponent(path) : null;
+  } catch {
+    return null;
+  }
+}
+
 function validateVehicleData(data: {
   name: string;
   brand: string;
@@ -207,6 +243,7 @@ export async function POST(request: Request) {
   }
 
   const uploadedPaths: string[] = [];
+  const uploadedModelPaths: string[] = [];
 
   try {
     const formData = await request.formData();
@@ -225,6 +262,11 @@ export async function POST(request: Request) {
     const interiorTrim = getText(formData, "interior_trim");
     const description = getText(formData, "description");
     const status = getText(formData, "status");
+    const modelFileValue = formData.get("model_3d");
+    const modelFile =
+      modelFileValue instanceof File && modelFileValue.size > 0
+        ? modelFileValue
+        : null;
 
     const validation = validateVehicleData({
       name,
@@ -278,8 +320,41 @@ export async function POST(request: Request) {
       }
     }
 
+    if (modelFile) {
+      const modelError = validateModel(modelFile);
+      if (modelError) {
+        return NextResponse.json(
+          { success: false, message: modelError },
+          { status: 400 }
+        );
+      }
+    }
+
     const supabase = createSupabaseServer();
     const slug = createSlug(name);
+
+    let model3dUrl: string | null = null;
+    let model3dFileName: string | null = null;
+
+    if (modelFile) {
+      const modelPath = `${slug}/model-${crypto.randomUUID()}.glb`;
+      const { error: modelUploadError } = await supabase.storage
+        .from("vehicle-models")
+        .upload(modelPath, modelFile, {
+          contentType: "model/gltf-binary",
+          upsert: false,
+        });
+
+      if (modelUploadError) {
+        throw new Error(`Gagal mengunggah model 3D: ${modelUploadError.message}`);
+      }
+
+      uploadedModelPaths.push(modelPath);
+      model3dUrl = supabase.storage
+        .from("vehicle-models")
+        .getPublicUrl(modelPath).data.publicUrl;
+      model3dFileName = modelFile.name;
+    }
 
     const imageUrls: (string | null)[] = [
       null,
@@ -339,6 +414,8 @@ export async function POST(request: Request) {
         exterior_color: exteriorColor || null,
         wheel_design: wheelDesign || null,
         interior_trim: interiorTrim || null,
+        model_3d_url: model3dUrl,
+        model_3d_file_name: model3dFileName,
         description: description || null,
         status,
         image: imageUrls[0],
@@ -397,6 +474,15 @@ export async function POST(request: Request) {
       }
     }
 
+    if (uploadedModelPaths.length > 0) {
+      try {
+        const supabase = createSupabaseServer();
+        await supabase.storage.from("vehicle-models").remove(uploadedModelPaths);
+      } catch {
+        // Pertahankan error utama.
+      }
+    }
+
     console.error("Create vehicle error:", error);
 
     return NextResponse.json(
@@ -427,6 +513,7 @@ export async function PATCH(request: Request) {
   }
 
   const uploadedPaths: string[] = [];
+  const uploadedModelPaths: string[] = [];
 
   try {
     const formData = await request.formData();
@@ -454,6 +541,11 @@ export async function PATCH(request: Request) {
     const interiorTrim = getText(formData, "interior_trim");
     const description = getText(formData, "description");
     const status = getText(formData, "status");
+    const modelFileValue = formData.get("model_3d");
+    const modelFile =
+      modelFileValue instanceof File && modelFileValue.size > 0
+        ? modelFileValue
+        : null;
 
     const validation = validateVehicleData({
       name,
@@ -494,6 +586,39 @@ export async function PATCH(request: Request) {
       );
     }
 
+    let model3dUrl =
+      typeof existing.model_3d_url === "string" ? existing.model_3d_url : null;
+    let model3dFileName =
+      typeof existing.model_3d_file_name === "string"
+        ? existing.model_3d_file_name
+        : null;
+    const replacedModelPaths: string[] = [];
+
+    if (modelFile) {
+      const modelPath = `${existing.slug}/model-${crypto.randomUUID()}.glb`;
+      const { error: modelUploadError } = await supabase.storage
+        .from("vehicle-models")
+        .upload(modelPath, modelFile, {
+          contentType: "model/gltf-binary",
+          upsert: false,
+        });
+
+      if (modelUploadError) {
+        throw new Error(`Gagal mengunggah model 3D: ${modelUploadError.message}`);
+      }
+
+      uploadedModelPaths.push(modelPath);
+      model3dUrl = supabase.storage
+        .from("vehicle-models")
+        .getPublicUrl(modelPath).data.publicUrl;
+      model3dFileName = modelFile.name;
+
+      const oldModelPath = getModelStoragePath(
+        typeof existing.model_3d_url === "string" ? existing.model_3d_url : null
+      );
+      if (oldModelPath) replacedModelPaths.push(oldModelPath);
+    }
+
     const oldImages = imageColumns.map(
       (column) => existing[column] as string | null
     );
@@ -519,6 +644,16 @@ export async function PATCH(request: Request) {
       if (error) {
         return NextResponse.json(
           { success: false, message: error },
+          { status: 400 }
+        );
+      }
+    }
+
+    if (modelFile) {
+      const modelError = validateModel(modelFile);
+      if (modelError) {
+        return NextResponse.json(
+          { success: false, message: modelError },
           { status: 400 }
         );
       }
@@ -584,6 +719,8 @@ export async function PATCH(request: Request) {
       exterior_color: exteriorColor || null,
       wheel_design: wheelDesign || null,
       interior_trim: interiorTrim || null,
+      model_3d_url: model3dUrl,
+      model_3d_file_name: model3dFileName,
       description: description || null,
       status,
       image: newImages[0],
@@ -634,6 +771,11 @@ export async function PATCH(request: Request) {
             condition: existing.condition,
             mileage: existing.mileage,
             transmission: existing.transmission,
+            exterior_color: existing.exterior_color,
+            wheel_design: existing.wheel_design,
+            interior_trim: existing.interior_trim,
+            model_3d_url: existing.model_3d_url,
+            model_3d_file_name: existing.model_3d_file_name,
             description: existing.description,
             status: existing.status,
             image: existing.image,
@@ -665,6 +807,16 @@ export async function PATCH(request: Request) {
       }
     }
 
+    if (replacedModelPaths.length > 0) {
+      const { error: modelCleanupError } = await supabase.storage
+        .from("vehicle-models")
+        .remove(replacedModelPaths);
+
+      if (modelCleanupError) {
+        console.error("Old vehicle model cleanup error:", modelCleanupError);
+      }
+    }
+
     return NextResponse.json({
       success: true,
       message: "Kendaraan berhasil diperbarui.",
@@ -678,6 +830,15 @@ export async function PATCH(request: Request) {
         await supabase.storage
           .from("vehicle-images")
           .remove(uploadedPaths);
+      } catch {
+        // Pertahankan error utama.
+      }
+    }
+
+    if (uploadedModelPaths.length > 0) {
+      try {
+        const supabase = createSupabaseServer();
+        await supabase.storage.from("vehicle-models").remove(uploadedModelPaths);
       } catch {
         // Pertahankan error utama.
       }
@@ -749,6 +910,9 @@ export async function DELETE(request: Request) {
         getStoragePath(existing[column] as string | null)
       )
       .filter((path): path is string => Boolean(path));
+    const modelPath = getModelStoragePath(
+      typeof existing.model_3d_url === "string" ? existing.model_3d_url : null
+    );
 
     const { error: deleteError } = await supabase
       .from("vehicles")
@@ -771,6 +935,16 @@ export async function DELETE(request: Request) {
           "Vehicle image cleanup error:",
           storageError
         );
+      }
+    }
+
+    if (modelPath) {
+      const { error: modelStorageError } = await supabase.storage
+        .from("vehicle-models")
+        .remove([modelPath]);
+
+      if (modelStorageError) {
+        console.error("Vehicle model cleanup error:", modelStorageError);
       }
     }
 
