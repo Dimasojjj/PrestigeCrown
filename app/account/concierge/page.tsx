@@ -128,8 +128,10 @@ const loadData = useCallback(async (silent = false) => {
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
   try {
-    // Initial skeleton state is owned by useState; refresh state is updated after the request.
-    
+    if (silent) {
+      await Promise.resolve();
+      setRefreshing(true);
+    }
 
     const controller = new AbortController();
 
@@ -166,6 +168,7 @@ const loadData = useCallback(async (silent = false) => {
     }
 
     setAuthStatus("authenticated");
+    setError("");
 
     const nextData: ConciergeData = {
       configurations: result.data?.configurations || [],
