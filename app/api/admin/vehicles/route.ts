@@ -162,6 +162,24 @@ function getModelStoragePath(url: string | null) {
   }
 }
 
+function validateModelUrl(value: string) {
+  if (!value) return null;
+
+  try {
+    const parsed = new URL(value);
+    if (
+      parsed.protocol !== "https:" ||
+      !parsed.pathname.includes("/storage/v1/object/public/vehicle-models/") ||
+      !parsed.pathname.toLowerCase().endsWith(".glb")
+    ) {
+      return "Pilih URL GLB dari 3D Model Library.";
+    }
+    return null;
+  } catch {
+    return "URL model 3D tidak valid.";
+  }
+}
+
 function validateVehicleData(data: {
   name: string;
   brand: string;
@@ -267,6 +285,7 @@ export async function POST(request: Request) {
       modelFileValue instanceof File && modelFileValue.size > 0
         ? modelFileValue
         : null;
+    const modelUrlText = getText(formData, "model_3d_url");
 
     const validation = validateVehicleData({
       name,
@@ -330,11 +349,19 @@ export async function POST(request: Request) {
       }
     }
 
+    const modelUrlError = validateModelUrl(modelUrlText);
+    if (modelUrlError) {
+      return NextResponse.json(
+        { success: false, message: modelUrlError },
+        { status: 400 }
+      );
+    }
+
     const supabase = createSupabaseServer();
     const slug = createSlug(name);
 
-    let model3dUrl: string | null = null;
-    let model3dFileName: string | null = null;
+    let model3dUrl: string | null = modelUrlText || null;
+    let model3dFileName: string | null = modelUrlText ? "Linked GLB model" : null;
 
     if (modelFile) {
       const modelPath = `${slug}/model-${crypto.randomUUID()}.glb`;
@@ -546,6 +573,7 @@ export async function PATCH(request: Request) {
       modelFileValue instanceof File && modelFileValue.size > 0
         ? modelFileValue
         : null;
+    const modelUrlText = getText(formData, "model_3d_url");
 
     const validation = validateVehicleData({
       name,
@@ -586,13 +614,16 @@ export async function PATCH(request: Request) {
       );
     }
 
-    let model3dUrl =
+    const oldModelUrl =
       typeof existing.model_3d_url === "string" ? existing.model_3d_url : null;
+    let model3dUrl = modelUrlText || oldModelUrl;
     let model3dFileName =
-      typeof existing.model_3d_file_name === "string"
-        ? existing.model_3d_file_name
-        : null;
-    const replacedModelPaths: string[] = [];
+      modelUrlText && modelUrlText !== oldModelUrl
+        ? "Linked GLB model"
+        : typeof existing.model_3d_file_name === "string"
+          ? existing.model_3d_file_name
+          : null;
+    const replacedModelUrls: string[] = [];
 
 
 
@@ -636,6 +667,14 @@ export async function PATCH(request: Request) {
       }
     }
 
+    const modelUrlError = validateModelUrl(modelUrlText);
+    if (modelUrlError) {
+      return NextResponse.json(
+        { success: false, message: modelUrlError },
+        { status: 400 }
+      );
+    }
+
     if (modelFile) {
       const modelPath = `${existing.slug}/model-${crypto.randomUUID()}.glb`;
       const { error: modelUploadError } = await supabase.storage
@@ -655,10 +694,11 @@ export async function PATCH(request: Request) {
         .getPublicUrl(modelPath).data.publicUrl;
       model3dFileName = modelFile.name;
 
-      const oldModelPath = getModelStoragePath(
-        typeof existing.model_3d_url === "string" ? existing.model_3d_url : null
-      );
-      if (oldModelPath) replacedModelPaths.push(oldModelPath);
+      if (oldModelUrl) replacedModelUrls.push(oldModelUrl);
+    }
+
+    if (!modelFile && modelUrlText && modelUrlText !== oldModelUrl && oldModelUrl) {
+      replacedModelUrls.push(oldModelUrl);
     }
 
 
@@ -811,13 +851,26 @@ export async function PATCH(request: Request) {
       }
     }
 
-    if (replacedModelPaths.length > 0) {
-      const { error: modelCleanupError } = await supabase.storage
-        .from("vehicle-models")
-        .remove(replacedModelPaths);
+    for (const oldModelUrl of new Set(replacedModelUrls)) {
+      const { count: remainingModelReferences, error: referenceError } = await supabase
+        .from("vehicles")
+        .select("id", { count: "exact", head: true })
+        .eq("model_3d_url", oldModelUrl);
 
-      if (modelCleanupError) {
-        console.error("Old vehicle model cleanup error:", modelCleanupError);
+      if (referenceError) {
+        console.error("Model reference check error:", referenceError);
+        continue;
+      }
+
+      const oldModelPath = getModelStoragePath(oldModelUrl);
+      if (remainingModelReferences === 0 && oldModelPath) {
+        const { error: modelCleanupError } = await supabase.storage
+          .from("vehicle-models")
+          .remove([oldModelPath]);
+
+        if (modelCleanupError) {
+          console.error("Old vehicle model cleanup error:", modelCleanupError);
+        }
       }
     }
 
@@ -942,13 +995,22 @@ export async function DELETE(request: Request) {
       }
     }
 
-    if (modelPath) {
-      const { error: modelStorageError } = await supabase.storage
-        .from("vehicle-models")
-        .remove([modelPath]);
+    if (modelPath && typeof existing.model_3d_url === "string") {
+      const { count: remainingModelReferences, error: referenceError } = await supabase
+        .from("vehicles")
+        .select("id", { count: "exact", head: true })
+        .eq("model_3d_url", existing.model_3d_url);
 
-      if (modelStorageError) {
-        console.error("Vehicle model cleanup error:", modelStorageError);
+      if (referenceError) {
+        console.error("Model reference check error:", referenceError);
+      } else if (remainingModelReferences === 0) {
+        const { error: modelStorageError } = await supabase.storage
+          .from("vehicle-models")
+          .remove([modelPath]);
+
+        if (modelStorageError) {
+          console.error("Vehicle model cleanup error:", modelStorageError);
+        }
       }
     }
 
