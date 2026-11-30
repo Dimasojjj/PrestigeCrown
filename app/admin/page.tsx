@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { createSupabaseServer } from "../../lib/supabase/server";
 import { createSupabaseAuthServer } from "../../lib/supabase/auth-server";
 import AdminLogoutButton from "./components/AdminLogoutButton";
+import AdminMobileNavigation from "./components/AdminMobileNavigation";
 
 const nav = [
   { label: "RINGKASAN", href: "/admin", mark: "◫", active: true },
@@ -371,7 +372,9 @@ async function AdminDashboardContent() {
           </p>
         </div>
 
-        <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:gap-1 lg:overflow-y-auto lg:p-4">
+        <AdminMobileNavigation items={nav} />
+
+        <nav className="hidden gap-1 overflow-x-auto p-3 lg:flex lg:flex-col lg:gap-1 lg:overflow-y-auto lg:p-4">
           {nav.map((item) => (
             <Link
               key={item.href}
