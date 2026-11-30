@@ -141,7 +141,7 @@ export default function AuctionDepositsPage() {
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#D7B76A]">PRESTIGE CROWN</p>
           <h1 className="mt-4 text-2xl font-light tracking-wide md:text-4xl">AUCTION DEPOSIT</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">
-            Ini adalah deposit syarat mengikuti lelang.  unggah bukti transfer. untuk konfirmasi admin.
+            Lengkapi data pengirim uji dan lampiran contoh untuk memeriksa alur pengajuan. Halaman ini tidak menerima pembayaran atau memproses transfer.
           </p>
         </header>
 
@@ -173,7 +173,7 @@ export default function AuctionDepositsPage() {
                       <p className="mt-3 text-xs text-white/40">Mulai: {date(auction.start_at)}</p>
                     </div>
                     <div className="md:text-right">
-                      <p className="text-[9px] tracking-[0.2em] text-white/35">NOMINAL DEMONSTRASI</p>
+                      <p className="text-[9px] tracking-[0.2em] text-white/35">NOMINAL TERCATAT</p>
                       <p className="mt-2 text-xl font-light text-[#D7B76A]">{rupiah(auction.deposit_amount)}</p>
                       {deposit && <span className="mt-3 inline-flex border border-white/15 px-3 py-2 text-[8px] tracking-wider text-white/65">{statusLabels[deposit.status] || deposit.status.toUpperCase()}</span>}
 
