@@ -2,11 +2,13 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { createSupabaseAuthBrowser } from "../../../lib/supabase/auth-browser";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const reduceMotion = useReducedMotion();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -42,7 +44,12 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center overflow-x-clip bg-[#0D0E11] px-5 py-10 sm:py-12">
+    <motion.main
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduceMotion ? 0.12 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+      className="flex min-h-screen items-center justify-center overflow-x-clip bg-[#0D0E11] px-5 py-10 sm:py-12"
+    >
       <div className="w-full max-w-[430px]">
         <div className="text-center mb-10">
           <p className="text-[#C8A96E] tracking-[0.4em] text-xs font-semibold">
@@ -105,6 +112,6 @@ export default function AdminLoginPage() {
           PRESTIGE CROWN · ADMINISTRATION
         </p>
       </div>
-    </main>
+    </motion.main>
   );
 }
