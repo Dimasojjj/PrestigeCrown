@@ -1,0 +1,105 @@
+brand:
+  name: PRESTIGE CROWN
+  concept: Atelier of Motion
+  category: premium automotive showroom and concierge
+  character:
+    - architectural
+    - precise
+    - tactile
+    - editorial
+    - understated
+  audience:
+    - prospective pre-owned vehicle buyers
+    - returning showroom customers
+    - administrators
+
+world:
+  primary_metaphor: private automotive gallery
+  source_disciplines:
+    - coachbuilt automotive material libraries
+    - architectural exhibition design
+    - concours d'elegance judging catalogues
+    - motorsport pit-wall instrumentation
+    - premium print editorial
+    - precision watchmaking instruments
+    - automotive photography studios
+  signature: quiet graphite gallery with mineral-paper editorial surfaces and restrained brass instrumentation
+
+color:
+  obsidian: "#101416"
+  carbon: "#171D20"
+  graphite: "#252D30"
+  porcelain: "#F3F0E8"
+  chalk: "#FCFAF5"
+  brass: "#C5A66A"
+  pale_brass: "#E0CCA0"
+  steel: "#A5ADAE"
+  ink: "#202527"
+  muted_ink: "#667073"
+  success: "#567A68"
+  warning: "#A77B3D"
+  danger: "#A9564F"
+
+typography:
+  display:
+    family: Cormorant Garamond
+    weights: [400, 500, 600]
+    use: editorial headlines and short brand statements only
+  interface:
+    family: Manrope
+    weights: [400, 500, 600, 700]
+    use: body, navigation, forms, tables, controls, numeric data
+  numeric:
+    use_tabular_figures: true
+
+shape:
+  geometry: crisp architectural rectangles with restrained corner radii
+  radius:
+    control: 2px
+    card: 4px
+    overlay: 8px
+  borders: fine neutral rules with brass reserved for active or selected states
+  elevation: rare, offset shadows only when a surface genuinely floats
+
+motion:
+  character: deliberate, quiet, spatially coherent
+  durations_ms:
+    fast: 160
+    standard: 260
+    reveal: 650
+  easing: cubic-bezier(0.22, 1, 0.36, 1)
+  max_simultaneous_focal_motions: 2
+  reduced_motion: show final state without scroll effects or entrance animation
+  avoid:
+    - scroll_jacking
+    - continuous decorative motion
+    - autoplaying vehicle rotation
+    - motion on every section
+    - expensive WebGL on initial load
+
+layout:
+  grid: 12-column editorial grid
+  content_edges: shared consistent outer gutters
+  mobile_first: true
+  mobile_body_min_px: 16
+  max_body_measure_ch: 72
+  hero: preserve existing photograph and crop; only restrained scroll recession
+  collection: practical inventory grid with strong photo and specification hierarchy
+  admin: operational density, readable tables, responsive overflow strategy
+
+accessibility:
+  normal_text_contrast_min: "4.5:1"
+  keyboard_navigation: required
+  visible_focus: required
+  semantic_controls: required
+  descriptive_image_alt: required
+  touch_targets_px: 44
+  reduced_motion: required
+
+performance:
+  next_image: preferred_for_vehicle_media
+  below_fold_media: lazy
+  reserve_media_dimensions: true
+  optional_3d: true
+  3d_fallback: real_photo_gallery
+  low_power_mode: reduced_dpr_and_no_autoplay
