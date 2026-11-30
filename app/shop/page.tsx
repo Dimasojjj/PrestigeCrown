@@ -311,6 +311,11 @@ export default function ShopPage() {
   const [activeCategory, setActiveCategory] =
     useState("SEMUA KENDARAAN");
   const [activeBrand, setActiveBrand] = useState("ALL");
+  const [activeYear, setActiveYear] = useState("ALL");
+  const [saleType, setSaleType] = useState("ALL");
+  const [minimumPrice, setMinimumPrice] = useState("");
+  const [maximumPrice, setMaximumPrice] = useState("");
+  const [auctionSlugs, setAuctionSlugs] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState("FEATURED");
 
@@ -433,6 +438,40 @@ export default function ShopPage() {
     [cars]
   );
 
+  const years = useMemo(
+    () =>
+      Array.from(new Set(cars.map((car) => car.year))).sort(
+        (a, b) => Number(b) - Number(a)
+      ),
+    [cars]
+  );
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadAuctionVehicles() {
+      try {
+        const response = await fetch("/api/auctions", { cache: "no-store" });
+        const result = await response.json();
+        if (!active || !response.ok || !result.success || !Array.isArray(result.auctions)) return;
+
+        const slugs = result.auctions
+          .filter((auction: { status: string }) => auction.status === "live" || auction.status === "scheduled")
+          .map((auction: { vehicle?: { slug?: string } }) => auction.vehicle?.slug)
+          .filter((slug: unknown): slug is string => typeof slug === "string" && slug.length > 0);
+
+        setAuctionSlugs([...new Set(slugs)]);
+      } catch {
+        if (active) setAuctionSlugs([]);
+      }
+    }
+
+    void loadAuctionVehicles();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   useEffect(() => {
     const syncVehicleLists = () => {
       setFavorites(readStoredList(WISHLIST_KEY));
@@ -525,6 +564,20 @@ export default function ShopPage() {
         activeBrand === "ALL" ||
         car.brand === activeBrand;
 
+      const matchesYear =
+        activeYear === "ALL" || car.year === activeYear;
+
+      const matchesSaleType =
+        saleType === "ALL" ||
+        (saleType === "AUCTION" && auctionSlugs.includes(car.slug)) ||
+        (saleType === "DIRECT" && !auctionSlugs.includes(car.slug));
+
+      const parsedPrice = priceValue(car.price);
+      const matchesMinimumPrice =
+        !minimumPrice || parsedPrice >= Number(minimumPrice);
+      const matchesMaximumPrice =
+        !maximumPrice || parsedPrice <= Number(maximumPrice);
+
       const matchesSearch =
         !query ||
         car.name.toLowerCase().includes(query) ||
@@ -535,6 +588,10 @@ export default function ShopPage() {
       return (
         matchesCategory &&
         matchesBrand &&
+        matchesYear &&
+        matchesSaleType &&
+        matchesMinimumPrice &&
+        matchesMaximumPrice &&
         matchesSearch
       );
     });
@@ -618,6 +675,10 @@ export default function ShopPage() {
   function resetFilters() {
     setActiveCategory("SEMUA KENDARAAN");
     setActiveBrand("ALL");
+    setActiveYear("ALL");
+    setSaleType("ALL");
+    setMinimumPrice("");
+    setMaximumPrice("");
     setSearch("");
     setSortOrder("FEATURED");
   }
@@ -970,6 +1031,58 @@ export default function ShopPage() {
           </button>
         </div>
 
+        <div className="grid gap-4 border-b border-[#d8d5cc] py-5 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="block">
+            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#858780]">TAHUN</span>
+            <select
+              value={activeYear}
+              onChange={(event) => setActiveYear(event.target.value)}
+              className="h-11 w-full border-b border-[#c9c6be] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
+            >
+              <option value="ALL">SEMUA TAHUN</option>
+              {years.map((year) => <option key={year} value={year}>{year}</option>)}
+            </select>
+          </label>
+          <label className="block">
+            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#858780]">KATEGORI PENJUALAN</span>
+            <select
+              value={saleType}
+              onChange={(event) => setSaleType(event.target.value)}
+              className="h-11 w-full border-b border-[#c9c6be] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
+            >
+              <option value="ALL">SEMUA KATEGORI</option>
+              <option value="DIRECT">BELI LANGSUNG</option>
+              <option value="AUCTION">LELANG</option>
+            </select>
+          </label>
+          <label className="block">
+            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#858780]">HARGA MINIMUM (RP)</span>
+            <input
+              type="number"
+              min="0"
+              step="1000000"
+              inputMode="numeric"
+              value={minimumPrice}
+              onChange={(event) => setMinimumPrice(event.target.value)}
+              placeholder="Tanpa batas minimum"
+              className="h-11 w-full border-b border-[#c9c6be] bg-transparent px-1 text-xs outline-none placeholder:text-[#999a93]"
+            />
+          </label>
+          <label className="block">
+            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#858780]">HARGA MAKSIMUM (RP)</span>
+            <input
+              type="number"
+              min="0"
+              step="1000000"
+              inputMode="numeric"
+              value={maximumPrice}
+              onChange={(event) => setMaximumPrice(event.target.value)}
+              placeholder="Tanpa batas maksimum"
+              className="h-11 w-full border-b border-[#c9c6be] bg-transparent px-1 text-xs outline-none placeholder:text-[#999a93]"
+            />
+          </label>
+        </div>
+
         {/* ACTIVE FILTERS */}
         <div className="flex flex-wrap items-center justify-between gap-3 py-5">
           <div className="flex flex-wrap items-center gap-2">
@@ -977,6 +1090,10 @@ export default function ShopPage() {
               MENAMPILKAN {filteredCars.length} UNIT
             </span>
 
+            {activeYear !== "ALL" && <span className="border border-[#d8d5cc] px-2 py-1 text-[8px] tracking-wider">TAHUN: {activeYear}</span>}
+            {saleType !== "ALL" && <span className="border border-[#d8d5cc] px-2 py-1 text-[8px] tracking-wider">{saleType === "AUCTION" ? "LELANG" : "BELI LANGSUNG"}</span>}
+            {minimumPrice && <span className="border border-[#d8d5cc] px-2 py-1 text-[8px] tracking-wider">MIN: {formatVehiclePrice(Number(minimumPrice))}</span>}
+            {maximumPrice && <span className="border border-[#d8d5cc] px-2 py-1 text-[8px] tracking-wider">MAX: {formatVehiclePrice(Number(maximumPrice))}</span>}
             {activeBrand !== "ALL" && (
               <span className="border border-[#d8d5cc] px-2 py-1 text-[8px] tracking-wider">
                 {activeBrand}
@@ -991,6 +1108,10 @@ export default function ShopPage() {
           </div>
 
           {(activeBrand !== "ALL" ||
+            activeYear !== "ALL" ||
+            saleType !== "ALL" ||
+            minimumPrice ||
+            maximumPrice ||
             search ||
             sortOrder !== "FEATURED" ||
             activeCategory !== "SEMUA KENDARAAN") && (
