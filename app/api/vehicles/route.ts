@@ -6,31 +6,6 @@ export async function GET() {
   try {
     const supabase = createSupabaseServer();
 
-    // Ambil kendaraan yang sedang berada dalam lelang aktif
-    const { data: activeAuctions, error: auctionError } = await supabase
-      .from("auctions")
-      .select("vehicle_id")
-      .in("status", ["scheduled", "live"]);
-
-    if (auctionError) {
-      console.error("Active auctions query error:", auctionError);
-
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Unable to load vehicle collection.",
-        },
-        { status: 500 }
-      );
-    }
-
-    // Simpan ID kendaraan yang tidak boleh tampil di Shop
-    const activeAuctionVehicleIds = new Set(
-      (activeAuctions ?? [])
-        .map((auction) => auction.vehicle_id)
-        .filter(Boolean)
-    );
-
     // Ambil kendaraan sesuai status publik
     const { data, error } = await supabase
       .from("vehicles")
@@ -79,15 +54,10 @@ export async function GET() {
       );
     }
 
-    // Keluarkan kendaraan yang memiliki lelang scheduled atau live
-    const filteredVehicles = (data ?? []).filter(
-      (vehicle) => !activeAuctionVehicleIds.has(vehicle.id)
-    );
-
     return NextResponse.json(
       {
         success: true,
-        data: filteredVehicles,
+        data: data ?? [],
       },
       {
         headers: {
