@@ -403,6 +403,11 @@ async function AdminInventoryContent({
                       >
                         {getStatusLabel(car.status)}
                       </span>
+                      {car.model_3d_url && (
+                        <span className="ml-2 inline-flex border border-[#d7b76a]/50 bg-[#d7b76a]/10 px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#806a3d]">
+                          3D MODEL
+                        </span>
+                      )}
                     </p>
 
                     <p className="text-left text-[10px] text-[#555750] xl:text-right">
