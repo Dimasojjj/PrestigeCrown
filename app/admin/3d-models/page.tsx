@@ -138,7 +138,6 @@ export default async function Admin3DModelLibraryPage() {
                       readOnly
                       aria-label={`GLB model URL for ${model.name}`}
                       value={model.model_3d_url}
-                      onFocus={(event) => event.currentTarget.select()}
                       className="mt-3 w-full border border-[#e8e7e2] bg-[#faf9f6] px-3 py-2 text-[8px] text-[#777873]"
                     />
                     <p className="mt-2 text-[8px] text-[#999a94]">Copy this URL to reuse the same GLB on another vehicle.</p>
