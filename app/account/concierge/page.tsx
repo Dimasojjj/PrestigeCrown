@@ -128,13 +128,8 @@ const loadData = useCallback(async (silent = false) => {
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
   try {
-    if (silent) {
-      setRefreshing(true);
-    } else {
-      setLoading(true);
-    }
-
-    setError("");
+    // Initial skeleton state is owned by useState; refresh state is updated after the request.
+    
 
     const controller = new AbortController();
 
