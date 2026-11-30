@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createSupabaseAuthServer } from "@/lib/supabase/auth-server";
 
 const sections = [
   { title: "Auction history", eyebrow: "01 / ACTIVITY", description: "Telusuri lot yang pernah diikuti, ringkasan penawaran, dan hasil akhir setiap lelang.", href: "/auctions/history", action: "OPEN HISTORY", mark: "↗" },
@@ -9,7 +11,11 @@ const sections = [
   { title: "Crown Concierge", eyebrow: "06 / ASSISTANCE", description: "Hubungi tim PRESTIGE CROWN untuk bantuan dan pertanyaan seputar showroom.", href: "/account/concierge", action: "CONTACT CONCIERGE", mark: "✳" },
 ];
 
-export default function CustomerAuctionCenterPage() {
+export default async function CustomerAuctionCenterPage() {
+  const supabase = await createSupabaseAuthServer();
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error || !user) redirect("/login");
+
   return (
     <main className="relative min-h-screen overflow-x-clip bg-[#101416] px-5 pb-14 pt-8 text-[#F4F2EC] sm:px-8 sm:pb-16 sm:pt-12 lg:px-14 lg:pb-20">
       <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full border border-[#D7B76A]/10" />
