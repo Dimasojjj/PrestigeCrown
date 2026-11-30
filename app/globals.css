@@ -609,6 +609,12 @@ button {
   scroll-snap-align: start;
 }
 
+.pc-horizontal-rail--thumbs {
+  grid-auto-columns: 96px;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+}
+
 /* Button feedback and keyboard visibility */
 .pc-button-motion {
   transform: translateZ(0);
