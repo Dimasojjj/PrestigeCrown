@@ -748,7 +748,7 @@ export default function ShopPage() {
       <SiteHeader />
 
       {/* EDITORIAL HERO */}
-      <section className="relative flex min-h-[650px] items-end overflow-hidden bg-[#111412] pt-28 text-white md:min-h-[790px]">
+      <section className="relative flex min-h-[450px] items-end overflow-hidden bg-[#111412] pt-24 text-white sm:min-h-[520px] lg:min-h-[610px]">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -756,14 +756,13 @@ export default function ShopPage() {
           }}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#101310]/90 via-[#101310]/45 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#101310]/85 via-transparent to-[#101310]/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#101310]/75 via-[#101310]/10 to-transparent" />
 
         <div className="absolute right-[-4%] top-[22%] hidden select-none text-[180px] font-light leading-none tracking-[-.12em] text-white/[.035] xl:block">
           PC
         </div>
 
-        <div className="relative mx-auto w-full max-w-[1600px] px-6 pb-16 md:px-12 md:pb-24 lg:px-20">
+        <div className="relative mx-auto w-full max-w-[1440px] px-5 pb-12 sm:px-8 sm:pb-16 lg:px-14">
           <motion.div
             initial={
               reduceMotion
@@ -774,20 +773,18 @@ export default function ShopPage() {
             transition={{ duration: 0.9 }}
           >
             <SectionEyebrow light>
-              THE PRE-OWNED COLLECTION
+              THE PRESTIGE COLLECTION
             </SectionEyebrow>
 
-            <h1 className="mt-8 max-w-5xl text-[clamp(3.5rem,9vw,9rem)] font-medium leading-[.83] tracking-[-.085em]">
-              BEYOND
+            <h1 className="mt-6 max-w-4xl text-[clamp(2.7rem,6.5vw,6rem)] font-medium leading-[.9] tracking-[-.07em] sm:mt-7">
+              THE ART OF
               <br />
-              THE <span className="font-light italic text-[#d7bd84]">ORDINARY.</span>
+              <span className="font-light italic text-[#d7bd84]">THE COLLECTION.</span>
             </h1>
 
-            <div className="mt-9 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-              <p className="max-w-sm text-xs leading-7 text-white/65 md:text-sm">
-                A curated selection of distinctive automobiles.
-                Discover exceptional character, timeless design,
-                and a more personal way to drive.
+            <div className="mt-6 flex flex-col gap-5 sm:mt-7 md:flex-row md:items-end md:justify-between">
+              <p className="max-w-sm text-xs leading-6 text-white/65 sm:text-[13px] sm:leading-7">
+                Explore the complete vehicle collection. Review each car’s recorded specifications, actual photographs, and disclosed condition details.
               </p>
 
               <a
@@ -815,7 +812,7 @@ export default function ShopPage() {
       {/* COLLECTION */}
       <section
         id="vehicle-collection"
-        className="mx-auto max-w-[1600px] px-6 pb-24 pt-20 md:px-12 md:pt-28 lg:px-20"
+        className="mx-auto max-w-[1440px] px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-14 lg:px-14 lg:pt-16"
       >
         <div className="grid gap-8 border-b border-[#d8d5cc] pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
@@ -823,7 +820,7 @@ export default function ShopPage() {
               A CURATED SELECTION
             </SectionEyebrow>
 
-            <h2 className="mt-6 text-5xl font-medium leading-[.95] tracking-[-.075em] md:text-7xl">
+            <h2 className="mt-4 text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
               The art of
               <br />
               <span className="font-light italic text-[#9b804c]">
@@ -997,7 +994,7 @@ export default function ShopPage() {
 
         {/* VEHICLE COLLECTION */}
         {vehiclesLoading ? (
-          <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-20">
+          <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-14">
             {[0, 1, 2, 3, 4, 5].map((index) => (
               <VehicleSkeleton
                 key={index}
@@ -1041,13 +1038,22 @@ export default function ShopPage() {
             </button>
           </div>
         ) : (
-          <div className="mt-5 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-24">
+          <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-14">
             {filteredCars.map((car, index) => {
               const featured =
                 featuredSlugs.includes(car.slug);
 
+              const layoutVariant = index % 4;
               const editorialFeature =
-                index === 0 && activeCategory === "ALL VEHICLES";
+                layoutVariant === 0 && activeCategory === "ALL VEHICLES";
+              const layoutClass =
+                layoutVariant === 0
+                  ? "lg:col-span-7"
+                  : layoutVariant === 1
+                    ? "lg:col-span-5 lg:pt-12"
+                    : layoutVariant === 2
+                      ? "lg:col-span-5"
+                      : "lg:col-span-7 lg:pt-10";
 
               return (
                 <motion.article
@@ -1069,11 +1075,7 @@ export default function ShopPage() {
                     duration: reduceMotion ? 0.01 : 0.7,
                     delay: (index % 3) * 0.07,
                   }}
-                  className={`pc-card-interactive group min-w-0 ${
-                    editorialFeature
-                      ? "sm:col-span-2 lg:col-span-2"
-                      : ""
-                  }`}
+                  className={`group min-w-0 ${layoutClass}`}
                 >
                   <button
                     type="button"
@@ -1096,13 +1098,9 @@ export default function ShopPage() {
                       />
                     </div>
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/20 to-transparent" />
 
                     <div className="absolute left-4 top-4 flex flex-wrap gap-2 md:left-5 md:top-5">
-                      <span className="bg-[#f1efe9]/95 px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#191b19]">
-                        PRE-OWNED
-                      </span>
-
                       <span
                         className={`px-3 py-2 text-[8px] font-semibold tracking-[.15em] ${getStatusStyle(
                           car.status
@@ -1168,10 +1166,10 @@ export default function ShopPage() {
                       </p>
 
                       <h3
-                        className={`mt-3 font-medium leading-[1.08] tracking-[-.055em] ${
+                        className={`mt-2 font-medium leading-[1.08] tracking-[-.045em] ${
                           editorialFeature
-                            ? "text-3xl md:text-4xl"
-                            : "text-xl md:text-2xl"
+                            ? "text-2xl sm:text-3xl"
+                            : "text-lg sm:text-xl"
                         }`}
                       >
                         {car.name}
@@ -1274,7 +1272,7 @@ export default function ShopPage() {
       </section>
 
       {/* EDITORIAL BRAND STRIP */}
-      <section className="relative overflow-hidden bg-[#191b19] px-6 py-20 text-white md:px-12 md:py-28 lg:px-20">
+      <section className="relative overflow-hidden bg-[#191b19] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-20">
         <div className="absolute -right-10 top-1/2 -translate-y-1/2 select-none text-[220px] font-light leading-none tracking-[-.13em] text-white/[.035] md:text-[360px]">
           PC
         </div>
@@ -1285,7 +1283,7 @@ export default function ShopPage() {
               THE PRESTIGE STANDARD
             </SectionEyebrow>
 
-            <h2 className="mt-7 max-w-4xl text-4xl font-medium leading-[.95] tracking-[-.07em] md:text-6xl lg:text-7xl">
+            <h2 className="mt-5 max-w-3xl text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
               Not simply a car.
               <br />
               <span className="font-light italic text-[#d7bd84]">
