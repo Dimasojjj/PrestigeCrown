@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 
 type VehicleConciergeProps = {
@@ -33,6 +34,7 @@ export default function VehicleConcierge({
   configuration,
   mode = "both",
 }: VehicleConciergeProps) {
+  const router = useRouter();
   const [formType, setFormType] = useState<FormType>("enquiry");
   const [isOpen, setIsOpen] = useState(false);
 
@@ -388,9 +390,28 @@ export default function VehicleConcierge({
                           <select
                             required
                             value={enquiryType}
-                            onChange={(event) =>
-                              setEnquiryType(event.target.value)
-                            }
+                            onChange={async (event) => {
+                              const nextType = event.target.value;
+                              if (nextType === "test_drive") {
+                                try {
+                                  const response = await fetch("/api/auth/redirect", { cache: "no-store" });
+                                  if (!response.ok) {
+                                    router.push("/login");
+                                    return;
+                                  }
+                                  const session = await response.json();
+                                  if (session.destination !== "/account") {
+                                    setError("Penjadwalan test drive tersedia melalui akun customer.");
+                                    return;
+                                  }
+                                } catch {
+                                  setError("Sesi akun belum dapat diperiksa. Silakan masuk terlebih dahulu.");
+                                  router.push("/login");
+                                  return;
+                                }
+                              }
+                              setEnquiryType(nextType);
+                            }}
                             className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition focus:border-[#a18a5c]"
                           >
                             {enquiryOptions.map((option) => (
