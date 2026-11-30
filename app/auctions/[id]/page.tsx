@@ -457,7 +457,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             <div className="flex items-center justify-between border-b border-[#e8e7e2] px-6 py-5">
               <div>
                 <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
-                  DEMONSTRATION BID ACTIVITY
+                  BID ACTIVITY
                 </p>
                 <h2 className="mt-2 text-xl font-light">
                   Bid history
@@ -476,7 +476,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   No bids have been placed yet.
                 </p>
                 <p className="mt-2 text-[9px] text-[#aaa9a2]">
-                  Penawaran demonstrasi akan tercatat setelah akses peserta disetujui.
+                  Penawaran akan tercatat setelah akses peserta disetujui.
                 </p>
               </div>
             ) : (
@@ -504,7 +504,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     <div className="shrink-0 text-right">
                       {index === 0 && (
                         <p className="mb-1 text-[8px] tracking-widest text-[#9b8252]">
-                          HIGHEST DEMO BID
+                          HIGHEST BID
                         </p>
                       )}
                       <p className="text-sm font-medium">
@@ -540,7 +540,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             </div>
 
             <p className="mt-9 text-[8px] tracking-[0.2em] text-[#999a94]">
-              {bidRows.length > 0 ? "HIGHEST DEMO BID" : "STARTING BID"}
+              {bidRows.length > 0 ? "HIGHEST BID" : "STARTING BID"}
             </p>
 
             <p className="mt-3 break-words text-[clamp(1.65rem,3vw,2.25rem)] font-light tracking-tight text-[#806a3d]">
@@ -581,7 +581,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
               <div className="flex justify-between gap-4">
                 <span className="text-[10px] text-[#85867f]">Participation</span>
-                <span className="text-xs">Demo access</span>
+                <span className="text-xs">Approved access</span>
               </div>
             </div>
 
@@ -609,18 +609,18 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             {isEnded && (
               <div className="mt-7 border border-[#dedbd3] bg-[#f8f7f3] p-5">
                 <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
-                  DEMONSTRATION OUTCOME
+                  AUCTION OUTCOME
                 </p>
 
                 {auction.result_status === "winner_selected" && winnerBid ? (
                   <>
                     <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      TOP DEMO BID RECORDED
+                      HIGHEST BID RECORDED
                     </p>
                     <div className="mt-4 space-y-3">
                       <div>
                         <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                          TOP DEMO PARTICIPANT
+                          SUCCESSFUL BIDDER
                         </p>
                         <p className="mt-1 text-sm font-medium">
                           {winnerBid.bidder_display_name}
@@ -628,7 +628,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                       </div>
                       <div>
                         <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                          FINAL DEMO BID
+                          FINAL BID
                         </p>
                         <p className="mt-1 text-xl font-semibold text-[#806a3d]">
                           {formatRupiah(Number(winnerBid.amount))}
@@ -657,7 +657,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 ) : (
                   <>
                     <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      DEMO RESULT PROCESSING
+                      RESULT UNDER REVIEW
                     </p>
                     <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                       Lelang telah melewati waktu berakhir. Hasil resmi sedang menunggu pemrosesan sistem.
@@ -725,7 +725,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                     {customer.auction_access_status === "suspended"
-                      ? "Akses simulasi akun Anda sedang ditangguhkan oleh Admin. Hubungi Concierge untuk informasi lebih lanjut."
+                      ? "Akses lelang akun Anda sedang ditangguhkan oleh Admin. Hubungi Concierge untuk informasi lebih lanjut."
                       : customer.auction_access_status === "pending"
                         ? "Registrasi Anda sedang menunggu pemeriksaan dan persetujuan admin. Anda belum dapat melakukan penawaran."
                         : customer.auction_access_status === "rejected"
@@ -751,16 +751,16 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               ) : !hasVerifiedDemoDeposit && !isEnded ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Demonstration deposit required
+                    Participant requirements
                   </h3>
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Sebelum mengirim penawaran demonstrasi, ajukan deposit contoh sebesar {formatRupiah(Number(auction.deposit_amount))}. Nominal ini hanya data proyek; tidak ada transfer atau pembayaran sungguhan.
+                    Persyaratan administrasi untuk lot ini belum tercatat lengkap. Periksa informasi administrasi peserta melalui pusat akun sebelum mengikuti sesi.
                   </p>
                   <Link
                     href="/account/auction-deposits"
                     className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]"
                   >
-                    OPEN DEMONSTRATION DEPOSIT →
+                    VIEW PARTICIPANT REQUIREMENTS →
                   </Link>
                 </>
               ) : !isLive ? (
@@ -774,17 +774,17 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     {isEnded
                       ? "Periode penawaran untuk lelang ini telah berakhir."
                       : hasVerifiedDemoDeposit
-                      ? "Registrasi dan deposit demonstrasi telah disetujui. Ruang penawaran akan tersedia ketika lelang dimulai."
-                      : "Selesaikan pengajuan deposit demonstrasi sebelum lelang dimulai."}
+                      ? "Persyaratan peserta telah disetujui. Ruang penawaran akan tersedia ketika lelang dimulai."
+                      : "Selesaikan persyaratan administrasi peserta sebelum lelang dimulai."}
                   </p>
                 </>
               ) : (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Demonstration access is active
+                    Bid access is active
                   </h3>
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Akses demonstrasi Anda aktif. Penawaran yang dikirim akan tercatat pada riwayat website, tetapi tidak mengikat dan bukan transaksi kendaraan.
+                    Akses penawaran Anda telah aktif. Pastikan setiap nilai penawaran telah diperiksa sebelum dikirim. Penetapan hasil dan tindak lanjut mengikuti konfirmasi resmi penyelenggara.
                   </p>
 
                   {canBid && (
@@ -799,7 +799,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               )}
 
               <p className="mt-5 border-t border-[#eeede8] pt-4 text-[9px] leading-5 text-[#999a94]">
-                Seluruh nominal dan identitas peserta pada ruang ini bersifat fiktif. Penawaran hanya dicatat untuk demonstrasi proyek dan tidak mengikat atau menimbulkan transaksi kendaraan.
+                Riwayat pada halaman ini merupakan catatan aktivitas penawaran. Pencatatan tersebut bukan bukti pembayaran atau perjanjian jual beli; hasil akhir dan tindak lanjut wajib mengikuti konfirmasi resmi penyelenggara.
               </p>
             </div>
           </div>
