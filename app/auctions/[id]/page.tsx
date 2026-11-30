@@ -253,7 +253,8 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
       {/* HEADER */}
       <section className="relative isolate overflow-hidden bg-[#151918] px-5 pb-10 pt-8 text-white sm:px-8 sm:pb-14 sm:pt-10 lg:px-14 lg:pb-16">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-[#D7B76A]/10" />\n        <div className="relative mx-auto max-w-[1440px]">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-[#D7B76A]/10" />
+        <div className="relative mx-auto max-w-[1440px]">
           <Link
             href="/auctions"
             className="text-[9px] tracking-[0.2em] text-white/50 transition hover:text-[#d7b76a]"
