@@ -253,7 +253,7 @@ export default function Home() {
           />
         </motion.div>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101416]/65 via-transparent to-transparent">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10">
           <div className="mx-auto flex min-h-[320px] max-w-[1600px] flex-col justify-end px-5 pb-10 pt-24 sm:min-h-[390px] sm:px-8 sm:pb-14 md:px-12 lg:px-20">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 24 }}
