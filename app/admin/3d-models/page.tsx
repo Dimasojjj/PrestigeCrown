@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../lib/supabase/server";
-import VehicleModelViewer from "../../components/VehicleModelViewer";
+import AdminVehiclePreview from "./AdminVehiclePreview";
 import AdminLogoutButton from "../components/AdminLogoutButton";
 
 const nav = [
@@ -123,13 +123,11 @@ export default async function Admin3DModelLibraryPage() {
             <div className="mt-8 grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
               {models.map((model) => (
                 <article key={model.id} className="pc-card-interactive overflow-hidden border border-[#deddd7] bg-white">
-                  <div className="aspect-[16/10] bg-[#eeede8]">
-                    <VehicleModelViewer
-                      modelUrl={model.model_3d_url}
-                      imageUrl={model.image || ""}
-                      alt={`${model.brand} ${model.name} 3D model`}
-                    />
-                  </div>
+                  <AdminVehiclePreview
+                    modelUrl={model.model_3d_url}
+                    imageUrl={model.image || ""}
+                    alt={`${model.brand} ${model.name} vehicle preview`}
+                  />
                   <div className="p-5">
                     <p className="text-[8px] font-semibold tracking-[.18em] text-[#9b8252]">{model.brand} / {model.status.toUpperCase()}</p>
                     <h2 className="mt-2 text-xl font-light">{model.name}</h2>
