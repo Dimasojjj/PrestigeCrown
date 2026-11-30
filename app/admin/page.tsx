@@ -11,11 +11,7 @@ const nav = [
   { label: "OVERVIEW", href: "/admin", mark: "◫", active: true },
   { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉" },
   { label: "INVENTORY", href: "/admin/inventory", mark: "◇" },
-  { label: "ADD VEHICLE", href: "/admin/inventory/new", mark: "+" },
-  { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
-  { label: "BID MONITORING", href: "/admin/auctions/bids", mark: "↗" },
-  { label: "PARTICIPANT MANAGEMENT", href: "/admin/auction-approval", mark: "✓" },
-  { label: "PARTICIPANT HISTORY", href: "/admin/auction-deposits", mark: "◈" },
+  { label: "AUCTION CENTER", href: "/admin/auctions", mark: "♛" },
 ];
 
 type DashboardVehicle = {
@@ -545,30 +541,13 @@ async function AdminDashboardContent() {
 
                 <div className="mt-5 divide-y divide-[#eeede8]">
                   {[
-                    {
-                      label: "Auction Registry",
-                      description: "Manage scheduled and live auctions",
-                      href: "/admin/auctions",
-                      mark: "♛",
-                    },
-                    {
-                      label: "Bid Monitoring",
-                      description: "Review bidding activity",
-                      href: "/admin/auctions/bids",
-                      mark: "↗",
-                    },
-                    {
-                      label: "Participant Management",
-                      description: "Manage participant verification and access status",
-                      href: "/admin/auction-approval",
-                      mark: "✓",
-                    },
-                    {
-                      label: "Participant History",
-                      description: "View legacy participant records (read-only)",
-                      href: "/admin/auction-deposits",
-                      mark: "◈",
-                    },
+                    { label: "Auction Registry", description: "Jadwal, kendaraan, status, dan hasil lelang aktif.", href: "/admin/auctions", mark: "♛" },
+                    { label: "Bid Monitoring", description: "Riwayat dan pemantauan penawaran per lelang.", href: "/admin/auctions/bids", mark: "↗" },
+                    { label: "Participant Review", description: "Pemeriksaan status akses peserta.", href: "/admin/auction-approval", mark: "✓" },
+                    { label: "Deposit Review", description: "Pemeriksaan catatan pengajuan deposit.", href: "/admin/auction-deposits", mark: "◈" },
+                    { label: "Auction Results", description: "Ringkasan hasil dan status pemenang.", href: "/admin/auction-results", mark: "◎" },
+                    { label: "Settlement Records", description: "Catatan tindak lanjut pemenang.", href: "/admin/auction-settlements", mark: "▤" },
+                    { label: "Post-Sale Operations", description: "Kelola tahapan peserta, catatan, dan percakapan.", href: "/admin/post-sale", mark: "⇢" },
                   ].map((item) => (
                     <Link
                       key={item.href}
@@ -649,7 +628,7 @@ function DashboardLoading() {
       <aside className="hidden bg-[#17191b] p-6 lg:block">
         <div className="h-8 w-36 animate-pulse bg-white/10" />
         <div className="mt-12 space-y-3">
-          {Array.from({ length: 8 }).map((_, index) => (
+          {Array.from({ length: 4 }).map((_, index) => (
             <div
               key={index}
               className="h-10 animate-pulse bg-white/10"
