@@ -421,3 +421,349 @@ button {
     transform: none;
   }
 }
+
+
+/* =========================================================
+   PRESTIGE CROWN — DESIGN SYSTEM FOUNDATION
+   Primitive → semantic → component tokens
+   ========================================================= */
+
+:root {
+  /* Primitive tokens */
+  --pc-ink-950: #0b0e10;
+  --pc-ink-900: #101416;
+  --pc-ink-850: #151a1d;
+  --pc-ink-800: #1d2326;
+  --pc-ink-700: #2a3235;
+  --pc-ivory-100: #f7f5ef;
+  --pc-ivory-200: #eeeae0;
+  --pc-gold-300: #e5d09b;
+  --pc-gold-400: #d7b76a;
+  --pc-gold-500: #b89a58;
+  --pc-slate-300: #aeb5b5;
+  --pc-slate-500: #727b7d;
+  --pc-slate-700: #41494b;
+  --pc-space-1: 0.25rem;
+  --pc-space-2: 0.5rem;
+  --pc-space-3: 0.75rem;
+  --pc-space-4: 1rem;
+  --pc-space-6: 1.5rem;
+  --pc-space-8: 2rem;
+  --pc-space-12: 3rem;
+  --pc-radius-sm: 0.5rem;
+  --pc-radius-md: 0.875rem;
+  --pc-radius-lg: 1.25rem;
+  --pc-radius-xl: 1.75rem;
+
+  /* Semantic tokens */
+  --pc-color-bg: var(--pc-ink-950);
+  --pc-color-surface: var(--pc-ink-900);
+  --pc-color-surface-raised: var(--pc-ink-850);
+  --pc-color-text: var(--pc-ivory-100);
+  --pc-color-text-muted: #a6adae;
+  --pc-color-accent: var(--pc-gold-400);
+  --pc-color-accent-strong: var(--pc-gold-300);
+  --pc-color-border: rgb(255 255 255 / 0.12);
+  --pc-color-border-accent: rgb(215 183 106 / 0.42);
+  --pc-motion-fast: 180ms;
+  --pc-motion-base: 320ms;
+  --pc-motion-slow: 650ms;
+  --pc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --pc-ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Component tokens */
+  --pc-card-radius: var(--pc-radius-lg);
+  --pc-card-border: var(--pc-color-border);
+  --pc-card-shadow: 0 18px 60px rgb(0 0 0 / 0.22);
+  --pc-glass-bg: rgb(18 23 25 / 0.68);
+  --pc-glass-border: rgb(255 255 255 / 0.14);
+  --pc-focus-ring: 0 0 0 3px rgb(215 183 106 / 0.38);
+}
+
+/* Shared interactive card treatment */
+.pc-card-interactive {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--pc-card-border);
+  border-radius: var(--pc-card-radius);
+  box-shadow: var(--pc-card-shadow);
+  transition:
+    transform var(--pc-motion-base) var(--pc-ease-out),
+    border-color var(--pc-motion-base) ease,
+    box-shadow var(--pc-motion-base) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pc-card-interactive:hover {
+    transform: translate3d(0, -5px, 0);
+    border-color: var(--pc-color-border-accent);
+    box-shadow: 0 24px 72px rgb(0 0 0 / 0.3);
+  }
+}
+
+/* Glass surfaces: reserve for navigation, overlays and floating controls */
+.pc-glass {
+  border: 1px solid var(--pc-glass-border);
+  background: var(--pc-glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+  backdrop-filter: blur(16px) saturate(125%);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.2);
+}
+
+.pc-glass-light {
+  border: 1px solid rgb(255 255 255 / 0.48);
+  background: rgb(255 255 255 / 0.68);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+}
+
+/* Bento layout primitives */
+.pc-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.pc-bento-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--pc-color-border);
+  border-radius: var(--pc-radius-lg);
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.018));
+}
+
+/* Shimmer skeletons keep the final content geometry reserved */
+.pc-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--pc-radius-sm);
+  background: linear-gradient(100deg, #242a2c 20%, #343b3d 38%, #242a2c 56%);
+  background-size: 220% 100%;
+  animation: pc-skeleton-shimmer 1.55s ease-in-out infinite;
+}
+
+.pc-skeleton--light {
+  background: linear-gradient(100deg, #e6e3dc 20%, #f4f1e9 38%, #e6e3dc 56%);
+  background-size: 220% 100%;
+}
+
+@keyframes pc-skeleton-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -120% 0; }
+}
+
+/* Brand marquee — decorative, never used as the only source of information */
+.pc-marquee {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: pc-marquee-travel 34s linear infinite;
+  will-change: transform;
+}
+
+.pc-marquee-track {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@keyframes pc-marquee-travel {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Reveal primitives for short headings only */
+.pc-reveal-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.pc-reveal-mask > span {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0);
+  animation: pc-text-rise 850ms var(--pc-ease-out) forwards;
+}
+
+@keyframes pc-text-rise {
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* Purposeful horizontal rails; main page content remains vertically scrollable */
+.pc-horizontal-rail {
+  display: grid;
+  grid-auto-columns: minmax(min(82vw, 340px), 1fr);
+  grid-auto-flow: column;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(215 183 106 / 0.55) transparent;
+  padding: 0.25rem 0 1rem;
+}
+
+.pc-horizontal-rail > * {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Button feedback and keyboard visibility */
+.pc-button-motion {
+  transform: translateZ(0);
+  transition:
+    transform var(--pc-motion-fast) var(--pc-ease-out),
+    box-shadow var(--pc-motion-base) ease,
+    background-color var(--pc-motion-base) ease;
+}
+
+.pc-button-motion:active {
+  transform: scale(0.975);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--pc-gold-300);
+  outline-offset: 3px;
+  box-shadow: var(--pc-focus-ring);
+}
+
+/* Desktop hero depth frame. Mobile keeps its dedicated compact geometry below. */
+@media (min-width: 768px) {
+  .hero-image-layer {
+    transform-style: preserve-3d;
+  }
+
+  .hero-depth-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    perspective: 1500px;
+    perspective-origin: 50% 48%;
+    transform-style: preserve-3d;
+  }
+
+  .hero-depth-portal {
+    position: absolute;
+    inset: 4.5% 4% 8%;
+    border: 1px solid rgb(231 203 139 / 0.48);
+    box-shadow:
+      inset 0 0 0 8px rgb(10 13 14 / 0.18),
+      inset 0 0 70px rgb(4 7 8 / 0.5),
+      0 0 0 1px rgb(255 255 255 / 0.08),
+      0 30px 90px rgb(0 0 0 / 0.32);
+    transform: perspective(1400px) translateZ(-72px) rotateX(1.1deg) scale(0.965);
+  }
+
+  .hero-depth-portal::before {
+    position: absolute;
+    inset: 16px;
+    border: 1px solid rgb(255 255 255 / 0.13);
+    content: "";
+  }
+
+  .hero-depth-side {
+    position: absolute;
+    top: 6%;
+    bottom: 10%;
+    width: 12%;
+    opacity: 0.7;
+    background: linear-gradient(90deg, rgb(5 8 9 / 0.72), rgb(215 183 106 / 0.12), transparent);
+    filter: blur(3px);
+  }
+
+  .hero-depth-side--left {
+    left: -1%;
+    transform: perspective(800px) rotateY(25deg) translateZ(20px);
+    transform-origin: left center;
+  }
+
+  .hero-depth-side--right {
+    right: -1%;
+    transform: perspective(800px) rotateY(-25deg) translateZ(20px);
+    transform-origin: right center;
+  }
+
+  .hero-depth-floor {
+    position: absolute;
+    right: -8%;
+    bottom: -25%;
+    left: -8%;
+    height: 48%;
+    opacity: 0.72;
+    border-top: 1px solid rgb(215 183 106 / 0.32);
+    background:
+      linear-gradient(180deg, rgb(215 183 106 / 0.18), rgb(8 11 12 / 0.88) 58%),
+      repeating-linear-gradient(90deg, transparent 0 70px, rgb(215 183 106 / 0.11) 71px 72px);
+    transform: perspective(520px) rotateX(64deg) translateZ(20px);
+    transform-origin: center top;
+  }
+
+  .hero-depth-light {
+    position: absolute;
+    top: -20%;
+    width: 38%;
+    height: 74%;
+    opacity: 0.42;
+    background: radial-gradient(ellipse, rgb(215 183 106 / 0.22), transparent 68%);
+    filter: blur(22px);
+  }
+
+  .hero-depth-light--left {
+    left: -12%;
+    transform: rotate(18deg) translateZ(28px);
+  }
+
+  .hero-depth-light--right {
+    right: -12%;
+    transform: rotate(-18deg) translateZ(28px);
+  }
+
+  .hero-depth-reflection {
+    position: absolute;
+    right: 18%;
+    bottom: 8%;
+    left: 18%;
+    height: 18%;
+    opacity: 0.36;
+    background: linear-gradient(180deg, rgb(215 183 106 / 0.16), transparent);
+    filter: blur(20px);
+    transform: perspective(460px) rotateX(62deg) translateZ(30px);
+    transform-origin: center bottom;
+  }
+}
+
+/* Reduced motion: preserve the finished state and disable continuous effects. */
+@media (prefers-reduced-motion: reduce) {
+  .pc-skeleton,
+  .pc-marquee,
+  .pc-reveal-mask > span {
+    animation: none !important;
+  }
+
+  .pc-reveal-mask > span {
+    transform: none;
+  }
+
+  .pc-card-interactive,
+  .pc-button-motion {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .pc-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pc-horizontal-rail {
+    grid-auto-columns: minmax(min(86vw, 320px), 1fr);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .pc-glass,
+  .pc-glass-light {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #171d20;
+  }
+}
