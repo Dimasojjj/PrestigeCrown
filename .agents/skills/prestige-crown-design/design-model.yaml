@@ -1,0 +1,154 @@
+name: "PRESTIGE CROWN"
+description: "A premium pre-owned automotive showroom and concierge. Real vehicle photography, precise specifications, architectural editorial layouts, and restrained brass details create a private gallery atmosphere."
+philosophy: "Atelier of Motion: the discipline of coachbuilding, architectural exhibition design, concours catalogues, motorsport instrumentation, and premium print editorial. Quiet confidence, precise facts, and purposeful negative space. Never a generic black-and-gold ecommerce template."
+primary_mode: "dark"
+brand_source: "PROJECT BRIEF — PRESTIGE CROWN repository"
+brand_domain: "premium pre-owned automotive showroom and concierge"
+brand_type: "editorial"
+mono_for_code: false
+mono_for_metrics: true
+
+primitives:
+  colors:
+    neutral:
+      950: "#101416"
+      900: "#171D20"
+      800: "#252D30"
+      700: "#343E42"
+      porcelain: "#F3F0E8"
+      chalk: "#FCFAF5"
+      steel: "#A5ADAE"
+      ink: "#202527"
+      muted_ink: "#667073"
+    brand:
+      brass: "#C5A66A"
+      pale_brass: "#E0CCA0"
+      success: "#567A68"
+      warning: "#A77B3D"
+      danger: "#A9564F"
+    accent_light:
+      bronze: "#8B6E3F"
+      bronze_warm: "#9C7844"
+  spacing: [4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+  radii: [2, 4, 8]
+
+tokens:
+  colors:
+    dark:
+      background: "{neutral.950}"
+      surface1: "{neutral.900}"
+      surface2: "{neutral.800}"
+      surface3: "{neutral.700}"
+      border: "rgba(243, 240, 232, 0.12)"
+      border_visible: "rgba(197, 166, 106, 0.42)"
+      hairline: "rgba(243, 240, 232, 0.10)"
+      text1: "{neutral.porcelain}"
+      text2: "{neutral.steel}"
+      text3: "#858F91"
+      text4: "#727D80"
+      accent: "{brand.brass}"
+      accent_2: "{brand.pale_brass}"
+    light:
+      background: "{neutral.porcelain}"
+      surface1: "{neutral.chalk}"
+      surface2: "#E9E5DC"
+      surface3: "#DCD7CC"
+      border: "rgba(32, 37, 39, 0.14)"
+      border_visible: "rgba(139, 110, 63, 0.40)"
+      hairline: "rgba(32, 37, 39, 0.10)"
+      text1: "{neutral.ink}"
+      text2: "{neutral.muted_ink}"
+      text3: "#737D80"
+      text4: "#858F91"
+      accent: "{accent_light.bronze}"
+      accent_2: "{accent_light.bronze_warm}"
+  radii:
+    element: 2
+    control: 2
+    component: 4
+    container: 4
+    pill: 999
+  typography:
+    display:
+      family: "Cormorant Garamond"
+      size: "clamp(42px, 6vw, 88px)"
+      weight: 500
+      line_height: 1.02
+      letter_spacing: "-0.02em"
+      google_fonts: "Cormorant+Garamond:wght@400;500;600"
+      notes: "Use only for short editorial headlines; avoid italic emphasis as a repeated template."
+    body:
+      family: "Manrope"
+      size: "16px"
+      weight: 400
+      line_height: 1.6
+      letter_spacing: "0em"
+      google_fonts: "Manrope:wght@400;500;600;700"
+    label:
+      family: "Manrope"
+      size: "11px"
+      weight: 600
+      text_transform: "none"
+      letter_spacing: "0.04em"
+    mono: null
+
+hero_stage:
+  preset: "photographic-editorial"
+  observed_style:
+    description: "The existing real vehicle photograph remains the homepage hero. No filter, overlay, grain, gradient, border, frame, or decorative lighting may be added. Copy and actions sit in a responsive composition with a clear contrast-safe region already present in the source image; if that region is insufficient, preserve the image and reposition copy rather than treating the photograph."
+    where_used: ["homepage hero"]
+    notes: "The only allowed hero image motion is a restrained scroll-linked recession. No autoplaying vehicle model or parallax scene."
+  background:
+    medium: "photograph"
+    color_mode: "palette"
+    saturation: "natural"
+    light_source: "photographic"
+    falloff: "none"
+    vignette: "none"
+    texture: "original photograph only"
+    motion: "scroll recession only"
+    intensity: "quiet"
+    safe_zone: "use the existing crop; do not add image treatments"
+    color_palette:
+      - "#101416"
+      - "#F3F0E8"
+      - "#C5A66A"
+    recipe: "locked-original-photo"
+  hero:
+    subject: "real vehicle photography and concise editorial copy"
+    form: "responsive editorial composition"
+    placement: "preserve existing composition while correcting mobile fit"
+    scale: "clamp(32px, 5vw, 72px)"
+    weight: 500
+    italic_emphasis: false
+    tint: "{tokens.colors.dark.text1}"
+  relation:
+    type: "flat"
+    bleed: 0
+  disclaimer: "The homepage photograph is an existing project asset and must not be altered."
+
+iconography:
+  observed_style:
+    description: "Restrained, consistent outline icons; icons support visible labels and do not replace text for important actions."
+    stroke_weight: "1.5px"
+    corner_treatment: "rounded"
+    fill_style: "outline"
+    form_language: "technical editorial"
+    visual_density: "low"
+  fallback_kit:
+    name: "Lucide"
+    weight: "regular"
+    cdn: "bundled icon package only"
+    icon_class_prefix: "lucide-"
+
+voice:
+  tone: "confident, precise, calm, knowledgeable, understated"
+  cadence: "short factual statements; plain language; no inflated luxury claims or fake scarcity"
+  samples:
+    - "A considered collection of exceptional automobiles."
+    - "Explore the details. Then speak with our concierge."
+    - "Every vehicle has its own story. Start with the facts."
+    - "A clearer view of the car, before the conversation."
+  vocabulary:
+    prefer: ["collection", "vehicle details", "condition", "concierge", "private viewing", "specification", "auction schedule"]
+    avoid: ["best in the world", "unmatched perfection", "guaranteed investment", "buy now", "once in a lifetime"]
