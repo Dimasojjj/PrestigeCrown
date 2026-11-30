@@ -313,8 +313,8 @@ export default function SiteHeader() {
         transition={{ duration: 0.8, delay: 0.2 }}
         className={`pc-glass fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
           menuOpen
-            ? "border-white/10 bg-[#111416]"
-            : "border-white/10 bg-[#111416]/80 backdrop-blur-xl"
+            ? "border-white/10 bg-[#0D0E11]"
+            : "border-white/10 bg-[#0D0E11]/80 backdrop-blur-xl"
         }`}
       >
         <div className="mx-auto flex h-[68px] sm:h-[72px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
@@ -528,7 +528,7 @@ export default function SiteHeader() {
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#111416] pt-[68px] sm:pt-[72px] text-white"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#0D0E11] pt-[68px] sm:pt-[72px] text-white"
           >
             <div className="mx-auto grid min-h-[calc(100vh-68px)] sm:min-h-[calc(100vh-72px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
               <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
@@ -657,7 +657,7 @@ export default function SiteHeader() {
                   />
                 </AnimatePresence>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111416] via-[#111416]/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0E11] via-[#0D0E11]/10 to-transparent" />
 
                 <div className="absolute bottom-14 left-12 right-12">
                   <p className="text-[9px] tracking-[0.28em] text-[#C8A96E]">
