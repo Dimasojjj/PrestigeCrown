@@ -21,6 +21,8 @@ type HomeVehicle = {
   type: string;
   year: string;
   power: string;
+  mileage: string;
+  transmission: string;
   price: string;
   image: string;
   model3dUrl: string;
@@ -174,7 +176,9 @@ export default function Home() {
               brand: String(vehicle.brand || ""),
               type: String(vehicle.category || "PRE-OWNED VEHICLE").toUpperCase(),
               year: String(vehicle.year || "—"),
-              power: String(vehicle.power || "Not specified"),
+              power: String(vehicle.power || "—"),
+              mileage: String(vehicle.mileage || "—"),
+              transmission: String(vehicle.transmission || "—"),
               price: price > 0
                 ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(price)
                 : "Price on request",
@@ -259,20 +263,20 @@ export default function Home() {
               className="max-w-3xl"
             >
               <p className="mb-4 text-[9px] font-semibold tracking-[0.28em] text-[#E0CCA0] sm:text-[10px]">
-                THE ART OF AUTOMOTIVE EXCELLENCE
+                PILIHAN OTOMOTIF PRESTIGE CROWN
               </p>
               <h1 className="pc-display max-w-3xl text-5xl leading-[0.94] tracking-[-0.035em] text-[#FCFAF5] sm:text-6xl md:text-7xl lg:text-[88px]">
-                Drive Your <span className="italic text-[#E0CCA0]">Prestige.</span>
+                Temukan mobil <span className="italic text-[#E0CCA0]">pilihan Anda.</span>
               </h1>
               <p className="mt-5 max-w-lg text-xs leading-6 text-white/85 sm:mt-6 sm:text-sm sm:leading-7">
-                A considered destination for exceptional automobiles and a more personal way to discover your next drive.
+                Koleksi mobil pilihan dengan informasi kendaraan yang jelas dan pendampingan langsung dari tim Prestige Crown.
               </p>
               <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
                 <Link href="/shop" className="pc-gold-button">
-                  EXPLORE COLLECTION <ArrowIcon diagonal />
+                  JELAJAHI KOLEKSI <ArrowIcon diagonal />
                 </Link>
-                <Link href="/services" className="pc-outline-button">
-                  DISCOVER OUR SERVICES <ArrowIcon />
+                <Link href="/auctions" className="pc-outline-button">
+                  LIHAT LELANG <ArrowIcon />
                 </Link>
               </div>
             </motion.div>
@@ -308,9 +312,9 @@ export default function Home() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8 }}
           >
-            <SectionLabel>BEYOND THE ORDINARY</SectionLabel>
+            <SectionLabel>PRESTIGE CROWN</SectionLabel>
             <p className="mt-6 text-[10px] tracking-[0.2em] text-[#96958F]">
-              A DIFFERENT PERSPECTIVE
+              PILIHAN YANG LEBIH CERMAT
             </p>
           </motion.div>
 
@@ -321,19 +325,19 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.1 }}
           >
             <h2 className="max-w-4xl text-[2rem] font-medium leading-[1.12] tracking-[-0.06em] sm:text-4xl md:text-6xl lg:text-7xl">
-              A more considered way
+              Cara lebih cermat
               <br />
               <span className="font-light italic text-[#A78B51]">
-                to find your next car.
+                menemukan mobil.
               </span>
             </h2>
 
             <div className="mt-6 flex flex-col gap-5 sm:mt-9 sm:gap-8 md:flex-row md:items-end md:justify-between">
               <p className="max-w-md text-xs leading-6 text-[#777A7B] sm:text-sm sm:leading-7">
-                Explore a considered selection of pre-owned automobiles, with clear vehicle details and personal assistance from your first enquiry through to collection.
+                Setiap unit dilengkapi informasi kendaraan dan foto yang membantu Anda menilai pilihan sebelum menghubungi tim kami.
               </p>
               <a href="#driving-experience" className="pc-text-link">
-                OUR PHILOSOPHY <ArrowIcon diagonal />
+                TENTANG SHOWROOM <ArrowIcon diagonal />
               </a>
             </div>
           </motion.div>
@@ -354,16 +358,15 @@ export default function Home() {
             className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end"
           >
             <div>
-              <SectionLabel><ScrambleText text="CURATED COLLECTION / 2026" disabled={Boolean(reduceMotion)} /></SectionLabel>
+              <SectionLabel><ScrambleText text="KOLEKSI PILIHAN" disabled={Boolean(reduceMotion)} /></SectionLabel>
               <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
-                <span className="pc-reveal-mask"><span>Machines with</span></span>
-                <span className="pc-reveal-mask"><span className="font-light italic text-[#A78B51]">presence.</span></span>
+                <span className="pc-reveal-mask"><span>Kendaraan dengan</span></span>
+                <span className="pc-reveal-mask"><span className="font-light italic text-[#A78B51]">karakter.</span></span>
               </h2>
             </div>
 
             <p className="max-w-xs text-xs leading-6 text-[#888A87] sm:text-sm sm:leading-7">
-              A carefully selected collection for those who appreciate
-              distinctive design and exceptional performance.
+              Pilihan unit dengan perhatian pada desain, kondisi, dan spesifikasi kendaraan.
             </p>
           </motion.div>
 
@@ -406,7 +409,7 @@ export default function Home() {
               </AnimatePresence>
 
               <div className="absolute left-5 top-5 text-[8px] tracking-[0.2em] text-white sm:left-8 sm:top-8 sm:text-[9px]">
-                SELECTED AUTOMOBILE / {String(activeCar + 1).padStart(2, "0")}
+                PILIHAN PRESTIGE / {String(activeCar + 1).padStart(2, "0")}
               </div>
 
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between sm:bottom-8 sm:left-8 sm:right-8">
@@ -433,7 +436,7 @@ export default function Home() {
               className="pc-card-interactive flex flex-col justify-between border border-[#E7E5E0] p-5 sm:p-8 md:p-9"
             >
               <div>
-                <SectionLabel>SELECTED FOR YOU</SectionLabel>
+                <SectionLabel>RINGKASAN KENDARAAN</SectionLabel>
 
                 <p className="mt-6 text-[9px] tracking-[0.2em] text-[#999A97] sm:mt-10 sm:text-[10px]">
                   {activeVehicle.brand}
@@ -447,10 +450,10 @@ export default function Home() {
                   {activeVehicle.type}
                 </p>
 
-                <div className="mt-6 grid grid-cols-2 gap-4 border-y border-[#E7E5E0] py-5 sm:mt-10 sm:gap-6 sm:py-7">
+                <div className="mt-6 grid grid-cols-2 gap-4 border-y border-[#E7E5E0] py-5 sm:mt-10 sm:grid-cols-3 sm:gap-6 sm:py-7">
                   <div>
                     <p className="text-[9px] tracking-[0.18em] text-[#999A97]">
-                      MODEL YEAR
+                      TAHUN
                     </p>
                     <p className="mt-2 text-base sm:text-lg">
                       {activeVehicle.year}
@@ -459,16 +462,20 @@ export default function Home() {
 
                   <div>
                     <p className="text-[9px] tracking-[0.18em] text-[#999A97]">
-                      POWER
+                      KILOMETER
                     </p>
                     <p className="mt-2 text-base sm:text-lg">
-                      {activeVehicle.power}
+                      {activeVehicle.mileage}
                     </p>
+                  </div>
+                  <div className="col-span-2 sm:col-span-1">
+                    <p className="text-[9px] tracking-[0.18em] text-[#999A97] sm:text-[10px]">TRANSMISI</p>
+                    <p className="mt-2 text-base sm:text-lg">{activeVehicle.transmission}</p>
                   </div>
                 </div>
 
                 <p className="mt-6 text-[9px] tracking-[0.2em] text-[#999A97] sm:mt-8">
-                  INDICATIVE PRICE
+                  HARGA
                 </p>
 
                 <p className="mt-2 text-xl font-semibold sm:text-2xl">
@@ -533,7 +540,7 @@ export default function Home() {
           ) : (
             <div className="border border-[#E7E5E0] px-6 py-16 text-center">
               <p className="text-[9px] tracking-[.2em] text-[#9B804C]">PRESTIGE CROWN COLLECTION</p>
-              <h3 className="mt-4 text-2xl font-light">A new collection is being prepared.</h3>
+              <h3 className="mt-4 text-2xl font-light">Koleksi pilihan sedang disiapkan.</h3>
               <p className="mt-3 text-sm text-[#777A7B]">Visit the shop to explore the current inventory.</p>
               <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></Link>
             </div>
@@ -545,7 +552,7 @@ export default function Home() {
             </p>
 
             <Link href="/shop" className="pc-text-link">
-              VIEW ALL COLLECTION <ArrowIcon diagonal />
+              LIHAT SEMUA KOLEKSI <ArrowIcon diagonal />
             </Link>
           </div>
         </div>
@@ -886,7 +893,7 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col justify-between gap-4 pt-7 text-[9px] tracking-[0.15em] text-white/35 md:flex-row">
-            <p>© 2026 PRESTIGE CROWN. ALL RIGHTS RESERVED.</p>
+            <p>© 2026 PRESTIGE CROWN. HAK CIPTA DILINDUNGI.</p>
             <p>DRIVE YOUR PRESTIGE.</p>
           </div>
         </div>
