@@ -76,7 +76,7 @@ export async function GET() {
       (conversation) => conversation.id
     );
 
-    let messages: any[] = [];
+    let messages: Array<{ conversation_id: string; [key: string]: unknown }> = [];
 
     if (conversationIds.length > 0) {
       const { data, error } = await supabase
