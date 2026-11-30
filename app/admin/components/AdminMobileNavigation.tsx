@@ -50,31 +50,29 @@ export default function AdminMobileNavigation({
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
-            key="admin-mobile-navigation-layer"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0.12 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigasi admin"
-            className="fixed inset-0 z-[90] lg:hidden"
-          >
-            <button
+          <>
+            <motion.button
+              key="admin-mobile-navigation-backdrop"
               type="button"
               aria-label="Tutup navigasi admin"
               onClick={() => setOpen(false)}
-              className="absolute inset-0 bg-black/60"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0.12 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-0 z-[90] bg-black/60 lg:hidden"
             />
-            <motion.nav
+            <motion.div
+              key="admin-mobile-navigation-panel"
               id="admin-mobile-navigation"
-              aria-label="Navigasi administrasi"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigasi admin"
               initial={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
               animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
               transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-y-0 left-0 flex w-[min(84vw,340px)] flex-col border-r border-white/10 bg-[#0D0E11] px-5 pb-6 pt-7 text-white shadow-2xl"
+              className="fixed inset-y-0 left-0 z-[91] flex w-[min(84vw,340px)] flex-col border-r border-white/10 bg-[#0D0E11] px-5 pb-6 pt-7 text-white shadow-2xl lg:hidden"
             >
               <div className="flex items-start justify-between border-b border-white/10 pb-6">
                 <div>
@@ -91,7 +89,7 @@ export default function AdminMobileNavigation({
                 </button>
               </div>
 
-              <div className="mt-6 grid gap-1">
+              <nav aria-label="Tautan administrasi" className="mt-6 grid gap-1">
                 {items.map((item, index) => (
                   <Link
                     key={item.href}
@@ -104,12 +102,12 @@ export default function AdminMobileNavigation({
                     {item.label}
                   </Link>
                 ))}
-              </div>
+              </nav>
               <p className="mt-auto pt-8 text-[8px] leading-5 tracking-[0.12em] text-white/35">
                 PRESTIGE CROWN · PANEL ADMINISTRASI
               </p>
-            </motion.nav>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </div>
