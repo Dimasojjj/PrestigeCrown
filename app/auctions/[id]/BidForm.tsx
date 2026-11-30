@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 type BidFormProps = {
   auctionId: string;
@@ -36,20 +36,7 @@ export default function BidForm({
   const [latestOffer, setLatestOffer] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    setAmount((current) => {
-      const parsed = Number(current);
-      return Number.isSafeInteger(parsed) &&
-        parsed >= minimumBid &&
-        bidIncrement > 0 &&
-        (parsed - minimumBid) % bidIncrement === 0
-        ? current
-        : String(minimumBid);
-    });
-  }, [minimumBid, bidIncrement]);
-
-  async function submitOffer(value: number) {
+async function submitOffer(value: number) {
     setMessage("");
 
     if (!isLive) {
