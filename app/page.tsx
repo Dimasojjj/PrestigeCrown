@@ -308,6 +308,11 @@ export default function Home() {
           />
         </motion.div>
 
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#0D0E11]/55 via-[#0D0E11]/15 to-transparent"
+        />
+
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10">
           <div className="mx-auto flex min-h-[320px] max-w-[1600px] flex-col justify-end px-5 pb-10 pt-24 sm:min-h-[390px] sm:px-8 sm:pb-14 md:px-12 lg:px-20">
             <motion.div
