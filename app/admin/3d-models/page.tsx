@@ -134,6 +134,14 @@ export default async function Admin3DModelLibraryPage() {
                     <p className="text-[8px] font-semibold tracking-[.18em] text-[#9b8252]">{model.brand} / {model.status.toUpperCase()}</p>
                     <h2 className="mt-2 text-xl font-light">{model.name}</h2>
                     <p className="mt-2 truncate text-[10px] text-[#858680]">{model.model_3d_file_name || "GLB model assigned"}</p>
+                    <input
+                      readOnly
+                      aria-label={`GLB model URL for ${model.name}`}
+                      value={model.model_3d_url}
+                      onFocus={(event) => event.currentTarget.select()}
+                      className="mt-3 w-full border border-[#e8e7e2] bg-[#faf9f6] px-3 py-2 text-[8px] text-[#777873]"
+                    />
+                    <p className="mt-2 text-[8px] text-[#999a94]">Copy this URL to reuse the same GLB on another vehicle.</p>
                     <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#e8e7e2] pt-4">
                       <Link href={`/shop/${model.slug}`} className="text-[8px] font-semibold tracking-[.13em] text-[#806a3d] hover:underline">CUSTOMER VIEW ↗</Link>
                       <Link href={`/admin/inventory/${model.id}/edit`} className="text-[8px] font-semibold tracking-[.13em] text-[#17191b] hover:underline">EDIT VEHICLE ↗</Link>
