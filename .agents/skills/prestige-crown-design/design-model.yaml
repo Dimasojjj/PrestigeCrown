@@ -19,7 +19,7 @@ primitives:
       chalk: "#FCFAF5"
       steel: "#A5ADAE"
       ink: "#202527"
-      muted_ink: "#667073"
+      muted_ink: "#626C6F"
     brand:
       brass: "#C5A66A"
       pale_brass: "#E0CCA0"
@@ -44,8 +44,8 @@ tokens:
       hairline: "rgba(243, 240, 232, 0.10)"
       text1: "{neutral.porcelain}"
       text2: "{neutral.steel}"
-      text3: "#858F91"
-      text4: "#727D80"
+      text3: "{neutral.steel}"
+      text4: "{neutral.steel}"
       accent: "{brand.brass}"
       accent_2: "{brand.pale_brass}"
     light:
@@ -58,8 +58,8 @@ tokens:
       hairline: "rgba(32, 37, 39, 0.10)"
       text1: "{neutral.ink}"
       text2: "{neutral.muted_ink}"
-      text3: "#737D80"
-      text4: "#858F91"
+      text3: "{neutral.muted_ink}"
+      text4: "{neutral.muted_ink}"
       accent: "{accent_light.bronze}"
       accent_2: "{accent_light.bronze_warm}"
   radii:

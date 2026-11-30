@@ -22,7 +22,7 @@ Use semantic tokens, never ad-hoc hex values inside page components.
 | Pale Brass | #E0CCA0 | Accent highlight |
 | Steel | #A5ADAE | Muted text on dark |
 | Ink | #202527 | Main text on light |
-| Muted Ink | #667073 | Secondary text on light |
+| Muted Ink | #626C6F | Secondary text on light |
 | Success | #567A68 | Positive state with text/icon |
 | Warning | #A77B3D | Warning state with text/icon |
 | Danger | #A9564F | Error state with text/icon |

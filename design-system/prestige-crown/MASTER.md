@@ -30,7 +30,7 @@ The repository dataset's **E-commerce Luxury** and **Luxury/Premium Brand** prof
 | Pale Brass | #E0CCA0 | Accent highlight |
 | Steel | #A5ADAE | Muted text on dark |
 | Ink | #202527 | Main text on light |
-| Muted Ink | #667073 | Secondary text on light |
+| Muted Ink | #626C6F | Secondary text on light |
 
 Semantic success, warning, and danger states must include visible text or icons and must not rely on color alone.
 

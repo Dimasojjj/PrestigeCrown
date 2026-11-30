@@ -3,7 +3,7 @@ name: prestige-crown-design
 description: "Brand-specific design language for PRESTIGE CROWN. NEVER trigger automatically; use when the user explicitly requests the PRESTIGE CROWN brand system or when a project instruction selects it."
 ---
 
-# PRESTIGE CROWN — Atelier of Motion
+# PRESTIGE CROWN: Atelier of Motion
 
 This is the project's brand authority. Read root `PRODUCT.md` and `DESIGN.md` before any visual implementation. Use this skill together with the five upstream design skills; it does not replace them.
 
