@@ -211,6 +211,12 @@ async function AuctionContent() {
             >
               EXPLORE AUCTIONS ↓
             </a>
+            <Link
+              href="/auctions/account"
+              className="inline-flex border border-white/25 px-7 py-4 text-[9px] tracking-[0.2em] text-white/80 transition hover:border-[#c5a46d] hover:text-[#e0c99e]"
+            >
+              MY AUCTION CENTER →
+            </Link>
             {participantStatus === "suspended" ? (
               <Link
                 href="/account/concierge"
