@@ -20,6 +20,7 @@ const adminNavigation = [
   { label: "AUCTION RESULTS", href: "/admin/auction-results" },
   { label: "SETTLEMENT RECORDS", href: "/admin/auction-settlements" },
   { label: "POST-SALE OPERATIONS", href: "/admin/post-sale" },
+  { label: "AUCTION TERMS", href: "/auctions/terms" },
 ];
 
 function AdminBrand() {
