@@ -136,7 +136,7 @@ async function submitOffer(value: number) {
           disabled={!isLive || isSubmitting || bidIncrement <= 0}
           className="flex min-h-12 items-center justify-center border border-[#c8a96e]/55 px-3 py-3 text-[9px] font-semibold tracking-[0.1em] text-[#e4d1a5] transition-colors hover:bg-[#c8a96e]/10 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          + RP5 JUTA
+          MIN. + RP5 JUTA
         </button>
         <button
           type="button"
@@ -147,7 +147,7 @@ async function submitOffer(value: number) {
           disabled={!isLive || isSubmitting || bidIncrement <= 0}
           className="flex min-h-12 items-center justify-center border border-[#c8a96e]/55 px-3 py-3 text-[9px] font-semibold tracking-[0.1em] text-[#e4d1a5] transition-colors hover:bg-[#c8a96e]/10 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          + RP10 JUTA
+          MIN. + RP10 JUTA
         </button>
         <button
           type="submit"
