@@ -174,10 +174,15 @@ export default function CustomerAccountPage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#151719] text-[#D7B76A]">
-        <p className="text-xs tracking-[0.3em]">
-          LOADING YOUR ACCOUNT...
-        </p>
+      <main aria-busy="true" aria-label="Loading customer account" className="min-h-screen bg-[#101315] px-5 py-10 text-[#F4F2EC] sm:px-8">
+        <div className="mx-auto max-w-7xl animate-pulse">
+          <div className="flex items-center justify-between border-b border-white/10 pb-6">
+            <div className="space-y-2"><div className="h-3 w-36 rounded bg-white/10" /><div className="h-2 w-24 rounded bg-white/5" /></div>
+            <div className="h-9 w-20 rounded border border-white/10 bg-white/5" />
+          </div>
+          <div className="mt-12 space-y-4"><div className="h-2 w-32 rounded bg-[#D7B76A]/20" /><div className="h-12 w-72 max-w-full rounded bg-white/10" /><div className="h-3 w-full max-w-lg rounded bg-white/5" /></div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((item) => <div key={item} className="h-36 rounded-xl border border-white/10 bg-white/[0.025]" />)}</div>
+        </div>
       </main>
     );
   }
