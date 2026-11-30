@@ -103,12 +103,7 @@
 
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
-
-    useEffect(() => {
-      setStatus(initialStatus || "pending");
-    }, [initialStatus]);
-
-    useEffect(() => {
+useEffect(() => {
       if (chatOpen && !loadingMessages) {
         messagesEndRef.current?.scrollIntoView({
           behavior: "smooth",
