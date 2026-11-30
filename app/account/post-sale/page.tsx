@@ -94,6 +94,12 @@ export default function PostSaleAccountPage() {
           <p className="text-[9px] tracking-[0.32em] text-[#D7B76A]">PRESTIGE CROWN / CUSTOMER AREA</p>
           <h1 className="mt-3 text-3xl font-light tracking-wide md:text-4xl">AUCTION CASE CENTER</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">Pusat riwayat keikutsertaan lelang, hasil menang atau kalah, catatan deposit, dan tindak lanjut Admin.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/account/auction-settlements" className="border border-[#D7B76A] bg-[#D7B76A] px-5 py-3 text-[9px] font-semibold tracking-widest text-[#151719] hover:bg-transparent hover:text-[#D7B76A]">DATA PELUNASAN</Link>
+            <Link href="/account/auction-deposits#deposit-history" className="border border-white/20 px-5 py-3 text-[9px] tracking-widest text-white/70 hover:border-[#D7B76A] hover:text-[#D7B76A]">RIWAYAT DEPOSIT</Link>
+            <Link href="/account/deposit-returns" className="border border-white/20 px-5 py-3 text-[9px] tracking-widest text-white/70 hover:border-[#D7B76A] hover:text-[#D7B76A]">PENGEMBALIAN DEPOSIT</Link>
+            <Link href="/account/concierge" className="border border-white/20 px-5 py-3 text-[9px] tracking-widest text-white/70 hover:border-[#D7B76A] hover:text-[#D7B76A]">CHAT DENGAN ADMIN</Link>
+          </div>
         </header>
 
         {error && <div className="mb-5 border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-300">{error}</div>}
