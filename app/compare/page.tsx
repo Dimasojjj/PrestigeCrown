@@ -262,11 +262,15 @@ export default function ComparePage() {
     return (
       <main className="min-h-screen bg-[#f8f8f6]">
         <SiteHeader />
-        <div className="flex min-h-[70vh] items-center justify-center">
-          <p className="text-[10px] tracking-[.2em] text-[#a18a5c]">
-            PREPARING YOUR COMPARISON...
-          </p>
-        </div>
+        <section className="mx-auto max-w-[1500px] space-y-6 px-5 pb-20 pt-36 md:px-12 lg:px-[7.5vw]">
+          <div className="pc-skeleton pc-skeleton--light h-3 w-32" />
+          <div className="pc-skeleton pc-skeleton--light h-12 w-2/3 max-w-xl" />
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="pc-skeleton pc-skeleton--light h-64" />
+            <div className="pc-skeleton pc-skeleton--light h-64" />
+            <div className="pc-skeleton pc-skeleton--light h-64" />
+          </div>
+        </section>
       </main>
     );
   }
