@@ -443,13 +443,13 @@ export default function CustomerAccountPage() {
                 </Link>
 
                 <Link
-                  href="/account/auction-activity"
-                  className="group flex items-center justify-between border border-[#D7B76A]/25 bg-[#D7B76A]/[0.05] p-6 transition hover:border-[#D7B76A]/60"
+                  href="/auctions/account"
+                  className="group flex items-center justify-between border border-[#D7B76A]/30 bg-[#D7B76A]/[0.06] p-6 transition hover:border-[#D7B76A]/70"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">Auction Results & Activity</p>
+                    <p className="text-sm tracking-wider">Auction Center</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Lihat riwayat lelang, hasil akhir, serta status kemenangan atau kekalahan Anda
+                      Semua aktivitas, riwayat, deposit, dan tindak lanjut lelang berada di pusat lelang.
                     </p>
                   </div>
                   <span className="text-xl text-[#D7B76A] transition group-hover:translate-x-1">→</span>
@@ -477,147 +477,6 @@ export default function CustomerAccountPage() {
             <ProfileEditor onProfileUpdated={loadAccount} />
           </div>
 
-          <section className="mt-12 border-t border-white/10 pt-12">
-            <div className="mb-7">
-              <p className="text-[9px] tracking-[0.3em] text-[#D7B76A]">
-                EXCLUSIVE AUCTION ACCESS
-              </p>
-              <h2 className="mt-3 text-2xl font-light tracking-wider">
-                Auction Participant Status
-              </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">
-                Your auction participant verification is managed
-                separately from your showroom account. Check your
-                registration status or continue the verification process
-                through the auction portal.
-              </p>
-            </div>
-
-            <div className="border border-white/10 bg-[#202326] p-7 sm:p-9">
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-[9px] tracking-[0.25em] text-white/40">
-                    PARTICIPANT VERIFICATION
-                  </p>
-                  <p className={`mt-4 text-2xl font-light tracking-wider ${auctionStatusConfig.color}`}>
-                    {auctionStatusConfig.title}
-                  </p>
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-white/45">
-                    {auctionStatusConfig.description}
-                  </p>
-
-                  {(auctionStatus === "needs_revision" ||
-                    auctionStatus === "rejected") && (
-                    <div className="mt-5 max-w-xl border-l-2 border-[#D7B76A] bg-black/20 px-5 py-4">
-                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">
-                        ADMINISTRATOR FEEDBACK
-                      </p>
-                      <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-white/65">
-                        {auctionAdminNote ||
-                          "No additional note was provided by the administrator."}
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                <Link
-                  href={auctionActionHref}
-                  className="inline-flex shrink-0 items-center justify-center border border-[#D7B76A] px-7 py-4 text-[9px] tracking-[0.2em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
-                >
-                  {auctionStatusConfig.action}
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Link
-              href="/account/auction-activity"
-              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
-            >
-              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
-                AUCTION ACCOUNT
-              </p>
-              <p className="mt-3 text-sm tracking-wider">
-                My Auction Activity →
-              </p>
-              <p className="mt-2 text-xs text-white/40">
-                View your bids, participated auctions, and results.
-              </p>
-            </Link>
-
-            <Link
-              href="/account/auction-deposits"
-              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
-            >
-              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
-                AUCTION ACCOUNT
-              </p>
-              <p className="mt-3 text-sm tracking-wider">
-                Riwayat Deposit →
-              </p>
-              <p className="mt-2 text-xs text-white/40">
-                Lihat seluruh catatan deposit dan status pemeriksaannya.
-              </p>
-            </Link>
-
-            <Link
-              href="/account/deposit-returns"
-              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
-            >
-              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">AUCTION ACCOUNT</p>
-              <p className="mt-3 text-sm tracking-wider">Pengembalian Deposit →</p>
-              <p className="mt-2 text-xs text-white/40">Lihat status dan riwayat tindak lanjut pengembalian deposit.</p>
-            </Link>
-
-            <Link
-              href="/account/post-sale"
-              className="border border-[#D7B76A]/25 bg-[#D7B76A]/[0.05] p-6 transition hover:border-[#D7B76A]/60"
-            >
-              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">AUCTION ACCOUNT</p>
-              <p className="mt-3 text-sm tracking-wider">Post-Sale Status →</p>
-              <p className="mt-2 text-xs text-white/40">View follow-up stages, administrator notes, and status history.</p>
-            </Link>
-
-            <Link
-              href="/account/concierge"
-              className="border border-[#D7B76A]/25 bg-[#D7B76A]/[0.05] p-6 transition hover:border-[#D7B76A]/60"
-            >
-              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">CUSTOMER SUPPORT</p>
-              <p className="mt-3 text-sm tracking-wider">Chat dengan Admin →</p>
-              <p className="mt-2 text-xs text-white/40">Tanyakan tindak lanjut lelang, pelunasan, deposit, atau pengembalian.</p>
-            </Link>
-
-            <Link
-              href="/account/auction-settlements"
-              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
-            >
-              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
-                AUCTION ACCOUNT
-              </p>
-              <p className="mt-3 text-sm tracking-wider">
-                Data Pelunasan →
-              </p>
-              <p className="mt-2 text-xs text-white/40">
-                Lihat catatan pemenang dan status tindak lanjut pelunasan.
-              </p>
-            </Link>
-
-            <Link
-              href="/auctions"
-              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
-            >
-              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
-                PRESTIGE CROWN
-              </p>
-              <p className="mt-3 text-sm tracking-wider">
-                Explore Auctions →
-              </p>
-              <p className="mt-2 text-xs text-white/40">
-                Discover vehicles available through auction.
-              </p>
-            </Link>
-          </section>
         </section>
 
         <footer className="border-t border-white/10 px-6 py-8 text-center">
