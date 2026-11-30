@@ -482,7 +482,13 @@ async function AdminDashboardContent() {
                   {item.label}
                 </p>
 
-                <p className="mt-5 text-4xl font-light tracking-[-.05em]">
+                <p
+                  className={`mt-5 font-light tabular-nums tracking-[-.05em] ${
+                    item.label === "NILAI INVENTARIS"
+                      ? "break-words text-2xl sm:text-3xl"
+                      : "text-4xl"
+                  }`}
+                >
                   {item.value}
                 </p>
 
