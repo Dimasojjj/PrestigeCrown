@@ -18,12 +18,16 @@ const interfaceFont = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default: "PRESTIGE CROWN | Drive Your Prestige",
+    default: "PRESTIGE CROWN | Koleksi Mobil Pilihan",
     template: "%s | PRESTIGE CROWN",
   },
   description:
-    "A considered destination for exceptional automobiles. Explore the PRESTIGE CROWN collection and connect with our automotive concierge.",
+    "Jelajahi koleksi mobil pilihan, detail kendaraan, layanan showroom, dan informasi lelang PRESTIGE CROWN.",
   applicationName: "PRESTIGE CROWN",
+  other: {
+    "page-type": "product",
+    "site-kind": "business",
+  },
   appleWebApp: {
     capable: true,
     title: "PRESTIGE CROWN",
@@ -34,7 +38,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="id"
+      data-type="product"
       className={`${displayFont.variable} ${interfaceFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
