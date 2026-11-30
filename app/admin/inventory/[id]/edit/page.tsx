@@ -353,7 +353,6 @@ function EditVehicleAdminContent() {
         setYear(String(data.year ?? ""));
         setPrice(String(data.price ?? ""));
         setPower(data.power || "");
-        setCondition(data.condition || "Pre-Owned");
         setMileage(data.mileage || "");
         setTransmission(data.transmission || "");
         setExteriorColor(data.exterior_color || "");
