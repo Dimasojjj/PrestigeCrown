@@ -57,6 +57,8 @@ export default function AuctionDepositsPage() {
   const [deposits, setDeposits] = useState<Deposit[]>([]);
   const [canSubmit, setCanSubmit] = useState(false);
   const [files, setFiles] = useState<Record<string, File | null>>({});
+  const [senderNames, setSenderNames] = useState<Record<string, string>>({});
+  const [senderAccounts, setSenderAccounts] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [uploadingId, setUploadingId] = useState("");
   const [error, setError] = useState("");
@@ -87,6 +89,16 @@ export default function AuctionDepositsPage() {
 
   const submit = async (auctionId: string) => {
     const file = files[auctionId];
+    const senderName = (senderNames[auctionId] || "").trim();
+    const senderAccountNumber = (senderAccounts[auctionId] || "").trim();
+    if (!senderName) {
+      setError("Nama pengirim wajib diisi.");
+      return;
+    }
+    if (!/^000\\d{9,13}$/.test(senderAccountNumber)) {
+      setError("Nomor rekening uji harus diawali 000 dan berisi 12–16 digit. Jangan masukkan nomor rekening asli.");
+      return;
+    }
     if (!file) {
       setError("Pilih lampiran terlebih dahulu.");
       return;
@@ -94,6 +106,8 @@ export default function AuctionDepositsPage() {
     const form = new FormData();
     form.set("auctionId", auctionId);
     form.set("file", file);
+    form.set("senderName", senderName);
+    form.set("senderAccountNumber", senderAccountNumber);
     setUploadingId(auctionId);
     setError("");
     setNotice("");
@@ -162,13 +176,13 @@ export default function AuctionDepositsPage() {
                       <p className="text-[9px] tracking-[0.2em] text-white/35">NOMINAL DEMONSTRASI</p>
                       <p className="mt-2 text-xl font-light text-[#D7B76A]">{rupiah(auction.deposit_amount)}</p>
                       {deposit && <span className="mt-3 inline-flex border border-white/15 px-3 py-2 text-[8px] tracking-wider text-white/65">{statusLabels[deposit.status] || deposit.status.toUpperCase()}</span>}
-                      {deposit && <div className="mt-4 space-y-2 text-left md:text-right"><p className="text-[9px] tracking-[0.16em] text-white/35">DATA PENGIRIM (DUMMY)</p><p className="text-xs text-white/70">Nama Pengirim: {deposit.sender_name || "Pengirim Dummy"}</p><p className="text-xs text-white/70">No. Rekening Pengirim: {deposit.sender_account_number || "000000000000"}</p></div>}
+
                     </div>
                   </div>
 
                   {deposit?.payment_note && <p className="mt-5 border-l border-[#D7B76A]/50 pl-4 text-xs leading-6 text-white/50">{deposit.payment_note}</p>}
 
-                  <div className="mt-6 grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-2"><div><label className="block text-[9px] tracking-[0.18em] text-white/40">NAMA PENGIRIM (DUMMY)</label><input readOnly value={deposit?.sender_name || "Pengirim Dummy"} className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs text-white/65 outline-none" /></div><div><label className="block text-[9px] tracking-[0.18em] text-white/40">NO. REKENING PENGIRIM (DUMMY)</label><input readOnly value={deposit?.sender_account_number || "000000000000"} className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs tracking-wider text-white/65 outline-none" /></div></div>
+
 
                   {!canSubmit ? (
                     <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/5 p-4">
@@ -189,13 +203,21 @@ export default function AuctionDepositsPage() {
                     <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/5 p-4 text-sm text-[#E6D2A7]">Lampiran diterima. Menunggu pemeriksaan Admin.</div>
                   ) : needsFile ? (
                     <div className="mt-6 border-t border-white/10 pt-6">
-                      <label className="block text-[9px] tracking-[0.2em] text-white/45" htmlFor={`proof-${auction.id}`}>PILIH FILE CONTOH FIKTIF (JPG, PNG, WEBP, PDF · MAKS. 5 MB)</label>
+                      <div className="mb-5 rounded-sm border border-[#D7B76A]/20 bg-[#D7B76A]/[0.06] p-4">
+                        <p className="text-[9px] font-semibold tracking-[0.18em] text-[#D7B76A]">DATA PENGIRIM UNTUK PENGUJIAN</p>
+                        <p className="mt-2 text-[10px] leading-5 text-white/45">Gunakan nama dan nomor rekening contoh saja. Nomor rekening harus diawali 000; jangan masukkan data rekening asli.</p>
+                      </div>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div><label className="block text-[9px] tracking-[0.18em] text-white/45" htmlFor={`sender-name-${auction.id}`}>NAMA PENGIRIM</label><input id={`sender-name-${auction.id}`} value={senderNames[auction.id] ?? deposit?.sender_name ?? ""} onChange={(event) => setSenderNames((current) => ({ ...current, [auction.id]: event.target.value }))} maxLength={80} placeholder="Masukkan nama contoh" className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs text-white outline-none focus:border-[#D7B76A]" /></div>
+                        <div><label className="block text-[9px] tracking-[0.18em] text-white/45" htmlFor={`sender-account-${auction.id}`}>NOMOR REKENING CONTOH</label><input id={`sender-account-${auction.id}`} inputMode="numeric" value={senderAccounts[auction.id] ?? deposit?.sender_account_number ?? "000000000000"} onChange={(event) => setSenderAccounts((current) => ({ ...current, [auction.id]: event.target.value.replace(/\\D/g, "").slice(0, 16) }))} maxLength={16} placeholder="000000000000" className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs tracking-wider text-white outline-none focus:border-[#D7B76A]" /></div>
+                      </div>
+                      <label className="mt-5 block text-[9px] tracking-[0.2em] text-white/45" htmlFor={`proof-${auction.id}`}>PILIH LAMPIRAN UJI (JPG, PNG, WEBP, PDF · MAKS. 5 MB)</label>
                       <input id={`proof-${auction.id}`} type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
                         onChange={(event) => setFiles((current) => ({ ...current, [auction.id]: event.target.files?.[0] ?? null }))}
                         className="mt-3 block w-full text-xs text-white/55 file:mr-4 file:border-0 file:bg-[#D7B76A] file:px-4 file:py-3 file:text-[9px] file:tracking-wider file:text-[#151719] hover:file:bg-[#e4c983]" />
                       <button onClick={() => submit(auction.id)} disabled={!files[auction.id] || uploadingId === auction.id}
                         className="mt-5 border border-[#D7B76A] bg-[#D7B76A] px-6 py-3 text-[9px] tracking-[0.18em] text-[#151719] transition hover:bg-transparent hover:text-[#D7B76A] disabled:cursor-not-allowed disabled:opacity-40">
-                        {uploadingId === auction.id ? "MENGIRIM..." : "KIRIM CONTOH DEMONSTRASI"}
+                        {uploadingId === auction.id ? "MENGIRIM..." : "KIRIM DATA PENGUJIAN"}
                       </button>
                     </div>
                   ) : (
