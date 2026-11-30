@@ -21,7 +21,7 @@ const nav = [
 
 function AdminSidebar() {
   return (
-    <aside className="flex flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
+    <aside className="flex min-w-0 flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
       <div className="border-b border-white/10 px-6 py-7">
         <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
           PRESTIGE CROWN
@@ -227,16 +227,16 @@ async function ConciergeInboxContent() {
   );
 
   return (
-    <main className="min-h-screen bg-[#f4f3ef] text-[#1b1d1d] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#1b1d1d] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
       <AdminSidebar />
 
       <section className="min-w-0">
-        <header className="border-b border-[#deddd7] bg-white px-5 py-5 md:px-10">
+        <header className="border-b border-[#deddd7] bg-white/90 px-5 py-5 md:px-10">
           <p className="text-[9px] tracking-[.2em] text-[#9b8252]">
             PRESTIGE CROWN / CUSTOMER RELATIONS
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-            <h1 className="text-xl font-light tracking-[-.03em]">
+            <h1 className="text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-[-.045em]">
               Vehicle Concierge
             </h1>
             <span className="text-[9px] tracking-[.15em] text-[#92928c]">
@@ -245,7 +245,7 @@ async function ConciergeInboxContent() {
           </div>
         </header>
 
-        <div className="mx-auto max-w-6xl px-5 py-8 md:px-10 md:py-10">
+        <div className="mx-auto max-w-6xl px-5 py-7 md:px-10 md:py-10">
           <div className="mb-8">
             <p className="mb-2 text-[9px] font-semibold tracking-[.22em] text-[#9b8252]">
               CUSTOMER EXPERIENCE
