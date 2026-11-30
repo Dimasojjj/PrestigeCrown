@@ -30,11 +30,11 @@ const activeStatuses = ["pending", "processing", "replied"];
 const historyStatuses = ["completed", "cancelled"];
 
 const statusLabels: Record<string, string> = {
-  pending: "Pending",
-  processing: "Processing",
-  replied: "Replied",
-  completed: "Completed",
-  cancelled: "Cancelled",
+  pending: "Menunggu",
+  processing: "Diproses",
+  replied: "Dibalas",
+  completed: "Selesai",
+  cancelled: "Dibatalkan",
 };
 
 export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
@@ -489,7 +489,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
             <p className="mt-1 text-sm text-white/40">
               {activeTab === "active"
                 ? "Manage ongoing customer requests and conversations."
-                : "Review completed and cancelled customer requests."}
+                : "Tinjau permintaan pelanggan yang telah selesai atau dibatalkan."}
             </p>
           </div>
 
