@@ -67,7 +67,7 @@ export default function AuctionSettlementsPage() {
   return (
     <main className="min-h-screen bg-[#090909] px-5 py-10 text-white md:px-10 md:py-14">
       <div className="mx-auto max-w-5xl">
-        <Link href="/account" className="mb-8 inline-flex text-[9px] tracking-[0.2em] text-[#c5a46d] transition hover:text-white">← MY ACCOUNT</Link>
+        <Link href="/auctions/account" className="mb-8 inline-flex text-[9px] tracking-[0.2em] text-[#c5a46d] transition hover:text-white">← MY ACCOUNT</Link>
         <header className="mb-10">
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#c5a46d]">
             PRESTIGE CROWN
@@ -163,7 +163,7 @@ export default function AuctionSettlementsPage() {
 
                 <div className="mt-5 flex flex-wrap gap-3 border-t border-white/10 pt-5">
                   <Link
-                    href="/account/post-sale"
+                    href="/auctions/follow-up"
                     className="inline-flex items-center justify-center border border-[#c5a46d] bg-[#c5a46d] px-5 py-3 text-[9px] font-semibold tracking-[0.16em] text-[#090909] transition hover:bg-transparent hover:text-[#d5b77f]"
                   >
                     LIHAT PROGRES PELUNASAN →
