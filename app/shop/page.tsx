@@ -372,6 +372,8 @@ export default function ShopPage() {
       vehicle !== null
   );
 
+      setCars(mappedVehicles);
+
       const availableSlugs = new Set(
         mappedVehicles.map((vehicle) => vehicle.slug)
       );
