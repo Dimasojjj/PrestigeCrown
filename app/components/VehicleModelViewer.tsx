@@ -46,7 +46,7 @@ export default function VehicleModelViewer({
   return (
     <div className="relative h-full min-h-[280px] w-full overflow-hidden bg-[#f1f0eb]">
       <Script
-        src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
+        src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"
         type="module"
         strategy="lazyOnload"
         onReady={() => setScriptReady(true)}
