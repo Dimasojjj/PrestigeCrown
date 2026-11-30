@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
@@ -17,6 +17,8 @@ export default function AdminMobileNavigation({
 }) {
   const [open, setOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -24,14 +26,36 @@ export default function AdminMobileNavigation({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+    const panel = panelRef.current;
+    const focusable = panel?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled])'
+    );
+    focusable?.[0]?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab" || !focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
-    window.addEventListener("keydown", closeOnEscape);
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
-      window.removeEventListener("keydown", closeOnEscape);
+      window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = previousOverflow;
+      triggerRef.current?.focus();
     };
   }, [open]);
 
@@ -39,6 +63,7 @@ export default function AdminMobileNavigation({
     <div className="px-4 py-3 lg:hidden">
       <button
         type="button"
+        ref={triggerRef}
         aria-expanded={open}
         aria-controls="admin-mobile-navigation"
         onClick={() => setOpen((value) => !value)}
@@ -64,6 +89,7 @@ export default function AdminMobileNavigation({
             />
             <motion.div
               key="admin-mobile-navigation-panel"
+              ref={panelRef}
               id="admin-mobile-navigation"
               role="dialog"
               aria-modal="true"
