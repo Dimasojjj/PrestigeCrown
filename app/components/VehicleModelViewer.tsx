@@ -19,13 +19,17 @@ export default function VehicleModelViewer({
   const [scriptFailed, setScriptFailed] = useState(false);
   const reduceMotion = useReducedMotion();
 
-  const fallbackImage = (
+  const fallbackImage = imageUrl ? (
     <img
       src={imageUrl}
       alt={alt}
       className="absolute inset-0 h-full w-full object-contain"
       loading="eager"
     />
+  ) : (
+    <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_35%,#f9f7f1,#e5e2d9)] text-[9px] tracking-[.2em] text-[#858680]">
+      PRESTIGE CROWN
+    </div>
   );
 
   if (!modelUrl) {
