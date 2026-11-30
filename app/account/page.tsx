@@ -176,13 +176,13 @@ export default function CustomerAccountPage() {
 
   if (loading) {
     return (
-      <main aria-busy="true" aria-label="Loading customer account" className="min-h-screen bg-[#101315] px-5 py-10 text-[#F4F2EC] sm:px-8">
+      <main aria-busy="true" aria-label="Loading customer account" className="min-h-screen bg-[#0D0E11] px-5 py-10 text-[#F4F2EC] sm:px-8">
         <div className="mx-auto max-w-7xl animate-pulse">
           <div className="flex items-center justify-between border-b border-white/10 pb-6">
             <div className="space-y-2"><div className="h-3 w-36 rounded bg-white/10" /><div className="h-2 w-24 rounded bg-white/5" /></div>
             <div className="h-9 w-20 rounded border border-white/10 bg-white/5" />
           </div>
-          <div className="mt-12 space-y-4"><div className="h-2 w-32 rounded bg-[#D7B76A]/20" /><div className="h-12 w-72 max-w-full rounded bg-white/10" /><div className="h-3 w-full max-w-lg rounded bg-white/5" /></div>
+          <div className="mt-12 space-y-4"><div className="h-2 w-32 rounded bg-[#C8A96E]/20" /><div className="h-12 w-72 max-w-full rounded bg-white/10" /><div className="h-3 w-full max-w-lg rounded bg-white/5" /></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((item) => <div key={item} className="h-36 rounded-xl border border-white/10 bg-white/[0.025]" />)}</div>
         </div>
       </main>
@@ -192,7 +192,7 @@ export default function CustomerAccountPage() {
   if (!account) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#151719] px-6 text-center text-[#F4F2EC]">
-        <p className="text-sm tracking-[0.2em] text-[#D7B76A]">
+        <p className="text-sm tracking-[0.2em] text-[#C8A96E]">
           UNABLE TO LOAD YOUR ACCOUNT
         </p>
 
@@ -202,7 +202,7 @@ export default function CustomerAccountPage() {
 
         <button
           onClick={loadAccount}
-          className="border border-[#D7B76A] px-6 py-3 text-xs tracking-widest text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
+          className="border border-[#C8A96E] px-6 py-3 text-xs tracking-widest text-[#C8A96E] transition hover:bg-[#C8A96E] hover:text-[#151719]"
         >
           TRY AGAIN
         </button>
@@ -235,7 +235,7 @@ export default function CustomerAccountPage() {
       title: "APPROVED",
       description: "Your simulation participant access has been approved. You can explore the auction room.",
       action: "EXPLORE AUCTIONS",
-      color: "text-[#D7B76A]",
+      color: "text-[#C8A96E]",
     },
     rejected: {
       title: "APPLICATION REJECTED",
@@ -260,22 +260,22 @@ export default function CustomerAccountPage() {
 
   return (
     <AccountGuard>
-      <main className="min-h-screen overflow-x-clip bg-[#101315] text-[#F4F2EC]">
-        <header className="border-b border-white/10 bg-[#1B1E20]">
+      <main className="min-h-screen overflow-x-clip bg-[#0D0E11] text-[#F4F2EC]">
+        <header className="border-b border-white/10 bg-[#16181D]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6 sm:py-6">
             <Link href="/shop" className="block">
               <p className="text-sm font-semibold tracking-[0.3em]">
                 PRESTIGE CROWN
               </p>
-              <p className="mt-1 text-[8px] tracking-[0.35em] text-[#D7B76A]">
-                DRIVE YOUR PRESTIGE
+              <p className="mt-1 text-[8px] tracking-[0.35em] text-[#C8A96E]">
+                PILIHAN KENDARAAN PRESTIGE CROWN.
               </p>
             </Link>
 
             <div className="flex items-center gap-5">
               <Link
                 href="/shop"
-                className="hidden text-[10px] tracking-[0.2em] text-white/55 transition hover:text-[#D7B76A] sm:block"
+                className="hidden text-[10px] tracking-[0.2em] text-white/55 transition hover:text-[#C8A96E] sm:block"
               >
                 SHOWROOM
               </Link>
@@ -283,9 +283,9 @@ export default function CustomerAccountPage() {
               <button
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="border border-white/15 px-4 py-2 text-[9px] tracking-[0.2em] text-white/70 transition hover:border-[#D7B76A] hover:text-[#D7B76A]"
+                className="border border-white/15 px-4 py-2 text-[9px] tracking-[0.2em] text-white/70 transition hover:border-[#C8A96E] hover:text-[#C8A96E]"
               >
-                {loggingOut ? "SIGNING OUT..." : "LOG OUT"}
+                {loggingOut ? "KELUAR..." : "KELUAR"}
               </button>
             </div>
           </div>
@@ -293,83 +293,82 @@ export default function CustomerAccountPage() {
 
         <section className="mx-auto max-w-7xl px-5 py-9 sm:px-6 sm:py-14 lg:py-16">
           <div className="mb-9 border-b border-white/10 pb-8 sm:mb-12 sm:pb-10">
-            <p className="mb-4 text-[10px] tracking-[0.4em] text-[#D7B76A]">
-              CUSTOMER PORTAL
+            <p className="mb-4 text-[10px] tracking-[0.4em] text-[#C8A96E]">
+              PORTAL PELANGGAN
             </p>
 
             <h1 className="text-[clamp(2rem,5vw,3.8rem)] font-light tracking-[-0.045em]">
-              WELCOME BACK,
+              SELAMAT DATANG,
               <br />
-              <span className="text-[#D7B76A]">
+              <span className="text-[#C8A96E]">
                 {profile.full_name.toUpperCase()}
               </span>
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-white/45">
-              Manage your personal account, saved vehicles, and
-              conversations with the PRESTIGE CROWN team.
+              Kelola profil, kendaraan tersimpan, dan percakapan Anda dengan tim PRESTIGE CROWN.
             </p>
           </div>
 
           <div className="pc-bento-grid mb-12">
             <div className="pc-bento-card-dark pc-card-interactive col-span-12 p-7 md:col-span-4">
               <p className="text-[9px] tracking-[0.25em] text-white/40">
-                ACCOUNT STATUS
+                STATUS AKUN
               </p>
               <p
                 className={`mt-5 text-2xl font-light ${
                   account.emailVerified
-                    ? "text-[#D7B76A]"
+                    ? "text-[#C8A96E]"
                     : "text-amber-400"
                 }`}
               >
-                {account.emailVerified ? "VERIFIED" : "UNVERIFIED"}
+                {account.emailVerified ? "TERVERIFIKASI" : "UNTERVERIFIKASI"}
               </p>
               <p className="mt-2 text-xs text-white/35">
                 {account.emailVerified
-                  ? "Email successfully verified"
-                  : "Please verify your email address"}
+                  ? "Email telah diverifikasi"
+                  : "Silakan verifikasi alamat email Anda"}
               </p>
             </div>
 
             <div className="pc-bento-card-dark pc-card-interactive col-span-12 p-7 md:col-span-4">
               <p className="text-[9px] tracking-[0.25em] text-white/40">
-                SAVED VEHICLES
+                KENDARAAN TERSIMPAN
               </p>
               <p className="mt-5 text-2xl font-light">
                 {wishlistCount}
               </p>
               <p className="mt-2 text-xs text-white/35">
-                Vehicles in your wishlist
+                Unit dalam daftar favorit
               </p>
             </div>
 
             <div className="pc-bento-card-dark pc-card-interactive col-span-12 p-7 md:col-span-4">
               <p className="text-[9px] tracking-[0.25em] text-white/40">
-                MEMBER SINCE
+                ANGGOTA SEJAK
               </p>
-              <p className="mt-5 text-lg font-light text-[#D7B76A]">
+              <p className="mt-5 text-lg font-light text-[#C8A96E]">
                 {account.joinedAt}
               </p>
               <p className="mt-2 text-xs text-white/35">
-                PRESTIGE CROWN member
+                Pelanggan Prestige Crown
               </p>
             </div>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <section className="border border-white/10 bg-[#202326] p-7 sm:p-9">
+            <section className="border border-white/10 bg-[#16181D] p-7 sm:p-9">
               <div className="mb-8 flex items-center justify-between">
                 <div>
-                  <p className="text-[9px] tracking-[0.3em] text-[#D7B76A]">
-                    PERSONAL INFORMATION
+                  <p className="text-[9px] tracking-[0.3em] text-[#C8A96E]">
+                    INFORMASI PRIBADI
                   </p>
                   <h2 className="mt-3 text-xl font-light tracking-wider">
-                    Account Profile
+                    Profil Akun
                   </h2>
                 </div>
 
-                <div className="flex h-12 w-12 items-center justify-center border border-[#D7B76A]/30 text-xl text-[#D7B76A]">
+                <div className="flex h-12 w-12 items-center justify-center border border-[#C8A96E]/30 text-xl text-[#C8A96E]">
                   ♛
                 </div>
               </div>
@@ -377,14 +376,14 @@ export default function CustomerAccountPage() {
               <div className="space-y-6">
                 <div>
                   <p className="mb-2 text-[9px] tracking-[0.2em] text-white/35">
-                    FULL NAME
+                    NAMA LENGKAP
                   </p>
                   <p className="text-sm">{profile.full_name}</p>
                 </div>
 
                 <div>
                   <p className="mb-2 text-[9px] tracking-[0.2em] text-white/35">
-                    EMAIL ADDRESS
+                    ALAMAT EMAIL
                   </p>
                   <p className="break-all text-sm">
                     {profile.email}
@@ -393,16 +392,16 @@ export default function CustomerAccountPage() {
 
                 <div>
                   <p className="mb-2 text-[9px] tracking-[0.2em] text-white/35">
-                    PHONE NUMBER
+                    NOMOR TELEPON
                   </p>
                   <p className="text-sm">
-                    {profile.phone || "Not provided"}
+                    {profile.phone || "Belum diisi"}
                   </p>
                 </div>
 
                 <div className="border-t border-white/10 pt-5">
                   <p className="text-[9px] tracking-[0.15em] text-white/25">
-                    CUSTOMER ID
+                    ID PELANGGAN
                   </p>
                   <p className="mt-2 break-all font-mono text-[10px] text-white/40">
                     {profile.id}
@@ -412,67 +411,80 @@ export default function CustomerAccountPage() {
             </section>
 
             <section>
-              <p className="mb-5 text-[9px] tracking-[0.3em] text-[#D7B76A]">
-                YOUR EXPERIENCE
+              <p className="mb-5 text-[9px] tracking-[0.3em] text-[#C8A96E]">
+                MENU PELANGGAN
               </p>
 
               <div className="space-y-4">
                 <Link
                   href="/wishlist"
-                  className="group flex items-center justify-between border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
+                  className="group flex items-center justify-between border border-white/10 bg-[#16181D] p-6 transition hover:border-[#C8A96E]/60"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">My Wishlist</p>
+                    <p className="text-sm tracking-wider">Daftar Favorit</p>
                     <p className="mt-2 text-xs text-white/40">
-                      View your saved vehicles
+                      Lihat kendaraan yang disimpan
                     </p>
                   </div>
-                  <span className="text-xl text-[#D7B76A] transition group-hover:translate-x-1">
+                  <span className="text-xl text-[#C8A96E] transition group-hover:translate-x-1">
                     →
                   </span>
                 </Link>
 
                 <Link
                   href="/shop"
-                  className="group flex items-center justify-between border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
+                  className="group flex items-center justify-between border border-white/10 bg-[#16181D] p-6 transition hover:border-[#C8A96E]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">
-                      Explore Showroom
+                      Jelajahi Showroom
                     </p>
                     <p className="mt-2 text-xs text-white/40">
-                      Discover available vehicles
+                      Lihat kendaraan yang tersedia
                     </p>
                   </div>
-                  <span className="text-xl text-[#D7B76A] transition group-hover:translate-x-1">
+                  <span className="text-xl text-[#C8A96E] transition group-hover:translate-x-1">
                     →
                   </span>
                 </Link>
 
                 <Link
                   href="/auctions/account"
-                  className="group flex items-center justify-between border border-[#D7B76A]/30 bg-[#D7B76A]/[0.06] p-6 transition hover:border-[#D7B76A]/70"
+                  className="group flex items-center justify-between border border-[#C8A96E]/30 bg-[#C8A96E]/[0.06] p-6 transition hover:border-[#C8A96E]/70"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">Auction Center</p>
+                    <p className="text-sm tracking-wider">Pusat Lelang</p>
                     <p className="mt-2 text-xs text-white/40">
                       Semua aktivitas, riwayat, deposit, dan tindak lanjut lelang berada di pusat lelang.
                     </p>
                   </div>
-                  <span className="text-xl text-[#D7B76A] transition group-hover:translate-x-1">→</span>
+                  <span className="text-xl text-[#C8A96E] transition group-hover:translate-x-1">→</span>
+                </Link>
+
+                <Link
+                  href="/account/auction-activity"
+                  className="group flex items-center justify-between border border-white/10 bg-[#16181D] p-6 transition hover:border-[#C8A96E]/60"
+                >
+                  <div>
+                    <p className="text-sm tracking-wider">Riwayat Penawaran</p>
+                    <p className="mt-2 text-xs text-white/40">
+                      Tinjau catatan penawaran dan status setiap lot.
+                    </p>
+                  </div>
+                  <span className="text-xl text-[#C8A96E] transition group-hover:translate-x-1">→</span>
                 </Link>
 
                 <Link
                   href="/account/concierge"
-                  className="group flex items-center justify-between border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
+                  className="group flex items-center justify-between border border-white/10 bg-[#16181D] p-6 transition hover:border-[#C8A96E]/60"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">Concierge</p>
+                    <p className="text-sm tracking-wider">Pesan & Test Drive</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Contact our automotive team
+                      Lihat percakapan dan permintaan test drive
                     </p>
                   </div>
-                  <span className="text-xl text-[#D7B76A] transition group-hover:translate-x-1">
+                  <span className="text-xl text-[#C8A96E] transition group-hover:translate-x-1">
                     →
                   </span>
                 </Link>
@@ -488,7 +500,7 @@ export default function CustomerAccountPage() {
 
         <footer className="border-t border-white/10 px-6 py-8 text-center">
           <p className="text-[9px] tracking-[0.3em] text-white/25">
-            PRESTIGE CROWN · DRIVE YOUR PRESTIGE
+            PRESTIGE CROWN · PILIHAN KENDARAAN PRESTIGE CROWN.
           </p>
         </footer>
       </main>
