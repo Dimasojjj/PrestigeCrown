@@ -55,8 +55,8 @@ export default function AuctionVerificationReview() {
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    setLoading(true);
-    setError("");
+    // Initial skeleton state is owned by useState; clear errors after the request resolves.
+    
     try {
       const [reviewResponse, accessResponse] = await Promise.all([
         fetch("/api/admin/auction-approval", { cache: "no-store" }),
