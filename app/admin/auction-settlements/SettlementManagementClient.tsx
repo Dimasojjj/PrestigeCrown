@@ -45,8 +45,10 @@ export default function SettlementManagementClient() {
   const [error, setError] = useState("");
 
   const load = useCallback(async (silent = false) => {
-    silent ? setRefreshing(true) : setLoading(true);
-    setError("");
+    if (silent) {
+      await Promise.resolve();
+      setRefreshing(true);
+    }
     try {
       const response = await fetch("/api/admin/auction-settlements", { cache: "no-store" });
       const result = await response.json();
@@ -54,6 +56,7 @@ export default function SettlementManagementClient() {
         throw new Error(result.message || "Gagal memuat riwayat lelang.");
       }
       setSettlements(result.settlements ?? []);
+      setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
     } finally {
