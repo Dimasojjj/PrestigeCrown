@@ -746,7 +746,7 @@ export default function Home() {
               <SectionLabel light>EXCLUSIVE SERVICE</SectionLabel>
 
               <p className="mt-7 text-[9px] tracking-[0.28em] text-[#D7B76A] sm:mt-10">
-                BEYOND THE PURCHASE
+                LEBIH DARI PEMBELIAN
               </p>
 
               <h2 className="mt-4 text-3xl font-medium leading-[1.08] tracking-[-0.06em] sm:text-4xl md:text-6xl">
@@ -817,7 +817,7 @@ export default function Home() {
 
                 <div>
                   <p className="text-base font-medium sm:text-xl">
-                    Driven by detail.
+                    Perhatian pada detail.
                   </p>
                   <p className="mt-2 text-[9px] leading-5 text-white/45 sm:mt-3 sm:text-[10px]">
                     Thoughtful service. Exceptional automobiles. A distinctive
@@ -900,7 +900,7 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
                 <div className="absolute bottom-5 left-5 text-[9px] tracking-[0.2em] text-white sm:bottom-8 sm:left-8">
-                  THE ART OF PERFORMANCE
+                  SENI BERKENDARA
                 </div>
               </div>
 
@@ -919,7 +919,7 @@ export default function Home() {
               <SectionLabel>DRIVING EXPERIENCE</SectionLabel>
 
               <p className="mt-7 text-[9px] tracking-[0.28em] text-[#A78B51] sm:mt-10 sm:text-[10px]">
-                PERFORMANCE / DESIGN / CHARACTER
+                PERFORMA / DESAIN / KARAKTER
               </p>
 
               <h2 className="mt-4 text-4xl font-semibold leading-[0.95] tracking-[-0.07em] sm:text-5xl md:text-6xl lg:text-7xl">
@@ -945,7 +945,7 @@ export default function Home() {
               </a>
 
              <p className="mt-9 border-t border-[#DAD8D1] pt-5 text-[9px] leading-5 tracking-[0.15em] text-[#888A87] sm:mt-14 sm:pt-7">
-  A DIFFERENT PERSPECTIVE ON AUTOMOTIVE EXCELLENCE
+  PANDANGAN YANG BERBEDA TENTANG OTOMOTIF
 </p>
             </motion.div>
           </div>
@@ -954,18 +954,18 @@ export default function Home() {
             {[
               {
                 number: "01",
-                title: "PERFORMANCE",
-                description: "Engineering that turns every drive into an experience.",
+                title: "PERFORMA",
+                description: "Rekayasa yang terasa dalam pengalaman berkendara.",
               },
               {
                 number: "02",
-                title: "CRAFTSMANSHIP",
-                description: "Attention to detail in every line and every finish.",
+                title: "KETELITIAN",
+                description: "Perhatian pada detail desain dan penyelesaian.",
               },
               {
                 number: "03",
-                title: "INDIVIDUALITY",
-                description: "A distinctive character that reflects your journey.",
+                title: "KARAKTER",
+                description: "Karakter kendaraan yang memberi pengalaman berbeda.",
               },
             ].map((item) => (
               <motion.div
@@ -1008,7 +1008,7 @@ export default function Home() {
         >
           <div>
             <p className="text-[9px] font-semibold tracking-[0.3em] text-[#292D31]/65">
-              YOUR NEXT CHAPTER STARTS HERE
+              HUBUNGI PRESTIGE CROWN
             </p>
             <h2 className="mt-5 text-3xl font-semibold leading-[1.05] tracking-[-0.06em] text-[#151719] sm:mt-7 sm:text-4xl md:text-7xl">
               Make your next
@@ -1021,7 +1021,7 @@ export default function Home() {
             href="/contact"
             className="group inline-flex items-center justify-between gap-6 border-b border-[#151719]/50 pb-3 text-[9px] font-bold tracking-[0.16em] transition-all hover:gap-8 sm:gap-10 sm:pb-4 sm:text-[10px] sm:tracking-[0.2em] sm:hover:gap-16"
           >
-            CONNECT WITH US
+            HUBUNGI KAMI
             <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
               <ArrowIcon diagonal />
             </span>
