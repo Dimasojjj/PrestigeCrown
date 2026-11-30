@@ -87,12 +87,12 @@ export default function PostSaleAccountPage() {
   const visibleCases = filter === "all" || filter === "cases" ? data.cases : [];
 
   return (
-    <main className="min-h-screen bg-[#151719] px-5 py-10 text-[#F4F2EC] md:px-10 md:py-14">
-      <div className="mx-auto max-w-6xl">
+    <main className="min-h-screen overflow-x-clip bg-[#101315] px-5 py-8 text-[#F4F2EC] sm:px-7 sm:py-10 lg:px-10 lg:py-12">
+      <div className="mx-auto max-w-7xl">
         <Link href="/auctions/account" className="text-[9px] tracking-[0.25em] text-[#D7B76A] transition hover:text-white">← MY ACCOUNT</Link>
         <header className="mb-9 mt-8">
           <p className="text-[9px] tracking-[0.32em] text-[#D7B76A]">PRESTIGE CROWN / CUSTOMER AREA</p>
-          <h1 className="mt-3 text-3xl font-light tracking-wide md:text-4xl">AUCTION CASE CENTER</h1>
+          <h1 className="mt-3 text-[clamp(1.9rem,4vw,3.1rem)] font-light tracking-[-0.045em]">AUCTION CASE CENTER</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">Pusat riwayat keikutsertaan lelang, hasil menang atau kalah, catatan deposit, dan tindak lanjut Admin.</p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/auctions/settlement" className="border border-[#D7B76A] bg-[#D7B76A] px-5 py-3 text-[9px] font-semibold tracking-widest text-[#151719] hover:bg-transparent hover:text-[#D7B76A]">DATA PELUNASAN</Link>
