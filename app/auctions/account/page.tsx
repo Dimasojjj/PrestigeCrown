@@ -11,7 +11,7 @@ const sections = [
 
 export default function CustomerAuctionCenterPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#101416] px-5 pb-16 pt-10 text-[#F4F2EC] sm:px-8 sm:pt-14 lg:px-14 lg:pb-24">
+    <main className="relative min-h-screen overflow-x-clip bg-[#101416] px-5 pb-14 pt-8 text-[#F4F2EC] sm:px-8 sm:pb-16 sm:pt-12 lg:px-14 lg:pb-20">
       <div className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full border border-[#D7B76A]/10" />
       <div className="pointer-events-none absolute -right-20 -top-20 h-[24rem] w-[24rem] rounded-full border border-[#D7B76A]/10" />
       <div className="relative mx-auto max-w-[1440px]">
