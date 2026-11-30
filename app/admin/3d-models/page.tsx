@@ -6,6 +6,10 @@ import { createSupabaseServer } from "../../../lib/supabase/server";
 import AdminVehiclePreview from "./AdminVehiclePreview";
 import AdminLogoutButton from "../components/AdminLogoutButton";
 
+// Authentication and the model-library query are request-time operations.
+// This protected admin route intentionally opts out of instant prerendering.
+export const instant = false;
+
 const nav = [
   { label: "OVERVIEW", href: "/admin", mark: "◫" },
   { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉" },
