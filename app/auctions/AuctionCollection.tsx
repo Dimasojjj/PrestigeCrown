@@ -90,7 +90,7 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
             </p>
           </div>
           <span className="border border-white/10 px-2.5 py-1.5 text-[8px] tracking-[0.12em] text-white/55">
-            {auction.status === "ended" ? "RESULT" : auction.status === "live" ? "BIDDING" : "SCHEDULE"}
+            {auction.status === "ended" ? "HASIL" : auction.status === "live" ? "PENAWARAN" : "JADWAL"}
           </span>
         </div>
 
