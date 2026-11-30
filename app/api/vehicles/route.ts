@@ -50,6 +50,9 @@ export async function GET() {
         image_4,
         mileage,
         transmission,
+        exterior_color,
+        wheel_design,
+        interior_trim,
         description,
         status
       `)
