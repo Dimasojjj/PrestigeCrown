@@ -56,6 +56,7 @@ export default function VehicleModelViewer({
       {scriptReady && !scriptFailed
         ? createElement("model-viewer", {
             src: modelUrl,
+            poster: imageUrl || undefined,
             alt,
             "camera-controls": "true",
             "auto-rotate": reduceMotion ? undefined : "true",
