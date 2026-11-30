@@ -160,6 +160,21 @@ export default function AuctionSettlementsPage() {
                     </p>
                   </div>
                 )}
+
+                <div className="mt-5 flex flex-wrap gap-3 border-t border-white/10 pt-5">
+                  <Link
+                    href="/account/post-sale"
+                    className="inline-flex items-center justify-center border border-[#c5a46d] bg-[#c5a46d] px-5 py-3 text-[9px] font-semibold tracking-[0.16em] text-[#090909] transition hover:bg-transparent hover:text-[#d5b77f]"
+                  >
+                    LIHAT PROGRES PELUNASAN →
+                  </Link>
+                  <Link
+                    href="/account/concierge"
+                    className="inline-flex items-center justify-center border border-white/20 px-5 py-3 text-[9px] tracking-[0.16em] text-white/75 transition hover:border-[#c5a46d] hover:text-[#d5b77f]"
+                  >
+                    CHAT DENGAN ADMIN
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
