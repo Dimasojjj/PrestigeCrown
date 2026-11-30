@@ -314,26 +314,26 @@ async function AuctionContent() {
 
 function AuctionLoading() {
   return (
-    <main className="min-h-screen animate-pulse bg-[#f4f2ed]">
-      <div className="bg-[#C8A96E] px-8 py-28">
-        <div className="h-3 w-48 rounded bg-white/10" />
-        <div className="mt-8 h-16 max-w-xl rounded bg-white/10" />
-        <div className="mt-5 h-3 max-w-sm rounded bg-white/10" />
+    <main className="min-h-screen bg-[#0D0E11]">
+      <div className="bg-[#16181D] px-8 py-28">
+        <div className="pc-skeleton h-3 w-48" />
+        <div className="pc-skeleton mt-8 h-16 max-w-xl" />
+        <div className="pc-skeleton mt-5 h-3 max-w-sm" />
       </div>
 
       <div className="mx-auto max-w-[1400px] px-6 py-16">
-        <div className="h-8 w-64 rounded bg-black/10" />
+        <div className="pc-skeleton h-8 w-64" />
         <div className="mt-9 grid gap-7 sm:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }).map((_, index) => (
             <div
               key={index}
-              className="overflow-hidden border border-[#dedbd3] bg-white"
+              className="overflow-hidden border border-white/10 bg-[#16181D]"
             >
-              <div className="aspect-[16/10] bg-black/10" />
+              <div className="pc-skeleton aspect-[16/10] rounded-none" />
               <div className="space-y-4 p-6">
-                <div className="h-3 w-24 rounded bg-black/10" />
-                <div className="h-6 w-48 rounded bg-black/10" />
-                <div className="h-16 rounded bg-black/5" />
+                <div className="pc-skeleton h-3 w-24" />
+                <div className="pc-skeleton h-6 w-48" />
+                <div className="pc-skeleton h-16" />
               </div>
             </div>
           ))}
