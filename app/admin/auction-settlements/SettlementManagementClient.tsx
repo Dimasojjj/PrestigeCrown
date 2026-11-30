@@ -171,7 +171,7 @@ export default function SettlementManagementClient() {
           </div>
         )}
         <p className="text-[10px] leading-relaxed text-white/30">
-          Riwayat ini hanya metadata demonstrasi. Nilai bid bukan tagihan dan tidak menimbulkan kewajiban pembayaran.
+          Riwayat ini merupakan catatan administrasi penawaran. Nilai penawaran bukan tagihan; penyelesaian transaksi hanya mengikuti konfirmasi dan dokumen resmi penyelenggara.
         </p>
       </section>
     </div>
