@@ -93,7 +93,7 @@ export default async function Admin3DModelLibraryPage() {
               <p className="text-[9px] font-semibold tracking-[.24em] text-[#9b8252]">PRESTIGE CROWN / INVENTORY ASSETS</p>
               <h1 className="mt-3 text-[clamp(1.8rem,4vw,3.1rem)] font-light tracking-[-.05em]">3D Model Library</h1>
               <p className="mt-3 max-w-2xl text-xs leading-6 text-[#777873]">
-                Preview the GLB models assigned to pre-owned vehicles. Add or replace a model from each vehicle's inventory form. Vehicles without a model continue to use their photo gallery.
+                Preview the GLB models assigned to pre-owned vehicles. Add or replace a model from each vehicle&apos;s inventory form. Vehicles without a model continue to use their photo gallery.
               </p>
             </div>
             <Link href="/admin/inventory/new" className="pc-button-motion inline-flex min-h-11 items-center justify-center bg-[#17191b] px-5 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#806a3d]">
