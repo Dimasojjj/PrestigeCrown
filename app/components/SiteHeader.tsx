@@ -293,7 +293,7 @@ export default function SiteHeader() {
         initial={{ y: -90, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className={`fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
+        className={`pc-glass fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
           menuOpen
             ? "border-white/10 bg-[#111416]"
             : "border-white/10 bg-[#111416]/80 backdrop-blur-xl"
