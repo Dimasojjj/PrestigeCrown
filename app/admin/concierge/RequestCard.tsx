@@ -86,16 +86,16 @@
     note,
   }: RequestCardProps) {
     const [status, setStatus] = useState(initialStatus || "pending");
-  const displayStatusLabels =
-    enquiryType === "test_drive"
-      ? {
-          pending: "Menunggu konfirmasi",
-          processing: "Disetujui",
-          replied: "Jadwal diperbarui",
-          completed: "Selesai",
-          cancelled: "Dibatalkan",
-        }
-      : statusLabels;
+    const displayStatusLabels: Record<string, string> =
+      enquiryType === "test_drive"
+        ? {
+            pending: "Menunggu konfirmasi",
+            processing: "Disetujui",
+            replied: "Jadwal diperbarui",
+            completed: "Selesai",
+            cancelled: "Dibatalkan",
+          }
+        : statusLabels;
     const [expanded, setExpanded] = useState(false);
     const [chatOpen, setChatOpen] = useState(false);
 
