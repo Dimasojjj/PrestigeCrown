@@ -202,10 +202,10 @@ async function AuctionManagementContent() {
     auctionError || vehicleError || bidError || winnerError;
 
   return (
-    <main className="min-h-screen bg-[#f3f0e9] text-[#20201e]">
-      <div className="flex min-h-screen">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#20201e]">
+      <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
         {/* DESKTOP SIDEBAR */}
-        <aside className="hidden w-[250px] shrink-0 flex-col bg-[#171817] p-7 text-white lg:flex">
+        <aside className="hidden min-w-0 flex-col bg-[#171817] p-6 text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
           <div className="mb-12">
             <AdminBrand />
           </div>
@@ -275,7 +275,7 @@ async function AuctionManagementContent() {
               <p className="text-[9px] tracking-[0.3em] text-[#9b8055]">
                 PRESTIGE CROWN / AUCTION CENTER
               </p>
-              <h1 className="mt-3 text-2xl font-light tracking-tight sm:text-3xl">
+              <h1 className="mt-3 text-[clamp(1.6rem,3vw,2.35rem)] font-light tracking-[-0.045em]">
                 Auction Management
               </h1>
             </div>
@@ -286,7 +286,7 @@ async function AuctionManagementContent() {
             </span>
           </header>
 
-          <div className="mx-auto max-w-[1500px] px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
+          <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
             {/* INTRO */}
             <div className="flex flex-col justify-between gap-6 border-b border-[#d9d8d1] pb-8 sm:flex-row sm:items-end">
               <div>
@@ -294,7 +294,7 @@ async function AuctionManagementContent() {
                   EXCLUSIVE VEHICLE AUCTIONS
                 </p>
 
-                <h2 className="mt-3 text-3xl font-light tracking-tight md:text-4xl">
+                <h2 className="mt-3 text-[clamp(1.9rem,4vw,3.2rem)] font-light tracking-[-0.05em]">
                   The art of the{" "}
                   <span className="italic">winning bid.</span>
                 </h2>
@@ -681,7 +681,7 @@ async function AuctionManagementContent() {
 function AuctionLoading() {
   return (
     <main className="min-h-screen animate-pulse bg-[#f3f0e9]">
-      <div className="flex min-h-screen">
+      <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
         <aside className="hidden w-[250px] shrink-0 bg-[#171817] p-7 lg:block">
           <div className="h-10 w-32 rounded bg-white/10" />
           <div className="mt-14 h-3 w-28 rounded bg-white/10" />
