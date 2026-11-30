@@ -298,9 +298,12 @@ export default function NewVehicleAdminPage() {
   const [year, setYear] = useState("");
   const [price, setPrice] = useState("");
   const [power, setPower] = useState("");
-  const [condition, setCondition] = useState<"New" | "Pre-Owned">("Pre-Owned");
+  const condition = "Pre-Owned" as const;
   const [mileage, setMileage] = useState("");
   const [transmission, setTransmission] = useState("");
+  const [exteriorColor, setExteriorColor] = useState("");
+  const [wheelDesign, setWheelDesign] = useState("");
+  const [interiorTrim, setInteriorTrim] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<VehicleStatus>("draft");
 
@@ -396,6 +399,9 @@ export default function NewVehicleAdminPage() {
     formData.append("condition", condition);
     formData.append("mileage", mileage.trim());
     formData.append("transmission", transmission);
+    formData.append("exterior_color", exteriorColor.trim());
+    formData.append("wheel_design", wheelDesign.trim());
+    formData.append("interior_trim", interiorTrim.trim());
     formData.append("description", description.trim());
     formData.append("status", status);
 
@@ -603,20 +609,6 @@ export default function NewVehicleAdminPage() {
                     />
                   </FormField>
 
-                  <FormField label="CONDITION">
-                    <select
-                      value={condition}
-                      onChange={(e) =>
-                        setCondition(e.target.value as "New" | "Pre-Owned")
-                      }
-                      className={inputClass}
-                      disabled={isSaving}
-                    >
-                      <option value="New">New</option>
-                      <option value="Pre-Owned">Pre-Owned</option>
-                    </select>
-                  </FormField>
-
                   <FormField label="MILEAGE">
                     <input
                       value={mileage}
@@ -642,6 +634,15 @@ export default function NewVehicleAdminPage() {
                       <option value="CVT">CVT</option>
                       <option value="Other">Other</option>
                     </select>
+                  </FormField>
+                  <FormField label="ACTUAL EXTERIOR COLOUR">
+                    <input value={exteriorColor} onChange={(e) => setExteriorColor(e.target.value)} placeholder="e.g. Jet Black Metallic" className={inputClass} maxLength={80} disabled={isSaving} />
+                  </FormField>
+                  <FormField label="WHEEL DESIGN">
+                    <input value={wheelDesign} onChange={(e) => setWheelDesign(e.target.value)} placeholder="e.g. 20-inch Sport Design" className={inputClass} maxLength={100} disabled={isSaving} />
+                  </FormField>
+                  <FormField label="INTERIOR TRIM">
+                    <input value={interiorTrim} onChange={(e) => setInteriorTrim(e.target.value)} placeholder="e.g. Black Leather" className={inputClass} maxLength={100} disabled={isSaving} />
                   </FormField>
                 </div>
               </div>
