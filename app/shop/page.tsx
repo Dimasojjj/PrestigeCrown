@@ -51,7 +51,7 @@ const featuredSlugs = [
 ];
 
 const WISHLIST_KEY = "prestige-crown-wishlist";
-const COMPARE_KEY = "prestige-crown-compare";
+const BANDINGKAN_KEY = "prestige-crown-compare";
 const VEHICLES_UPDATED_EVENT = "prestige-crown-vehicles-updated";
 
 const FALLBACK_IMAGE =
@@ -64,7 +64,7 @@ function formatVehiclePrice(price: number | string) {
   const value = Number(price);
 
   if (!Number.isFinite(value) || value <= 0) {
-    return "Price on request";
+    return "Hubungi kami";
   }
 
   return new Intl.NumberFormat("id-ID", {
@@ -95,15 +95,15 @@ function priceValue(price: string) {
 function getStatusLabel(status: VehicleStatus) {
   switch (status) {
     case "published":
-      return "AVAILABLE";
+      return "TERSEDIA";
     case "coming_soon":
-      return "COMING SOON";
+      return "SEGERA HADIR";
     case "reserved":
-      return "RESERVED";
+      return "DIPESAN";
     case "sold":
-      return "SOLD";
+      return "TERJUAL";
     default:
-      return "UNAVAILABLE";
+      return "TIDAK TERSEDIA";
   }
 }
 
@@ -147,7 +147,7 @@ function saveVehicleLists(
       JSON.stringify(favorites)
     );
     localStorage.setItem(
-      COMPARE_KEY,
+      BANDINGKAN_KEY,
       JSON.stringify(compareCars)
     );
 
@@ -215,16 +215,16 @@ function mapApiVehicle(
     year: String(vehicle.year || ""),
     condition: "PRE-OWNED",
     price: formatVehiclePrice(price),
-    power: String(vehicle.power || "Not specified"),
-    engine: "Not specified",
+    power: String(vehicle.power || "Belum tersedia"),
+    engine: "Belum tersedia",
     transmission: String(
-      vehicle.transmission || "Not specified"
+      vehicle.transmission || "Belum tersedia"
     ),
-    drivetrain: "Not specified",
-    mileage: String(vehicle.mileage || "Not specified"),
-    exteriorColor: String(vehicle.exterior_color || "Not recorded"),
-    wheelDesign: String(vehicle.wheel_design || "Not recorded"),
-    interiorTrim: String(vehicle.interior_trim || "Not recorded"),
+    drivetrain: "Belum tersedia",
+    mileage: String(vehicle.mileage || "Belum tersedia"),
+    exteriorColor: String(vehicle.exterior_color || "Belum dicatat"),
+    wheelDesign: String(vehicle.wheel_design || "Belum dicatat"),
+    interiorTrim: String(vehicle.interior_trim || "Belum dicatat"),
     model3dUrl: String(vehicle.model_3d_url || ""),
     image: mainImage,
     gallery,
@@ -307,7 +307,7 @@ export default function ShopPage() {
   const [vehiclesError, setVehiclesError] = useState("");
 
   const [activeCategory, setActiveCategory] =
-    useState("ALL VEHICLES");
+    useState("SEMUA KENDARAAN");
   const [activeBrand, setActiveBrand] = useState("ALL");
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState("FEATURED");
@@ -383,7 +383,7 @@ export default function ShopPage() {
       ).filter((slug) => availableSlugs.has(slug));
 
       const updatedCompare = readStoredList(
-        COMPARE_KEY
+        BANDINGKAN_KEY
       ).filter((slug) => availableSlugs.has(slug));
 
       setFavorites(updatedFavorites);
@@ -413,7 +413,7 @@ export default function ShopPage() {
 
   const categories = useMemo(
     () => [
-      "ALL VEHICLES",
+      "SEMUA KENDARAAN",
       ...Array.from(
         new Set(cars.map((car) => car.category))
       ).sort(),
@@ -432,7 +432,7 @@ export default function ShopPage() {
   useEffect(() => {
     const syncVehicleLists = () => {
       setFavorites(readStoredList(WISHLIST_KEY));
-      setCompareCars(readStoredList(COMPARE_KEY));
+      setCompareCars(readStoredList(BANDINGKAN_KEY));
     };
 
     syncVehicleLists();
@@ -514,7 +514,7 @@ export default function ShopPage() {
 
     const result = cars.filter((car) => {
       const matchesCategory =
-        activeCategory === "ALL VEHICLES" ||
+        activeCategory === "SEMUA KENDARAAN" ||
         car.category === activeCategory;
 
       const matchesBrand =
@@ -612,7 +612,7 @@ export default function ShopPage() {
   }
 
   function resetFilters() {
-    setActiveCategory("ALL VEHICLES");
+    setActiveCategory("SEMUA KENDARAAN");
     setActiveBrand("ALL");
     setSearch("");
     setSortOrder("FEATURED");
@@ -775,25 +775,25 @@ export default function ShopPage() {
             transition={{ duration: 0.9 }}
           >
             <SectionEyebrow light>
-              THE PRESTIGE COLLECTION
+              KOLEKSI PRESTIGE CROWN
             </SectionEyebrow>
 
             <h1 className="mt-6 max-w-4xl text-[clamp(2.7rem,6.5vw,6rem)] font-medium leading-[.9] tracking-[-.07em] sm:mt-7">
-              THE ART OF
+              PILIHAN YANG
               <br />
-              <span className="font-light italic text-[#d7bd84]">THE COLLECTION.</span>
+              <span className="font-light italic text-[#d7bd84]">DIPILIH DENGAN CERMAT.</span>
             </h1>
 
             <div className="mt-6 flex flex-col gap-5 sm:mt-7 md:flex-row md:items-end md:justify-between">
               <p className="max-w-sm text-xs leading-6 text-white/65 sm:text-[13px] sm:leading-7">
-                Explore the complete vehicle collection. Review each car’s recorded specifications, actual photographs, and disclosed condition details.
+                Jelajahi seluruh koleksi kendaraan. Periksa spesifikasi yang tercatat, foto unit, dan informasi kondisi sebelum menghubungi tim kami.
               </p>
 
               <a
                 href="#vehicle-collection"
                 className="group inline-flex w-fit items-center gap-5 border-b border-[#d7bd84] pb-3 text-[9px] font-semibold tracking-[.2em] transition-all hover:gap-9"
               >
-                DISCOVER THE COLLECTION
+                JELAJAHI KOLEKSI
                 <Arrow />
               </a>
             </div>
@@ -819,23 +819,21 @@ export default function ShopPage() {
         <div className="grid gap-8 border-b border-[#d8d5cc] pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <SectionEyebrow>
-              A CURATED SELECTION
+              KOLEKSI KENDARAAN
             </SectionEyebrow>
 
             <h2 className="mt-4 text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
-              The art of
+              Pilihan yang
               <br />
               <span className="font-light italic text-[#9b804c]">
-                choosing.
+                tepat.
               </span>
             </h2>
           </div>
 
           <div className="max-w-sm lg:pb-2">
             <p className="text-xs leading-7 text-[#777a75] md:text-sm">
-              Each automobile has its own story. Explore our
-              selection and find the one that feels unmistakably
-              yours.
+              Setiap kendaraan memiliki karakter dan spesifikasi tersendiri. Bandingkan detailnya untuk menentukan pilihan yang sesuai.
             </p>
 
             <div className="mt-6 flex items-center gap-5">
@@ -845,7 +843,7 @@ export default function ShopPage() {
                   : String(filteredCars.length).padStart(2, "0")}
               </span>
               <span className="max-w-[100px] text-[8px] leading-4 tracking-[.17em] text-[#8a8d86]">
-                VEHICLES IN THE COLLECTION
+                UNIT DALAM KOLEKSI
               </span>
             </div>
           </div>
@@ -903,7 +901,7 @@ export default function ShopPage() {
               onChange={(event) =>
                 setSearch(event.target.value)
               }
-              placeholder="Search make or model..."
+              placeholder="Cari merek atau model..."
               className="w-full bg-transparent py-3 text-xs outline-none placeholder:text-[#999a93]"
             />
 
@@ -926,7 +924,7 @@ export default function ShopPage() {
             }
             className="h-11 w-full border-b border-[#c9c6be] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
           >
-            <option value="ALL">ALL MAKES</option>
+            <option value="ALL">SEMUA MEREK</option>
             {brands.map((brand) => (
               <option key={brand} value={brand}>
                 {brand}
@@ -941,10 +939,10 @@ export default function ShopPage() {
             }
             className="h-11 w-full border-b border-[#c9c6be] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
           >
-            <option value="FEATURED">CURATED ORDER</option>
-            <option value="NEWEST">MODEL YEAR: NEWEST</option>
-            <option value="PRICE_LOW">PRICE: LOW TO HIGH</option>
-            <option value="PRICE_HIGH">PRICE: HIGH TO LOW</option>
+            <option value="FEATURED">URUTAN PILIHAN</option>
+            <option value="NEWEST">TAHUN: TERBARU</option>
+            <option value="PRICE_LOW">HARGA: TERENDAH</option>
+            <option value="PRICE_HIGH">HARGA: TERTINGGI</option>
           </select>
 
           <button
@@ -953,7 +951,7 @@ export default function ShopPage() {
             className="flex h-11 items-center justify-center gap-3 border border-[#c9c6be] px-5 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#9b804c] hover:bg-[#191b19] hover:text-white"
           >
             <span className="text-base">♡</span>
-            SAVED
+            TERSIMPAN
             <span className="text-[#9b804c]">
               {favorites.length}
             </span>
@@ -964,7 +962,7 @@ export default function ShopPage() {
         <div className="flex flex-wrap items-center justify-between gap-3 py-5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[8px] tracking-[.16em] text-[#858780]">
-              SHOWING {filteredCars.length} VEHICLES
+              MENAMPILKAN {filteredCars.length} UNIT
             </span>
 
             {activeBrand !== "ALL" && (
@@ -983,13 +981,13 @@ export default function ShopPage() {
           {(activeBrand !== "ALL" ||
             search ||
             sortOrder !== "FEATURED" ||
-            activeCategory !== "ALL VEHICLES") && (
+            activeCategory !== "SEMUA KENDARAAN") && (
             <button
               type="button"
               onClick={resetFilters}
               className="text-[8px] font-semibold tracking-[.15em] text-[#9b804c] transition hover:text-[#191b19]"
             >
-              RESET SELECTION ×
+              HAPUS FILTER ×
             </button>
           )}
         </div>
@@ -1007,7 +1005,7 @@ export default function ShopPage() {
         ) : vehiclesError ? (
           <div className="border-y border-[#d8d5cc] py-24 text-center">
             <p className="text-[9px] font-semibold tracking-[.2em] text-red-700">
-              COLLECTION UNAVAILABLE
+              KOLEKSI TIDAK TERSEDIA
             </p>
             <p className="mt-4 text-xs text-[#777a75]">
               {vehiclesError}
@@ -1017,26 +1015,26 @@ export default function ShopPage() {
               onClick={loadVehicles}
               className="mt-7 border border-[#191b19] px-7 py-4 text-[9px] font-semibold tracking-[.15em] transition hover:bg-[#191b19] hover:text-white"
             >
-              TRY AGAIN
+              COBA LAGI
             </button>
           </div>
         ) : filteredCars.length === 0 ? (
           <div className="border-y border-[#d8d5cc] py-28 text-center">
             <p className="text-[9px] tracking-[.2em] text-[#9b804c]">
-              NO MATCHING VEHICLES
+              KENDARAAN TIDAK DITEMUKAN
             </p>
             <h3 className="mt-4 text-3xl font-medium tracking-[-.05em]">
-              Nothing found.
+              Tidak ada hasil.
             </h3>
             <p className="mt-3 text-xs text-[#777a75]">
-              Try adjusting your search or selected filters.
+              Ubah kata pencarian atau filter untuk melihat pilihan lain.
             </p>
             <button
               type="button"
               onClick={resetFilters}
               className="mt-7 border-b border-[#9b804c] pb-2 text-[9px] font-semibold tracking-[.16em]"
             >
-              CLEAR SELECTION
+              HAPUS PILIHAN
             </button>
           </div>
         ) : (
@@ -1047,7 +1045,7 @@ export default function ShopPage() {
 
               const layoutVariant = index % 4;
               const editorialFeature =
-                layoutVariant === 0 && activeCategory === "ALL VEHICLES";
+                layoutVariant === 0 && activeCategory === "SEMUA KENDARAAN";
               const layoutClass =
                 layoutVariant === 0
                   ? "lg:col-span-7"
@@ -1112,11 +1110,16 @@ export default function ShopPage() {
                       </span>
                     </div>
 
-                    {featured && (
-                      <span className="absolute right-4 top-4 bg-[#d7bd84] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#191b19] md:right-5 md:top-5">
-                        EDITOR&apos;S PICK
+                    <div className="absolute right-4 top-4 flex flex-col items-end gap-2 md:right-5 md:top-5">
+                      <span className="border border-white/45 bg-black/35 px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-white backdrop-blur-sm">
+                        {car.model3dUrl ? "TAMPILAN 3D" : "GALERI FOTO 2D"}
                       </span>
-                    )}
+                      {featured && (
+                        <span className="bg-[#C8A96E] px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-[#0D0E11]">
+                          PILIHAN EDITOR
+                        </span>
+                      )}
+                    </div>
 
                     <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#f1efe9] text-[#191b19] transition-all duration-300 group-hover:bg-[#d7bd84] md:bottom-5 md:right-5">
                       <Arrow diagonal />
@@ -1124,7 +1127,7 @@ export default function ShopPage() {
 
                     {editorialFeature && (
                       <span className="absolute bottom-6 left-5 hidden text-[9px] font-semibold tracking-[.2em] text-white md:block">
-                        THE FEATURED AUTOMOBILE
+                        UNIT PILIHAN
                       </span>
                     )}
                   </button>
@@ -1141,8 +1144,8 @@ export default function ShopPage() {
                       }`}
                     >
                       {favorites.includes(car.slug)
-                        ? "♥ SAVED TO WISHLIST"
-                        : "♡ SAVE VEHICLE"}
+                        ? "♥ TERSIMPAN TO WISHLIST"
+                        : "♡ SIMPAN UNIT"}
                     </button>
 
                     <button
@@ -1156,8 +1159,8 @@ export default function ShopPage() {
                       }`}
                     >
                       {compareCars.includes(car.slug)
-                        ? "✓ SELECTED"
-                        : "+ COMPARE"}
+                        ? "✓ DIPILIH"
+                        : "+ BANDINGKAN"}
                     </button>
                   </div>
 
@@ -1191,7 +1194,7 @@ export default function ShopPage() {
 
                   <div className="mt-5 flex items-center justify-between border-t border-[#d8d5cc] pt-4">
                     <span className="text-[8px] tracking-[.12em] text-[#777a75]">
-                      {car.power}
+                      {car.mileage} km
                       <span className="mx-2">·</span>
                       {car.transmission}
                     </span>
@@ -1201,7 +1204,7 @@ export default function ShopPage() {
                       onClick={() => openCar(car)}
                       className="inline-flex items-center gap-2 text-[8px] font-semibold tracking-[.16em] text-[#9b804c] transition-all hover:gap-4 hover:text-[#191b19]"
                     >
-                      DISCOVER
+                      LIHAT DETAIL
                       <Arrow diagonal />
                     </button>
                   </div>
@@ -1211,7 +1214,7 @@ export default function ShopPage() {
           </div>
         )}
 
-        {/* COMPARE BAR */}
+        {/* BANDINGKAN BAR */}
         <AnimatePresence>
           {compareCars.length > 0 && (
             <motion.div
@@ -1223,10 +1226,10 @@ export default function ShopPage() {
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                   <p className="text-[9px] font-semibold tracking-[.18em] text-[#d7bd84]">
-                    VEHICLE COMPARISON
+                    PERBANDINGAN KENDARAAN
                   </p>
                   <p className="mt-2 text-xs text-white/65">
-                    {compareCars.length} of 3 vehicles selected
+                    {compareCars.length} dari 3 unit dipilih
                   </p>
                 </div>
 
@@ -1255,7 +1258,7 @@ export default function ShopPage() {
                     onClick={clearCompare}
                     className="border border-white/25 px-4 py-3 text-[9px] tracking-[.12em] transition hover:border-[#d7bd84]"
                   >
-                    CLEAR
+                    HAPUS
                   </button>
 
                   <button
@@ -1264,7 +1267,7 @@ export default function ShopPage() {
                     disabled={compareCars.length < 2}
                     className="bg-[#d7bd84] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-[#191b19] transition hover:bg-[#c5a66c] disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    COMPARE VEHICLES
+                    BANDINGKAN VEHICLES
                   </button>
                 </div>
               </div>
@@ -1282,14 +1285,14 @@ export default function ShopPage() {
         <div className="relative mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <SectionEyebrow light>
-              THE PRESTIGE STANDARD
+              STANDAR PRESTIGE CROWN
             </SectionEyebrow>
 
             <h2 className="mt-5 max-w-3xl text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
-              Not simply a car.
+              Bukan sekadar kendaraan.
               <br />
               <span className="font-light italic text-[#d7bd84]">
-                A way of moving.
+                Cara untuk bergerak.
               </span>
             </h2>
 
@@ -1305,7 +1308,7 @@ export default function ShopPage() {
             href="/contact"
             className="inline-flex w-fit items-center gap-5 border-b border-[#d7bd84] pb-3 text-[9px] font-semibold tracking-[.17em] transition-all hover:gap-8"
           >
-            SPEAK WITH OUR TEAM
+            HUBUNGI TIM KAMI
             <Arrow />
           </a>
         </div>
@@ -1374,7 +1377,7 @@ export default function ShopPage() {
                 <div className="mt-7 space-y-5">
                   <div className="flex items-center justify-between">
                     <p className="text-[9px] font-semibold tracking-[.16em]">
-                      SAVED VEHICLES
+                      TERSIMPAN VEHICLES
                     </p>
                     <span className="text-[9px] tracking-wider text-[#9b804c]">
                       {wishlistVehicles.length} VEHICLES
@@ -1828,7 +1831,7 @@ export default function ShopPage() {
         )}
       </AnimatePresence>
 
-      {/* COMPARE MODAL */}
+      {/* BANDINGKAN MODAL */}
       <AnimatePresence>
         {compareOpen && (
           <motion.div
@@ -2018,7 +2021,7 @@ export default function ShopPage() {
 
               <div className="mt-6 border-y border-[#d8d5cc] py-4">
                 <p className="text-[8px] tracking-[.18em] text-[#9b804c]">
-                  SELECTED VEHICLE
+                  DIPILIH VEHICLE
                 </p>
                 <p className="mt-2 text-sm font-semibold">
                   {selectedCar.brand} {selectedCar.name}
@@ -2030,9 +2033,9 @@ export default function ShopPage() {
 
                 {requestType === "configuration" && (
                   <div className="mt-3 text-[10px] leading-6 text-[#55595a]">
-                    <p>Exterior colour: {selectedCar?.exteriorColor || "Not recorded"}</p>
-                    <p>Wheel design: {selectedCar?.wheelDesign || "Not recorded"}</p>
-                    <p>Interior trim: {selectedCar?.interiorTrim || "Not recorded"}</p>
+                    <p>Exterior colour: {selectedCar?.exteriorColor || "Belum dicatat"}</p>
+                    <p>Wheel design: {selectedCar?.wheelDesign || "Belum dicatat"}</p>
+                    <p>Interior trim: {selectedCar?.interiorTrim || "Belum dicatat"}</p>
                   </div>
                 )}
               </div>
