@@ -1,6 +1,6 @@
 ---
 name: prestige-crown-design
-description: Brand-specific design language for PRESTIGE CROWN. Use whenever creating, redesigning, reviewing, or polishing public showroom pages, Collection, vehicle details, Services, auction experiences, Customer Portal, or Admin UI.
+description: "Brand-specific design language for PRESTIGE CROWN. NEVER trigger automatically; use when the user explicitly requests the PRESTIGE CROWN brand system or when a project instruction selects it."
 ---
 
 # PRESTIGE CROWN — Atelier of Motion
