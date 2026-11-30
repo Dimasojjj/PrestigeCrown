@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { createSupabaseServer } from "../../../lib/supabase/server";
 
@@ -6,7 +5,6 @@ export async function GET() {
   try {
     const supabase = createSupabaseServer();
 
-    // Ambil kendaraan sesuai status publik
     const { data, error } = await supabase
       .from("vehicles")
       .select(`
@@ -48,7 +46,10 @@ export async function GET() {
       return NextResponse.json(
         {
           success: false,
-          message: "Unable to load vehicle collection.",
+          message:
+            process.env.NODE_ENV === "development"
+              ? `Vehicle query failed: ${error.message} (code: ${error.code ?? "unknown"})`
+              : "Unable to load vehicle collection.",
         },
         { status: 500 }
       );
@@ -68,10 +69,16 @@ export async function GET() {
   } catch (error) {
     console.error("Public vehicles API error:", error);
 
+    const detail =
+      error instanceof Error ? error.message : "Unknown server error";
+
     return NextResponse.json(
       {
         success: false,
-        message: "An unexpected error occurred.",
+        message:
+          process.env.NODE_ENV === "development"
+            ? `Vehicle API failed: ${detail}`
+            : "An unexpected error occurred.",
       },
       { status: 500 }
     );
