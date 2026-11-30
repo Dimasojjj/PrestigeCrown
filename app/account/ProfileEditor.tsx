@@ -54,6 +54,7 @@ export default function ProfileEditor({
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- profile state is updated only after the asynchronous request resolves.
     loadProfile();
   }, []);
 
