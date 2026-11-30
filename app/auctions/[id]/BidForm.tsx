@@ -148,7 +148,7 @@ async function submitOffer(value: number) {
       {latestOffer !== null && (
         <div className="mt-5 border border-white/10 bg-white/[0.03] p-4">
           <p className="text-[9px] tracking-[0.16em] text-white/40">
-            LAST RECORDED DEMO BID
+            LAST RECORDED BID
           </p>
           <p className="mt-2 text-lg font-semibold text-[#d5b77f]">
             {formatRupiah(latestOffer)}
