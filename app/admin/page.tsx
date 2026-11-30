@@ -251,10 +251,10 @@ async function AdminDashboardContent() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#f4f3ef] text-[#1b1d1d] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#f2f0e9] text-[#1b1d1d] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
       {/* SIDEBAR */}
-      <aside className="flex flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
-        <div className="border-b border-white/10 px-6 py-7">
+      <aside className="flex flex-col bg-[#141718] text-white lg:sticky lg:top-0 lg:h-screen">
+        <div className="border-b border-white/10 px-5 py-6 lg:px-6 lg:py-8">
           <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
             PRESTIGE CROWN
           </p>
@@ -312,12 +312,12 @@ async function AdminDashboardContent() {
 
       {/* MAIN CONTENT */}
       <section className="min-w-0">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#deddd7] bg-white px-5 py-5 md:px-10">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#deddd7] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
           <div>
             <p className="text-[9px] tracking-[.2em] text-[#9b8252]">
               PRESTIGE CROWN / CONTROL CENTER
             </p>
-            <h1 className="mt-2 text-xl font-light tracking-[-.03em]">
+            <h1 className="mt-2 text-2xl font-light tracking-[-.04em]">
               Overview
             </h1>
           </div>
@@ -332,7 +332,7 @@ async function AdminDashboardContent() {
           </div>
         </header>
 
-        <div className="mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10">
+        <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
           {/* INTRO */}
           <div className="flex flex-col justify-between gap-5 border-b border-[#d9d8d1] pb-7 sm:flex-row sm:items-end">
             <div>
