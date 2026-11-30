@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
       return json({ success: false, message: "Nama pengirim wajib diisi (maksimal 80 karakter)." }, 400);
     }
 
-    if (!/^000\\d{9,13}$/.test(senderAccountNumber)) {
+    if (!/^000\d{9,13}$/.test(senderAccountNumber)) {
       return json({ success: false, message: "Nomor rekening uji harus diawali 000 dan berisi 12–16 digit. Jangan gunakan nomor rekening asli." }, 400);
     }
 
