@@ -40,14 +40,14 @@ async function CreateAuctionContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f5f2eb] text-[#171714]">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#171714]">
       <header className="border-b border-white/10 bg-[#11110f] text-white">
-        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-5 px-5 py-6 md:px-10">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-10">
           <div>
             <p className="text-[10px] tracking-[0.4em] text-[#c6a66b]">
               PRESTIGE CROWN
             </p>
-            <h1 className="mt-2 text-xl font-light tracking-[0.2em]">
+            <h1 className="mt-2 text-[clamp(1.4rem,3vw,2rem)] font-light tracking-[0.12em]">
               ADMINISTRATION
             </h1>
           </div>

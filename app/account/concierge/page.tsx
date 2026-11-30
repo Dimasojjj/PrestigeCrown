@@ -278,11 +278,11 @@ const loadData = useCallback(async (silent = false) => {
   }
 
   return (
-    <main className="min-h-screen bg-[#151719] text-white">
+    <main className="min-h-screen overflow-x-clip bg-[#101315] text-white">
 
       {/* HEADER */}
       <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#151719]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-5 px-6 py-6 md:px-10">
+        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6 md:px-10">
           <div>
             <Link
               href="/account"
@@ -295,7 +295,7 @@ const loadData = useCallback(async (silent = false) => {
               PRESTIGE CROWN
             </p>
 
-            <h1 className="mt-2 text-3xl font-light tracking-wide md:text-4xl">
+            <h1 className="mt-2 text-[clamp(1.8rem,4vw,3rem)] font-light tracking-[-0.045em]">
               Customer Concierge
             </h1>
 
@@ -375,13 +375,10 @@ const loadData = useCallback(async (silent = false) => {
 
         {/* LOADING */}
         {loading ? (
-          <div className="flex min-h-[350px] items-center justify-center">
-            <div className="text-center">
-              <div className="mx-auto mb-5 h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#D7B76A]" />
-              <p className="text-xs tracking-widest text-white/40">
-                LOADING YOUR CONCIERGE
-              </p>
-            </div>
+          <div aria-busy="true" aria-label="Loading Concierge" className="animate-pulse space-y-5">
+            <div className="grid gap-3 sm:grid-cols-3">{[1,2,3].map((item) => <div key={item} className="h-28 rounded-xl border border-white/10 bg-white/[0.035]" />)}</div>
+            <div className="grid gap-4 lg:grid-cols-2">{[1,2,3,4].map((item) => <div key={item} className="h-36 rounded-xl border border-white/10 bg-white/[0.035]" />)}</div>
+            <div className="h-[420px] rounded-xl border border-white/10 bg-white/[0.035]" />
           </div>
         ) : (
           <>
@@ -390,7 +387,7 @@ const loadData = useCallback(async (silent = false) => {
             )}
 
             {/* STATISTICS */}
-            <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
               {[
                 {
                   label: "TOTAL REQUESTS",
@@ -596,7 +593,7 @@ const loadData = useCallback(async (silent = false) => {
                 </p>
               </div>
 
-              <div className="grid min-h-[550px] grid-cols-1 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#1B1E20] lg:grid-cols-[340px_1fr]">
+              <div className="grid min-h-[480px] grid-cols-1 overflow-hidden rounded-xl border border-white/[0.08] bg-[#1B1E20] lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)]">
                 {/* CONVERSATION LIST */}
                 <aside className="border-b border-white/[0.08] lg:border-b-0 lg:border-r">
                   <div className="border-b border-white/[0.08] p-5">

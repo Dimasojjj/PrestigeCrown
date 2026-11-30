@@ -73,11 +73,11 @@ export default function CustomerRegisterPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#151719] px-5 py-16 text-[#F4F2EC]">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#101315] px-5 py-12 text-[#F4F2EC] sm:py-16">
       <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#D7B76A]/10 blur-[120px]" />
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#D7B76A]/10 blur-[120px]" />
 
-      <div className="relative z-10 w-full max-w-xl">
+      <div className="relative z-10 w-full max-w-[560px]">
         <Link
           href="/shop"
           className="mb-10 inline-block text-xs tracking-[0.25em] text-[#D7B76A] hover:text-white"

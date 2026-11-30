@@ -48,15 +48,15 @@ async function AuctionSettlementsContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#090909] text-white">
+    <main className="min-h-screen overflow-x-clip bg-[#101315] text-white">
       <header className="border-b border-white/10 bg-[#0d0d0d]">
-        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-5 md:px-8">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-8">
           <div>
             <Link href="/admin/auctions" className="mb-3 inline-flex text-[9px] tracking-[0.18em] text-[#c5a46d] transition hover:text-white">← AUCTION CENTER</Link>
             <p className="text-[10px] font-semibold tracking-[0.35em] text-[#c5a46d]">
               PRESTIGE CROWN
             </p>
-            <h1 className="mt-2 text-xl font-semibold tracking-wide md:text-2xl">
+            <h1 className="mt-2 text-[clamp(1.5rem,3vw,2.2rem)] font-semibold tracking-[-0.035em]">
               AUCTION HISTORY
             </h1>
             <p className="mt-1 text-xs text-white/40">
@@ -68,7 +68,7 @@ async function AuctionSettlementsContent() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1600px] px-5 py-8 md:px-8 md:py-10">
+      <div className="mx-auto max-w-[1600px] px-5 py-7 md:px-8 md:py-10">
         <SettlementManagementClient />
       </div>
     </main>

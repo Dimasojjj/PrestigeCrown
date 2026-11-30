@@ -65,14 +65,14 @@ export default function AuctionSettlementsPage() {
   }, [loadSettlements]);
 
   return (
-    <main className="min-h-screen bg-[#090909] px-5 py-10 text-white md:px-10 md:py-14">
-      <div className="mx-auto max-w-5xl">
+    <main className="min-h-screen overflow-x-clip bg-[#101315] px-5 py-8 text-white sm:px-7 sm:py-10 lg:px-10 lg:py-12">
+      <div className="mx-auto max-w-6xl">
         <Link href="/auctions/account" className="mb-8 inline-flex text-[9px] tracking-[0.2em] text-[#c5a46d] transition hover:text-white">← MY ACCOUNT</Link>
         <header className="mb-10">
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#c5a46d]">
             PRESTIGE CROWN
           </p>
-          <h1 className="mt-4 text-2xl font-semibold tracking-wide md:text-4xl">
+          <h1 className="mt-4 text-[clamp(1.8rem,4vw,3rem)] font-semibold tracking-[-0.045em]">
             WINNER SETTLEMENT
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-7 text-white/45">

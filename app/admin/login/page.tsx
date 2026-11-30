@@ -42,8 +42,8 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#151719] flex items-center justify-center px-5 py-12">
-      <div className="w-full max-w-md">
+    <main className="flex min-h-screen items-center justify-center overflow-x-clip bg-[#101315] px-5 py-10 sm:py-12">
+      <div className="w-full max-w-[430px]">
         <div className="text-center mb-10">
           <p className="text-[#D7B76A] tracking-[0.4em] text-xs font-semibold">
             PRESTIGE CROWN
@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
 
         <form
           onSubmit={handleLogin}
-          className="bg-[#222629] border border-white/10 p-8 md:p-10"
+          className="border border-white/10 bg-[#1b1f21] p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,.8)] sm:p-8 md:p-10"
         >
           <h2 className="text-white text-xl mb-7">Welcome Back</h2>
 

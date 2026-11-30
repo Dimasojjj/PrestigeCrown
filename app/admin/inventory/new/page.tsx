@@ -499,16 +499,16 @@ export default function NewVehicleAdminPage() {
   );
 
   return (
-    <main className="min-h-screen bg-[#f4f3ef] text-[#17191b] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#17191b] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
       <AdminSidebar />
 
       <section className="min-w-0">
-        <header className="border-b border-[#deddd7] bg-white px-5 py-5 md:px-10">
+        <header className="border-b border-[#deddd7] bg-white/90 px-5 py-5 md:px-10">
           <p className="text-[9px] tracking-[.2em] text-[#9b8252]">
             PRESTIGE CROWN / INVENTORY MANAGEMENT
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-            <h1 className="text-xl font-light tracking-[-.03em]">
+            <h1 className="text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-[-.045em]">
               Add Vehicle
             </h1>
             <Link
@@ -520,7 +520,7 @@ export default function NewVehicleAdminPage() {
           </div>
         </header>
 
-        <div className="mx-auto max-w-[1400px] px-5 py-8 md:px-10 md:py-12">
+        <div className="mx-auto max-w-[1400px] px-5 py-7 md:px-10 md:py-10">
           <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#deded8] pb-6 sm:flex-row sm:items-end">
             <div>
               <Link

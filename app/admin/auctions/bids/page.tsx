@@ -30,9 +30,9 @@ async function BidMonitoringContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#080808] text-white">
-      <div className="flex min-h-screen">
-        <aside className="hidden w-[260px] shrink-0 border-r border-white/10 bg-[#0d0d0d] px-7 py-9 lg:flex lg:flex-col">
+    <main className="min-h-screen overflow-x-clip bg-[#101315] text-white">
+      <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+        <aside className="hidden min-w-0 border-r border-white/10 bg-[#17191b] px-6 py-8 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
           <Link
             href="/admin"
             className="text-xl font-semibold tracking-[0.25em] text-[#c5a46d]"
@@ -72,13 +72,13 @@ async function BidMonitoringContent() {
           </div>
         </aside>
 
-        <section className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12">
+        <section className="min-w-0 px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
           <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-7">
             <div>
               <p className="text-[10px] tracking-[0.3em] text-[#c5a46d]">
                 AUCTION MANAGEMENT
               </p>
-              <h1 className="mt-2 text-2xl font-light tracking-wide sm:text-3xl">
+              <h1 className="mt-2 text-[clamp(1.7rem,3vw,2.5rem)] font-light tracking-[-0.04em]">
                 Bid Monitoring
               </h1>
               <p className="mt-2 text-sm text-white/40">

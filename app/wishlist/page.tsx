@@ -183,10 +183,10 @@ export default function WishlistPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#151719] text-[#F4F2EC]">
+    <main className="min-h-screen overflow-x-clip bg-[#101315] text-[#F4F2EC]">
       <SiteHeader />
 
-      <section className="relative overflow-hidden border-b border-white/10 px-6 pb-16 pt-28 md:px-12 md:pb-24 md:pt-36">
+      <section className="relative overflow-hidden border-b border-white/10 px-5 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-28 md:px-12 md:pb-20 lg:pt-32">
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#D7B76A]/10 blur-[110px]" />
 
         <div className="relative mx-auto max-w-[1400px]">
@@ -196,7 +196,7 @@ export default function WishlistPage() {
 
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <div>
-              <h1 className="text-5xl font-light tracking-tight md:text-7xl">
+              <h1 className="text-[clamp(2.5rem,7vw,5.2rem)] font-light tracking-[-0.055em]">
                 YOUR <span className="font-semibold">WISHLIST.</span>
               </h1>
 

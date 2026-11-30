@@ -248,12 +248,13 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
   );
 
   return (
-    <main className="min-h-screen bg-[#f4f2ed] text-[#20201e]">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#20201e]">
       <AuctionRealtime auctionId={auction.id} />
 
       {/* HEADER */}
-      <section className="bg-[#171817] px-5 py-12 text-white sm:px-10 lg:px-16">
-        <div className="mx-auto max-w-[1400px]">
+      <section className="relative isolate overflow-hidden bg-[#151918] px-5 pb-10 pt-8 text-white sm:px-8 sm:pb-14 sm:pt-10 lg:px-14 lg:pb-16">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-[#D7B76A]/10" />
+        <div className="relative mx-auto max-w-[1440px]">
           <Link
             href="/auctions"
             className="text-[9px] tracking-[0.2em] text-white/50 transition hover:text-[#d7b76a]"
@@ -261,7 +262,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             ← BACK TO AUCTION ROOM
           </Link>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
             <span className="border border-[#c5a46d]/40 px-3 py-2 text-[8px] tracking-[0.2em] text-[#c5a46d]">
               PRESTIGE CROWN AUCTIONS
             </span>
@@ -279,7 +280,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             </span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-light sm:text-5xl">
+          <h1 className="mt-5 max-w-4xl text-[clamp(2rem,5.4vw,4.6rem)] font-light leading-[1.02] tracking-[-0.05em]">
             {vehicle.name}
           </h1>
 
@@ -290,13 +291,13 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
       </section>
 
       {/* MAIN CONTENT */}
-      <section className="mx-auto grid max-w-[1400px] gap-8 px-5 py-10 sm:px-10 lg:grid-cols-[1.3fr_.7fr] lg:px-16 lg:py-16">
+      <section className="mx-auto grid max-w-[1440px] items-start gap-7 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,.75fr)] lg:gap-10 lg:px-14 lg:py-14">
         <div>
           {/* VEHICLE GALLERY */}
           <div className="grid gap-3">
             {gallery.length > 0 ? (
               <>
-                <div className="aspect-[16/9] overflow-hidden bg-[#e8e5de]">
+                <div className="aspect-[4/3] overflow-hidden bg-[#e8e5de] sm:aspect-[16/9]">
                   <img
                     src={gallery[0]}
                     alt={vehicle.name}
@@ -305,7 +306,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 </div>
 
                 {gallery.length > 1 && (
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
                     {gallery.slice(1).map((image, index) => (
                       <div
                         key={`${image}-${index}`}
@@ -329,12 +330,12 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
           </div>
 
           {/* VEHICLE INFORMATION */}
-          <div className="mt-10 border-b border-[#dcd9d1] pb-6">
+          <div className="mt-8 border-b border-[#dcd9d1] pb-6 sm:mt-10">
             <p className="text-[9px] tracking-[0.25em] text-[#9b8252]">
               LOT INFORMATION
             </p>
 
-            <h2 className="mt-3 text-2xl font-light">
+            <h2 className="mt-3 text-xl font-light tracking-[-0.025em] sm:text-2xl">
               Vehicle overview
             </h2>
 
@@ -366,7 +367,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               ].map(([label, value]) => (
                 <div
                   key={String(label)}
-                  className="border border-[#dedbd3] bg-white p-5"
+                  className="min-w-0 border border-[#dedbd3] bg-white p-4 sm:p-5"
                 >
                   <p className="text-[8px] tracking-[0.18em] text-[#999a94]">
                     {label}
@@ -450,7 +451,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
           )}
 
           {/* BID HISTORY */}
-          <div className="mt-12 border border-[#dedbd3] bg-white">
+          <div className="mt-9 overflow-hidden border border-[#dedbd3] bg-white sm:mt-12">
             <div className="flex items-center justify-between border-b border-[#e8e7e2] px-6 py-5">
               <div>
                 <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
@@ -517,7 +518,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
         {/* AUCTION PANEL */}
         <aside>
-          <div className="border border-[#dedbd3] bg-white p-6 sm:p-8 lg:sticky lg:top-8">
+          <div className="border border-[#dedbd3] bg-white p-5 shadow-[0_18px_50px_rgba(30,29,25,0.045)] sm:p-7 lg:sticky lg:top-6">
             <div className="flex items-center justify-between gap-3">
               <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
                 AUCTION SUMMARY
@@ -540,7 +541,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               {bidRows.length > 0 ? "HIGHEST DEMO BID" : "STARTING BID"}
             </p>
 
-            <p className="mt-3 break-words text-3xl font-light tracking-tight text-[#806a3d]">
+            <p className="mt-3 break-words text-[clamp(1.65rem,3vw,2.25rem)] font-light tracking-tight text-[#806a3d]">
               {formatRupiah(
                 bidRows.length > 0
                   ? highestBid

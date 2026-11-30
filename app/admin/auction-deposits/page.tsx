@@ -56,10 +56,10 @@ async function DepositVerificationContent() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f3f0e9] text-[#20201e]">
-      <div className="flex min-h-screen">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#20201e]">
+      <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
         {/* DESKTOP SIDEBAR */}
-        <aside className="hidden w-[250px] shrink-0 flex-col bg-[#171817] p-7 text-white lg:flex">
+        <aside className="hidden min-w-0 flex-col bg-[#171817] p-6 text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
           <div className="mb-12">
             <AdminBrand />
           </div>
@@ -128,15 +128,15 @@ async function DepositVerificationContent() {
             </nav>
           </div>
 
-          <div className="px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
+          <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
             {/* PAGE HEADER */}
-            <div className="mb-10 flex flex-wrap items-center justify-between gap-5">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-[#dedbd3] pb-7">
               <div>
                 <p className="text-[9px] tracking-[0.3em] text-[#9b8055]">
                   AUCTION / DEPOSIT REVIEW
                 </p>
 
-                <h1 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">
+                <h1 className="mt-3 max-w-3xl text-[clamp(1.8rem,4vw,3.1rem)] font-light tracking-[-0.045em]">
                   Demonstration Deposit Review
                 </h1>
 
@@ -165,7 +165,7 @@ async function DepositVerificationContent() {
 function DepositVerificationSkeleton() {
   return (
     <main className="min-h-screen animate-pulse bg-[#f3f0e9]">
-      <div className="flex min-h-screen">
+      <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
         <aside className="hidden w-[250px] shrink-0 bg-[#171817] p-7 lg:block">
           <div className="h-10 w-32 rounded bg-white/10" />
           <div className="mt-14 h-3 w-28 rounded bg-white/10" />

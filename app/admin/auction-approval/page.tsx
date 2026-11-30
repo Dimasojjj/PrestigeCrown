@@ -84,10 +84,10 @@ async function ApprovalContent() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-[#f3f0e9] text-[#20201e]">
-      <div className="flex min-h-screen">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#20201e]">
+      <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
         {/* DESKTOP SIDEBAR */}
-        <aside className="hidden w-[250px] shrink-0 flex-col bg-[#171817] p-7 text-white lg:flex">
+        <aside className="hidden min-w-0 flex-col bg-[#171817] p-6 text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
           <div className="mb-12">
             <AdminBrand />
           </div>
@@ -163,12 +163,12 @@ async function ApprovalContent() {
           </div>
 
           {/* PAGE HEADER */}
-          <header className="border-b border-[#dedbd3] px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
+          <header className="border-b border-[#dedbd3] bg-white/70 px-5 py-7 sm:px-8 lg:px-12 lg:py-9">
             <p className="text-[9px] tracking-[0.3em] text-[#9b8055]">
               PRESTIGE CROWN / AUCTION MANAGEMENT
             </p>
 
-            <h1 className="mt-3 text-3xl font-light tracking-tight sm:text-4xl">
+            <h1 className="mt-3 text-[clamp(1.8rem,4vw,3.1rem)] font-light tracking-[-0.045em]">
               Participant Management
             </h1>
 
@@ -177,10 +177,10 @@ async function ApprovalContent() {
             </p>
           </header>
 
-          <div className="mx-auto max-w-[1400px] px-5 py-8 sm:px-8 lg:px-12">
+          <div className="mx-auto max-w-[1400px] px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
             {/* STATISTICS */}
             <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="border border-[#dedbd3] bg-white p-6 transition-all duration-300 hover:border-[#c5a46d]/60 hover:shadow-sm">
+              <div className="group border border-[#dedbd3] bg-white p-5 shadow-[0_12px_40px_-32px_rgba(0,0,0,.28)] transition duration-300 hover:-translate-y-0.5 hover:border-[#c5a46d]/60 sm:p-6">
                 <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
                   PENDING REQUESTS
                 </p>
@@ -192,7 +192,7 @@ async function ApprovalContent() {
                 </p>
               </div>
 
-              <div className="border border-[#dedbd3] bg-white p-6 transition-all duration-300 hover:border-[#c5a46d]/60 hover:shadow-sm">
+              <div className="group border border-[#dedbd3] bg-white p-5 shadow-[0_12px_40px_-32px_rgba(0,0,0,.28)] transition duration-300 hover:-translate-y-0.5 hover:border-[#c5a46d]/60 sm:p-6">
                 <p className="text-[9px] tracking-[0.18em] text-[#85867f]">
                   APPROVED MEMBERS
                 </p>
@@ -217,7 +217,7 @@ async function ApprovalContent() {
 function ApprovalSkeleton() {
   return (
     <main className="min-h-screen animate-pulse bg-[#f3f0e9]">
-      <div className="flex min-h-screen">
+      <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
         <aside className="hidden w-[250px] shrink-0 bg-[#171817] p-7 lg:block">
           <div className="h-10 w-32 rounded bg-white/10" />
           <div className="mt-14 h-3 w-28 rounded bg-white/10" />
