@@ -79,7 +79,10 @@ export default function DepositVerificationClient() {
     }
   }, []);
 
-  useEffect(() => { void loadDeposits(); }, [loadDeposits]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- deposit review state is updated after the asynchronous request.
+    void loadDeposits();
+  }, [loadDeposits]);
 
   const review = async (depositId: string, decision: "approve" | "reject") => {
     let note = "";
