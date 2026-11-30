@@ -30,6 +30,7 @@ type VehicleDetail = {
   exterior_color: string;
   wheel_design: string;
   interior_trim: string;
+  model_3d_url: string;
   status: string;
 };
 
@@ -243,6 +244,7 @@ function VehicleDetailContent() {
             exterior_color: String(vehicle.exterior_color || "Not recorded"),
             wheel_design: String(vehicle.wheel_design || "Not recorded"),
             interior_trim: String(vehicle.interior_trim || "Not recorded"),
+            model_3d_url: String(vehicle.model_3d_url || ""),
             status: String(vehicle.status || "unavailable"),
           });
         }
