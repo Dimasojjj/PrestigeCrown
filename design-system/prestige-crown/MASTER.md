@@ -2,7 +2,7 @@
 
 This file is the token and implementation companion to the brand direction in root `DESIGN.md`. Product truth lives in root `PRODUCT.md`. If older page CSS conflicts with these decisions, the new system wins during an explicitly scoped redesign; working behavior and data contracts do not.
 
-## Design world: Atelier of Motion
+## Design world: Quiet Luxury Automotive Editorial
 
 A private automotive gallery defined by deep charcoal surfaces, champagne-metal accents, editorial serif typography, precise sans-serif vehicle data, and real automotive photography.
 
