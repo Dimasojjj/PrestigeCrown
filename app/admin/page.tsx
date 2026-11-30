@@ -350,12 +350,20 @@ async function AdminDashboardContent() {
               </p>
             </div>
 
-            <Link
-              href="/admin/inventory/new"
-              className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg"
-            >
-              ＋ ADD NEW VEHICLE
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/admin/inventory/new"
+                className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg"
+              >
+                ＋ ADD NEW VEHICLE
+              </Link>
+              <Link
+                href="/admin/3d-models"
+                className="pc-button-motion inline-flex w-fit items-center gap-3 border border-[#c9c8c1] bg-white px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-[#17191b] transition duration-300 hover:border-[#b3975c] hover:bg-[#f7f5ef]"
+              >
+                ◈ 3D MODEL LIBRARY
+              </Link>
+            </div>
           </div>
 
           {/* STATISTICS */}
