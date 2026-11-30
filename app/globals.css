@@ -2,7 +2,7 @@
 @import "../design-system/prestige-crown/tokens.css";
 
 /* =========================================================
-   PRESTIGE CROWN — ATELIER OF MOTION
+   PRESTIGE CROWN — QUIET LUXURY AUTOMOTIVE EDITORIAL
    Global foundation. Keep legacy component hooks stable
    while pages are migrated to semantic design tokens.
    ========================================================= */
@@ -18,7 +18,7 @@
   --pc-page-gutter: clamp(20px, 5vw, 80px);
   --pc-header-height: 76px;
   --pc-control-height: 48px;
-  --pc-focus-shadow: 0 0 0 3px rgb(197 166 106 / 28%);
+  --pc-focus-shadow: 0 0 0 3px rgb(200 169 110 / 28%);
 }
 
 *,
@@ -38,8 +38,8 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  background: var(--pc-bg-light);
-  color: var(--pc-text-on-light);
+  background: var(--pc-bg-dark);
+  color: var(--pc-text-on-dark);
   font-family: var(--pc-font-interface);
   font-size: 16px;
   line-height: 1.65;
@@ -533,5 +533,54 @@ a {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--pc-color-carbon);
+  }
+}
+
+
+/* QUIET LUXURY FOUNDATION */
+html {
+  color-scheme: dark;
+}
+
+body {
+  font-variant-numeric: proportional-nums;
+}
+
+.pc-numeric,
+[data-numeric="true"],
+time,
+.price,
+.countdown {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:where(input, select, textarea) {
+  color: var(--pc-text-on-dark);
+  border-color: var(--pc-border-dark);
+}
+
+:where(input, select, textarea)::placeholder {
+  color: #a8adb7;
+  opacity: 0.78;
+}
+
+:where(button, a, input, select, textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pc-text-link:hover {
+    color: var(--pc-color-pale-brass);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --pc-page-gutter: 18px;
+    --pc-control-height: 46px;
+  }
+
+  body {
+    line-height: 1.6;
   }
 }
