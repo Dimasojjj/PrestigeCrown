@@ -56,37 +56,37 @@ export default function CustomerLoginPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#101315] px-5 py-12 text-[#F4F2EC] sm:py-16">
-      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#D7B76A]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#D7B76A]/10 blur-[120px]" />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0D0E11] px-5 py-12 text-[#F4F2EC] sm:py-16">
+      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-[430px]">
         <Link
           href="/shop"
-          className="mb-10 inline-block text-xs tracking-[0.25em] text-[#D7B76A] hover:text-white"
+          className="mb-10 inline-block text-xs tracking-[0.25em] text-[#C8A96E] hover:text-white"
         >
-          ← BACK TO SHOWROOM
+          ← KEMBALI KE SHOWROOM
         </Link>
 
         <div className="mb-9 text-center">
-          <p className="mb-3 text-[10px] tracking-[0.45em] text-[#D7B76A]">
+          <p className="mb-3 text-[10px] tracking-[0.45em] text-[#C8A96E]">
             PRESTIGE CROWN
           </p>
           <h1 className="text-3xl font-light tracking-[0.16em]">
-            WELCOME BACK
+            SELAMAT DATANG KEMBALI
           </h1>
           <p className="mt-4 text-sm text-white/45">
-            Sign in to access your customer account.
+            Masuk untuk melihat profil dan aktivitas akun Anda.
           </p>
         </div>
 
         <form
           onSubmit={handleLogin}
-          className="space-y-6 border border-white/10 bg-[#202326]/90 p-7 shadow-2xl sm:p-9"
+          className="space-y-6 border border-white/10 bg-[#16181D]/90 p-7 shadow-2xl sm:p-9"
         >
           <div>
             <label className="mb-2 block text-[10px] tracking-[0.2em] text-white/55">
-              EMAIL ADDRESS
+              ALAMAT EMAIL
             </label>
             <input
               required
@@ -95,21 +95,21 @@ export default function CustomerLoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               placeholder="name@example.com"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D7B76A]"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
             />
           </div>
 
           <div>
             <div className="mb-2 flex items-center justify-between">
               <label className="block text-[10px] tracking-[0.2em] text-white/55">
-                PASSWORD
+                KATA SANDI
               </label>
 
               <Link
                 href="/account/forgot-password"
-                className="text-[10px] text-[#D7B76A] transition hover:text-white"
+                className="text-[10px] text-[#C8A96E] transition hover:text-white"
               >
-                Forgot Password?
+                Lupa kata sandi?
               </Link>
             </div>
 
@@ -119,8 +119,8 @@ export default function CustomerLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
-              placeholder="Your password"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D7B76A]"
+              placeholder="Masukkan kata sandi"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
             />
           </div>
 
@@ -136,18 +136,18 @@ export default function CustomerLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#D7B76A] px-5 py-4 text-xs font-semibold tracking-[0.22em] text-[#151719] transition hover:bg-[#E8D09A] disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full bg-[#C8A96E] px-5 py-4 text-xs font-semibold tracking-[0.22em] text-[#0D0E11] transition hover:bg-[#E4D1A5] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? "SIGNING IN..." : "SIGN IN"}
+            {loading ? "MEMERIKSA AKUN..." : "MASUK"}
           </button>
 
           <p className="text-center text-xs text-white/45">
-            New to PRESTIGE CROWN?{" "}
+            Belum memiliki akun?{" "}
             <Link
               href="/account/register"
-              className="text-[#D7B76A] hover:text-white"
+              className="text-[#C8A96E] hover:text-white"
             >
-              Create an account
+              Buat akun
             </Link>
           </p>
         </form>
