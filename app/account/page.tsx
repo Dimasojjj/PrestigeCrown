@@ -137,8 +137,8 @@ export default function CustomerAccountPage() {
   }, []);
 
   useEffect(() => {
-    updateWishlist();
-    loadAccount();
+    const wishlistSync = window.setTimeout(updateWishlist, 0);
+    void loadAccount();
 
     window.addEventListener("storage", updateWishlist);
     window.addEventListener(
@@ -147,6 +147,7 @@ export default function CustomerAccountPage() {
     );
 
     return () => {
+      window.clearTimeout(wishlistSync);
       window.removeEventListener("storage", updateWishlist);
       window.removeEventListener(
         "prestige-crown-vehicles-updated",
