@@ -1677,6 +1677,13 @@ export default function ShopPage() {
                     >
                       ENQUIRE
                     </button>
+
+                    <a
+                      href={`/shop/${selectedCar.slug}`}
+                      className="pc-button-motion flex items-center justify-center border border-[#b9b5aa] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#b69a5c]"
+                    >
+                      {selectedCar.model3dUrl ? "EXPLORE 3D VIEW" : "FULL VEHICLE DETAILS"}
+                    </a>
                   </div>
 
                   {/* RECORDED VEHICLE SPECIFICATIONS */}
