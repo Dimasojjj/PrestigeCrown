@@ -85,7 +85,10 @@ export default function AuctionDepositsPage() {
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- deposit records are updated after the asynchronous request.
+    void load();
+  }, [load]);
 
   const submit = async (auctionId: string) => {
     const file = files[auctionId];
