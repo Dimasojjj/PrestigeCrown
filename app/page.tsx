@@ -321,16 +321,16 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.1 }}
           >
             <h2 className="max-w-4xl text-[2rem] font-medium leading-[1.12] tracking-[-0.06em] sm:text-4xl md:text-6xl lg:text-7xl">
-              Quality Cars.
+              A more considered way
               <br />
               <span className="font-light italic text-[#A78B51]">
-              Unbeatable Value.
+                to find your next car.
               </span>
             </h2>
 
             <div className="mt-6 flex flex-col gap-5 sm:mt-9 sm:gap-8 md:flex-row md:items-end md:justify-between">
               <p className="max-w-md text-xs leading-6 text-[#777A7B] sm:text-sm sm:leading-7">
-                We provide high-quality cars with the best value for your money. Every vehicle is carefully selected to ensure comfort, reliability, and performance. Our goal is to help customers find their dream car at an affordable price without compromising on quality.
+                Explore a considered selection of pre-owned automobiles, with clear vehicle details and personal assistance from your first enquiry through to collection.
               </p>
               <a href="#driving-experience" className="pc-text-link">
                 OUR PHILOSOPHY <ArrowIcon diagonal />
@@ -541,13 +541,12 @@ export default function Home() {
 
           <div className="mt-7 flex flex-col justify-between gap-3 border-t border-[#E7E5E0] pt-5 sm:mt-9 sm:flex-row sm:items-center">
             <p className="max-w-xl text-[9px] leading-5 text-[#999A97] sm:text-[10px]">
-              * Nama kendaraan, spesifikasi, dan harga pada showcase merupakan
-              data contoh untuk rancangan antarmuka.
+              Vehicle details, specifications, pricing, and availability are subject to confirmation with our concierge.
             </p>
 
-            <a href="#contact" className="pc-text-link">
+            <Link href="/shop" className="pc-text-link">
               VIEW ALL COLLECTION <ArrowIcon diagonal />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
