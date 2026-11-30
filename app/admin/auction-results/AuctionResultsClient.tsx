@@ -43,13 +43,16 @@ export default function AuctionResultsClient() {
   const [error, setError] = useState("");
 
   const load = useCallback(async (silent = false) => {
-    silent ? setRefreshing(true) : setLoading(true);
-    setError("");
+    if (silent) {
+      await Promise.resolve();
+      setRefreshing(true);
+    }
     try {
       const response = await fetch("/api/admin/auction-results", { cache: "no-store" });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Gagal memuat hasil lelang.");
       setAuctions(result.auctions ?? []);
+      setError("");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
     } finally {
