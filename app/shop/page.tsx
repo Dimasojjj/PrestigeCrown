@@ -1653,11 +1653,11 @@ export default function ShopPage() {
                         onClick={() =>
                           setConfigureOpen(!configureOpen)
                         }
-                        className="flex flex-1 items-center justify-center gap-3 bg-[#191b19] px-5 py-4 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#3b3e39]"
+                        className="pc-button-motion flex flex-1 items-center justify-center gap-3 bg-[#191b19] px-5 py-4 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#3b3e39]"
                       >
                         {configureOpen
-                          ? "CLOSE PREFERENCES"
-                          : "DISCUSS VEHICLE OPTIONS"}
+                          ? "CLOSE SPECIFICATIONS"
+                          : "VIEW RECORDED SPECIFICATIONS"}
                         <Arrow />
                       </button>
                     ) : (
@@ -1679,7 +1679,7 @@ export default function ShopPage() {
                     </button>
                   </div>
 
-                  {/* VEHICLE PREFERENCES */}
+                  {/* RECORDED VEHICLE SPECIFICATIONS */}
                   <AnimatePresence>
                     {configureOpen &&
                       selectedCar.status === "published" && (
@@ -1724,9 +1724,9 @@ export default function ShopPage() {
                             onClick={() =>
                               openRequest("configuration")
                             }
-                            className="mt-4 flex w-full items-center justify-center gap-3 bg-[#d7bd84] px-5 py-4 text-[9px] font-bold tracking-[.16em] text-[#191b19] transition hover:bg-[#c5a66c]"
+                            className="pc-button-motion mt-4 flex w-full items-center justify-center gap-3 bg-[#d7bd84] px-5 py-4 text-[9px] font-bold tracking-[.16em] text-[#191b19] transition hover:bg-[#c5a66c]"
                           >
-                            SEND MY PREFERENCES
+                            ASK ABOUT THESE SPECIFICATIONS
                             <Arrow />
                           </button>
                         </motion.div>
@@ -1957,7 +1957,7 @@ export default function ShopPage() {
               aria-modal="true"
               aria-label={
                 requestType === "configuration"
-                  ? "Send preferences"
+                  ? "Vehicle specifications enquiry"
                   : "Vehicle enquiry"
               }
               initial={{
