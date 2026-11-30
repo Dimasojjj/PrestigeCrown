@@ -22,22 +22,30 @@ type HeaderNotification = {
 const menuItems = [
   {
     number: "01",
-    title: "All Collection",
-    subtitle: "Explore every automobile",
+    title: "Collection",
+    subtitle: "Explore the complete vehicle inventory",
     href: "/shop",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "02",
-    title: "Pre-Owned",
-    subtitle: "Exceptional cars, carefully selected",
-    href: "/used-cars",
+    title: "Services",
+    subtitle: "Private viewing, sourcing and Concierge",
+    href: "/services",
     image:
       "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "03",
+    title: "Auctions",
+    subtitle: "Auction information and current events",
+    href: "/auctions",
+    image:
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "04",
     title: "Our Story",
     subtitle: "Discover the Prestige experience",
     href: "/about",
@@ -45,28 +53,28 @@ const menuItems = [
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "04",
+    number: "05",
     title: "Wishlist",
-    subtitle: "Your personally selected collection",
+    subtitle: "Your saved vehicles",
     href: "/wishlist",
     image:
-      "https://images.unsplash.com/photo-1503376780353-7e669276b70?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "05",
+    number: "06",
     title: "Compare Vehicles",
-    subtitle: "Discover the differences between vehicles",
+    subtitle: "Review selected vehicle specifications",
     href: "/compare",
     image:
       "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "06",
-    title: "Auctions",
-    subtitle: "Explore exclusive vehicle auctions",
-    href: "/auctions",
+    number: "07",
+    title: "Auction Terms",
+    subtitle: "Read the rules and procedures",
+    href: "/auctions/terms",
     image:
-      "https://images.unsplash.com/photo-1503376780353-7e669276b70?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1800&q=85",
   },
 ];
 
@@ -307,13 +315,13 @@ export default function SiteHeader() {
               HOME
             </Link>
             <Link href="/shop" className="pc-nav-link">
-              SHOP
-            </Link>
-            <Link href="/used-cars" className="pc-nav-link">
-              PRE-OWNED
+              COLLECTION
             </Link>
             <Link href="/auctions" className="pc-nav-link">
               AUCTIONS
+            </Link>
+            <Link href="/services" className="pc-nav-link">
+              SERVICES
             </Link>
 
             <Link
