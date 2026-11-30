@@ -248,6 +248,7 @@ async function getOperationsStats() {
       liveAuctions: 0,
       totalBids: 0,
       testDrives: 0,
+      soldVehicles: 0,
     };
   }
 }
