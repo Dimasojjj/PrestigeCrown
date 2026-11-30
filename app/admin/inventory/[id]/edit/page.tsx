@@ -398,8 +398,6 @@ function EditVehicleAdminContent() {
 
     if (id) {
       loadVehicle();
-    } else {
-      setIsLoading(false);
     }
 
     return () => {
