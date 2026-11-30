@@ -73,7 +73,7 @@ async function submitOffer(value: number) {
       const recordedAmount = Number(result.bid?.amount ?? value);
       setLatestOffer(recordedAmount);
       setAmount(String(recordedAmount + bidIncrement));
-      setMessage("Penawaran berhasil dicatat. Riwayat lelang telah diperbarui.");
+      setMessage("Catatan penawaran demonstrasi berhasil disimpan. Riwayat lelang telah diperbarui.");
     } catch {
       setMessage("Koneksi terganggu. Periksa riwayat sebelum mengirim ulang.");
     } finally {
@@ -88,12 +88,12 @@ async function submitOffer(value: number) {
 
   return (
     <form onSubmit={handleSubmit} className="mt-7">
-      <div className="mb-5 border border-[#c5a46d]/30 bg-[#c5a46d]/[0.07] px-4 py-3">
-        <p className="text-[9px] font-semibold tracking-[0.16em] text-[#c5a46d]">
-          BID SUBMISSION
+      <div className="mb-5 border border-[#c8a96e]/30 bg-[#c8a96e]/[0.07] px-4 py-3">
+        <p className="text-[9px] font-semibold tracking-[0.16em] text-[#c8a96e]">
+          PENAWARAN DEMONSTRASI
         </p>
         <p className="mt-1 text-xs leading-5 text-white/55">
-          Pastikan nominal telah sesuai sebelum dikirim. Penawaran yang tercatat menjadi bagian dari riwayat aktivitas; penetapan hasil dan tindak lanjut mengikuti konfirmasi resmi penyelenggara.
+          Nominal di bawah ini hanya dicatat sebagai data demonstrasi. Catatan ini bukan penawaran mengikat dan tidak memproses pembayaran.
         </p>
       </div>
 
@@ -101,7 +101,7 @@ async function submitOffer(value: number) {
         htmlFor="bid-amount"
         className="text-[9px] tracking-[0.15em] text-[#85867f]"
       >
-        YOUR OFFER (IDR)
+        NOMINAL PENAWARAN (RP)
       </label>
 
       <div className="mt-3 flex items-center border border-white/15 bg-[#111]">
@@ -118,30 +118,43 @@ async function submitOffer(value: number) {
           disabled={!isLive || isSubmitting}
           required
           className="w-full min-w-0 bg-transparent px-4 py-4 text-sm text-white outline-none disabled:opacity-50"
-          placeholder="Enter your bid"
+          placeholder="Masukkan nominal penawaran"
         />
       </div>
 
       <p className="mt-3 text-[9px] text-white/40">
-        Minimum offer: {formatRupiah(minimumBid)} · Increment: {formatRupiah(bidIncrement)}
+        Minimum berikutnya: {formatRupiah(minimumBid)} · Kelipatan: {formatRupiah(bidIncrement)}
       </p>
 
-      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="mt-5 grid grid-cols-2 gap-3">
         <button
           type="button"
-          onClick={() => void submitOffer(minimumBid)}
-          disabled={!isLive || isSubmitting}
-          className="flex min-h-14 items-center justify-center border border-[#806a3d] bg-transparent px-4 py-4 text-[9px] font-semibold tracking-[0.16em] text-[#c5a46d] transition hover:bg-[#c5a46d]/10 disabled:cursor-not-allowed disabled:opacity-40"
+          onClick={() => {
+            const steps = Math.ceil(5_000_000 / bidIncrement);
+            setAmount(String(minimumBid + steps * bidIncrement));
+          }}
+          disabled={!isLive || isSubmitting || bidIncrement <= 0}
+          className="flex min-h-12 items-center justify-center border border-[#c8a96e]/55 px-3 py-3 text-[9px] font-semibold tracking-[0.1em] text-[#e4d1a5] transition-colors hover:bg-[#c8a96e]/10 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {isSubmitting ? "RECORDING..." : `QUICK BID · ${formatRupiah(minimumBid)}`}
+          + RP5 JUTA
         </button>
-
+        <button
+          type="button"
+          onClick={() => {
+            const steps = Math.ceil(10_000_000 / bidIncrement);
+            setAmount(String(minimumBid + steps * bidIncrement));
+          }}
+          disabled={!isLive || isSubmitting || bidIncrement <= 0}
+          className="flex min-h-12 items-center justify-center border border-[#c8a96e]/55 px-3 py-3 text-[9px] font-semibold tracking-[0.1em] text-[#e4d1a5] transition-colors hover:bg-[#c8a96e]/10 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          + RP10 JUTA
+        </button>
         <button
           type="submit"
           disabled={!isLive || isSubmitting}
-          className="flex min-h-14 items-center justify-center bg-[#c5a46d] px-5 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#171817] transition hover:bg-[#dec18e] disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/35"
+          className="col-span-2 flex min-h-14 items-center justify-center bg-[#c8a96e] px-5 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0d0e11] transition-colors hover:bg-[#e4d1a5] disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/35"
         >
-          {isSubmitting ? "RECORDING..." : "SUBMIT BID →"}
+          {isSubmitting ? "MENYIMPAN..." : "SIMPAN CATATAN PENAWARAN"}
         </button>
       </div>
 
@@ -150,14 +163,14 @@ async function submitOffer(value: number) {
           <p className="text-[9px] tracking-[0.16em] text-white/40">
             LAST RECORDED BID
           </p>
-          <p className="mt-2 text-lg font-semibold text-[#d5b77f]">
+          <p className="mt-2 text-lg font-semibold text-[#e4d1a5]">
             {formatRupiah(latestOffer)}
           </p>
         </div>
       )}
 
       {message && (
-        <p role="status" aria-live="polite" className="mt-4 text-center text-xs text-[#c5a46d]">
+        <p role="status" aria-live="polite" className="mt-4 text-center text-xs text-[#c8a96e]">
           {message}
         </p>
       )}
