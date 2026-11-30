@@ -99,7 +99,7 @@ export default function AuctionDepositsPage() {
       return;
     }
     if (!/^000\d{9,13}$/.test(senderAccountNumber)) {
-      setError("Nomor rekening uji harus diawali 000 dan berisi 12–16 digit. Jangan masukkan nomor rekening asli.");
+      setError("Kode referensi harus diawali 000 dan berisi 12–16 digit. Jangan masukkan nomor rekening asli.");
       return;
     }
     if (!file) {
@@ -144,7 +144,7 @@ export default function AuctionDepositsPage() {
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#D7B76A]">PRESTIGE CROWN</p>
           <h1 className="mt-4 text-[clamp(1.8rem,4vw,3rem)] font-light tracking-[-0.045em]">AUCTION DEPOSIT</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">
-            Lengkapi data pengirim uji dan lampiran contoh untuk memeriksa alur pengajuan. Halaman ini tidak menerima pembayaran atau memproses transfer.
+            Lengkapi informasi administrasi peserta dan lampiran pendukung untuk pemeriksaan pengajuan. Jangan masukkan nomor rekening, bukti transfer, atau dokumen identitas asli pada halaman ini.
           </p>
         </header>
 
@@ -207,20 +207,20 @@ export default function AuctionDepositsPage() {
                   ) : needsFile ? (
                     <div className="mt-6 border-t border-white/10 pt-6">
                       <div className="mb-5 rounded-sm border border-[#D7B76A]/20 bg-[#D7B76A]/[0.06] p-4">
-                        <p className="text-[9px] font-semibold tracking-[0.18em] text-[#D7B76A]">DATA PENGIRIM UNTUK PENGUJIAN</p>
-                        <p className="mt-2 text-[10px] leading-5 text-white/45">Gunakan nama dan nomor rekening contoh saja. Nomor rekening harus diawali 000; jangan masukkan data rekening asli.</p>
+                        <p className="text-[9px] font-semibold tracking-[0.18em] text-[#D7B76A]">INFORMASI ADMINISTRASI PESERTA</p>
+                        <p className="mt-2 text-[10px] leading-5 text-white/45">Gunakan nama tampilan dan kode referensi administrasi. Jangan masukkan nomor rekening atau data keuangan asli.</p>
                       </div>
                       <div className="grid gap-4 sm:grid-cols-2">
                         <div><label className="block text-[9px] tracking-[0.18em] text-white/45" htmlFor={`sender-name-${auction.id}`}>NAMA PENGIRIM</label><input id={`sender-name-${auction.id}`} value={senderNames[auction.id] ?? deposit?.sender_name ?? ""} onChange={(event) => setSenderNames((current) => ({ ...current, [auction.id]: event.target.value }))} maxLength={80} placeholder="Masukkan nama contoh" className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs text-white outline-none focus:border-[#D7B76A]" /></div>
-                        <div><label className="block text-[9px] tracking-[0.18em] text-white/45" htmlFor={`sender-account-${auction.id}`}>NOMOR REKENING CONTOH</label><input id={`sender-account-${auction.id}`} inputMode="numeric" value={senderAccounts[auction.id] ?? deposit?.sender_account_number ?? "000000000000"} onChange={(event) => setSenderAccounts((current) => ({ ...current, [auction.id]: event.target.value.replace(/\D/g, "").slice(0, 16) }))} maxLength={16} placeholder="000000000000" className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs tracking-wider text-white outline-none focus:border-[#D7B76A]" /></div>
+                        <div><label className="block text-[9px] tracking-[0.18em] text-white/45" htmlFor={`sender-account-${auction.id}`}>KODE REFERENSI ADMINISTRASI</label><input id={`sender-account-${auction.id}`} inputMode="numeric" value={senderAccounts[auction.id] ?? deposit?.sender_account_number ?? "000000000000"} onChange={(event) => setSenderAccounts((current) => ({ ...current, [auction.id]: event.target.value.replace(/\D/g, "").slice(0, 16) }))} maxLength={16} placeholder="000000000000" className="mt-2 w-full border border-white/10 bg-[#191c1e] px-4 py-3 text-xs tracking-wider text-white outline-none focus:border-[#D7B76A]" /></div>
                       </div>
-                      <label className="mt-5 block text-[9px] tracking-[0.2em] text-white/45" htmlFor={`proof-${auction.id}`}>PILIH LAMPIRAN UJI (JPG, PNG, WEBP, PDF · MAKS. 5 MB)</label>
+                      <label className="mt-5 block text-[9px] tracking-[0.2em] text-white/45" htmlFor={`proof-${auction.id}`}>DOKUMEN PENDUKUNG (JPG, PNG, WEBP, PDF · MAKS. 5 MB)</label>
                       <input id={`proof-${auction.id}`} type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
                         onChange={(event) => setFiles((current) => ({ ...current, [auction.id]: event.target.files?.[0] ?? null }))}
                         className="mt-3 block w-full text-xs text-white/55 file:mr-4 file:border-0 file:bg-[#D7B76A] file:px-4 file:py-3 file:text-[9px] file:tracking-wider file:text-[#151719] hover:file:bg-[#e4c983]" />
                       <button onClick={() => submit(auction.id)} disabled={!files[auction.id] || uploadingId === auction.id}
                         className="mt-5 border border-[#D7B76A] bg-[#D7B76A] px-6 py-3 text-[9px] tracking-[0.18em] text-[#151719] transition hover:bg-transparent hover:text-[#D7B76A] disabled:cursor-not-allowed disabled:opacity-40">
-                        {uploadingId === auction.id ? "MENGIRIM..." : "KIRIM DATA PENGUJIAN"}
+                        {uploadingId === auction.id ? "MENGIRIM..." : "KIRIM PENGAJUAN"}
                       </button>
                     </div>
                   ) : (
