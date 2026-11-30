@@ -127,7 +127,7 @@ export default function AuctionDepositsPage() {
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#D7B76A]">PRESTIGE CROWN</p>
           <h1 className="mt-4 text-2xl font-light tracking-wide md:text-4xl">AUCTION DEPOSIT</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">
-            Ini adalah deposit demonstrasi dengan nominal fiktif. Hanya gunakan lampiran contoh buatan sendiri; jangan unggah bukti transfer, rekening, mutasi, KTP, atau dokumen keuangan asli. Tidak ada pembayaran atau pengiriman uang.
+            Ini adalah deposit syarat mengikuti lelang.  unggah bukti transfer. untuk konfirmasi admin.
           </p>
         </header>
 
