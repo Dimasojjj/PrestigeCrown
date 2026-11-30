@@ -610,7 +610,6 @@ function VehicleDetailContent() {
                   />
                 </AnimatePresence>
               )}
-            </div>
 
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
