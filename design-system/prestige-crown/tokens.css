@@ -3,17 +3,17 @@
    Components should consume these tokens instead of inline brand hex values.
 */
 :root {
-  color-scheme: light;
-  --pc-color-obsidian: #101416;
-  --pc-color-carbon: #171d20;
-  --pc-color-graphite: #252d30;
+  color-scheme: dark;
+  --pc-color-obsidian: #0d0e11;
+  --pc-color-carbon: #16181d;
+  --pc-color-graphite: #22252c;
   --pc-color-porcelain: #f3f0e8;
   --pc-color-chalk: #fcfaf5;
-  --pc-color-brass: #c5a66a;
-  --pc-color-pale-brass: #e0cca0;
-  --pc-color-steel: #a5adae;
+  --pc-color-brass: #c8a96e;
+  --pc-color-pale-brass: #e4d1a5;
+  --pc-color-steel: #a8adb7;
   --pc-color-ink: #202527;
-  --pc-color-muted-ink: #626C6F;
+  --pc-color-muted-ink: #626875;
   --pc-color-success: #567a68;
   --pc-color-warning: #a77b3d;
   --pc-color-danger: #a9564f;
@@ -29,7 +29,7 @@
   --pc-text-muted-on-light: var(--pc-color-muted-ink);
   --pc-accent: var(--pc-color-brass);
   --pc-accent-strong: var(--pc-color-pale-brass);
-  --pc-border-dark: rgb(255 255 255 / 12%);
+  --pc-border-dark: rgb(255 255 255 / 9%);
   --pc-border-light: rgb(32 37 39 / 14%);
 
   --pc-font-display: var(--font-cormorant), Georgia, serif;
