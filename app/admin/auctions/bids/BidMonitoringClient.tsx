@@ -44,6 +44,7 @@ export default function BidMonitoringClient() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const [now, setNow] = useState(0);
 
   const load = useCallback(async () => {
     setError("");
@@ -63,8 +64,12 @@ export default function BidMonitoringClient() {
 
   useEffect(() => { void load(); }, [load]);
 
+  useEffect(() => {
+    const clock = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(clock);
+  }, []);
+
   const categorized = useMemo(() => {
-    const now = Date.now();
     const live: Auction[] = [], scheduled: Auction[] = [], history: Auction[] = [];
     for (const auction of auctions) {
       const start = new Date(auction.start_at).getTime();
