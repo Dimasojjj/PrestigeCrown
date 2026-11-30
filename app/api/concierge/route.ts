@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       typeof phone !== "string" ||
       !phone.trim() ||
       typeof vehicle_name !== "string" ||
-      !vehicle_name.trim() ||
+      !canonicalVehicleName ||
       typeof vehicle_slug !== "string" ||
       !vehicle_slug.trim()
     ) {
@@ -73,6 +73,32 @@ export async function POST(request: Request) {
     }
 
     const supabase = createSupabaseServer();
+
+    const { data: canonicalVehicle, error: vehicleLookupError } = await supabase
+      .from("vehicles")
+      .select("name, brand, status, exterior_color, wheel_design, interior_trim")
+      .eq("slug", vehicle_slug.trim())
+      .maybeSingle();
+
+    if (vehicleLookupError) throw vehicleLookupError;
+    if (!canonicalVehicle) {
+      return NextResponse.json(
+        { success: false, message: "Vehicle is no longer available in the collection." },
+        { status: 404 }
+      );
+    }
+
+    if (type === "configuration" && canonicalVehicle.status !== "published") {
+      return NextResponse.json(
+        { success: false, message: "Vehicle specifications can only be requested for an available vehicle." },
+        { status: 409 }
+      );
+    }
+
+    const canonicalVehicleName = [canonicalVehicle.brand, canonicalVehicle.name].filter(Boolean).join(" ");
+    const actualPaint = canonicalVehicle.exterior_color || "Not recorded";
+    const actualWheel = canonicalVehicle.wheel_design || "Not recorded";
+    const actualInterior = canonicalVehicle.interior_trim || "Not recorded";
 
     // 1. Identify customer account
     const authSupabase = await createSupabaseAuthServer();
@@ -160,10 +186,10 @@ if (
         .insert({
           customer_id: customerId,
           vehicle_slug: vehicle_slug.trim(),
-          vehicle_name: vehicle_name.trim(),
-          paint: paint.trim(),
-          wheel: wheel.trim(),
-          interior: interior.trim(),
+          vehicle_name: canonicalVehicleName,
+          paint: actualPaint,
+          wheel: actualWheel,
+          interior: actualInterior,
           note: note?.trim() || "",
           status: "pending",
         })
@@ -179,7 +205,7 @@ if (
         .insert({
           customer_id: customerId,
           vehicle_slug: vehicle_slug.trim(),
-          vehicle_name: vehicle_name.trim(),
+          vehicle_name: canonicalVehicleName,
           enquiry_type,
           message: note?.trim() || "",
           status: "pending",
@@ -202,7 +228,7 @@ if (
         .insert({
           customer_id: customerId,
           conversation_type: conversationType,
-          subject: `${vehicle_name.trim()} - ${
+          subject: `${canonicalVehicleName} - ${
             type === "configuration"
               ? "Configuration Request"
               : "Vehicle Enquiry"
@@ -284,7 +310,7 @@ Hello ${full_name.trim()},
 
 Thank you for contacting PRESTIGE CROWN.
 
-Your vehicle request for ${vehicle_name.trim()} has been received.
+Your vehicle request for ${canonicalVehicleName} has been received.
 
 You can access your private Concierge conversation using this link:
 
