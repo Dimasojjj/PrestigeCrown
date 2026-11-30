@@ -2305,7 +2305,6 @@ export default function ShopPage() {
                           Pertanyaan lainnya
                         </option>
                       </select>
-                    </div>
                     
                       {enquiryType === "test_drive" && (
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
