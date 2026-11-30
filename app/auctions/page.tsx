@@ -217,6 +217,12 @@ async function AuctionContent() {
             >
               MY AUCTION CENTER →
             </Link>
+            <Link
+              href="/auctions/terms"
+              className="inline-flex min-h-11 items-center border border-white/15 px-5 py-4 text-[9px] tracking-[0.16em] text-white/65 transition hover:border-[#c5a46d] hover:text-[#e0c99e]"
+            >
+              SYARAT &amp; KETENTUAN ↗
+            </Link>
             {participantStatus === "suspended" ? (
               <Link
                 href="/account/concierge"
