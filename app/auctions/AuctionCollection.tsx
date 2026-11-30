@@ -139,6 +139,7 @@ export default function AuctionCollection({
   errorMessage: string;
 }) {
   const [activeTab, setActiveTab] = useState<Tab>("live");
+  const reduceMotion = useReducedMotion();
 
   const counts = useMemo(
     () => ({
@@ -204,7 +205,7 @@ export default function AuctionCollection({
               {selected && (
                 <motion.span
                   layoutId="auction-active-tab-indicator"
-                  transition={{ type: "spring", duration: 0.4, bounce: 0 }}
+                  transition={reduceMotion ? { duration: 0.01 } : { type: "spring", duration: 0.4, bounce: 0 }}
                   className="absolute inset-x-3 -bottom-px h-0.5 bg-[#C8A96E] sm:inset-x-5"
                 />
               )}
@@ -217,10 +218,10 @@ export default function AuctionCollection({
         <AnimatePresence initial={false} mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, y: 8 }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -5 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -5 }}
+            transition={{ duration: reduceMotion ? 0.12 : 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
         {errorMessage ? (
           <div className="my-8 border border-red-300/20 bg-red-950/20 px-5 py-12 text-center">
