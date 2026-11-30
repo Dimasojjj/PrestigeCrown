@@ -9,7 +9,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion } from "framer-motion";
 import SiteHeader from "../../components/SiteHeader";
 import VehicleConcierge from "../../components/VehicleConcierge";
 import VehicleModelViewer from "../../components/VehicleModelViewer";
