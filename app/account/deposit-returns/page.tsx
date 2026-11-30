@@ -54,7 +54,7 @@ export default function DepositReturnsPage() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/account/auction-deposits", { cache: "no-store" });
+      const response = await fetch("/api/auctions/deposits", { cache: "no-store" });
       const result = await response.json();
       if (response.status === 401) {
         window.location.href = "/account/login?next=/account/deposit-returns";
@@ -81,7 +81,7 @@ export default function DepositReturnsPage() {
   return (
     <main className="min-h-screen bg-[#151719] px-5 py-10 text-[#F4F2EC] md:px-10 md:py-14">
       <div className="mx-auto max-w-5xl">
-        <Link href="/account" className="text-[9px] tracking-[0.25em] text-[#D7B76A] hover:text-white">← MY ACCOUNT</Link>
+        <Link href="/auctions/account" className="text-[9px] tracking-[0.25em] text-[#D7B76A] hover:text-white">← MY ACCOUNT</Link>
         <header className="mb-10 mt-8">
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#D7B76A]">CUSTOMER AUCTION ACCOUNT</p>
           <h1 className="mt-4 text-2xl font-light tracking-wide md:text-4xl">PENGEMBALIAN DEPOSIT</h1>
@@ -124,7 +124,7 @@ export default function DepositReturnsPage() {
         )}
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/account/auction-deposits" className="border border-[#D7B76A] px-5 py-3 text-[9px] tracking-[0.16em] text-[#D7B76A] hover:bg-[#D7B76A] hover:text-[#151719]">RIWAYAT DEPOSIT →</Link>
+          <Link href="/auctions/deposits" className="border border-[#D7B76A] px-5 py-3 text-[9px] tracking-[0.16em] text-[#D7B76A] hover:bg-[#D7B76A] hover:text-[#151719]">RIWAYAT DEPOSIT →</Link>
           <Link href="/account/auction-settlements" className="border border-white/15 px-5 py-3 text-[9px] tracking-[0.16em] text-white/65 hover:border-[#D7B76A] hover:text-[#D7B76A]">DATA PELUNASAN →</Link>
           <Link href="/account/concierge" className="border border-[#D7B76A] bg-[#D7B76A] px-5 py-3 text-[9px] tracking-[0.16em] text-[#151719] hover:bg-transparent hover:text-[#D7B76A]">CHAT DENGAN ADMIN →</Link>
         </div>
