@@ -61,9 +61,9 @@ export async function POST(request: Request) {
       const parsedDate = new Date(dateValue + "T00:00:00");
 
       if (
-        !/^\\d{4}-\\d{2}-\\d{2}$/.test(dateValue) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(dateValue) ||
         Number.isNaN(parsedDate.getTime()) ||
-        !/^\\d{2}:\\d{2}$/.test(timeValue)
+        !/^\d{2}:\d{2}$/.test(timeValue)
       ) {
         return NextResponse.json(
           { success: false, message: "Pilih tanggal dan waktu test drive yang valid." },
@@ -212,7 +212,7 @@ if (
             "Tanggal: " + preferred_date,
             "Waktu: " + preferred_time,
             note?.trim() || "",
-          ].filter(Boolean).join("\\n")
+          ].filter(Boolean).join("\n")
         : note?.trim() || "";
 
     // 2. Create request
