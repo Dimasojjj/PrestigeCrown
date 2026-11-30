@@ -580,6 +580,15 @@ export default function CustomerAccountPage() {
             </Link>
 
             <Link
+              href="/account/concierge"
+              className="border border-[#D7B76A]/25 bg-[#D7B76A]/[0.05] p-6 transition hover:border-[#D7B76A]/60"
+            >
+              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">CUSTOMER SUPPORT</p>
+              <p className="mt-3 text-sm tracking-wider">Chat dengan Admin →</p>
+              <p className="mt-2 text-xs text-white/40">Tanyakan tindak lanjut lelang, pelunasan, deposit, atau pengembalian.</p>
+            </Link>
+
+            <Link
               href="/account/auction-settlements"
               className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
             >
