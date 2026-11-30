@@ -42,6 +42,8 @@ export default function VehicleConcierge({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [enquiryType, setEnquiryType] = useState("availability");
+  const [preferredDate, setPreferredDate] = useState("");
+  const [preferredTime, setPreferredTime] = useState("");
   const [note, setNote] = useState("");
 
   const [loading, setLoading] = useState(false);
@@ -71,6 +73,8 @@ export default function VehicleConcierge({
     setSuccess(false);
     setError("");
     setNote("");
+    setPreferredDate("");
+    setPreferredTime("");
     setIsOpen(true);
   };
 
@@ -83,6 +87,11 @@ export default function VehicleConcierge({
     event.preventDefault();
 
     if (loading) return;
+
+    if (formType === "enquiry" && enquiryType === "test_drive" && (!preferredDate || !preferredTime)) {
+      setError("Pilih tanggal dan waktu yang diinginkan untuk test drive.");
+      return;
+    }
 
     setLoading(true);
     setError("");
@@ -109,6 +118,12 @@ export default function VehicleConcierge({
             ...commonPayload,
             type: "enquiry",
             enquiry_type: enquiryType,
+            ...(enquiryType === "test_drive"
+              ? {
+                  preferred_date: preferredDate,
+                  preferred_time: preferredTime,
+                }
+              : {}),
           };
 
     try {
@@ -379,6 +394,31 @@ export default function VehicleConcierge({
                           className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
                         />
                       </label>
+
+                      {formType === "enquiry" && enquiryType === "test_drive" && (
+                        <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2">
+                          <label className="block">
+                            <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">TANGGAL YANG DIINGINKAN *</span>
+                            <input
+                              type="date"
+                              required
+                              value={preferredDate}
+                              onChange={(event) => setPreferredDate(event.target.value)}
+                              className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none focus:border-[#C8A96E]"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">WAKTU YANG DIINGINKAN *</span>
+                            <input
+                              type="time"
+                              required
+                              value={preferredTime}
+                              onChange={(event) => setPreferredTime(event.target.value)}
+                              className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none focus:border-[#C8A96E]"
+                            />
+                          </label>
+                        </div>
+                      )}
 
                       {formType === "enquiry" && (
                         <label className="block sm:col-span-2">
