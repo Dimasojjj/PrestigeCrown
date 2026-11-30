@@ -32,9 +32,9 @@
   --pc-border-dark: rgb(255 255 255 / 12%);
   --pc-border-light: rgb(32 37 39 / 14%);
 
-  --pc-font-display: "Cormorant Garamond", Georgia, serif;
-  --pc-font-interface: "Manrope", Arial, sans-serif;
-  --pc-font-numeric: "Manrope", Arial, sans-serif;
+  --pc-font-display: var(--font-cormorant), Georgia, serif;
+  --pc-font-interface: var(--font-manrope), Arial, sans-serif;
+  --pc-font-numeric: var(--font-manrope), Arial, sans-serif;
 
   --pc-space-1: 0.25rem;
   --pc-space-2: 0.5rem;
