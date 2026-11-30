@@ -21,12 +21,12 @@ type VehicleConciergeProps = {
 type FormType = "configuration" | "enquiry";
 
 const enquiryOptions = [
-  { value: "availability", label: "Vehicle availability" },
-  { value: "pricing", label: "Pricing information" },
-  { value: "specifications", label: "Vehicle specifications" },
-  { value: "test_drive", label: "Arrange a test drive" },
-  { value: "financing", label: "Financing options" },
-  { value: "other", label: "Other enquiries" },
+  { value: "availability", label: "Ketersediaan kendaraan" },
+  { value: "pricing", label: "Informasi harga" },
+  { value: "specifications", label: "Spesifikasi kendaraan" },
+  { value: "test_drive", label: "Atur jadwal test drive" },
+  { value: "financing", label: "Informasi pembiayaan" },
+  { value: "other", label: "Pertanyaan lainnya" },
 ];
 
 export default function VehicleConcierge({
@@ -125,7 +125,7 @@ export default function VehicleConcierge({
       if (!response.ok || !result?.success) {
         throw new Error(
           result?.message ||
-            "Unable to submit your request. Please try again."
+            "Permintaan belum dapat dikirim. Silakan coba kembali."
         );
       }
 
@@ -135,7 +135,7 @@ export default function VehicleConcierge({
       setError(
         err instanceof Error
           ? err.message
-          : "Something went wrong. Please try again."
+          : "Terjadi kendala. Silakan coba kembali."
       );
     } finally {
       setLoading(false);
@@ -156,9 +156,9 @@ export default function VehicleConcierge({
               event.stopPropagation();
               openForm("configuration");
             }}
-            className={`${buttonClass} bg-[#17191b] text-white hover:bg-[#a18a5c]`}
+            className={`${buttonClass} bg-[#17191b] text-white hover:bg-[#C8A96E]`}
           >
-            SEND CONFIGURATION
+            KIRIM KONFIGURASI
             <span aria-hidden="true">↗</span>
           </button>
         )}
@@ -171,9 +171,9 @@ export default function VehicleConcierge({
               event.stopPropagation();
               openForm("enquiry");
             }}
-            className={`${buttonClass} border border-[#d7d6d0] text-[#17191b] hover:border-[#a18a5c] hover:text-[#a18a5c]`}
+            className={`${buttonClass} border border-[#d7d6d0] text-[#17191b] hover:border-[#C8A96E] hover:text-[#C8A96E]`}
           >
-            MAKE AN ENQUIRY
+            KIRIM PERTANYAAN
             <span aria-hidden="true">↗</span>
           </button>
         )}
@@ -206,7 +206,7 @@ export default function VehicleConcierge({
 
                 <div className="relative flex items-start justify-between gap-5">
                   <div>
-                    <p className="text-[9px] font-semibold tracking-[.25em] text-[#b49a62]">
+                    <p className="text-[9px] font-semibold tracking-[.25em] text-[#C8A96E]">
                       PRESTIGE CROWN / CROWN CONCIERGE
                     </p>
 
@@ -215,16 +215,16 @@ export default function VehicleConcierge({
                       className="mt-5 text-3xl font-light tracking-tight md:text-4xl"
                     >
                       {success
-                        ? "Request received."
+                        ? "Permintaan diterima."
                         : formType === "configuration"
-                          ? "Your configuration."
-                          : "How may we assist?"}
+                          ? "Konfigurasi pilihan Anda."
+                          : "Apa yang ingin Anda ketahui?"}
                     </h2>
 
                     <p className="mt-3 max-w-md text-xs leading-6 text-white/55">
                       {success
-                        ? "Thank you for contacting PRESTIGE CROWN. Our team will review your request."
-                        : "Connect with our team for a more personal vehicle experience."}
+                        ? "Terima kasih telah menghubungi PRESTIGE CROWN. Tim kami akan meninjau permintaan Anda."
+                        : "Tim kami siap membantu memberikan informasi kendaraan yang Anda perlukan."}
                     </p>
                   </div>
 
@@ -233,7 +233,7 @@ export default function VehicleConcierge({
                     onClick={closeForm}
                     disabled={loading}
                     aria-label="Close form"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 text-xl text-white/80 transition hover:border-[#b49a62] hover:text-white disabled:opacity-40"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 text-xl text-white/80 transition hover:border-[#C8A96E] hover:text-white disabled:opacity-40"
                   >
                     ×
                   </button>
@@ -241,7 +241,7 @@ export default function VehicleConcierge({
 
                 <div className="relative mt-7 border-t border-white/15 pt-5">
                   <p className="text-[8px] tracking-[.2em] text-white/40">
-                    SELECTED VEHICLE
+                    KENDARAAN DIPILIH
                   </p>
                   <p className="mt-2 text-sm font-medium">{vehicle.name}</p>
                 </div>
@@ -250,26 +250,24 @@ export default function VehicleConcierge({
               <div className="px-6 py-7 md:px-10 md:py-9">
                 {success ? (
                   <div className="py-5">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#b49a62] text-2xl text-[#a18a5c]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C8A96E] text-2xl text-[#C8A96E]">
                       ✓
                     </div>
 
                     <h3 className="mt-6 text-xl font-light">
-                      Thank you for your interest.
+                      Terima kasih atas minat Anda.
                     </h3>
 
                     <p className="mt-3 max-w-md text-xs leading-7 text-[#777873]">
-                      Your request has been submitted successfully. Our
-                      concierge team will follow up using the contact
-                      information you provided.
+                      Permintaan Anda telah tercatat. Tim concierge akan menghubungi Anda melalui informasi kontak yang diberikan.
                     </p>
 
                     <button
                       type="button"
                       onClick={() => setIsOpen(false)}
-                      className="mt-8 flex min-h-12 items-center justify-center bg-[#17191b] px-8 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#a18a5c]"
+                      className="mt-8 flex min-h-12 items-center justify-center bg-[#17191b] px-8 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C8A96E]"
                     >
-                      CLOSE
+                      TUTUP
                     </button>
                   </div>
                 ) : (
@@ -284,10 +282,10 @@ export default function VehicleConcierge({
                         className={`min-h-12 border px-3 text-[8px] font-semibold tracking-[.12em] transition ${
                           formType === "configuration"
                             ? "border-[#17191b] bg-[#17191b] text-white"
-                            : "border-[#e2e1dc] text-[#777873] hover:border-[#a18a5c]"
+                            : "border-[#e2e1dc] text-[#777873] hover:border-[#C8A96E]"
                         }`}
                       >
-                        CONFIGURATION REQUEST
+                        PERMINTAAN KONFIGURASI
                       </button>
 
                       <button
@@ -299,29 +297,29 @@ export default function VehicleConcierge({
                         className={`min-h-12 border px-3 text-[8px] font-semibold tracking-[.12em] transition ${
                           formType === "enquiry"
                             ? "border-[#17191b] bg-[#17191b] text-white"
-                            : "border-[#e2e1dc] text-[#777873] hover:border-[#a18a5c]"
+                            : "border-[#e2e1dc] text-[#777873] hover:border-[#C8A96E]"
                         }`}
                       >
-                        VEHICLE ENQUIRY
+                        PERTANYAAN KENDARAAN
                       </button>
                     </div>
 
                     {formType === "configuration" && (
                       <div className="mb-7 border border-[#e6e5df] bg-[#f8f8f6] p-5">
-                        <p className="text-[8px] font-semibold tracking-[.18em] text-[#a18a5c]">
-                          YOUR SELECTED CONFIGURATION
+                        <p className="text-[8px] font-semibold tracking-[.18em] text-[#C8A96E]">
+                          KONFIGURASI SAAT INI
                         </p>
 
                         <div className="mt-4 grid gap-4 sm:grid-cols-3">
                           <div>
-                            <p className="text-[8px] text-[#92928c]">EXTERIOR</p>
+                            <p className="text-[8px] text-[#92928c]">EKSTERIOR</p>
                             <p className="mt-1 text-[10px] font-medium">
                               {configuration.paint}
                             </p>
                           </div>
 
                           <div>
-                            <p className="text-[8px] text-[#92928c]">WHEELS</p>
+                            <p className="text-[8px] text-[#92928c]">RODA</p>
                             <p className="mt-1 text-[10px] font-medium">
                               {configuration.wheel}
                             </p>
@@ -340,21 +338,21 @@ export default function VehicleConcierge({
                     <div className="grid gap-5 sm:grid-cols-2">
                       <label className="block">
                         <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
-                          FULL NAME *
+                          NAMA LENGKAP *
                         </span>
                         <input
                           required
                           autoComplete="name"
                           value={fullName}
                           onChange={(event) => setFullName(event.target.value)}
-                          placeholder="Your full name"
-                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#a18a5c]"
+                          placeholder="Masukkan nama lengkap"
+                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
                         />
                       </label>
 
                       <label className="block">
                         <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
-                          EMAIL ADDRESS *
+                          ALAMAT EMAIL *
                         </span>
                         <input
                           required
@@ -363,13 +361,13 @@ export default function VehicleConcierge({
                           value={email}
                           onChange={(event) => setEmail(event.target.value)}
                           placeholder="name@example.com"
-                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#a18a5c]"
+                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
                         />
                       </label>
 
                       <label className="block sm:col-span-2">
                         <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
-                          PHONE NUMBER *
+                          NOMOR TELEPON *
                         </span>
                         <input
                           required
@@ -377,15 +375,15 @@ export default function VehicleConcierge({
                           autoComplete="tel"
                           value={phone}
                           onChange={(event) => setPhone(event.target.value)}
-                          placeholder="Your contact number"
-                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#a18a5c]"
+                          placeholder="Masukkan nomor telepon"
+                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
                         />
                       </label>
 
                       {formType === "enquiry" && (
                         <label className="block sm:col-span-2">
                           <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
-                            ENQUIRY CATEGORY *
+                            JENIS PERTANYAAN *
                           </span>
                           <select
                             required
@@ -412,7 +410,7 @@ export default function VehicleConcierge({
                               }
                               setEnquiryType(nextType);
                             }}
-                            className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition focus:border-[#a18a5c]"
+                            className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition focus:border-[#C8A96E]"
                           >
                             {enquiryOptions.map((option) => (
                               <option key={option.value} value={option.value}>
@@ -426,10 +424,10 @@ export default function VehicleConcierge({
                       <label className="block sm:col-span-2">
                         <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
                           {formType === "configuration"
-                            ? "ADDITIONAL NOTES"
-                            : "YOUR MESSAGE"}{" "}
+                            ? "CATATAN TAMBAHAN"
+                            : "PESAN ANDA"}{" "}
                           <span className="font-normal text-[#aaa99f]">
-                            (OPTIONAL)
+                            (OPSIONAL)
                           </span>
                         </span>
                         <textarea
@@ -438,10 +436,10 @@ export default function VehicleConcierge({
                           onChange={(event) => setNote(event.target.value)}
                           placeholder={
                             formType === "configuration"
-                              ? "Tell us more about your preferred configuration..."
+                              ? "Jelaskan konfigurasi yang ingin Anda tanyakan..."
                               : "Write your question or message..."
                           }
-                          className="mt-2 w-full resize-y border border-[#e2e1dc] bg-white px-4 py-3 text-xs leading-6 outline-none transition placeholder:text-[#b2b1aa] focus:border-[#a18a5c]"
+                          className="mt-2 w-full resize-y border border-[#e2e1dc] bg-white px-4 py-3 text-xs leading-6 outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
                         />
                       </label>
                     </div>
@@ -464,9 +462,9 @@ export default function VehicleConcierge({
                       <button
                         type="submit"
                         disabled={loading}
-                        className="flex min-h-14 shrink-0 items-center justify-center gap-4 bg-[#17191b] px-7 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#a18a5c] disabled:cursor-not-allowed disabled:opacity-60"
+                        className="flex min-h-14 shrink-0 items-center justify-center gap-4 bg-[#17191b] px-7 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C8A96E] disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        {loading ? "SUBMITTING..." : "SUBMIT REQUEST"}
+                        {loading ? "MENGIRIM..." : "KIRIM PERMINTAAN"}
                         {!loading && <span aria-hidden="true">↗</span>}
                       </button>
                     </div>
