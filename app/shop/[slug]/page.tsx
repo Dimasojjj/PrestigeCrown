@@ -412,8 +412,8 @@ function VehicleDetailContent() {
       <SiteHeader />
 
       {/* BREADCRUMB */}
-      <div className="border-b border-[#e9e8e2] px-5 pb-4 pt-32 md:px-12 md:pt-36 lg:px-[7.5vw]">
-        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-3">
+      <div className="border-b border-[#e9e8e2] px-5 pb-3 pt-28 sm:pb-4 sm:pt-32 md:px-10 lg:px-14">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[.15em] text-[#858680]">
             <Link href="/" className="transition hover:text-[#a18a5c]">
               HOME
@@ -435,7 +435,7 @@ function VehicleDetailContent() {
       </div>
 
       {/* VEHICLE HERO */}
-      <section className="mx-auto max-w-[1700px] px-5 pb-14 pt-10 md:px-12 md:pt-14 lg:px-[7.5vw]">
+      <section className="mx-auto max-w-[1440px] px-5 pb-10 pt-7 sm:px-8 sm:pb-12 lg:px-14">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
@@ -464,11 +464,11 @@ function VehicleDetailContent() {
               </span>
             </div>
 
-            <h1 className="mt-5 text-[clamp(2.8rem,7vw,6.8rem)] font-light leading-[.92] tracking-[-.065em]">
+            <h1 className="mt-4 text-[clamp(2.1rem,5vw,4.8rem)] font-light leading-[.98] tracking-[-.055em]">
               {car.name}
             </h1>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-[#858680]">
+            <p className="mt-4 max-w-xl text-xs leading-6 text-[#858680] sm:text-[13px] sm:leading-7">
               {car.description}
             </p>
           </div>
@@ -479,7 +479,7 @@ function VehicleDetailContent() {
                 EXCLUSIVE OFFERING
               </p>
 
-              <p className="mt-2 text-2xl font-light tracking-tight">
+              <p className="mt-2 text-xl font-light tracking-tight sm:text-2xl">
                 {car.priceLabel}
               </p>
             </div>
@@ -502,7 +502,7 @@ function VehicleDetailContent() {
         </motion.div>
 
         {/* ACTION BUTTONS */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-[#e9e8e2] py-4">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#e9e8e2] py-3">
           <p className="text-[9px] tracking-[.2em] text-[#92928c]">
             YOUR VEHICLE / PERSONAL COLLECTION
           </p>
@@ -565,7 +565,7 @@ function VehicleDetailContent() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.12 }}
-          className="mt-8"
+          className="mt-6"
         >
           {car.model_3d_url && (
               <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -589,7 +589,7 @@ function VehicleDetailContent() {
             )}
             <div className="group relative overflow-hidden bg-[#f0f0ed]">
               {show3d && car.model_3d_url ? (
-                <div className="aspect-[1.65/1] max-h-[760px] w-full">
+                <div className="aspect-[4/3] max-h-[640px] w-full sm:aspect-[16/10]">
                   <VehicleModelViewer
                     modelUrl={car.model_3d_url}
                     imageUrl={gallery[0] || car.image}
@@ -606,7 +606,7 @@ function VehicleDetailContent() {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 1.015 }}
                     transition={{ duration: 0.45 }}
-                    className="aspect-[1.65/1] max-h-[760px] w-full object-cover"
+                    className="aspect-[4/3] max-h-[640px] w-full object-cover sm:aspect-[16/10]"
                   />
                 </AnimatePresence>
               )}
@@ -681,7 +681,7 @@ function VehicleDetailContent() {
       </section>
 
       {/* VEHICLE OVERVIEW */}
-      <section className="border-y border-[#e7e6e1] bg-[#f8f8f6] px-5 py-14 md:px-12 md:py-20 lg:px-[7.5vw]">
+      <section className="border-y border-[#e7e6e1] bg-[#f8f8f6] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -691,11 +691,11 @@ function VehicleDetailContent() {
           >
             <SectionLabel>01 / VEHICLE OVERVIEW</SectionLabel>
 
-            <h2 className="mt-5 max-w-md text-4xl font-light leading-tight tracking-[-.045em] md:text-5xl">
+            <h2 className="mt-4 max-w-md text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl lg:text-4xl">
               Designed to make every journey exceptional.
             </h2>
 
-            <p className="mt-6 max-w-md text-sm leading-8 text-[#777873]">
+            <p className="mt-4 max-w-md text-xs leading-6 text-[#777873] sm:text-[13px] sm:leading-7">
               {car.description}
             </p>
 
@@ -724,39 +724,39 @@ function VehicleDetailContent() {
       {/* RECORDED VEHICLE SPECIFICATIONS */}
       <section
         id="configure"
-        className="scroll-mt-24 bg-[#f8f8f6] px-5 py-16 md:px-12 md:py-24 lg:px-[7.5vw]"
+        className="scroll-mt-20 bg-[#f8f8f6] px-5 py-12 sm:px-8 sm:py-16 lg:px-14 lg:py-20"
       >
         <div className="mx-auto grid max-w-[1500px] gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-16">
           <div>
             <SectionLabel>02 / RECORDED VEHICLE DETAILS</SectionLabel>
-            <h2 className="mt-5 max-w-2xl text-4xl font-light tracking-[-.05em] md:text-6xl">
+            <h2 className="mt-4 max-w-2xl text-2xl font-light tracking-[-.045em] sm:text-3xl lg:text-4xl">
               The vehicle as it is.
             </h2>
-            <p className="mt-5 max-w-2xl text-sm leading-8 text-[#777873]">
+            <p className="mt-4 max-w-2xl text-xs leading-6 text-[#777873] sm:text-[13px] sm:leading-7">
               These specifications describe this individual pre-owned vehicle and are maintained by the PRESTIGE CROWN inventory team. They are not customisation options. Refer to the actual photographs and inspection information when assessing its condition.
             </p>
 
             <div className="mt-10 grid gap-3 sm:grid-cols-2">
-              <div className="pc-card-interactive border border-[#e4e3dd] bg-white p-5">
+              <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
                 <p className="text-[9px] tracking-[.16em] text-[#92928c]">EXTERIOR COLOUR</p>
                 <p className="mt-3 text-base font-medium">{car.exterior_color}</p>
               </div>
-              <div className="pc-card-interactive border border-[#e4e3dd] bg-white p-5">
+              <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
                 <p className="text-[9px] tracking-[.16em] text-[#92928c]">WHEEL DESIGN</p>
                 <p className="mt-3 text-base font-medium">{car.wheel_design}</p>
               </div>
-              <div className="pc-card-interactive border border-[#e4e3dd] bg-white p-5">
+              <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
                 <p className="text-[9px] tracking-[.16em] text-[#92928c]">INTERIOR TRIM</p>
                 <p className="mt-3 text-base font-medium">{car.interior_trim}</p>
               </div>
-              <div className="pc-card-interactive border border-[#e4e3dd] bg-white p-5">
+              <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
                 <p className="text-[9px] tracking-[.16em] text-[#92928c]">MILEAGE</p>
                 <p className="mt-3 text-base font-medium">{car.mileage}</p>
               </div>
             </div>
           </div>
 
-          <aside className="pc-glass-light h-fit border border-[#e4e3dd] bg-white p-6 md:p-8 lg:sticky lg:top-28">
+          <aside className="h-fit border border-[#e4e3dd] bg-white p-5 sm:p-6 lg:sticky lg:top-24">
             <SectionLabel>PRESTIGE CROWN / VEHICLE RECORD</SectionLabel>
             <h3 className="mt-4 text-2xl font-light">{car.name}</h3>
             <p className="mt-2 text-[9px] tracking-[.16em] text-[#858680]">{car.brand} / {car.year}</p>
@@ -780,22 +780,22 @@ function VehicleDetailContent() {
       </section>
 
       {/* ENQUIRY BANNER */}
-      <section className="relative overflow-hidden bg-[#17191b] px-5 py-16 text-white md:px-12 md:py-24 lg:px-[7.5vw]">
+      <section className="relative overflow-hidden bg-[#17191b] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-20">
         <div className="pointer-events-none absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full border border-white/[.06]" />
         <div className="pointer-events-none absolute -right-16 -top-16 h-[360px] w-[360px] rounded-full border border-white/[.06]" />
 
         <div className="relative mx-auto flex max-w-[1500px] flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <SectionLabel>04 / YOUR NEXT JOURNEY</SectionLabel>
+            <SectionLabel>03 / YOUR NEXT JOURNEY</SectionLabel>
 
-            <h2 className="mt-5 text-4xl font-light leading-tight tracking-[-.045em] md:text-6xl">
+            <h2 className="mt-4 text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl lg:text-4xl">
               Your next drive begins here.
             </h2>
 
             <p className="mt-5 max-w-lg text-sm leading-7 text-white/50">
               Connect with the PRESTIGE CROWN team to discuss this
-              vehicle, explore your configuration, and receive
-              further information.
+              vehicle, review its recorded details, and ask about
+              availability or inspection information.
             </p>
           </div>
 
