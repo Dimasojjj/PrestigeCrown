@@ -2,6 +2,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import AdminLogoutButton from "../components/AdminLogoutButton";
 import SettlementManagementClient from "./SettlementManagementClient";
@@ -51,6 +52,7 @@ async function AuctionSettlementsContent() {
       <header className="border-b border-white/10 bg-[#0d0d0d]">
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-5 md:px-8">
           <div>
+            <Link href="/admin/auctions" className="mb-3 inline-flex text-[9px] tracking-[0.18em] text-[#c5a46d] transition hover:text-white">← AUCTION CENTER</Link>
             <p className="text-[10px] font-semibold tracking-[0.35em] text-[#c5a46d]">
               PRESTIGE CROWN
             </p>
