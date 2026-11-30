@@ -59,12 +59,17 @@ export async function POST(request: Request) {
       const dateValue = typeof preferred_date === "string" ? preferred_date : "";
       const timeValue = typeof preferred_time === "string" ? preferred_time : "";
       const parsedDate = new Date(dateValue + "T00:00:00");
+      const [hours, minutes] = timeValue.split(":").map(Number);
+      const validDate =
+        /^\d{4}-\d{2}-\d{2}$/.test(dateValue) &&
+        !Number.isNaN(parsedDate.getTime()) &&
+        parsedDate.toISOString().slice(0, 10) === dateValue;
+      const validTime =
+        /^\d{2}:\d{2}$/.test(timeValue) &&
+        hours >= 0 && hours <= 23 &&
+        minutes >= 0 && minutes <= 59;
 
-      if (
-        !/^\d{4}-\d{2}-\d{2}$/.test(dateValue) ||
-        Number.isNaN(parsedDate.getTime()) ||
-        !/^\d{2}:\d{2}$/.test(timeValue)
-      ) {
+      if (!validDate || !validTime) {
         return NextResponse.json(
           { success: false, message: "Pilih tanggal dan waktu test drive yang valid." },
           { status: 400 }
