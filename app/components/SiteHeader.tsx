@@ -575,14 +575,16 @@ export default function SiteHeader() {
                   </Link>
                   <span>DRIVE YOUR PRESTIGE.</span>
                 </div>
+                <div className="mt-8">
+                  <Link
+                    href="/login"
+                    onClick={closeMenu}
+                    className="inline-flex min-h-11 items-center border border-[#D7B76A]/50 px-5 text-[9px] font-semibold tracking-[0.2em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
+                  >
+                    LOGIN / ACCOUNT
+                  </Link>
+                </div>
               </div>
-              <Link
-  href="/login"
-  onClick={closeMenu}
-  className="text-[#D7B76A] transition hover:text-white"
->
-  LOGIN / ACCOUNT
-</Link>
 
               <div className="relative hidden min-h-[600px] overflow-hidden lg:block">
                 <AnimatePresence mode="wait">
