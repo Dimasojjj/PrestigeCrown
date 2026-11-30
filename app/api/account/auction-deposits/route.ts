@@ -69,11 +69,21 @@ export async function POST(request: NextRequest) {
     const form = await request.formData();
     const auctionId = String(form.get("auctionId") || "").trim();
     const file = form.get("file");
+    const senderName = String(form.get("senderName") || "").trim();
+    const senderAccountNumber = String(form.get("senderAccountNumber") || "").trim();
 
     if (
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(auctionId)
     ) {
       return json({ success: false, message: "Data lelang tidak valid." }, 400);
+    }
+
+    if (!senderName || senderName.length > 80) {
+      return json({ success: false, message: "Nama pengirim wajib diisi (maksimal 80 karakter)." }, 400);
+    }
+
+    if (!/^000\\d{9,13}$/.test(senderAccountNumber)) {
+      return json({ success: false, message: "Nomor rekening uji harus diawali 000 dan berisi 12–16 digit. Jangan gunakan nomor rekening asli." }, 400);
     }
 
     if (!(file instanceof File)) {
@@ -167,9 +177,9 @@ export async function POST(request: NextRequest) {
       amount,
       status: "payment_submitted",
       payment_proof_path: path,
-      payment_note: "Lampiran contoh fiktif diterima untuk pemeriksaan demonstrasi; tidak ada pembayaran nyata.",
-      sender_name: "Pengirim Dummy",
-      sender_account_number: "000000000000",
+      payment_note: "Data pengujian diterima untuk pemeriksaan alur aplikasi; tidak ada pembayaran nyata.",
+      sender_name: senderName,
+      sender_account_number: senderAccountNumber,
       submitted_at: now,
       updated_at: now,
     };
@@ -189,7 +199,7 @@ export async function POST(request: NextRequest) {
 
     return json({
       success: true,
-      message: "File contoh demonstrasi berhasil dikirim. Tidak ada pembayaran nyata yang dilakukan.",
+      message: "Data pengujian berhasil dikirim untuk ditinjau. Tidak ada pembayaran nyata yang dilakukan.",
     });
   } catch (error) {
     console.error("Auction deposit attachment POST:", error);
