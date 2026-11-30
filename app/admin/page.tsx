@@ -352,18 +352,18 @@ async function AdminDashboardContent() {
 
             <Link
               href="/admin/inventory/new"
-              className="inline-flex w-fit items-center gap-3 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg"
+              className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg"
             >
               ＋ ADD NEW VEHICLE
             </Link>
           </div>
 
           {/* STATISTICS */}
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="pc-bento-grid mt-7">
             {stats.map((item) => (
               <div
                 key={item.label}
-                className="border border-[#deddd7] bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#b3975c] hover:shadow-md md:p-6"
+                className="pc-card-interactive col-span-12 border border-[#deddd7] bg-white p-5 sm:col-span-6 xl:col-span-3 md:p-6"
               >
                 <p className="text-[8px] font-semibold tracking-[.18em] text-[#85867f]">
                   {item.label}
