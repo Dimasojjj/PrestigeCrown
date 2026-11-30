@@ -138,6 +138,7 @@ export default function WishlistPage() {
 
   useEffect(() => {
     const wishlistSync = window.setTimeout(() => readWishlist(), 0);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- wishlist inventory is updated after the asynchronous request.
     void loadVehicles();
 
     window.addEventListener("storage", readWishlist);
