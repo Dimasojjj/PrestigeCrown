@@ -167,7 +167,7 @@ export default function Home() {
         }
 
         const featured: HomeVehicle[] = result.data
-          .filter((vehicle: Record<string, unknown>) => vehicle.status === "published")
+          .filter((vehicle: Record<string, unknown>) => vehicle.status === "published" && vehicle.is_selected === true)
           .map((vehicle: Record<string, unknown>) => {
             const price = Number(vehicle.price || 0);
             return {
@@ -209,8 +209,9 @@ export default function Home() {
     offset: ["start start", "end start"],
   });
 
-  const heroImageY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-  const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
+  // The hero photograph simply recedes into the page while scrolling.
+  const heroImageY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
 
   const nextCar = () => {
     if (cars.length < 2) return;
@@ -250,19 +251,8 @@ export default function Home() {
             }}
           />
 
-          <div className="hero-depth-scene" aria-hidden="true">
-            <div className="hero-depth-portal" />
-            <div className="hero-depth-side hero-depth-side--left" />
-            <div className="hero-depth-side hero-depth-side--right" />
-            <div className="hero-depth-floor" />
-            <div className="hero-depth-light hero-depth-light--left" />
-            <div className="hero-depth-light hero-depth-light--right" />
-            <div className="hero-depth-reflection" />
-          </div>
         </motion.div>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090B0D]/35 via-transparent to-[#090B0D]/15" />
-        <div className="hero-grain absolute inset-0 opacity-[0.12]" />
       </section>
       {/* BRAND MARQUEE */}
       <section className="overflow-hidden border-y border-white/10 bg-[#101416] py-5 text-[#D7B76A]" aria-label="PRESTIGE CROWN brand statement">
