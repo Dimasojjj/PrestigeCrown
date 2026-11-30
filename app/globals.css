@@ -258,3 +258,113 @@ button {
     font-size: 8px;
   }
 }
+
+
+/* IMMERSIVE SHOWROOM DEPTH */
+.hero-spatial-shell {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.hero-spatial-shell__portal {
+  position: absolute;
+  inset: 8% 13% 12%;
+  border: 1px solid rgba(215, 183, 106, 0.22);
+  background:
+    linear-gradient(90deg, rgba(215, 183, 106, 0.06), transparent 18%, transparent 82%, rgba(215, 183, 106, 0.06)),
+    linear-gradient(180deg, rgba(255,255,255,0.035), transparent 45%, rgba(0,0,0,0.18));
+  box-shadow:
+    inset 0 0 90px rgba(215, 183, 106, 0.045),
+    0 0 80px rgba(0, 0, 0, 0.12);
+  transform: rotateX(1.5deg) translateZ(36px);
+  transform-origin: center;
+}
+
+.hero-spatial-shell__portal::before,
+.hero-spatial-shell__portal::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(215,183,106,.42) 18%, rgba(255,255,255,.12) 70%, transparent);
+  content: "";
+}
+
+.hero-spatial-shell__portal::before { left: 12%; }
+.hero-spatial-shell__portal::after { right: 12%; }
+
+.hero-spatial-shell__floor {
+  position: absolute;
+  right: -12%;
+  bottom: -28%;
+  left: -12%;
+  height: 48%;
+  background:
+    linear-gradient(180deg, rgba(215,183,106,.16), transparent 2px),
+    repeating-linear-gradient(90deg, transparent 0 9.8%, rgba(215,183,106,.075) 10%, transparent 10.15%),
+    linear-gradient(180deg, rgba(12,15,16,.05), rgba(5,7,8,.72));
+  border-top: 1px solid rgba(215,183,106,.22);
+  transform: rotateX(68deg) translateZ(8px);
+  transform-origin: top center;
+  mask-image: linear-gradient(180deg, black 0%, transparent 82%);
+}
+
+.hero-spatial-shell__light {
+  position: absolute;
+  top: 7%;
+  bottom: 16%;
+  width: clamp(34px, 7vw, 110px);
+  opacity: .72;
+  filter: blur(1px);
+  transform-style: preserve-3d;
+}
+
+.hero-spatial-shell__light--left {
+  left: 1.5%;
+  background: linear-gradient(90deg, transparent, rgba(215,183,106,.12), rgba(255,255,255,.045), transparent);
+  transform: perspective(700px) rotateY(24deg) translateZ(22px);
+}
+
+.hero-spatial-shell__light--right {
+  right: 1.5%;
+  background: linear-gradient(270deg, transparent, rgba(215,183,106,.12), rgba(255,255,255,.045), transparent);
+  transform: perspective(700px) rotateY(-24deg) translateZ(22px);
+}
+
+.hero-spatial-shell__reflection {
+  position: absolute;
+  right: 18%;
+  bottom: 4%;
+  left: 18%;
+  height: 15%;
+  background: radial-gradient(ellipse at center, rgba(215,183,106,.16), rgba(215,183,106,.035) 38%, transparent 72%);
+  filter: blur(22px);
+  transform: translateZ(48px);
+}
+
+@media (max-width: 767px) {
+  .hero-spatial-shell__portal {
+    inset: 10% 5% 13%;
+  }
+
+  .hero-spatial-shell__light {
+    opacity: .38;
+  }
+
+  .hero-spatial-shell__floor {
+    bottom: -34%;
+    height: 42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-spatial-shell,
+  .hero-spatial-shell * {
+    transform: none !important;
+  }
+}
