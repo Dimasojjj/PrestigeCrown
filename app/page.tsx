@@ -279,7 +279,14 @@ export default function Home() {
           />
         </motion.div>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090B0D]/20 to-transparent" />
+        <div className="hero-spatial-shell" aria-hidden="true">
+          <div className="hero-spatial-shell__portal" />
+          <div className="hero-spatial-shell__floor" />
+          <div className="hero-spatial-shell__light hero-spatial-shell__light--left" />
+          <div className="hero-spatial-shell__light hero-spatial-shell__light--right" />
+          <div className="hero-spatial-shell__reflection" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090B0D]/35 via-transparent to-[#090B0D]/15" />
         <div className="hero-grain absolute inset-0 opacity-[0.12]" />
       </section>
 
