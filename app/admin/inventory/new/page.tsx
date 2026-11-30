@@ -308,6 +308,7 @@ export default function NewVehicleAdminPage() {
   const [modelUrl, setModelUrl] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<VehicleStatus>("draft");
+  const [isSelected, setIsSelected] = useState(false);
 
   const [isSaving, setIsSaving] = useState(false);
   const [feedback, setFeedback] = useState<{
@@ -408,6 +409,7 @@ export default function NewVehicleAdminPage() {
     if (modelFile) formData.append("model_3d", modelFile);
     formData.append("description", description.trim());
     formData.append("status", status);
+    formData.append("is_selected", String(isSelected));
 
     images.forEach((image, index) => {
       if (image.file) {
@@ -789,6 +791,14 @@ export default function NewVehicleAdminPage() {
                     ))}
                   </select>
                 </FormField>
+
+                <label className="mt-5 flex cursor-pointer items-start gap-3 border border-[#d7b76a]/50 bg-[#fbf8ef] p-4">
+                  <input type="checkbox" checked={isSelected} onChange={(event) => setIsSelected(event.target.checked)} disabled={isSaving} className="mt-0.5 h-4 w-4 accent-[#b89a58]" />
+                  <span>
+                    <span className="block text-[10px] font-semibold tracking-[.12em] text-[#806a3d]">FEATURE IN SELECTED COLLECTION</span>
+                    <span className="mt-1 block text-xs leading-5 text-[#777873]">Jika diaktifkan, kendaraan ini akan tampil di Selected Collection halaman utama sekaligus tetap tersedia di Shop.</span>
+                  </span>
+                </label>
 
                 <div className="mt-4 border border-[#e8e7e2] bg-[#fafaf8] p-4">
                   <p className="text-[9px] font-bold tracking-[.13em] text-[#806a3d]">
