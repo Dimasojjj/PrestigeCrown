@@ -261,7 +261,6 @@ function VehicleDetailContent() {
     }
 
     if (slug) void loadVehicle();
-    else setVehicleLoading(false);
 
     return () => {
       active = false;
@@ -289,6 +288,7 @@ function VehicleDetailContent() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the gallery index when navigating to a different vehicle.
     setActiveImage(0);
   }, [slug]);
 
@@ -765,7 +765,7 @@ function VehicleDetailContent() {
               <SpecItem label="INTERIOR TRIM" value={car.interior_trim} />
             </div>
             <p className="mt-6 text-[10px] leading-6 text-[#858680]">
-              Ask our Concierge team about this vehicle's recorded specifications, availability, or inspection information.
+              Ask our Concierge team about this vehicle&apos;s recorded specifications, availability, or inspection information.
             </p>
             <div className="mt-6">
               <VehicleConcierge
