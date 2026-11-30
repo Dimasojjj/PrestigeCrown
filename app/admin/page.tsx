@@ -189,7 +189,8 @@ async function getOperationsStats() {
         supabase
           .from("vehicles")
           .select("price")
-          .eq("condition", "Pre-Owned"),
+          .eq("condition", "Pre-Owned")
+          .neq("status", "sold"),
         supabase
           .from("auctions")
           .select("*", { count: "exact", head: true })
