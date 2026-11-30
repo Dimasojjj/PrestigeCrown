@@ -251,9 +251,36 @@ export default function Home() {
               backgroundImage: "url('/images/hero-prestige.jpg')",
             }}
           />
-
         </motion.div>
 
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#101416]/65 via-transparent to-transparent">
+          <div className="mx-auto flex min-h-[320px] max-w-[1600px] flex-col justify-end px-5 pb-10 pt-24 sm:min-h-[390px] sm:px-8 sm:pb-14 md:px-12 lg:px-20">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.35 }}
+              className="max-w-3xl"
+            >
+              <p className="mb-4 text-[9px] font-semibold tracking-[0.28em] text-[#E0CCA0] sm:text-[10px]">
+                THE ART OF AUTOMOTIVE EXCELLENCE
+              </p>
+              <h1 className="pc-display max-w-3xl text-5xl leading-[0.94] tracking-[-0.035em] text-[#FCFAF5] sm:text-6xl md:text-7xl lg:text-[88px]">
+                Drive Your <span className="italic text-[#E0CCA0]">Prestige.</span>
+              </h1>
+              <p className="mt-5 max-w-lg text-xs leading-6 text-white/85 sm:mt-6 sm:text-sm sm:leading-7">
+                A considered destination for exceptional automobiles and a more personal way to discover your next drive.
+              </p>
+              <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-3 sm:mt-9 sm:gap-4">
+                <Link href="/shop" className="pc-gold-button">
+                  EXPLORE COLLECTION <ArrowIcon diagonal />
+                </Link>
+                <Link href="/services" className="pc-outline-button">
+                  DISCOVER OUR SERVICES <ArrowIcon />
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </section>
       {/* BRAND MARQUEE */}
       <section className="overflow-hidden border-y border-white/10 bg-[#101416] py-5 text-[#D7B76A]" aria-label="PRESTIGE CROWN brand statement">
