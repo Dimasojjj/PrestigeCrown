@@ -4,7 +4,7 @@ This file is the token and implementation companion to the brand direction in ro
 
 ## Design world: Atelier of Motion
 
-A private automotive gallery shaped by coachbuilding, architectural exhibition design, concours judging catalogues, motorsport instrumentation, premium print editorial, precision watchmaking, and automotive photography studios.
+A private automotive gallery defined by deep charcoal surfaces, champagne-metal accents, editorial serif typography, precise sans-serif vehicle data, and real automotive photography.
 
 The identity is not a generic black-and-gold ecommerce template. It is defined by editorial asymmetry, real vehicle photography, mineral-paper light surfaces, a quiet graphite gallery, restrained brass details, and precise vehicle information.
 
@@ -21,16 +21,16 @@ The repository dataset's **E-commerce Luxury** and **Luxury/Premium Brand** prof
 
 | Token | Value | Purpose |
 |---|---|---|
-| Obsidian | #101416 | Dark gallery canvas |
-| Carbon | #171D20 | Raised dark surface |
-| Graphite | #252D30 | Secondary dark surface |
+| Obsidian | #0D0E11 | Dark gallery canvas |
+| Carbon | #16181D | Raised dark surface |
+| Graphite | #22252C | Secondary dark surface |
 | Porcelain | #F3F0E8 | Main light canvas |
 | Chalk | #FCFAF5 | Light raised surface |
-| Crown Brass | #C5A66A | Restrained active/action accent |
-| Pale Brass | #E0CCA0 | Accent highlight |
-| Steel | #A5ADAE | Muted text on dark |
+| Crown Brass | #C8A96E | Restrained active/action accent |
+| Pale Brass | #E4D1A5 | Accent highlight |
+| Steel | #A8ADB7 | Muted text on dark |
 | Ink | #202527 | Main text on light |
-| Muted Ink | #626C6F | Secondary text on light |
+| Muted Ink | #626875 | Secondary text on light |
 
 Semantic success, warning, and danger states must include visible text or icons and must not rely on color alone.
 
