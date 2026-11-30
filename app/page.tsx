@@ -10,7 +10,7 @@ import {
   useReducedMotion,
   useScroll,
   useTransform,
-} from "motion/react";
+} from "framer-motion";
 import SiteHeader from "./components/SiteHeader";
 import VehicleModelViewer from "./components/VehicleModelViewer";
 
