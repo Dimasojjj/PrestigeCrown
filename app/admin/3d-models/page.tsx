@@ -84,14 +84,14 @@ export default async function Admin3DModelLibraryPage() {
   const models = (data || []) as ModelRecord[];
 
   return (
-    <main className="min-h-screen bg-[#f4f2ec] text-[#17191b] lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#17191b] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
       <AdminSidebar />
-      <section className="min-w-0 px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+      <section className="min-w-0 px-5 py-7 sm:px-8 lg:px-10 lg:py-10">
         <div className="mx-auto max-w-[1500px]">
           <div className="flex flex-col justify-between gap-6 border-b border-[#dcdad3] pb-8 md:flex-row md:items-end">
             <div>
               <p className="text-[9px] font-semibold tracking-[.24em] text-[#9b8252]">PRESTIGE CROWN / INVENTORY ASSETS</p>
-              <h1 className="mt-3 text-3xl font-light tracking-[-.05em] sm:text-4xl">3D Model Library</h1>
+              <h1 className="mt-3 text-[clamp(1.8rem,4vw,3.1rem)] font-light tracking-[-.05em]">3D Model Library</h1>
               <p className="mt-3 max-w-2xl text-xs leading-6 text-[#777873]">
                 Preview the GLB models assigned to pre-owned vehicles. Add or replace a model from each vehicle's inventory form. Vehicles without a model continue to use their photo gallery.
               </p>
