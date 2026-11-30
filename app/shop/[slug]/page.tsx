@@ -648,7 +648,7 @@ function VehicleDetailContent() {
           </div>
 
           {/* THUMBNAILS */}
-          <div className="mt-4 pc-horizontal-rail">
+          <div className="mt-4 pc-horizontal-rail pc-horizontal-rail--thumbs">
             {gallery.map((image, index) => (
               <button
                 key={`${image}-${index}`}
