@@ -260,9 +260,9 @@ export default function ComparePage() {
 
   if (!mounted || vehiclesLoading) {
     return (
-      <main className="min-h-screen bg-[#f8f8f6]">
+      <main className="min-h-screen overflow-x-clip bg-[#f4f2ed]">
         <SiteHeader />
-        <section className="mx-auto max-w-[1500px] space-y-6 px-5 pb-20 pt-36 md:px-12 lg:px-[7.5vw]">
+        <section className="mx-auto max-w-[1500px] space-y-5 px-5 pb-16 pt-28 sm:px-8 md:px-12 md:pb-20 lg:px-[7.5vw] lg:pt-32">
           <div className="pc-skeleton pc-skeleton--light h-3 w-32" />
           <div className="pc-skeleton pc-skeleton--light h-12 w-2/3 max-w-xl" />
           <div className="grid gap-4 md:grid-cols-3">
