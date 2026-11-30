@@ -102,6 +102,49 @@ function SectionLabel({
   );
 }
 
+function ScrambleText({
+  text,
+  disabled = false,
+}: {
+  text: string;
+  disabled?: boolean;
+}) {
+  const [display, setDisplay] = useState(text);
+
+  useEffect(() => {
+    if (disabled) {
+      setDisplay(text);
+      return;
+    }
+
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let frame = 0;
+    const totalFrames = text.length + 8;
+
+    const interval = window.setInterval(() => {
+      frame += 1;
+      const progress = frame / totalFrames;
+      const resolved = Math.floor(progress * text.length);
+
+      setDisplay(
+        text.split("").map((character, index) => {
+          if (character === " " || index < resolved) return character;
+          return alphabet[Math.floor(Math.random() * alphabet.length)];
+        }).join("")
+      );
+
+      if (frame >= totalFrames) {
+        window.clearInterval(interval);
+        setDisplay(text);
+      }
+    }, 28);
+
+    return () => window.clearInterval(interval);
+  }, [text, disabled]);
+
+  return <span aria-label={text}>{display}</span>;
+}
+
 export default function Home() {
   const [cars, setCars] = useState<HomeVehicle[]>([]);
   const [vehiclesLoading, setVehiclesLoading] = useState(true);
@@ -218,6 +261,22 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#090B0D]/35 via-transparent to-[#090B0D]/15" />
         <div className="hero-grain absolute inset-0 opacity-[0.12]" />
       </section>
+      {/* BRAND MARQUEE */}
+      <section className="overflow-hidden border-y border-white/10 bg-[#101416] py-5 text-[#D7B76A]" aria-label="PRESTIGE CROWN brand statement">
+        <div className="pc-marquee-track">
+          <div className="pc-marquee gap-8 whitespace-nowrap text-[9px] font-medium tracking-[.28em] sm:gap-12 sm:text-[10px]">
+            {Array.from({ length: 2 }).map((_, index) => (
+              <span key={index} className="flex items-center gap-8 sm:gap-12" aria-hidden={index === 1}>
+                <span>PRESTIGE CROWN</span><span aria-hidden="true">✦</span>
+                <span>THE ART OF AUTOMOTIVE EXCELLENCE</span><span aria-hidden="true">✦</span>
+                <span>DRIVE YOUR PRESTIGE</span><span aria-hidden="true">✦</span>
+                <span>CURATED PRE-OWNED AUTOMOBILES</span><span aria-hidden="true">✦</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
 
       {/* INTRO */}
       <section
@@ -277,13 +336,10 @@ export default function Home() {
             className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end"
           >
             <div>
-              <SectionLabel>CURATED COLLECTION / 2026</SectionLabel>
+              <SectionLabel><ScrambleText text="CURATED COLLECTION / 2026" disabled={Boolean(reduceMotion)} /></SectionLabel>
               <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
-                Machines with
-                <br />
-                <span className="font-light italic text-[#A78B51]">
-                  presence.
-                </span>
+                <span className="pc-reveal-mask"><span>Machines with</span></span>
+                <span className="pc-reveal-mask"><span className="font-light italic text-[#A78B51]">presence.</span></span>
               </h2>
             </div>
 
@@ -615,7 +671,7 @@ export default function Home() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.9 }}
-              className="relative"
+              className="relative md:sticky md:top-28 md:self-start"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-[#DAD8D1] sm:aspect-[5/4]">
                 <motion.div
@@ -681,7 +737,7 @@ export default function Home() {
             </motion.div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 border-t border-[#DAD8D1] sm:mt-20 sm:grid-cols-3">
+          <div className="pc-bento-grid mt-14 sm:mt-20">
             {[
               {
                 number: "01",
@@ -706,7 +762,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 whileHover={reduceMotion ? undefined : { y: -5 }}
                 transition={{ duration: 0.35 }}
-                className="border-b border-[#DAD8D1] py-6 sm:border-b-0 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0"
+                className="pc-bento-card pc-card-interactive col-span-12 p-6 sm:col-span-4 sm:p-7"
               >
                 <span className="text-2xl font-light text-[#A78B51]">
                   {item.number}
