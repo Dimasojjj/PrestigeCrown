@@ -59,7 +59,12 @@ export default function PostSaleAccountPage() {
     finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { void load(); const timer = window.setInterval(() => void load(), 30000); return () => window.clearInterval(timer); }, [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- post-sale state is updated after the asynchronous request.
+    void load();
+    const timer = window.setInterval(() => void load(), 30000);
+    return () => window.clearInterval(timer);
+  }, [load]);
 
   async function send(caseId: string) {
     const message = (drafts[caseId] || "").trim();
