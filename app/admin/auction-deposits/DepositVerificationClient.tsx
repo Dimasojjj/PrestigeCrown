@@ -64,9 +64,8 @@ export default function DepositVerificationClient() {
   const [notice, setNotice] = useState("");
 
   const loadDeposits = useCallback(async (silent = false) => {
-    if (silent) setRefreshing(true);
-    else setLoading(true);
-    setError("");
+    // Initial skeleton state is owned by useState; refresh state is updated after the request.
+    
     try {
       const response = await fetch("/api/admin/auction-deposits", { cache: "no-store" });
       const result = await response.json();
