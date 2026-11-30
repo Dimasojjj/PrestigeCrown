@@ -491,7 +491,7 @@ export default function SiteHeader() {
   href="/contact"
   className="hidden items-center gap-3 border border-[#C8A96E]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#C8A96E] hover:text-[#0D0E11] md:inline-flex"
 >
-  GET IN TOUCH <ArrowIcon diagonal />
+  HUBUNGI KAMI <ArrowIcon diagonal />
 </Link>
             <button
               type="button"
@@ -610,7 +610,7 @@ export default function SiteHeader() {
                   >
                     TENTANG KAMI
                   </Link>
-                  <span>DRIVE YOUR PRESTIGE.</span>
+                  <span>PILIHAN KENDARAAN PRESTIGE CROWN.</span>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {accountDestination ? (
