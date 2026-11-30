@@ -31,6 +31,9 @@ type Car = {
   transmission: string;
   drivetrain: string;
   mileage: string;
+  exteriorColor: string;
+  wheelDesign: string;
+  interiorTrim: string;
   image: string;
   gallery: string[];
   status: VehicleStatus;
@@ -38,16 +41,6 @@ type Car = {
 
 type RequestType = "configuration" | "enquiry";
 
-const paintOptions = [
-  { name: "Carrara White", value: "#e8e6df" },
-  { name: "Jet Black", value: "#17191b" },
-  { name: "Guards Red", value: "#9f1d25" },
-  { name: "Racing Blue", value: "#244a72" },
-  { name: "Crown Gold", value: "#b69a5c" },
-];
-
-const wheelOptions = ["Classic", "Sport", "Performance"];
-const interiorOptions = ["Black Leather", "Tan Leather", "Bordeaux"];
 
 const featuredSlugs = [
   "911-carrera-gts",
@@ -228,6 +221,9 @@ function mapApiVehicle(
     ),
     drivetrain: "Not specified",
     mileage: String(vehicle.mileage || "Not specified"),
+    exteriorColor: String(vehicle.exterior_color || "Not recorded"),
+    wheelDesign: String(vehicle.wheel_design || "Not recorded"),
+    interiorTrim: String(vehicle.interior_trim || "Not recorded"),
     image: mainImage,
     gallery,
     status: vehicle.status as VehicleStatus,
@@ -327,11 +323,6 @@ export default function ShopPage() {
   const [selectedCar, setSelectedCar] =
     useState<Car | null>(null);
   const [activeImage, setActiveImage] = useState(0);
-  const [paint, setPaint] = useState(paintOptions[0]);
-  const [wheel, setWheel] = useState(wheelOptions[0]);
-  const [interior, setInterior] = useState(
-    interiorOptions[0]
-  );
   const [configureOpen, setConfigureOpen] = useState(false);
   const [zoomImage, setZoomImage] = useState(false);
 
@@ -713,9 +704,9 @@ export default function ShopPage() {
             phone: requestPhone.trim(),
             vehicle_name: `${selectedCar.brand} ${selectedCar.name}`,
             vehicle_slug: selectedCar.slug,
-            paint: paint.name,
-            wheel,
-            interior,
+            paint: selectedCar.exteriorColor,
+            wheel: selectedCar.wheelDesign,
+            interior: selectedCar.interiorTrim,
             note: requestNote.trim(),
           }
         : {
@@ -1719,108 +1710,25 @@ export default function ShopPage() {
                           className="mt-7 overflow-hidden border-t border-[#d8d5cc] pt-6"
                         >
                           <p className="text-[9px] font-semibold tracking-[.18em]">
-                            YOUR VEHICLE PREFERENCES
+                            VERIFIED VEHICLE SPECIFICATIONS
                           </p>
-
                           <p className="mt-2 text-[10px] leading-5 text-[#777a75]">
-                            Share your preferred styling details
-                            with our concierge team. These are
-                            discussion preferences and are not
-                            guaranteed vehicle modifications.
+                            These details describe this specific pre-owned vehicle. They are not customisation options.
                           </p>
-
-                          <div className="mt-5">
-                            <p className="text-[8px] tracking-[.15em] text-[#858780]">
-                              EXTERIOR COLOUR PREFERENCE
-                            </p>
-
-                            <div className="mt-3 flex flex-wrap gap-3">
-                              {paintOptions.map((option) => (
-                                <button
-                                  type="button"
-                                  key={option.name}
-                                  onClick={() =>
-                                    setPaint(option)
-                                  }
-                                  title={option.name}
-                                  aria-label={option.name}
-                                  aria-pressed={
-                                    paint.name === option.name
-                                  }
-                                  className={`h-8 w-8 rounded-full border-2 transition ${
-                                    paint.name === option.name
-                                      ? "border-[#9b804c] ring-2 ring-[#9b804c]/20"
-                                      : "border-white"
-                                  }`}
-                                  style={{
-                                    backgroundColor: option.value,
-                                  }}
-                                />
-                              ))}
+                          <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                            <div className="border border-[#dedbd4] bg-white/70 p-3">
+                              <dt className="text-[8px] tracking-[.14em] text-[#858780]">EXTERIOR COLOUR</dt>
+                              <dd className="mt-2 text-xs font-medium">{selectedCar.exteriorColor}</dd>
                             </div>
-
-                            <p className="mt-2 text-[10px] text-[#777a75]">
-                              {paint.name}
-                            </p>
-                          </div>
-
-                          <div className="mt-5">
-                            <p className="text-[8px] tracking-[.15em] text-[#858780]">
-                              WHEEL STYLE PREFERENCE
-                            </p>
-                            <div className="mt-3 flex flex-wrap gap-2">
-                              {wheelOptions.map((option) => (
-                                <button
-                                  type="button"
-                                  key={option}
-                                  onClick={() =>
-                                    setWheel(option)
-                                  }
-                                  className={`border px-3 py-2 text-[8px] tracking-[.1em] ${
-                                    wheel === option
-                                      ? "border-[#191b19] bg-[#191b19] text-white"
-                                      : "border-[#d4d0c7]"
-                                  }`}
-                                >
-                                  {option}
-                                </button>
-                              ))}
+                            <div className="border border-[#dedbd4] bg-white/70 p-3">
+                              <dt className="text-[8px] tracking-[.14em] text-[#858780]">WHEEL DESIGN</dt>
+                              <dd className="mt-2 text-xs font-medium">{selectedCar.wheelDesign}</dd>
                             </div>
-                          </div>
-
-                          <div className="mt-5">
-                            <p className="text-[8px] tracking-[.15em] text-[#858780]">
-                              INTERIOR PREFERENCE
-                            </p>
-                            <div className="mt-3 flex flex-wrap gap-2">
-                              {interiorOptions.map((option) => (
-                                <button
-                                  type="button"
-                                  key={option}
-                                  onClick={() =>
-                                    setInterior(option)
-                                  }
-                                  className={`border px-3 py-2 text-[8px] tracking-[.1em] ${
-                                    interior === option
-                                      ? "border-[#191b19] bg-[#191b19] text-white"
-                                      : "border-[#d4d0c7]"
-                                  }`}
-                                >
-                                  {option}
-                                </button>
-                              ))}
+                            <div className="border border-[#dedbd4] bg-white/70 p-3">
+                              <dt className="text-[8px] tracking-[.14em] text-[#858780]">INTERIOR TRIM</dt>
+                              <dd className="mt-2 text-xs font-medium">{selectedCar.interiorTrim}</dd>
                             </div>
-                          </div>
-
-                          <div className="mt-6 bg-white/70 p-4">
-                            <p className="text-[8px] font-semibold tracking-[.17em] text-[#9b804c]">
-                              YOUR PREFERENCES
-                            </p>
-                            <p className="mt-2 text-[10px] leading-6 text-[#55595a]">
-                              {selectedCar.name} · {paint.name} ·{" "}
-                              {wheel} Wheels · {interior}
-                            </p>
-                          </div>
+                          </dl>
 
                           <button
                             type="button"
