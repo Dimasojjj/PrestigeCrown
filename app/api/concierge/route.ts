@@ -32,7 +32,7 @@ export async function POST(request: Request) {
       typeof phone !== "string" ||
       !phone.trim() ||
       typeof vehicle_name !== "string" ||
-      !canonicalVehicleName ||
+      !vehicle_name.trim() ||
       typeof vehicle_slug !== "string" ||
       !vehicle_slug.trim()
     ) {
