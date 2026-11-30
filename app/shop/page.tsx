@@ -994,7 +994,7 @@ export default function ShopPage() {
 
         {/* VEHICLE COLLECTION */}
         {vehiclesLoading ? (
-          <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-14">
+          <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
             {[0, 1, 2, 3, 4, 5].map((index) => (
               <VehicleSkeleton
                 key={index}
