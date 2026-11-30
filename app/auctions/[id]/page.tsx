@@ -120,6 +120,8 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
       ? highestBid + Number(auction.bid_increment)
       : Number(auction.starting_bid);
 
+  // This is a request-time server render after connection(), so a fresh clock value is intentional.
+  // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
 
   const startTime = new Date(auction.start_at).getTime();
