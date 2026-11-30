@@ -663,7 +663,7 @@ function VehicleDetailContent() {
               >
                 <img
                   src={image}
-                  alt={`${car.name} gallery ${index + 1}`}
+                  alt={`${car.name} foto ${index + 1}`}
                   className="aspect-[1.5/1] w-full object-cover"
                 />
               </button>
@@ -672,8 +672,8 @@ function VehicleDetailContent() {
 
           <p className="mt-2 text-[8px] tracking-[.12em] text-[#999991]">
             {gallery.length > 1
-              ? "SELECT AN IMAGE OR USE THE ARROW BUTTONS TO EXPLORE"
-              : "MAIN VEHICLE IMAGE — ADDITIONAL GALLERY GALERI FOTO 2D CAN BE MANAGED LATER"}
+              ? "Pilih foto atau gunakan tombol panah untuk melihat gambar lainnya"
+              : "Foto utama kendaraan. Galeri tambahan dikelola melalui panel Admin."}
           </p>
         </motion.div>
       </section>
