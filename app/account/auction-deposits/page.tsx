@@ -65,8 +65,8 @@ export default function AuctionDepositsPage() {
   const [notice, setNotice] = useState("");
 
   const load = useCallback(async () => {
-    setLoading(true);
-    setError("");
+    // Initial loading state is provided by useState; avoid a synchronous effect update.
+    
     try {
       const response = await fetch("/api/account/auction-deposits", { cache: "no-store" });
       const result = await response.json();
