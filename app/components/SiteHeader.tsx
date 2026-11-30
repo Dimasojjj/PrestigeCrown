@@ -307,7 +307,7 @@ export default function SiteHeader() {
             : "border-white/10 bg-[#111416]/80 backdrop-blur-xl"
         }`}
       >
-        <div className="mx-auto flex h-[82px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
+        <div className="mx-auto flex h-[68px] sm:h-[72px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
           <BrandLogo />
 
           <nav className="hidden items-center gap-6 xl:flex">
@@ -491,9 +491,9 @@ export default function SiteHeader() {
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#111416] pt-[82px] text-white"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#111416] pt-[68px] sm:pt-[72px] text-white"
           >
-            <div className="mx-auto grid min-h-[calc(100vh-82px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="mx-auto grid min-h-[calc(100vh-68px)] sm:min-h-[calc(100vh-72px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
               <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
                 <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#D7B76A]">
                   <span className="h-px w-8 bg-[#D7B76A]" />
