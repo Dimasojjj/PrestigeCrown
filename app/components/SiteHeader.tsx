@@ -22,32 +22,32 @@ type HeaderNotification = {
 const menuItems = [
   {
     number: "01",
-    title: "Collection",
-    subtitle: "Explore the complete vehicle inventory",
+    title: "Koleksi",
+    subtitle: "Jelajahi seluruh unit kendaraan",
     href: "/shop",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "02",
-    title: "Services",
-    subtitle: "Private viewing, sourcing and Concierge",
+    title: "Layanan",
+    subtitle: "Konsultasi dan bantuan pemilihan kendaraan",
     href: "/services",
     image:
       "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "03",
-    title: "Auctions",
-    subtitle: "Auction information and current events",
+    title: "Lelang",
+    subtitle: "Jadwal, ketentuan, dan penawaran",
     href: "/auctions",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "04",
-    title: "Our Story",
-    subtitle: "Discover the Prestige experience",
+    title: "Tentang Kami",
+    subtitle: "Kenali Prestige Crown",
     href: "/about",
     image:
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
@@ -163,14 +163,14 @@ function BrandLogo() {
       aria-label="Prestige Crown Home"
       className="flex items-center gap-3 text-white"
     >
-      <span className="flex h-10 w-10 items-center justify-center border border-[#C5A66A] text-[#C5A66A]">
+      <span className="flex h-10 w-10 items-center justify-center border border-[#C8A96E] text-[#C8A96E]">
         <CrownMark />
       </span>
       <span className="leading-none">
         <span className="block text-[14px] font-semibold tracking-[0.22em]">
           PRESTIGE
         </span>
-        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#C5A66A]">
+        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#C8A96E]">
           CROWN
         </span>
       </span>
@@ -182,7 +182,7 @@ function CountBadge({ count }: { count: number }) {
   if (count === 0) return null;
 
   return (
-    <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#C5A66A] px-1 text-[8px] font-bold text-[#101416]">
+    <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#C8A96E] px-1 text-[8px] font-bold text-[#0D0E11]">
       {count > 9 ? "9+" : count}
     </span>
   );
@@ -286,34 +286,18 @@ export default function SiteHeader() {
         <div className="mx-auto flex h-[68px] sm:h-[72px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
           <BrandLogo />
 
-          <nav className="hidden items-center gap-6 xl:flex">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-7 xl:flex">
             <Link href="/" className="pc-nav-link">
-              HOME
+              BERANDA
             </Link>
             <Link href="/shop" className="pc-nav-link">
-              COLLECTION
+              SHOP
             </Link>
             <Link href="/auctions" className="pc-nav-link">
-              AUCTIONS
+              LELANG
             </Link>
-            <Link href="/services" className="pc-nav-link">
-              SERVICES
-            </Link>
-
-            <Link
-              href="/compare"
-              className="pc-nav-link flex items-center gap-2"
-            >
-              COMPARE
-              {compareCount > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C5A66A] px-1 text-[8px] text-[#101416]">
-                  {compareCount}
-                </span>
-              )}
-            </Link>
-
-            <Link href="/about" className="pc-nav-link">
-              ABOUT
+            <Link href="/#collection" className="pc-nav-link">
+              PILIHAN KAMI
             </Link>
           </nav>
 
@@ -322,7 +306,7 @@ export default function SiteHeader() {
               href="/wishlist"  
               aria-label={`Wishlist, ${wishlistCount} saved vehicles`}
               title="Wishlist"
-              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C5A66A]"
+              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C8A96E]"
             >
               <HeartIcon />
               <CountBadge count={wishlistCount} />
@@ -332,7 +316,7 @@ export default function SiteHeader() {
               href="/compare"
               aria-label={`Compare, ${compareCount} selected vehicles`}
               title="Compare vehicles"
-              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C5A66A] xl:hidden"
+              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C8A96E] xl:hidden"
             >
               <CompareIcon />
               <CountBadge count={compareCount} />
@@ -343,7 +327,7 @@ export default function SiteHeader() {
     aria-label={`Pemberitahuan, ${unreadCount} belum dibaca`}
     aria-expanded={notificationOpen}
     onClick={() => setNotificationOpen((open) => !open)}
-    className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C5A66A]"
+    className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C8A96E]"
   >
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -369,14 +353,14 @@ export default function SiteHeader() {
         >
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
             <div>
-              <p className="text-[9px] tracking-[0.25em] text-[#C5A66A]">PRESTIGE CROWN</p>
+              <p className="text-[9px] tracking-[0.25em] text-[#C8A96E]">PRESTIGE CROWN</p>
               <h3 className="mt-1 text-sm tracking-[0.12em] text-white">PEMBERITAHUAN</h3>
             </div>
             <button
               type="button"
               disabled={unreadCount === 0}
               onClick={() => void markNotificationsRead(notifications.filter((item) => !item.read).map((item) => item.key))}
-              className="text-[9px] tracking-wider text-[#C5A66A] transition hover:text-white disabled:cursor-default disabled:opacity-30"
+              className="text-[9px] tracking-wider text-[#C8A96E] transition hover:text-white disabled:cursor-default disabled:opacity-30"
             >
               TANDAI DIBACA
             </button>
@@ -397,10 +381,10 @@ export default function SiteHeader() {
                     void markNotificationsRead([item.key]);
                     setNotificationOpen(false);
                   }}
-                  className={`block border-b border-white/[0.06] px-5 py-4 transition hover:bg-white/[0.04] ${item.read ? "opacity-55" : "bg-[#C5A66A]/[0.045]"}`}
+                  className={`block border-b border-white/[0.06] px-5 py-4 transition hover:bg-white/[0.04] ${item.read ? "opacity-55" : "bg-[#C8A96E]/[0.045]"}`}
                 >
                   <div className="flex items-start gap-3">
-                    <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${item.read ? "bg-white/20" : "bg-[#C5A66A]"}`} />
+                    <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${item.read ? "bg-white/20" : "bg-[#C8A96E]"}`} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-xs font-medium text-white">{item.title}</span>
                       <span className="mt-1 block text-[11px] leading-5 text-white/45">{item.message}</span>
@@ -421,14 +405,14 @@ export default function SiteHeader() {
 
 <Link
   href="/login"
-  className="hidden items-center justify-center border border-[#C5A66A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-[#C5A66A] transition-all duration-300 hover:bg-[#C5A66A] hover:text-[#101416] md:inline-flex"
+  className="hidden items-center justify-center border border-[#C8A96E]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-[#C8A96E] transition-all duration-300 hover:bg-[#C8A96E] hover:text-[#0D0E11] md:inline-flex"
 >
-  LOGIN
+  MASUK / DAFTAR
 </Link>
 
 <Link
   href="/contact"
-  className="hidden items-center gap-3 border border-[#C5A66A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#C5A66A] hover:text-[#101416] md:inline-flex"
+  className="hidden items-center gap-3 border border-[#C8A96E]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#C8A96E] hover:text-[#0D0E11] md:inline-flex"
 >
   GET IN TOUCH <ArrowIcon diagonal />
 </Link>
@@ -437,7 +421,7 @@ export default function SiteHeader() {
               aria-label={menuOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
-              className="group flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[7px] border border-white/20 transition hover:border-[#C5A66A]"
+              className="group flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[7px] border border-white/20 transition hover:border-[#C8A96E]"
             >
               <motion.span
                 animate={
@@ -471,9 +455,9 @@ export default function SiteHeader() {
           >
             <div className="mx-auto grid min-h-[calc(100vh-68px)] sm:min-h-[calc(100vh-72px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
               <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
-                <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#C5A66A]">
-                  <span className="h-px w-8 bg-[#C5A66A]" />
-                  EXPLORE PRESTIGE CROWN
+                <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#C8A96E]">
+                  <span className="h-px w-8 bg-[#C8A96E]" />
+                  JELAJAHI PRESTIGE CROWN
                 </div>
 
                 <div className="mt-9">
@@ -494,39 +478,39 @@ export default function SiteHeader() {
                         onClick={closeMenu}
                         className={`group flex items-center justify-between border-b py-4 transition-colors duration-300 ${
                           activeMenu === index
-                            ? "border-[#C5A66A]/60"
+                            ? "border-[#C8A96E]/60"
                             : "border-white/10"
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-5">
-                          <span className="text-[9px] tracking-widest text-[#C5A66A]">
+                          <span className="text-[9px] tracking-widest text-[#C8A96E]">
                             {item.number}
                           </span>
 
                           <span
                             className={`text-xl font-light tracking-tight transition-all duration-300 md:text-3xl ${
                               activeMenu === index
-                                ? "translate-x-2 text-[#C5A66A]"
+                                ? "translate-x-2 text-[#C8A96E]"
                                 : "text-white/65 group-hover:translate-x-2 group-hover:text-white"
                             }`}
                           >
                             {item.title}
                             {item.href === "/wishlist" &&
                               wishlistCount > 0 && (
-                                <span className="ml-3 text-xs text-[#C5A66A]">
+                                <span className="ml-3 text-xs text-[#C8A96E]">
                                   {wishlistCount}
                                 </span>
                               )}
                             {item.href === "/compare" &&
                               compareCount > 0 && (
-                                <span className="ml-3 text-xs text-[#C5A66A]">
+                                <span className="ml-3 text-xs text-[#C8A96E]">
                                   {compareCount}/3
                                 </span>
                               )}
                           </span>
                         </span>
 
-                        <span className="text-white/40 transition group-hover:translate-x-1 group-hover:text-[#C5A66A]">
+                        <span className="text-white/40 transition group-hover:translate-x-1 group-hover:text-[#C8A96E]">
                           <ArrowIcon diagonal />
                         </span>
                       </Link>
@@ -538,16 +522,16 @@ export default function SiteHeader() {
                   <Link
                     href="/contact"
                     onClick={closeMenu}
-                    className="hover:text-[#C5A66A]"
+                    className="hover:text-[#C8A96E]"
                   >
-                    CONTACT
+                    KONTAK
                   </Link>
                   <Link
                     href="/about"
                     onClick={closeMenu}
-                    className="hover:text-[#C5A66A]"
+                    className="hover:text-[#C8A96E]"
                   >
-                    OUR STORY
+                    TENTANG KAMI
                   </Link>
                   <span>DRIVE YOUR PRESTIGE.</span>
                 </div>
@@ -555,9 +539,9 @@ export default function SiteHeader() {
                   <Link
                     href="/login"
                     onClick={closeMenu}
-                    className="inline-flex min-h-11 items-center border border-[#C5A66A]/50 px-5 text-[9px] font-semibold tracking-[0.2em] text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#101416]"
+                    className="inline-flex min-h-11 items-center border border-[#C8A96E]/50 px-5 text-[9px] font-semibold tracking-[0.2em] text-[#C8A96E] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]"
                   >
-                    LOGIN / ACCOUNT
+                    MASUK / AKUN
                   </Link>
                 </div>
               </div>
@@ -580,7 +564,7 @@ export default function SiteHeader() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111416] via-[#111416]/10 to-transparent" />
 
                 <div className="absolute bottom-14 left-12 right-12">
-                  <p className="text-[9px] tracking-[0.28em] text-[#C5A66A]">
+                  <p className="text-[9px] tracking-[0.28em] text-[#C8A96E]">
                     {menuItems[activeMenu].number} / PRESTIGE CROWN
                   </p>
                   <h3 className="mt-4 text-4xl font-light">
