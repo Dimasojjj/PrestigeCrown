@@ -554,11 +554,20 @@ export default function CustomerAccountPage() {
                 AUCTION ACCOUNT
               </p>
               <p className="mt-3 text-sm tracking-wider">
-                Auction Deposit →
+                Riwayat Deposit →
               </p>
               <p className="mt-2 text-xs text-white/40">
-                Review deposit records and any recorded refund status.
+                Lihat seluruh catatan deposit dan status pemeriksaannya.
               </p>
+            </Link>
+
+            <Link
+              href="/account/deposit-returns"
+              className="border border-white/10 bg-[#202326] p-6 transition hover:border-[#D7B76A]/60"
+            >
+              <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">AUCTION ACCOUNT</p>
+              <p className="mt-3 text-sm tracking-wider">Pengembalian Deposit →</p>
+              <p className="mt-2 text-xs text-white/40">Lihat status dan riwayat tindak lanjut pengembalian deposit.</p>
             </Link>
 
             <Link
@@ -578,10 +587,10 @@ export default function CustomerAccountPage() {
                 AUCTION ACCOUNT
               </p>
               <p className="mt-3 text-sm tracking-wider">
-                Auction Settlements →
+                Data Pelunasan →
               </p>
               <p className="mt-2 text-xs text-white/40">
-                View winning auction records and next-step status.
+                Lihat catatan pemenang dan status tindak lanjut pelunasan.
               </p>
             </Link>
 
