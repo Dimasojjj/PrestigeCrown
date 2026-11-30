@@ -81,26 +81,57 @@ async function readApiResponse(response: Response) {
   }
 }
 
-function StatusBadge({ status }: { status: string }) {
+function StatusBadge({
+  status,
+  enquiryType,
+}: {
+  status: string;
+  enquiryType?: string;
+}) {
   const normalized = status?.toLowerCase() || "pending";
 
   const styles: Record<string, string> = {
     pending: "border-yellow-500/30 bg-yellow-500/10 text-yellow-400",
+    processing: "border-sky-500/30 bg-sky-500/10 text-sky-300",
+    replied: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
     open: "border-blue-500/30 bg-blue-500/10 text-blue-400",
     in_progress: "border-blue-500/30 bg-blue-500/10 text-blue-400",
     completed: "border-green-500/30 bg-green-500/10 text-green-400",
     approved: "border-green-500/30 bg-green-500/10 text-green-400",
     rejected: "border-red-500/30 bg-red-500/10 text-red-400",
+    cancelled: "border-red-500/30 bg-red-500/10 text-red-400",
     closed: "border-white/15 bg-white/5 text-white/50",
   };
 
+  const labels =
+    enquiryType === "test_drive"
+      ? {
+          pending: "Menunggu konfirmasi",
+          processing: "Disetujui",
+          replied: "Jadwal diperbarui",
+          completed: "Selesai",
+          cancelled: "Dibatalkan",
+        }
+      : {
+          pending: "Menunggu",
+          processing: "Diproses",
+          replied: "Dibalas",
+          completed: "Selesai",
+          cancelled: "Dibatalkan",
+          open: "Terbuka",
+          in_progress: "Diproses",
+          approved: "Disetujui",
+          rejected: "Ditolak",
+          closed: "Ditutup",
+        };
+
   return (
     <span
-      className={`inline-flex rounded-full border px-3 py-1 text-[10px] uppercase tracking-wider ${
+      className={`inline-flex rounded-full border px-3 py-1 text-[10px] tracking-wider ${
         styles[normalized] || styles.pending
       }`}
     >
-      {normalized.replaceAll("_", " ")}
+      {labels[normalized as keyof typeof labels] || normalized.replaceAll("_", " ")}
     </span>
   );
 }
@@ -496,7 +527,7 @@ const loadData = useCallback(async (silent = false) => {
                             </h3>
                           </div>
 
-                          <StatusBadge status={item.status} />
+                          <StatusBadge status={item.status} enquiryType={item.enquiry_type} />
                         </div>
 
                         {item.category === "configuration" ? (
