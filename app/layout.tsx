@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "./components/MotionProvider";
 
 const displayFont = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -42,7 +43,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-type="product"
       className={`${displayFont.variable} ${interfaceFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }
