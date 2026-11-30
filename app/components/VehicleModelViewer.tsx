@@ -79,7 +79,7 @@ export default function VehicleModelViewer({
             <span className="text-[8px] font-semibold tracking-[.14em] text-[#555]">
               {scriptFailed ? "3D VIEW UNAVAILABLE" : "PREPARING 3D MODEL"}
             </span>
-            {!scriptFailed && <span className="pc-skeleton h-2 w-16" />}
+            {!scriptFailed && <span className="pc-skeleton pc-skeleton--light h-2 w-16" />}
           </div>
         )}
       <span className="absolute left-4 top-4 border border-black/10 bg-white/85 px-3 py-2 text-[8px] font-semibold tracking-[.16em] text-[#555]">
