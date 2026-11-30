@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
+import VehicleModelViewer from "../../../components/VehicleModelViewer";
 
 const adminNav = [
   { label: "OVERVIEW", href: "/admin" },
@@ -201,6 +202,26 @@ async function VehicleDetailContent({ id }: { id: string }) {
           </div>
         </div>
 
+        {vehicle.model_3d_url && (
+          <section className="mb-6 border border-[#deddd7] bg-white p-5">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[8px] font-semibold tracking-[.18em] text-[#9b8252]">INTERACTIVE VEHICLE MODEL</p>
+                <h2 className="mt-2 text-lg font-light">Assigned GLB Preview</h2>
+              </div>
+              <span className="border border-[#d7b76a]/50 bg-[#d7b76a]/10 px-3 py-2 text-[8px] font-semibold tracking-[.12em] text-[#806a3d]">3D MODEL</span>
+            </div>
+            <div className="aspect-[16/9] overflow-hidden bg-[#f1f0eb]">
+              <VehicleModelViewer
+                modelUrl={vehicle.model_3d_url}
+                imageUrl={vehicle.image || ""}
+                alt={`${vehicle.brand} ${vehicle.name} assigned 3D model`}
+              />
+            </div>
+            <p className="mt-3 truncate text-[9px] text-[#858680]">{vehicle.model_3d_file_name || "GLB model assigned"}</p>
+          </section>
+        )}
+
         {/* VEHICLE GALLERY */}
         <section className="mb-10">
           <div className="mb-4 flex items-center justify-between">
@@ -268,6 +289,9 @@ async function VehicleDetailContent({ id }: { id: string }) {
               <DetailItem label="Mileage" value={vehicle.mileage} />
               <DetailItem label="Transmission" value={vehicle.transmission} />
               <DetailItem label="Power" value={vehicle.power} />
+              <DetailItem label="Exterior Colour" value={vehicle.exterior_color} />
+              <DetailItem label="Wheel Design" value={vehicle.wheel_design} />
+              <DetailItem label="Interior Trim" value={vehicle.interior_trim} />
             </div>
 
             <div className="px-6 py-6">
