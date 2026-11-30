@@ -16,6 +16,8 @@ export async function POST(request: Request) {
       phone,
       vehicle_slug,
       enquiry_type,
+      preferred_date,
+      preferred_time,
       note,
     } = body;
 
@@ -51,6 +53,23 @@ export async function POST(request: Request) {
         { success: false, message: "Invalid enquiry type." },
         { status: 400 }
       );
+    }
+
+    if (type === "enquiry" && enquiry_type === "test_drive") {
+      const dateValue = typeof preferred_date === "string" ? preferred_date : "";
+      const timeValue = typeof preferred_time === "string" ? preferred_time : "";
+      const parsedDate = new Date(dateValue + "T00:00:00");
+
+      if (
+        !/^\\d{4}-\\d{2}-\\d{2}$/.test(dateValue) ||
+        Number.isNaN(parsedDate.getTime()) ||
+        !/^\\d{2}:\\d{2}$/.test(timeValue)
+      ) {
+        return NextResponse.json(
+          { success: false, message: "Pilih tanggal dan waktu test drive yang valid." },
+          { status: 400 }
+        );
+      }
     }
 
     const supabase = createSupabaseServer();
@@ -186,6 +205,16 @@ if (
       customerId = guestCustomer.id;
     }
 
+    const enquiryMessage =
+      type === "enquiry" && enquiry_type === "test_drive"
+        ? [
+            "Permintaan jadwal test drive:",
+            "Tanggal: " + preferred_date,
+            "Waktu: " + preferred_time,
+            note?.trim() || "",
+          ].filter(Boolean).join("\\n")
+        : note?.trim() || "";
+
     // 2. Create request
     let requestId: string;
 
@@ -216,7 +245,7 @@ if (
           vehicle_slug: vehicle_slug.trim(),
           vehicle_name: canonicalVehicleName,
           enquiry_type,
-          message: note?.trim() || "",
+          message: enquiryMessage,
           status: "pending",
         })
         .select("id")
