@@ -61,3 +61,17 @@
 - Porsche used-car gateway: structured search and detailed vehicle profiles.
 - W3C WCAG 2.2 / mobile guidance: responsive text, focus visibility, and target sizing.
 - IBID / JBA public auction guidance: inspection before bidding, auction steps, bid increments, and transparent result/post-auction rules. These are reference patterns, not copied legal terms.
+
+## Motion and interaction system
+Apply the previously requested effects as a coherent toolkit, not as decoration on every section:
+- Card hover: restrained lift or image crop change on pointer devices only; no hover-only actions on touch.
+- Skeleton shimmer: reserve final layout dimensions and use shimmer for loading states instead of spinners.
+- Bento composition: use only where mixed content sizes improve hierarchy, not as a default card grid.
+- Glass surfaces: reserve for overlays, floating controls, and navigation; avoid glass on every content panel.
+- Grain: optional on selected non-hero background surfaces only. Never place grain over the homepage hero photograph.
+- Split text reveal and text scramble: use on short editorial headings only; respect reduced-motion settings.
+- Marquee: decorative brand strip only, never as navigation or the only source of information.
+- Parallax and pinned sections: use sparingly on non-hero editorial content; disable or simplify on low-performance/mobile contexts.
+- Horizontal scrolling: use for purposeful thumbnail rails or compact collections, with visible controls/fallback and no page-level horizontal overflow.
+- Button motion: compact press/hover feedback, consistent focus state, and usable touch hit areas.
+- Every effect must have a static, accessible final state when reduced motion is enabled or JavaScript is unavailable.
