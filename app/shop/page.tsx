@@ -1209,9 +1209,11 @@ export default function ShopPage() {
                     once: true,
                     amount: 0.12,
                   }}
+                  whileHover={reduceMotion ? undefined : { y: -3 }}
                   transition={{
-                    duration: reduceMotion ? 0.01 : 0.7,
-                    delay: (index % 3) * 0.07,
+                    duration: reduceMotion ? 0.01 : 0.58,
+                    delay: reduceMotion ? 0 : (index % 3) * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                   className={`group min-w-0 ${layoutClass}`}
                 >
