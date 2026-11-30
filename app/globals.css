@@ -403,21 +403,6 @@ a {
 }
 
 /* EDITORIAL REVEAL */
-.pc-reveal-mask {
-  display: block;
-  overflow: hidden;
-}
-
-.pc-reveal-mask > span {
-  display: inline-block;
-  transform: translate3d(0, 105%, 0);
-  animation: pc-text-rise 760ms var(--pc-ease-standard) forwards;
-}
-
-@keyframes pc-text-rise {
-  to { transform: translate3d(0, 0, 0); }
-}
-
 /* HORIZONTAL RAILS */
 .pc-horizontal-rail {
   display: grid;
