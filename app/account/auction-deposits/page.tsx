@@ -131,15 +131,15 @@ export default function AuctionDepositsPage() {
   const depositByAuction = new Map(deposits.map((deposit) => [deposit.auction_id, deposit]));
 
   return (
-    <main className="min-h-screen bg-[#151719] px-5 py-10 text-[#F4F2EC] md:px-10 md:py-14">
-      <div className="mx-auto max-w-5xl">
+    <main className="min-h-screen overflow-x-clip bg-[#101315] px-5 py-8 text-[#F4F2EC] sm:px-7 sm:py-10 lg:px-10 lg:py-12">
+      <div className="mx-auto max-w-6xl">
         <Link href="/auctions/account" className="text-[9px] tracking-[0.25em] text-[#D7B76A] transition hover:text-white">
           ← AUCTION CENTER
         </Link>
 
         <header className="mb-10 mt-8">
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#D7B76A]">PRESTIGE CROWN</p>
-          <h1 className="mt-4 text-2xl font-light tracking-wide md:text-4xl">AUCTION DEPOSIT</h1>
+          <h1 className="mt-4 text-[clamp(1.8rem,4vw,3rem)] font-light tracking-[-0.045em]">AUCTION DEPOSIT</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">
             Lengkapi data pengirim uji dan lampiran contoh untuk memeriksa alur pengajuan. Halaman ini tidak menerima pembayaran atau memproses transfer.
           </p>
