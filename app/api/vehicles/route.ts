@@ -10,7 +10,6 @@ export async function GET() {
     const { data: activeAuctions, error: auctionError } = await supabase
       .from("auctions")
       .select("vehicle_id")
-      .eq("condition", "Pre-Owned")
       .in("status", ["scheduled", "live"]);
 
     if (auctionError) {
