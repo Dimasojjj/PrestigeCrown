@@ -62,7 +62,7 @@ function getStatusLabel(status: string) {
 
 function AdminSidebar() {
   return (
-    <aside className="flex flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
+    <aside className="flex flex-col bg-[#141718] text-white lg:sticky lg:top-0 lg:h-screen">
       <div className="border-b border-white/10 px-6 py-7">
         <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
           PRESTIGE CROWN
@@ -180,11 +180,11 @@ async function AdminInventoryContent({
     vehicleList.filter((vehicle) => vehicle.status === status).length;
 
   return (
-    <main className="min-h-screen bg-[#f4f3ef] text-[#1b1d1d] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#f2f0e9] text-[#1b1d1d] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
       <AdminSidebar />
 
       <section className="min-w-0">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#deddd7] bg-white px-5 py-5 md:px-10">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#deddd7] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
           <div>
             <p className="text-[9px] tracking-[.2em] text-[#9b8252]">
               PRESTIGE CROWN / MANAGEMENT
@@ -202,7 +202,7 @@ async function AdminInventoryContent({
           </Link>
         </header>
 
-        <div className="mx-auto max-w-[1500px] px-5 py-8 md:px-10 md:py-10">
+        <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
           <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[#d9d8d1] pb-7 sm:flex-row sm:items-end">
             <div>
               <Link
@@ -216,7 +216,7 @@ async function AdminInventoryContent({
                 YOUR VEHICLE COLLECTION
               </p>
 
-              <h2 className="mt-2 text-3xl font-light tracking-[-.045em] md:text-4xl">
+              <h2 className="mt-2 text-[clamp(1.9rem,4vw,3rem)] font-light leading-tight tracking-[-.05em]">
                 Inventory
               </h2>
 
@@ -235,7 +235,7 @@ async function AdminInventoryContent({
             </div>
           </div>
 
-          <div className="mb-7 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          <div className="mb-7 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 xl:grid-cols-6">
             {statusOptions
               .filter((item) => item.value !== "all")
               .map((item) => (
