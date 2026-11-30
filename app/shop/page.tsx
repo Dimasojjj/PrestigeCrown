@@ -285,25 +285,15 @@ function SectionEyebrow({
 
 function VehicleSkeleton({ index }: { index: number }) {
   return (
-    <div
-      className={`animate-pulse ${
-        index === 0 ? "lg:col-span-2" : ""
-      }`}
-    >
-      <div
-        className={`relative overflow-hidden bg-[#e5e1d8] ${
-          index === 0
-            ? "aspect-[16/8]"
-            : "aspect-[16/10]"
-        }`}
-      >
-        <div className="absolute inset-0 -translate-x-full animate-[shimmer_1.8s_infinite] bg-gradient-to-r from-transparent via-white/60 to-transparent" />
-      </div>
-      <div className="mt-5 h-2 w-24 bg-[#e1ddd4]" />
-      <div className="mt-4 h-6 w-3/4 bg-[#e1ddd4]" />
-      <div className="mt-3 h-3 w-1/3 bg-[#e1ddd4]" />
+    <div className={index === 0 ? "lg:col-span-2" : ""} aria-hidden="true">
+      <div className={`pc-skeleton pc-skeleton--light overflow-hidden ${
+        index === 0 ? "aspect-[16/8]" : "aspect-[16/10]"
+      }`} />
+      <div className="pc-skeleton pc-skeleton--light mt-5 h-2 w-24" />
+      <div className="pc-skeleton pc-skeleton--light mt-4 h-6 w-3/4" />
+      <div className="pc-skeleton pc-skeleton--light mt-3 h-3 w-1/3" />
       <div className="mt-6 border-t border-[#dedbd4] pt-4">
-        <div className="h-3 w-1/2 bg-[#e1ddd4]" />
+        <div className="pc-skeleton pc-skeleton--light h-3 w-1/2" />
       </div>
     </div>
   );
@@ -1077,7 +1067,7 @@ export default function ShopPage() {
                     duration: reduceMotion ? 0.01 : 0.7,
                     delay: (index % 3) * 0.07,
                   }}
-                  className={`group min-w-0 ${
+                  className={`pc-card-interactive group min-w-0 ${
                     editorialFeature
                       ? "sm:col-span-2 lg:col-span-2"
                       : ""
@@ -1086,7 +1076,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => openCar(car)}
-                    className="relative block w-full overflow-hidden bg-[#e4e1d9] text-left"
+                    className="pc-button-motion relative block w-full overflow-hidden bg-[#e4e1d9] text-left"
                     aria-label={`View ${car.name}`}
                   >
                     <div
