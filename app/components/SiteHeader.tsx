@@ -3,7 +3,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { createSupabaseAuthBrowser } from "@/lib/supabase/auth-browser";
 
 const WISHLIST_KEY = "prestige-crown-wishlist";
 const COMPARE_KEY = "prestige-crown-compare";
@@ -189,7 +191,10 @@ function CountBadge({ count }: { count: number }) {
 }
 
 export default function SiteHeader() {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountDestination, setAccountDestination] = useState<"/admin" | "/account" | null>(null);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState(0);
   const [wishlistCount, setWishlistCount] = useState(0);
   const [compareCount, setCompareCount] = useState(0);
@@ -213,6 +218,35 @@ export default function SiteHeader() {
       window.removeEventListener(UPDATE_EVENT, updateCounts);
     };
   }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadAccountDestination() {
+      try {
+        const response = await fetch("/api/auth/redirect", { cache: "no-store" });
+        const result = await response.json();
+        if (!active || !response.ok) return;
+        if (result.destination === "/admin" || result.destination === "/account") {
+          setAccountDestination(result.destination);
+        }
+      } catch {
+        // Keep guest navigation available when session lookup is unavailable.
+      }
+    }
+
+    void loadAccountDestination();
+    return () => { active = false; };
+  }, []);
+
+  async function handleLogout() {
+    const { error } = await createSupabaseAuthBrowser().auth.signOut();
+    if (error) return;
+    setAccountDestination(null);
+    setAccountMenuOpen(false);
+    router.push("/");
+    router.refresh();
+  }
 
   useEffect(() => {
     let active = true;
@@ -403,12 +437,55 @@ export default function SiteHeader() {
   </AnimatePresence>
 </div>
 
-<Link
-  href="/login"
-  className="hidden items-center justify-center border border-[#C8A96E]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-[#C8A96E] transition-all duration-300 hover:bg-[#C8A96E] hover:text-[#0D0E11] md:inline-flex"
->
-  MASUK / DAFTAR
-</Link>
+{accountDestination ? (
+  <div className="relative hidden md:block">
+    <button
+      type="button"
+      aria-expanded={accountMenuOpen}
+      aria-haspopup="menu"
+      onClick={() => setAccountMenuOpen((open) => !open)}
+      className="inline-flex min-h-11 items-center border border-[#C8A96E]/70 px-4 text-[9px] font-semibold tracking-[0.14em] text-[#C8A96E] transition-colors hover:bg-[#C8A96E] hover:text-[#0D0E11]"
+    >
+      {accountDestination === "/admin" ? "ADMIN" : "AKUN SAYA"}
+    </button>
+    <AnimatePresence>
+      {accountMenuOpen && (
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 4 }}
+          transition={{ duration: 0.16 }}
+          role="menu"
+          className="absolute right-0 top-full z-[90] mt-2 min-w-48 border border-white/10 bg-[#16181D] p-2 shadow-xl"
+        >
+          <Link
+            href={accountDestination}
+            role="menuitem"
+            onClick={() => setAccountMenuOpen(false)}
+            className="flex min-h-11 items-center px-3 text-[10px] font-semibold tracking-[0.1em] text-white/85 transition-colors hover:bg-white/[0.05] hover:text-[#C8A96E]"
+          >
+            {accountDestination === "/admin" ? "DASHBOARD ADMIN" : "MENU CUSTOMER"}
+          </Link>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => void handleLogout()}
+            className="flex min-h-11 w-full items-center px-3 text-left text-[10px] font-semibold tracking-[0.1em] text-white/55 transition-colors hover:bg-white/[0.05] hover:text-white"
+          >
+            KELUAR
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  </div>
+) : (
+  <Link
+    href="/login"
+    className="hidden min-h-11 items-center justify-center border border-[#C8A96E]/70 px-5 text-[9px] font-semibold tracking-[0.16em] text-[#C8A96E] transition-colors hover:bg-[#C8A96E] hover:text-[#0D0E11] md:inline-flex"
+  >
+    MASUK / DAFTAR
+  </Link>
+)}
 
 <Link
   href="/contact"
