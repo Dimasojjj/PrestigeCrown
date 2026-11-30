@@ -422,14 +422,14 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                       <p className="text-[8px] tracking-[0.18em] text-[#963f35]">TAHAP SELANJUTNYA</p>
                       <p className="mt-2 text-sm font-medium">Lihat status deposit dan riwayat lelang Anda</p>
                       <p className="mt-2 text-[10px] leading-6 text-[#777873]">Hasil lelang ini tersimpan pada riwayat akun. Buka riwayat deposit untuk melihat catatan status pengembalian yang tersedia.</p>
-                      <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#963f35] px-5 py-3 text-[9px] tracking-[0.16em] text-[#963f35] transition hover:bg-[#963f35] hover:text-white">LIHAT RIWAYAT DEPOSIT →</Link><Link href="/auctions" className="mt-4 inline-flex border border-[#171817] px-5 py-3 text-[9px] tracking-[0.16em] transition hover:bg-[#171817] hover:text-white">JELAJAHI LELANG LAIN</Link>
+                      <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#963f35] px-5 py-3 text-[9px] tracking-[0.16em] text-[#963f35] transition hover:bg-[#963f35] hover:text-white">LIHAT STATUS DEPOSIT →</Link><Link href="/auctions" className="mt-4 inline-flex border border-[#171817] px-5 py-3 text-[9px] tracking-[0.16em] transition hover:bg-[#171817] hover:text-white">JELAJAHI LELANG LAIN</Link>
                     </div>
                   </>
                 ) : auction.result_status === "reserve_not_met" ? (
                   <>
                     <p className="mt-3 text-xl font-medium text-[#806a3d]">BELUM ADA HASIL PEMENANG</p>
                     <p className="mt-2 text-xs leading-6 text-[#777873]">Harga cadangan belum tercapai sehingga belum ada pemenang yang ditetapkan. Periksa riwayat deposit untuk melihat catatan status akun Anda.</p>
-                    <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#806a3d] px-5 py-3 text-[9px] tracking-[0.16em] text-[#806a3d] transition hover:bg-[#806a3d] hover:text-white">LIHAT RIWAYAT DEPOSIT →</Link>
+                    <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#806a3d] px-5 py-3 text-[9px] tracking-[0.16em] text-[#806a3d] transition hover:bg-[#806a3d] hover:text-white">LIHAT STATUS DEPOSIT →</Link>
                   </>
                 ) : (
                   <>
@@ -621,7 +621,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 {auction.result_status === "winner_selected" && winnerBid ? (
                   <>
                     <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      PENAWARAN TERTINGGI RECORDED
+                      PENAWARAN TERTINGGI TERCATAT
                     </p>
                     <div className="mt-4 space-y-3">
                       <div>
