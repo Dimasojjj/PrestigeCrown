@@ -273,8 +273,8 @@ if (
           conversation_type: conversationType,
           subject: `${canonicalVehicleName} - ${
             type === "configuration"
-              ? "Configuration Request"
-              : "Vehicle Enquiry"
+              ? "Permintaan Konfigurasi"
+              : "Pertanyaan Kendaraan"
           }`,
           status: "open",
           request_id: requestId,
@@ -287,10 +287,11 @@ if (
 
     // 4. Save initial customer message
     const initialMessage =
-      note?.trim() ||
-      (type === "configuration"
-        ? `Configuration request for ${vehicle_name}. Paint: ${paint}, Wheels: ${wheel}, Interior: ${interior}.`
-        : `Enquiry about ${vehicle_name}: ${enquiry_type}.`);
+      type === "configuration"
+        ? note?.trim() ||
+          `Permintaan konfigurasi untuk ${canonicalVehicleName}. Eksterior: ${actualPaint}, roda: ${actualWheel}, interior: ${actualInterior}.`
+        : enquiryMessage ||
+          `Pertanyaan tentang ${canonicalVehicleName}: ${enquiry_type}.`;
 
     const { error: messageError } = await supabase
       .from("messages")
