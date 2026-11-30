@@ -69,7 +69,10 @@ export default function DepositReturnsPage() {
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- deposit history state is updated after the asynchronous request.
+    void load();
+  }, [load]);
 
   const returnItems = deposits.filter((item) =>
     item.status === "refunded" ||
