@@ -30,7 +30,7 @@ function formatPrice(price: number | string) {
   const value = Number(price);
 
   if (!Number.isFinite(value) || value <= 0) {
-    return "Price on request";
+    return "Hubungi kami";
   }
 
   return new Intl.NumberFormat("id-ID", {
@@ -359,9 +359,9 @@ async function AdminDashboardContent() {
   return (
     <main className="min-h-screen overflow-x-clip bg-[#f2f0e9] text-[#1b1d1d] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
       {/* SIDEBAR */}
-      <aside className="flex flex-col bg-[#141718] text-white lg:sticky lg:top-0 lg:h-screen">
+      <aside className="flex flex-col bg-[#0D0E11] text-white lg:sticky lg:top-0 lg:h-screen">
         <div className="border-b border-white/10 px-5 py-6 lg:px-6 lg:py-8">
-          <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
+          <p className="text-[9px] font-semibold tracking-[.28em] text-[#C8A96E]">
             PRESTIGE CROWN
           </p>
           <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
@@ -377,7 +377,7 @@ async function AdminDashboardContent() {
               aria-current={item.active ? "page" : undefined}
               className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
                 item.active
-                  ? "bg-[#d7b76a] text-[#17191b]"
+                  ? "bg-[#C8A96E] text-[#0D0E11]"
                   : "text-white/60 hover:bg-white/5 hover:text-white"
               }`}
             >
@@ -387,7 +387,7 @@ async function AdminDashboardContent() {
               {item.label === "PESAN PELANGGAN" &&
                 concierge.connected &&
                 concierge.pending > 0 && (
-                  <span className="ml-auto rounded-full bg-[#d7b76a] px-2 py-1 text-[8px] text-[#17191b]">
+                  <span className="ml-auto rounded-full bg-[#C8A96E] px-2 py-1 text-[8px] text-[#0D0E11]">
                     {concierge.pending}
                   </span>
                 )}
@@ -407,7 +407,7 @@ async function AdminDashboardContent() {
 
           <Link
             href="/"
-            className="mt-6 block text-[9px] tracking-[.15em] text-[#d7b76a] transition hover:text-white"
+            className="mt-6 block text-[9px] tracking-[.15em] text-[#C8A96E] transition hover:text-white"
           >
             ← KEMBALI KE WEBSITE
           </Link>
@@ -458,13 +458,13 @@ async function AdminDashboardContent() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/admin/inventory/new"
-                className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#17191b] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg"
+                className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#0D0E11] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#806a3d] hover:shadow-lg"
               >
                 ＋ TAMBAH KENDARAAN
               </Link>
               <Link
                 href="/admin/3d-models"
-                className="pc-button-motion inline-flex w-fit items-center gap-3 border border-[#c9c8c1] bg-white px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-[#17191b] transition duration-300 hover:border-[#b3975c] hover:bg-[#f7f5ef]"
+                className="pc-button-motion inline-flex w-fit items-center gap-3 border border-[#c9c8c1] bg-white px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-[#0D0E11] transition duration-300 hover:border-[#b3975c] hover:bg-[#f7f5ef]"
               >
                 ◈ PUSTAKA MODEL 3D
               </Link>
@@ -544,7 +544,7 @@ async function AdminDashboardContent() {
                   href="/admin/inventory"
                   className="text-[8px] font-semibold tracking-[.14em] text-[#806a3d] transition hover:underline"
                 >
-                  VIEW INVENTARIS ↗
+                  LIHAT INVENTARIS ↗
                 </Link>
               </div>
 
@@ -565,7 +565,7 @@ async function AdminDashboardContent() {
                           />
                         ) : (
                           <div className="flex h-full items-center justify-center text-[8px] tracking-widest text-[#999]">
-                            NO IMAGE
+                            TANPA FOTO
                           </div>
                         )}
                       </div>
@@ -612,8 +612,8 @@ async function AdminDashboardContent() {
 
             {/* AKSES CEPAT */}
             <div className="space-y-4">
-              <div className="border border-[#deddd7] bg-[#1b1d1f] p-6 text-white md:p-7">
-                <p className="text-[8px] font-semibold tracking-[.2em] text-[#d7b76a]">
+              <div className="border border-[#deddd7] bg-[#16181D] p-6 text-white md:p-7">
+                <p className="text-[8px] font-semibold tracking-[.2em] text-[#C8A96E]">
                   AKSES CEPAT
                 </p>
 
@@ -628,7 +628,7 @@ async function AdminDashboardContent() {
                 <div className="mt-7 grid gap-2">
                   <Link
                     href="/admin/concierge"
-                    className="flex items-center justify-between border border-[#d7b76a]/50 px-4 py-3 text-[9px] tracking-[.14em] text-[#d7b76a] transition hover:bg-[#d7b76a] hover:text-[#17191b]"
+                    className="flex items-center justify-between border border-[#C8A96E]/50 px-4 py-3 text-[9px] tracking-[.14em] text-[#C8A96E] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]"
                   >
                     <span>BUKA PESAN PELANGGAN</span>
                     <span>↗</span>
@@ -636,7 +636,7 @@ async function AdminDashboardContent() {
 
                   <Link
                     href="/admin/inventory"
-                    className="flex items-center justify-between border border-white/20 px-4 py-3 text-[9px] tracking-[.14em] transition hover:border-[#d7b76a] hover:text-[#d7b76a]"
+                    className="flex items-center justify-between border border-white/20 px-4 py-3 text-[9px] tracking-[.14em] transition hover:border-[#C8A96E] hover:text-[#C8A96E]"
                   >
                     <span>KELOLA INVENTARIS</span>
                     <span>↗</span>
@@ -644,7 +644,7 @@ async function AdminDashboardContent() {
 
                   <Link
                     href="/admin/inventory/new"
-                    className="flex items-center justify-between bg-[#d7b76a] px-4 py-3 text-[9px] font-semibold tracking-[.14em] text-[#17191b] transition hover:bg-white"
+                    className="flex items-center justify-between bg-[#C8A96E] px-4 py-3 text-[9px] font-semibold tracking-[.14em] text-[#0D0E11] transition hover:bg-white"
                   >
                     <span>TAMBAH KENDARAAN</span>
                     <span>＋</span>
@@ -748,7 +748,7 @@ async function AdminDashboardContent() {
 function DashboardLoading() {
   return (
     <main className="min-h-screen bg-[#f4f3ef] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="hidden bg-[#17191b] p-6 lg:block">
+      <aside className="hidden bg-[#0D0E11] p-6 lg:block">
         <div className="h-8 w-36 animate-pulse bg-white/10" />
         <div className="mt-12 space-y-3">
           {Array.from({ length: 4 }).map((_, index) => (
