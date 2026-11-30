@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 type Auction = {
   id: string;
@@ -47,11 +48,19 @@ function formatDate(value: string) {
 }
 
 function AuctionCard({ auction, featured = false }: { auction: Auction; featured?: boolean }) {
+  const reduceMotion = useReducedMotion();
   const hasCurrentBid = auction.current_bid > auction.starting_bid;
   const eventDate = auction.status === "scheduled" ? auction.start_at : auction.end_at;
 
   return (
-    <article className={`group min-w-0 overflow-hidden border border-white/10 bg-[#16181D] transition duration-500 hover:-translate-y-1 hover:border-[#c8a96e]/55 hover:shadow-[0_22px_55px_rgba(0,0,0,0.28)] ${featured ? "xl:col-span-2" : ""}`}>
+    <motion.article
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      whileHover={reduceMotion ? undefined : { y: -3 }}
+      transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+      className={`group min-w-0 overflow-hidden border border-white/10 bg-[#16181D] transition-[border-color,box-shadow] duration-300 hover:border-[#c8a96e]/55 hover:shadow-[0_22px_55px_rgba(0,0,0,0.28)] ${featured ? "xl:col-span-2" : ""}`}
+    >
       <Link href={`/auctions/${auction.id}`} className="block">
         <div className={`relative overflow-hidden bg-[#22252C] ${featured ? "aspect-[16/9] sm:aspect-[2/1]" : "aspect-[16/10]"}`}>
           {auction.vehicle.image ? (
@@ -118,7 +127,7 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
           </span>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -192,13 +201,27 @@ export default function AuctionCollection({
             >
               {tab.label}
               <span className={`min-w-5 rounded-full px-1.5 py-1 text-center text-[8px] tabular-nums ${selected ? "bg-[#22252C] text-[#E4D1A5]" : "bg-white/10 text-white/55"}`}>{tab.count}</span>
-              {selected && <span className="absolute inset-x-3 -bottom-px h-0.5 bg-[#a78b55] sm:inset-x-5" />}
+              {selected && (
+                <motion.span
+                  layoutId="auction-active-tab-indicator"
+                  transition={{ type: "spring", duration: 0.4, bounce: 0 }}
+                  className="absolute inset-x-3 -bottom-px h-0.5 bg-[#C8A96E] sm:inset-x-5"
+                />
+              )}
             </button>
           );
         })}
       </div>
 
       <div id="auction-tab-panel" role="tabpanel" aria-labelledby={`auction-tab-${activeTab}`} className="min-h-[260px]">
+        <AnimatePresence initial={false} mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -5 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
         {errorMessage ? (
           <div className="my-8 border border-red-300/20 bg-red-950/20 px-5 py-12 text-center">
             <p className="text-sm text-[#8c3027]">{errorMessage}</p>
@@ -230,6 +253,8 @@ export default function AuctionCollection({
             ))}
           </div>
         )}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
