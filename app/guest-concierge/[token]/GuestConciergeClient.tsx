@@ -42,8 +42,6 @@ export default function GuestConciergeClient({
 
   const loadConversation = useCallback(async () => {
     try {
-      setError("");
-
       const response = await fetch(apiUrl, {
         cache: "no-store",
       });
