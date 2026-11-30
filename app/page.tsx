@@ -277,6 +277,16 @@ export default function Home() {
               backgroundImage: "url('/images/hero-prestige.jpg')",
             }}
           />
+
+          <div className="hero-depth-scene" aria-hidden="true">
+            <div className="hero-depth-portal" />
+            <div className="hero-depth-side hero-depth-side--left" />
+            <div className="hero-depth-side hero-depth-side--right" />
+            <div className="hero-depth-floor" />
+            <div className="hero-depth-light hero-depth-light--left" />
+            <div className="hero-depth-light hero-depth-light--right" />
+            <div className="hero-depth-reflection" />
+          </div>
         </motion.div>
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#090B0D]/35 via-transparent to-[#090B0D]/15" />
