@@ -419,8 +419,8 @@ export default function Home() {
             <div>
               <SectionLabel><ScrambleText text="KOLEKSI PILIHAN" disabled={Boolean(reduceMotion)} /></SectionLabel>
               <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
-                <span className="pc-reveal-mask"><span>Kendaraan dengan</span></span>
-                <span className="pc-reveal-mask"><span className="font-light italic text-[#A78B51]">karakter.</span></span>
+                <span>Kendaraan dengan</span>
+                <span className="font-light italic text-[#A78B51]">karakter.</span>
               </h2>
             </div>
 
