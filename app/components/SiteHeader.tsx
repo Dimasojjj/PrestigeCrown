@@ -52,30 +52,6 @@ const menuItems = [
     image:
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
   },
-  {
-    number: "05",
-    title: "Wishlist",
-    subtitle: "Your saved vehicles",
-    href: "/wishlist",
-    image:
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
-  },
-  {
-    number: "06",
-    title: "Compare Vehicles",
-    subtitle: "Review selected vehicle specifications",
-    href: "/compare",
-    image:
-      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1800&q=85",
-  },
-  {
-    number: "07",
-    title: "Auction Terms",
-    subtitle: "Read the rules and procedures",
-    href: "/auctions/terms",
-    image:
-      "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1800&q=85",
-  },
 ];
 
 function readCount(key: string) {
