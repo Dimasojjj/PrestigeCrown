@@ -2330,6 +2330,7 @@ export default function ShopPage() {
                           </label>
                         </div>
                       )}
+                    </div>
                   )}
 
                   <div>
