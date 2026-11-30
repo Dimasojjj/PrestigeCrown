@@ -316,9 +316,9 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10">
           <div className="mx-auto flex min-h-[320px] max-w-[1600px] flex-col justify-end px-5 pb-10 pt-24 sm:min-h-[390px] sm:px-8 sm:pb-14 md:px-12 lg:px-20">
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.35 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 18, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.72, delay: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
               className="max-w-3xl"
             >
               <p className="mb-4 text-[9px] font-semibold tracking-[0.28em] text-[#E4D1A5] sm:text-[10px]">
@@ -435,10 +435,10 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.72, ease: [0.22, 1, 0.36, 1] }}
               className="pc-card-interactive relative min-h-[300px] overflow-hidden bg-[#EAE9E5] sm:min-h-[400px] md:min-h-[560px]"
             >
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 {activeVehicle.model3dUrl ? (
                   <motion.div
                     key={`${activeVehicle.name}-3d`}
