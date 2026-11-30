@@ -86,23 +86,23 @@ export default function AuctionActivityPage() {
   }, [auctions, bids]);
 
   return (
-    <main className="min-h-screen bg-[#151719] px-5 py-12 text-[#F4F2EC] md:px-10 md:py-16">
-      <div className="mx-auto max-w-5xl">
+    <main className="relative min-h-screen overflow-x-clip bg-[#101416] px-5 pb-16 pt-8 text-[#F4F2EC] sm:px-8 sm:pb-20 sm:pt-10 lg:px-14">
+      <div className="pointer-events-none absolute -right-28 -top-20 h-80 w-80 rounded-full border border-[#D7B76A]/10" />\n      <div className="relative mx-auto max-w-[1200px]">
         <Link href="/auctions/account" className="text-[10px] tracking-[0.2em] text-[#D7B76A] transition hover:text-white">
           ← BACK TO AUCTION CENTER
         </Link>
 
-        <header className="mt-9 border-b border-white/10 pb-8">
+        <header className="mt-8 grid gap-8 border-b border-white/10 pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <p className="text-[9px] tracking-[0.35em] text-[#D7B76A]">
             CUSTOMER AUCTION RECORD
           </p>
-          <h1 className="mt-4 text-3xl font-light tracking-[0.12em] md:text-5xl">
+          <h1 className="mt-4 text-[clamp(2rem,5vw,4rem)] font-light leading-[1.02] tracking-[-0.045em]">
             MY AUCTION HISTORY
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/45">
             Catatan historis penawaran dan hasil lelang yang terkait dengan akun Anda.
           </p>
-          <div className="mt-6 flex flex-wrap gap-8">
+          <div className="mt-6 flex flex-wrap gap-6 lg:mt-0">
             <div>
               <p className="text-[9px] tracking-[0.2em] text-white/35">PENAWARAN TERCATAT</p>
               <p className="mt-2 text-2xl font-light text-[#D7B76A]">{bids.length}</p>
@@ -114,7 +114,7 @@ export default function AuctionActivityPage() {
           </div>
         </header>
 
-        <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/[0.06] p-5">
+        <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/[0.045] p-4 sm:p-5">
           <p className="text-[9px] font-semibold tracking-[0.2em] text-[#D7B76A]">READ-ONLY AUCTION HISTORY</p>
           <p className="mt-2 text-xs leading-6 text-white/50">
             Catatan ini merupakan riwayat yang sudah tersimpan. Pratinjau penawaran saat ini tidak dikirim, tidak disimpan, dan tidak mengikat.
@@ -149,7 +149,7 @@ export default function AuctionActivityPage() {
             </Link>
           </div>
         ) : (
-          <div className="mt-8 space-y-5">
+          <div className="mt-7 space-y-4 sm:space-y-5">
             {grouped.map(({ auction, bids: auctionBids }) => {
               const won = auction.winner_bid_id
                 ? auctionBids.some((bid) => bid.id === auction.winner_bid_id)
@@ -161,7 +161,7 @@ export default function AuctionActivityPage() {
               const reserveNotMet = auction.status === "ended" && auction.result_status === "reserve_not_met";
 
               return (
-                <article key={auction.id} className="border border-white/10 bg-[#202326] p-6 md:p-8">
+                <article key={auction.id} className="group border border-white/10 bg-[#191f21] p-5 transition duration-300 hover:border-[#D7B76A]/30 sm:p-7 lg:p-8">
                   <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-start">
                     <div>
                       <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
@@ -179,7 +179,7 @@ export default function AuctionActivityPage() {
                     </span>
                   </div>
 
-                  <div className="grid gap-5 py-6 sm:grid-cols-3">
+                  <div className="grid gap-5 py-6 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
                       <p className="text-[9px] tracking-[0.2em] text-white/35">TOTAL PENAWARAN</p>
                       <p className="mt-2 text-xl font-light">{auctionBids.length}</p>
