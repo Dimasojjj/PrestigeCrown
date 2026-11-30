@@ -86,6 +86,16 @@
     note,
   }: RequestCardProps) {
     const [status, setStatus] = useState(initialStatus || "pending");
+  const displayStatusLabels =
+    enquiryType === "test_drive"
+      ? {
+          pending: "Menunggu konfirmasi",
+          processing: "Disetujui",
+          replied: "Jadwal diperbarui",
+          completed: "Selesai",
+          cancelled: "Dibatalkan",
+        }
+      : statusLabels;
     const [expanded, setExpanded] = useState(false);
     const [chatOpen, setChatOpen] = useState(false);
 
@@ -290,7 +300,7 @@ useEffect(() => {
               statusStyles[status] || "border-white/10 bg-white/5 text-white/60"
             }`}
           >
-            {statusLabels[status] || status}
+            {displayStatusLabels[status] || status}
           </span>
         </div>
 
@@ -329,7 +339,7 @@ useEffect(() => {
             >
               {statuses.map((item) => (
                 <option key={item} value={item}>
-                  {statusLabels[item]}
+                  {displayStatusLabels[item]}
                 </option>
               ))}
             </select>
