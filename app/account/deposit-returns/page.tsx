@@ -126,6 +126,7 @@ export default function DepositReturnsPage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/account/auction-deposits" className="border border-[#D7B76A] px-5 py-3 text-[9px] tracking-[0.16em] text-[#D7B76A] hover:bg-[#D7B76A] hover:text-[#151719]">RIWAYAT DEPOSIT →</Link>
           <Link href="/account/auction-settlements" className="border border-white/15 px-5 py-3 text-[9px] tracking-[0.16em] text-white/65 hover:border-[#D7B76A] hover:text-[#D7B76A]">DATA PELUNASAN →</Link>
+          <Link href="/account/concierge" className="border border-[#D7B76A] bg-[#D7B76A] px-5 py-3 text-[9px] tracking-[0.16em] text-[#151719] hover:bg-transparent hover:text-[#D7B76A]">CHAT DENGAN ADMIN →</Link>
         </div>
         <p className="mt-6 text-[9px] leading-5 text-white/30">Halaman ini menampilkan catatan status. Tidak ada transfer atau pengembalian dana yang diproses melalui halaman ini.</p>
       </div>
