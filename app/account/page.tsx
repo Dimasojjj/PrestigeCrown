@@ -43,8 +43,8 @@ export default function CustomerAccountPage() {
   const [auctionAdminNote, setAuctionAdminNote] = useState("");
 
   const loadAccount = useCallback(async () => {
-    setLoading(true);
-    setErrorMessage("");
+    // Initial loading state is provided by useState; avoid a synchronous effect update.
+    
 
     try {
       const supabase = createSupabaseAuthBrowser();
