@@ -130,12 +130,15 @@ export default function CreateAuctionForm() {
       }
     }
 
-    setMinimumDateTime(getLocalDateTime());
+    const minimumDateTimer = window.setTimeout(() => {
+      setMinimumDateTime(getLocalDateTime());
+    }, 0);
     loadVehicles();
 
     return () => {
       active = false;
       controller.abort();
+      window.clearTimeout(minimumDateTimer);
 
       if (redirectTimer.current) {
         clearTimeout(redirectTimer.current);
@@ -170,7 +173,7 @@ export default function CreateAuctionForm() {
 
   const validDates =
     Boolean(startAt && endAt) &&
-    new Date(startAt).getTime() > Date.now() &&
+    new Date(startAt).getTime() > (minimumDateTime ? new Date(minimumDateTime).getTime() : Number.POSITIVE_INFINITY) &&
     new Date(endAt).getTime() > new Date(startAt).getTime();
 
   const canSubmit =
