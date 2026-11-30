@@ -616,12 +616,12 @@ function VehicleDetailContent() {
 
             <div className="absolute bottom-5 left-5 flex items-center gap-3 md:bottom-8 md:left-8">
               <span className="bg-white/90 px-4 py-3 text-[8px] font-semibold tracking-[.18em] backdrop-blur-md">
-                {String(activeImage + 1).padStart(2, "0")} /{" "}
-                {String(gallery.length).padStart(2, "0")}
+                {show3d ? "3D" : String(activeImage + 1).padStart(2, "0")}{" "}
+                {!show3d && `/ ${String(gallery.length).padStart(2, "0")}`}
               </span>
 
               <span className="bg-[#17191b]/80 px-4 py-3 text-[8px] tracking-[.18em] text-white backdrop-blur-md">
-                VEHICLE GALLERY
+                {show3d ? "INTERACTIVE MODEL" : "VEHICLE GALLERY"}
               </span>
             </div>
 
@@ -656,9 +656,9 @@ function VehicleDetailContent() {
                 type="button"
                 onClick={() => { setShow3d(false); setActiveImage(index); }}
                 aria-label={`View image ${index + 1}`}
-                aria-pressed={activeImage === index}
+                aria-pressed={!show3d && activeImage === index}
                 className={`relative w-24 shrink-0 overflow-hidden bg-[#f0f0ed] transition md:w-32 ${
-                  activeImage === index
+                  !show3d && activeImage === index
                     ? "ring-1 ring-[#a18a5c] ring-offset-2"
                     : "opacity-55 hover:opacity-100"
                 }`}
