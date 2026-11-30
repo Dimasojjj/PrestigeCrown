@@ -88,8 +88,8 @@ export default function AuctionActivityPage() {
   return (
     <main className="min-h-screen bg-[#151719] px-5 py-12 text-[#F4F2EC] md:px-10 md:py-16">
       <div className="mx-auto max-w-5xl">
-        <Link href="/account" className="text-[10px] tracking-[0.2em] text-[#D7B76A] transition hover:text-white">
-          ← BACK TO CUSTOMER PORTAL
+        <Link href="/auctions/account" className="text-[10px] tracking-[0.2em] text-[#D7B76A] transition hover:text-white">
+          ← BACK TO AUCTION CENTER
         </Link>
 
         <header className="mt-9 border-b border-white/10 pb-8">
@@ -202,7 +202,7 @@ export default function AuctionActivityPage() {
                       <p className="mt-2 text-xs leading-6 text-white/45">Buka halaman Pelunasan untuk melihat catatan hasil dan status tahap berikutnya.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <Link href={`/auctions/${auction.id}`} className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">LIHAT HASIL LELANG →</Link>
-                        <Link href="/account/auction-settlements" className="inline-flex border border-[#D7B76A] bg-[#D7B76A] px-4 py-3 text-[9px] tracking-[0.15em] text-[#151719] transition hover:bg-transparent hover:text-[#D7B76A]">BUKA MENU PELUNASAN →</Link>
+                        <Link href="/auctions/settlement" className="inline-flex border border-[#D7B76A] bg-[#D7B76A] px-4 py-3 text-[9px] tracking-[0.15em] text-[#151719] transition hover:bg-transparent hover:text-[#D7B76A]">BUKA MENU PELUNASAN →</Link>
                       </div>
                     </div>
                   ) : lost ? (
@@ -212,7 +212,7 @@ export default function AuctionActivityPage() {
                       <p className="mt-2 text-xs leading-6 text-white/45">Riwayat penawaran tetap tersimpan. Buka riwayat deposit untuk melihat catatan status pengembalian yang tersedia.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <Link href={`/auctions/${auction.id}`} className="inline-flex border border-white/20 px-4 py-3 text-[9px] tracking-[0.15em] text-white/70 transition hover:border-[#D7B76A] hover:text-[#D7B76A]">LIHAT HASIL LELANG</Link>
-                        <Link href="/account/auction-deposits#deposit-history" className="inline-flex border border-red-300/40 px-4 py-3 text-[9px] tracking-[0.15em] text-red-300 transition hover:bg-red-300 hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link><Link href="/auctions" className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">JELAJAHI LELANG</Link>
+                        <Link href="/auctions/deposits#deposit-history" className="inline-flex border border-red-300/40 px-4 py-3 text-[9px] tracking-[0.15em] text-red-300 transition hover:bg-red-300 hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link><Link href="/auctions" className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">JELAJAHI LELANG</Link>
                       </div>
                     </div>
                   ) : reserveNotMet ? (
@@ -220,7 +220,7 @@ export default function AuctionActivityPage() {
                       <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">TAHAP SELANJUTNYA</p>
                       <p className="mt-2 text-sm font-medium text-white">Menunggu pembaruan hasil</p>
                       <p className="mt-2 text-xs leading-6 text-white/45">Harga cadangan belum tercapai sehingga belum ada pemenang. Lihat riwayat deposit untuk memeriksa catatan status akun.</p>
-                      <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link>
+                      <Link href="/auctions/deposits#deposit-history" className="mt-4 inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link>
                     </div>
                   ) : null}
 
