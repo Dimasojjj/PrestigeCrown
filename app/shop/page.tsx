@@ -51,7 +51,7 @@ const featuredSlugs = [
 ];
 
 const WISHLIST_KEY = "prestige-crown-wishlist";
-const BANDINGKAN_KEY = "prestige-crown-compare";
+const COMPARE_KEY = "prestige-crown-compare";
 const VEHICLES_UPDATED_EVENT = "prestige-crown-vehicles-updated";
 
 const FALLBACK_IMAGE =
@@ -147,7 +147,7 @@ function saveVehicleLists(
       JSON.stringify(favorites)
     );
     localStorage.setItem(
-      BANDINGKAN_KEY,
+      COMPARE_KEY,
       JSON.stringify(compareCars)
     );
 
@@ -383,7 +383,7 @@ export default function ShopPage() {
       ).filter((slug) => availableSlugs.has(slug));
 
       const updatedCompare = readStoredList(
-        BANDINGKAN_KEY
+        COMPARE_KEY
       ).filter((slug) => availableSlugs.has(slug));
 
       setFavorites(updatedFavorites);
@@ -432,7 +432,7 @@ export default function ShopPage() {
   useEffect(() => {
     const syncVehicleLists = () => {
       setFavorites(readStoredList(WISHLIST_KEY));
-      setCompareCars(readStoredList(BANDINGKAN_KEY));
+      setCompareCars(readStoredList(COMPARE_KEY));
     };
 
     syncVehicleLists();
@@ -1144,7 +1144,7 @@ export default function ShopPage() {
                       }`}
                     >
                       {favorites.includes(car.slug)
-                        ? "♥ TERSIMPAN TO WISHLIST"
+                        ? "♥ TERSIMPAN"
                         : "♡ SIMPAN UNIT"}
                     </button>
 
@@ -1267,7 +1267,7 @@ export default function ShopPage() {
                     disabled={compareCars.length < 2}
                     className="bg-[#d7bd84] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-[#191b19] transition hover:bg-[#c5a66c] disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    BANDINGKAN VEHICLES
+                    BANDINGKAN KENDARAAN
                   </button>
                 </div>
               </div>
@@ -1831,7 +1831,7 @@ export default function ShopPage() {
         )}
       </AnimatePresence>
 
-      {/* BANDINGKAN MODAL */}
+      {/* MODAL PERBANDINGAN */}
       <AnimatePresence>
         {compareOpen && (
           <motion.div
