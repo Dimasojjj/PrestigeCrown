@@ -474,7 +474,7 @@ export default function Home() {
 
                 <a
                   href={`/shop/${activeVehicle.slug}`}
-                  className="pc-dark-button mt-5 w-full !px-4 !py-3 !text-[9px] sm:mt-7 sm:!px-6 sm:!py-4 sm:!text-[10px]"
+                  className="pc-button-motion pc-dark-button mt-5 w-full !px-4 !py-3 !text-[9px] sm:mt-7 sm:!px-6 sm:!py-4 sm:!text-[10px]"
                 >
                   DISCOVER THIS VEHICLE <ArrowIcon diagonal />
                 </a>
@@ -500,7 +500,7 @@ export default function Home() {
               <p className="text-[9px] tracking-[.2em] text-[#9B804C]">PRESTIGE CROWN COLLECTION</p>
               <h3 className="mt-4 text-2xl font-light">A new collection is being prepared.</h3>
               <p className="mt-3 text-sm text-[#777A7B]">Visit the shop to explore the current inventory.</p>
-              <a href="/shop" className="pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></a>
+              <a href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></a>
             </div>
           )}
 
@@ -726,7 +726,7 @@ export default function Home() {
 
               <a
                 href="#collection"
-                className="pc-dark-button mt-7 w-fit !px-4 !py-3 !text-[9px] sm:mt-10 sm:!px-6 sm:!py-4 sm:!text-[10px]"
+                className="pc-button-motion pc-dark-button mt-7 w-fit !px-4 !py-3 !text-[9px] sm:mt-10 sm:!px-6 sm:!py-4 sm:!text-[10px]"
               >
                 EXPLORE OUR COLLECTION <ArrowIcon diagonal />
               </a>
