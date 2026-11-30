@@ -612,14 +612,33 @@ export default function SiteHeader() {
                   </Link>
                   <span>DRIVE YOUR PRESTIGE.</span>
                 </div>
-                <div className="mt-8">
-                  <Link
-                    href="/login"
-                    onClick={closeMenu}
-                    className="inline-flex min-h-11 items-center border border-[#C8A96E]/50 px-5 text-[9px] font-semibold tracking-[0.2em] text-[#C8A96E] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]"
-                  >
-                    MASUK / AKUN
-                  </Link>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  {accountDestination ? (
+                    <>
+                      <Link
+                        href={accountDestination}
+                        onClick={closeMenu}
+                        className="inline-flex min-h-11 items-center border border-[#C8A96E]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#C8A96E] transition-colors hover:bg-[#C8A96E] hover:text-[#0D0E11]"
+                      >
+                        {accountDestination === "/admin" ? "DASHBOARD ADMIN" : "MENU CUSTOMER"}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => { closeMenu(); void handleLogout(); }}
+                        className="inline-flex min-h-11 items-center border border-white/15 px-5 text-[9px] font-semibold tracking-[0.14em] text-white/65 transition-colors hover:border-white/40 hover:text-white"
+                      >
+                        KELUAR
+                      </button>
+                    </>
+                  ) : (
+                    <Link
+                      href="/login"
+                      onClick={closeMenu}
+                      className="inline-flex min-h-11 items-center border border-[#C8A96E]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#C8A96E] transition-colors hover:bg-[#C8A96E] hover:text-[#0D0E11]"
+                    >
+                      MASUK / DAFTAR
+                    </Link>
+                  )}
                 </div>
               </div>
 
