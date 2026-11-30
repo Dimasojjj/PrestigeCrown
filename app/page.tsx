@@ -603,10 +603,10 @@ export default function Home() {
             </div>
           ) : (
             <div className="border border-[#E7E5E0] px-6 py-16 text-center">
-              <p className="text-[9px] tracking-[.2em] text-[#9B804C]">PRESTIGE CROWN COLLECTION</p>
+              <p className="text-[9px] tracking-[.2em] text-[#9B804C]">KOLEKSI PRESTIGE CROWN</p>
               <h3 className="mt-4 text-2xl font-light">Koleksi pilihan sedang disiapkan.</h3>
               <p className="mt-3 text-sm text-[#777A7B]">Visit the shop to explore the current inventory.</p>
-              <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></Link>
+              <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">JELAJAHI KOLEKSI <ArrowIcon diagonal /></Link>
             </div>
           )}
 
@@ -743,7 +743,7 @@ export default function Home() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.8 }}
             >
-              <SectionLabel light>EXCLUSIVE SERVICE</SectionLabel>
+              <SectionLabel light>LAYANAN SHOWROOM</SectionLabel>
 
               <p className="mt-7 text-[9px] tracking-[0.28em] text-[#C8A96E] sm:mt-10">
                 LEBIH DARI PEMBELIAN
@@ -870,7 +870,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DRIVING EXPERIENCE */}
+      {/* PENGALAMAN BERKENDARA */}
       <section
         id="driving-experience"
         className="bg-[#F4F2EC] px-5 py-16 sm:px-6 sm:py-24 md:px-12 md:py-32 lg:px-20"
@@ -903,7 +903,7 @@ export default function Home() {
               </div>
 
               <div className="mt-3 flex items-center justify-between text-[8px] tracking-[0.2em] text-[#999A97] sm:mt-5 sm:text-[9px]">
-                <span>DRIVE BEYOND EXPECTATION</span>
+                <span>MELAMPAUI BATAS PERJALANAN</span>
                 <span>PRESTIGE CROWN / 002</span>
               </div>
             </motion.div>
@@ -914,7 +914,7 @@ export default function Home() {
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.9 }}
             >
-              <SectionLabel>DRIVING EXPERIENCE</SectionLabel>
+              <SectionLabel>PENGALAMAN BERKENDARA</SectionLabel>
 
               <p className="mt-7 text-[9px] tracking-[0.28em] text-[#A78B51] sm:mt-10 sm:text-[10px]">
                 PERFORMA / DESAIN / KARAKTER
@@ -1040,7 +1040,7 @@ export default function Home() {
             </div>
 
             <div>
-              <p className="pc-footer-heading">EXPLORE</p>
+              <p className="pc-footer-heading">JELAJAHI</p>
               <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
                 <a href="#home" className="pc-footer-link">Home</a>
                 <Link href="/shop" className="pc-footer-link">Collection</Link>
@@ -1052,7 +1052,7 @@ export default function Home() {
             </div>
 
             <div>
-              <p className="pc-footer-heading">CONNECT</p>
+              <p className="pc-footer-heading">KONTAK</p>
               <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
                 <a href="#contact" className="pc-footer-link">Contact</a>
                 <a href="mailto:hello@prestigecrown.com" className="pc-footer-link">
@@ -1064,7 +1064,7 @@ export default function Home() {
 
           <div className="flex flex-col justify-between gap-4 pt-7 text-[9px] tracking-[0.15em] text-white/35 md:flex-row">
             <p>© 2026 PRESTIGE CROWN. HAK CIPTA DILINDUNGI.</p>
-            <p>DRIVE YOUR PRESTIGE.</p>
+            <p>PILIHAN KENDARAAN PRESTIGE CROWN.</p>
           </div>
         </div>
       </footer>
