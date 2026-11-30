@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createSupabaseAuthBrowser } from "@/lib/supabase/auth-browser";
 
 const WISHLIST_KEY = "prestige-crown-wishlist";
@@ -192,6 +192,7 @@ function CountBadge({ count }: { count: number }) {
 
 export default function SiteHeader() {
   const router = useRouter();
+  const reduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountDestination, setAccountDestination] = useState<"/admin" | "/account" | null>(null);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
@@ -308,9 +309,9 @@ export default function SiteHeader() {
   return (
     <>
       <motion.header
-        initial={{ y: -90, opacity: 0 }}
+        initial={reduceMotion ? false : { y: -18, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
+        transition={{ duration: reduceMotion ? 0.01 : 0.48, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
         className={`pc-glass fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
           menuOpen
             ? "border-white/10 bg-[#0D0E11]"
@@ -524,10 +525,10 @@ export default function SiteHeader() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-50 overflow-y-auto bg-[#0D0E11] pt-[68px] sm:pt-[72px] text-white"
           >
             <div className="mx-auto grid min-h-[calc(100vh-68px)] sm:min-h-[calc(100vh-72px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
@@ -541,11 +542,12 @@ export default function SiteHeader() {
                   {menuItems.map((item, index) => (
                     <motion.div
                       key={item.number}
-                      initial={{ opacity: 0, x: -30 }}
+                      initial={reduceMotion ? false : { opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{
-                        delay: 0.12 + index * 0.07,
-                        duration: 0.5,
+                        delay: reduceMotion ? 0 : index * 0.045,
+                        duration: reduceMotion ? 0.01 : 0.24,
+                        ease: [0.22, 1, 0.36, 1],
                       }}
                     >
                       <Link
