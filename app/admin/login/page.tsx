@@ -42,28 +42,28 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center overflow-x-clip bg-[#101315] px-5 py-10 sm:py-12">
+    <main className="flex min-h-screen items-center justify-center overflow-x-clip bg-[#0D0E11] px-5 py-10 sm:py-12">
       <div className="w-full max-w-[430px]">
         <div className="text-center mb-10">
-          <p className="text-[#D7B76A] tracking-[0.4em] text-xs font-semibold">
+          <p className="text-[#C8A96E] tracking-[0.4em] text-xs font-semibold">
             PRESTIGE CROWN
           </p>
           <h1 className="text-white text-3xl font-light mt-5 tracking-wide">
-            ADMIN PORTAL
+            PORTAL ADMIN
           </h1>
           <p className="text-white/45 text-sm mt-3">
-            Sign in to manage your prestige experience.
+            Masuk untuk mengelola operasional Prestige Crown.
           </p>
         </div>
 
         <form
           onSubmit={handleLogin}
-          className="border border-white/10 bg-[#1b1f21] p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,.8)] sm:p-8 md:p-10"
+          className="border border-white/10 bg-[#16181D] p-6 shadow-[0_24px_80px_-48px_rgba(0,0,0,.8)] sm:p-8 md:p-10"
         >
-          <h2 className="text-white text-xl mb-7">Welcome Back</h2>
+          <h2 className="text-white text-xl mb-7">Selamat Datang</h2>
 
           <label className="block text-white/65 text-xs mb-2">
-            EMAIL ADDRESS
+            ALAMAT EMAIL
           </label>
           <input
             type="email"
@@ -72,11 +72,11 @@ export default function AdminLoginPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="admin@example.com"
-            className="w-full bg-[#151719] border border-white/10 px-4 py-3 text-white text-sm outline-none focus:border-[#D7B76A] mb-6"
+            className="w-full bg-[#0D0E11] border border-white/10 px-4 py-3 text-white text-sm outline-none focus:border-[#C8A96E] mb-6"
           />
 
           <label className="block text-white/65 text-xs mb-2">
-            PASSWORD
+            KATA SANDI
           </label>
           <input
             type="password"
@@ -84,8 +84,8 @@ export default function AdminLoginPage() {
             autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            placeholder="Enter your password"
-            className="w-full bg-[#151719] border border-white/10 px-4 py-3 text-white text-sm outline-none focus:border-[#D7B76A]"
+            placeholder="Masukkan kata sandi"
+            className="w-full bg-[#0D0E11] border border-white/10 px-4 py-3 text-white text-sm outline-none focus:border-[#C8A96E]"
           />
 
           {error && (
@@ -95,9 +95,9 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-8 bg-[#D7B76A] text-[#151719] py-3.5 text-xs font-bold tracking-[0.2em] hover:bg-[#e7ca82] transition disabled:opacity-50"
+            className="w-full mt-8 bg-[#C8A96E] text-[#0D0E11] py-3.5 text-xs font-bold tracking-[0.2em] hover:bg-[#E4D1A5] transition disabled:opacity-50"
           >
-            {loading ? "SIGNING IN..." : "SIGN IN"}
+            {loading ? "MEMERIKSA AKUN..." : "MASUK"}
           </button>
         </form>
 
