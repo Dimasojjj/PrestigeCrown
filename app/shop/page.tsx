@@ -24,7 +24,7 @@ type Car = {
   brand: string;
   category: string;
   year: string;
-  condition: "PRE-OWNED";
+  condition: "MOBIL BEKAS";
   price: string;
   power: string;
   engine: string;
@@ -213,7 +213,7 @@ function mapApiVehicle(
       vehicle.category || "OTHER"
     ).toUpperCase(),
     year: String(vehicle.year || ""),
-    condition: "PRE-OWNED",
+    condition: "MOBIL BEKAS",
     price: formatVehiclePrice(price),
     power: String(vehicle.power || "Belum tersedia"),
     engine: "Belum tersedia",
@@ -1370,14 +1370,14 @@ export default function ShopPage() {
                     onClick={() => setWishlistOpen(false)}
                     className="mt-7 bg-[#191b19] px-7 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#9b804c]"
                   >
-                    EXPLORE COLLECTION
+                    JELAJAHI KOLEKSI
                   </button>
                 </div>
               ) : (
                 <div className="mt-7 space-y-5">
                   <div className="flex items-center justify-between">
                     <p className="text-[9px] font-semibold tracking-[.16em]">
-                      TERSIMPAN VEHICLES
+                      KENDARAAN TERSIMPAN
                     </p>
                     <span className="text-[9px] tracking-wider text-[#9b804c]">
                       {wishlistVehicles.length} VEHICLES
@@ -1412,7 +1412,7 @@ export default function ShopPage() {
                           {car.name}
                         </h3>
                         <p className="mt-2 text-[9px] tracking-wider text-[#777a75]">
-                          {car.category} · {car.year} · PRE-OWNED
+                          {car.category} · {car.year} · MOBIL BEKAS
                         </p>
                         <p className="mt-3 text-sm font-semibold">
                           {car.price}
@@ -1450,14 +1450,14 @@ export default function ShopPage() {
 
               <div className="mt-7 flex justify-between border-t border-[#d8d5cc] pt-5">
                 <span className="text-[9px] tracking-wider text-[#777a75]">
-                  DRIVE YOUR PRESTIGE.
+                  PILIHAN KENDARAAN PRESTIGE CROWN.
                 </span>
                 <button
                   type="button"
                   onClick={() => setWishlistOpen(false)}
                   className="text-[9px] font-semibold tracking-[.15em] text-[#9b804c]"
                 >
-                  CLOSE
+                  TUTUP
                 </button>
               </div>
             </motion.div>
@@ -1546,7 +1546,7 @@ export default function ShopPage() {
                     </span>
 
                     <span className="absolute bottom-4 right-4 bg-[#191b19]/75 px-3 py-2 text-[8px] tracking-[.12em] text-white">
-                      CLICK TO ZOOM
+                      KLIK UNTUK MEMPERBESAR
                     </span>
                   </div>
 
@@ -1581,7 +1581,7 @@ export default function ShopPage() {
                   <p className="text-[9px] font-semibold tracking-[.22em] text-[#9b804c]">
                     {selectedCar.brand}
                     <span className="mx-2">/</span>
-                    PRE-OWNED
+                    MOBIL BEKAS
                   </p>
 
                   <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-.06em] sm:text-5xl">
@@ -1613,7 +1613,7 @@ export default function ShopPage() {
 
                   <div className="mt-8 border-y border-[#d8d5cc] py-6">
                     <p className="text-[8px] tracking-[.2em] text-[#858780]">
-                      INDICATIVE PRICE
+                      HARGA
                     </p>
                     <p className="mt-2 text-2xl font-medium tracking-[-.04em]">
                       {selectedCar.price}
@@ -1622,7 +1622,7 @@ export default function ShopPage() {
 
                   <div className="mt-7">
                     <p className="text-[9px] font-semibold tracking-[.18em]">
-                      VEHICLE SPECIFICATIONS
+                      SPESIFIKASI KENDARAAN
                     </p>
 
                     <div className="mt-4 grid grid-cols-2 gap-x-5">
@@ -1659,7 +1659,7 @@ export default function ShopPage() {
                         className="pc-button-motion flex flex-1 items-center justify-center gap-3 bg-[#191b19] px-5 py-4 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#3b3e39]"
                       >
                         {configureOpen
-                          ? "CLOSE SPECIFICATIONS"
+                          ? "TUTUP SPECIFICATIONS"
                           : "VIEW RECORDED SPECIFICATIONS"}
                         <Arrow />
                       </button>
@@ -1678,7 +1678,7 @@ export default function ShopPage() {
                       onClick={() => openRequest("enquiry")}
                       className="flex items-center justify-center border border-[#b9b5aa] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#b69a5c]"
                     >
-                      ENQUIRE
+                      TANYAKAN
                     </button>
 
                     <a
@@ -1689,7 +1689,7 @@ export default function ShopPage() {
                     </a>
                   </div>
 
-                  {/* RECORDED VEHICLE SPECIFICATIONS */}
+                  {/* RECORDED SPESIFIKASI KENDARAAN */}
                   <AnimatePresence>
                     {configureOpen &&
                       selectedCar.status === "published" && (
@@ -1709,7 +1709,7 @@ export default function ShopPage() {
                           className="mt-7 overflow-hidden border-t border-[#d8d5cc] pt-6"
                         >
                           <p className="text-[9px] font-semibold tracking-[.18em]">
-                            VERIFIED VEHICLE SPECIFICATIONS
+                            VERIFIED SPESIFIKASI KENDARAAN
                           </p>
                           <p className="mt-2 text-[10px] leading-5 text-[#777a75]">
                             These details describe this specific pre-owned vehicle. They are not customisation options.
@@ -1736,7 +1736,7 @@ export default function ShopPage() {
                             }
                             className="pc-button-motion mt-4 flex w-full items-center justify-center gap-3 bg-[#d7bd84] px-5 py-4 text-[9px] font-bold tracking-[.16em] text-[#191b19] transition hover:bg-[#c5a66c]"
                           >
-                            ASK ABOUT THESE SPECIFICATIONS
+                            TANYAKAN SPESIFIKASI INI
                             <Arrow />
                           </button>
                         </motion.div>
@@ -1747,7 +1747,7 @@ export default function ShopPage() {
                   {similarCars.length > 0 && (
                     <div className="mt-9 border-t border-[#d8d5cc] pt-6">
                       <p className="text-[9px] font-semibold tracking-[.18em]">
-                        YOU MAY ALSO LIKE
+                        UNIT LAIN YANG MUNGKIN SESUAI
                       </p>
 
                       <div className="mt-4 space-y-3">
@@ -1909,7 +1909,7 @@ export default function ShopPage() {
                         <div className="mt-4 space-y-3 border-t border-[#dedbd4] pt-4">
                           {[
                             ["YEAR", car.year],
-                            ["CONDITION", "PRE-OWNED"],
+                            ["CONDITION", "MOBIL BEKAS"],
                             ["STATUS", getStatusLabel(car.status)],
                             ["ENGINE", car.engine],
                             ["POWER", car.power],
@@ -1939,7 +1939,7 @@ export default function ShopPage() {
                           }}
                           className="mt-5 w-full border border-[#191b19] py-3 text-[8px] font-semibold tracking-[.15em] transition hover:bg-[#191b19] hover:text-white"
                         >
-                          VIEW VEHICLE
+                          LIHAT KENDARAAN
                         </button>
                       </div>
                     </div>
@@ -2021,13 +2021,13 @@ export default function ShopPage() {
 
               <div className="mt-6 border-y border-[#d8d5cc] py-4">
                 <p className="text-[8px] tracking-[.18em] text-[#9b804c]">
-                  DIPILIH VEHICLE
+                  KENDARAAN DIPILIH
                 </p>
                 <p className="mt-2 text-sm font-semibold">
                   {selectedCar.brand} {selectedCar.name}
                 </p>
                 <p className="mt-1 text-[10px] text-[#777a75]">
-                  {selectedCar.year} · PRE-OWNED ·{" "}
+                  {selectedCar.year} · MOBIL BEKAS ·{" "}
                   {selectedCar.price}
                 </p>
 
@@ -2056,7 +2056,7 @@ export default function ShopPage() {
                     }}
                     className="mt-5 bg-[#191b19] px-6 py-3 text-[9px] font-semibold tracking-[.15em] text-white"
                   >
-                    CLOSE
+                    TUTUP
                   </button>
                 </div>
               ) : (
@@ -2205,7 +2205,7 @@ export default function ShopPage() {
           <span>
             © 2026 PRESTIGE CROWN. ALL RIGHTS RESERVED.
           </span>
-          <span>DRIVE YOUR PRESTIGE.</span>
+          <span>PILIHAN KENDARAAN PRESTIGE CROWN.</span>
         </div>
       </footer>
 
