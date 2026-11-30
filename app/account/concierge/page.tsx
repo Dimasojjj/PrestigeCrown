@@ -375,13 +375,10 @@ const loadData = useCallback(async (silent = false) => {
 
         {/* LOADING */}
         {loading ? (
-          <div className="flex min-h-[350px] items-center justify-center">
-            <div className="text-center">
-              <div className="mx-auto mb-5 h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-[#D7B76A]" />
-              <p className="text-xs tracking-widest text-white/40">
-                LOADING YOUR CONCIERGE
-              </p>
-            </div>
+          <div aria-busy="true" aria-label="Loading Concierge" className="animate-pulse space-y-5">
+            <div className="grid gap-3 sm:grid-cols-3">{[1,2,3].map((item) => <div key={item} className="h-28 rounded-xl border border-white/10 bg-white/[0.035]" />)}</div>
+            <div className="grid gap-4 lg:grid-cols-2">{[1,2,3,4].map((item) => <div key={item} className="h-36 rounded-xl border border-white/10 bg-white/[0.035]" />)}</div>
+            <div className="h-[420px] rounded-xl border border-white/10 bg-white/[0.035]" />
           </div>
         ) : (
           <>
