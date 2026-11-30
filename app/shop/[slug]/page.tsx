@@ -377,19 +377,18 @@ function VehicleDetailContent() {
           <SectionLabel>PRESTIGE CROWN</SectionLabel>
 
           <h1 className="mt-5 text-4xl font-light tracking-tight">
-            Vehicle not found.
+            Kendaraan tidak ditemukan.
           </h1>
 
           <p className="mt-4 max-w-sm text-sm leading-7 text-[#777873]">
-            The vehicle you are looking for may no longer be available
-            in our collection.
+            Kendaraan yang Anda cari mungkin sudah tidak tersedia dalam koleksi.
           </p>
 
           <Link
             href="/shop"
             className="mt-8 bg-[#17191b] px-8 py-4 text-[9px] font-semibold tracking-[.17em] text-white transition hover:bg-[#a18a5c]"
           >
-            BACK TO COLLECTION
+            KEMBALI KE KOLEKSI
           </Link>
         </section>
       </main>
@@ -416,11 +415,11 @@ function VehicleDetailContent() {
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[.15em] text-[#858680]">
             <Link href="/" className="transition hover:text-[#a18a5c]">
-              HOME
+              BERANDA
             </Link>
             <span>/</span>
             <Link href="/shop" className="transition hover:text-[#a18a5c]">
-              COLLECTION
+              SHOP
             </Link>
             <span>/</span>
             <span className="max-w-[180px] truncate text-[#17191b]">
@@ -429,7 +428,7 @@ function VehicleDetailContent() {
           </div>
 
           <span className="text-[8px] tracking-[.18em] text-[#a18a5c]">
-            PRESTIGE CROWN / DRIVE YOUR PRESTIGE
+            PRESTIGE CROWN / KOLEKSI KENDARAAN
           </span>
         </div>
       </div>
@@ -476,7 +475,7 @@ function VehicleDetailContent() {
           <div className="flex flex-col gap-4 border-t border-[#e6e5df] pt-5 lg:min-w-[280px] lg:border-0 lg:pt-0">
             <div>
               <p className="text-[9px] tracking-[.18em] text-[#858680]">
-                EXCLUSIVE OFFERING
+                HARGA KENDARAAN
               </p>
 
               <p className="mt-2 text-xl font-light tracking-tight sm:text-2xl">
@@ -489,7 +488,7 @@ function VehicleDetailContent() {
                 href="#configure"
                 className="flex min-h-12 flex-1 items-center justify-center bg-[#17191b] px-5 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#a18a5c]"
               >
-                VIEW RECORDED SPECS ↗
+                LIHAT SPESIFIKASI ↗
               </a>
 
               <VehicleConcierge
@@ -504,7 +503,7 @@ function VehicleDetailContent() {
         {/* ACTION BUTTONS */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#e9e8e2] py-3">
           <p className="text-[9px] tracking-[.2em] text-[#92928c]">
-            YOUR VEHICLE / PERSONAL COLLECTION
+            YOUR VEHICLE / PERSONAL SHOP
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -519,7 +518,7 @@ function VehicleDetailContent() {
               }`}
             >
               <HeartIcon filled={isFavorite} />
-              {isFavorite ? "SAVED TO WISHLIST" : "ADD TO WISHLIST"}
+              {isFavorite ? "TERSIMPAN" : "SIMPAN KE FAVORIT"}
             </button>
 
             <button
@@ -533,7 +532,7 @@ function VehicleDetailContent() {
               }`}
             >
               <CompareIcon />
-              {isCompared ? "ADDED TO COMPARE" : "ADD TO COMPARE"}
+              {isCompared ? "DITAMBAHKAN KE PERBANDINGAN" : "BANDINGKAN KENDARAAN"}
             </button>
           </div>
         </div>
@@ -575,7 +574,7 @@ function VehicleDetailContent() {
                   aria-pressed={show3d}
                   className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${show3d ? "border-[#17191b] bg-[#17191b] text-white" : "border-[#dedbd4] text-[#555]"}`}
                 >
-                  INTERACTIVE 3D
+                  MODEL 3D INTERAKTIF
                 </button>
                 <button
                   type="button"
@@ -583,7 +582,7 @@ function VehicleDetailContent() {
                   aria-pressed={!show3d}
                   className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${!show3d ? "border-[#17191b] bg-[#17191b] text-white" : "border-[#dedbd4] text-[#555]"}`}
                 >
-                  PHOTOS
+                  GALERI FOTO
                 </button>
               </div>
             )}
@@ -620,7 +619,7 @@ function VehicleDetailContent() {
               </span>
 
               <span className="bg-[#17191b]/80 px-4 py-3 text-[8px] tracking-[.18em] text-white backdrop-blur-md">
-                {show3d ? "INTERACTIVE MODEL" : "VEHICLE GALLERY"}
+                {show3d ? "MODEL INTERAKTIF" : "GALERI KENDARAAN"}
               </span>
             </div>
 
@@ -674,12 +673,12 @@ function VehicleDetailContent() {
           <p className="mt-2 text-[8px] tracking-[.12em] text-[#999991]">
             {gallery.length > 1
               ? "SELECT AN IMAGE OR USE THE ARROW BUTTONS TO EXPLORE"
-              : "MAIN VEHICLE IMAGE — ADDITIONAL GALLERY PHOTOS CAN BE MANAGED LATER"}
+              : "MAIN VEHICLE IMAGE — ADDITIONAL GALLERY GALERI FOTO CAN BE MANAGED LATER"}
           </p>
         </motion.div>
       </section>
 
-      {/* VEHICLE OVERVIEW */}
+      {/* RINGKASAN KENDARAAN */}
       <section className="border-y border-[#e7e6e1] bg-[#f8f8f6] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <motion.div
@@ -688,10 +687,10 @@ function VehicleDetailContent() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65 }}
           >
-            <SectionLabel>01 / VEHICLE OVERVIEW</SectionLabel>
+            <SectionLabel>01 / RINGKASAN KENDARAAN</SectionLabel>
 
             <h2 className="mt-4 max-w-md text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl lg:text-4xl">
-              Designed to make every journey exceptional.
+              Informasi kendaraan yang tercatat untuk membantu Anda menilai pilihan.
             </h2>
 
             <p className="mt-4 max-w-md text-xs leading-6 text-[#777873] sm:text-[13px] sm:leading-7">
@@ -701,21 +700,21 @@ function VehicleDetailContent() {
             <div className="mt-8 flex items-center gap-3">
               <span className="h-px w-10 bg-[#a18a5c]" />
               <span className="text-[9px] font-semibold tracking-[.18em] text-[#a18a5c]">
-                DRIVE YOUR PRESTIGE
+                PILIHAN KENDARAAN PRESTIGE
               </span>
             </div>
           </motion.div>
 
           <div className="grid grid-cols-2 gap-x-8 sm:grid-cols-3">
-            <SpecItem label="MODEL YEAR" value={String(car.year)} />
-            <SpecItem label="BRAND" value={car.brand} />
-            <SpecItem label="CATEGORY" value={car.category} />
-            <SpecItem label="POWER" value={car.power} />
-            <SpecItem label="MILEAGE" value={car.mileage} />
-            <SpecItem label="TRANSMISSION" value={car.transmission} />
-            <SpecItem label="CONDITION" value={car.condition} />
-            <SpecItem label="PRICE" value={car.priceLabel} />
-            <SpecItem label="AVAILABILITY" value="Contact our team" />
+            <SpecItem label="TAHUN" value={String(car.year)} />
+            <SpecItem label="MEREK" value={car.brand} />
+            <SpecItem label="KATEGORI" value={car.category} />
+            <SpecItem label="TENAGA" value={car.power} />
+            <SpecItem label="KILOMETER" value={car.mileage} />
+            <SpecItem label="TRANSMISI" value={car.transmission} />
+            <SpecItem label="KONDISI" value={car.condition} />
+            <SpecItem label="HARGA" value={car.priceLabel} />
+            <SpecItem label="KETERSEDIAAN" value="Hubungi tim kami" />
           </div>
         </div>
       </section>
@@ -727,45 +726,45 @@ function VehicleDetailContent() {
       >
         <div className="mx-auto grid max-w-[1500px] gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-16">
           <div>
-            <SectionLabel>02 / RECORDED VEHICLE DETAILS</SectionLabel>
+            <SectionLabel>02 / DETAIL KENDARAAN TERCATAT</SectionLabel>
             <h2 className="mt-4 max-w-2xl text-2xl font-light tracking-[-.045em] sm:text-3xl lg:text-4xl">
-              The vehicle as it is.
+              Kondisi unit sebagaimana tercatat.
             </h2>
             <p className="mt-4 max-w-2xl text-xs leading-6 text-[#777873] sm:text-[13px] sm:leading-7">
-              These specifications describe this individual pre-owned vehicle and are maintained by the PRESTIGE CROWN inventory team. They are not customisation options. Refer to the actual photographs and inspection information when assessing its condition.
+              Spesifikasi ini merujuk pada unit bekas yang ditampilkan dan diperbarui melalui data inventaris PRESTIGE CROWN. Informasi tersebut bukan opsi kustomisasi. Gunakan foto aktual dan keterangan kondisi sebagai bahan pertimbangan.
             </p>
 
             <div className="mt-10 grid gap-3 sm:grid-cols-2">
               <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#92928c]">EXTERIOR COLOUR</p>
+                <p className="text-[9px] tracking-[.16em] text-[#92928c]">WARNA EKSTERIOR</p>
                 <p className="mt-3 text-base font-medium">{car.exterior_color}</p>
               </div>
               <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#92928c]">WHEEL DESIGN</p>
+                <p className="text-[9px] tracking-[.16em] text-[#92928c]">DESAIN RODA</p>
                 <p className="mt-3 text-base font-medium">{car.wheel_design}</p>
               </div>
               <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#92928c]">INTERIOR TRIM</p>
+                <p className="text-[9px] tracking-[.16em] text-[#92928c]">INTERIOR</p>
                 <p className="mt-3 text-base font-medium">{car.interior_trim}</p>
               </div>
               <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#92928c]">MILEAGE</p>
+                <p className="text-[9px] tracking-[.16em] text-[#92928c]">KILOMETER</p>
                 <p className="mt-3 text-base font-medium">{car.mileage}</p>
               </div>
             </div>
           </div>
 
           <aside className="h-fit border border-[#e4e3dd] bg-white p-5 sm:p-6 lg:sticky lg:top-24">
-            <SectionLabel>PRESTIGE CROWN / VEHICLE RECORD</SectionLabel>
+            <SectionLabel>PRESTIGE CROWN / CATATAN UNIT</SectionLabel>
             <h3 className="mt-4 text-2xl font-light">{car.name}</h3>
             <p className="mt-2 text-[9px] tracking-[.16em] text-[#858680]">{car.brand} / {car.year}</p>
             <div className="mt-7 space-y-5 border-t border-[#e2e1dc] pt-6">
-              <SpecItem label="EXTERIOR COLOUR" value={car.exterior_color} />
-              <SpecItem label="WHEEL DESIGN" value={car.wheel_design} />
-              <SpecItem label="INTERIOR TRIM" value={car.interior_trim} />
+              <SpecItem label="WARNA EKSTERIOR" value={car.exterior_color} />
+              <SpecItem label="DESAIN RODA" value={car.wheel_design} />
+              <SpecItem label="INTERIOR" value={car.interior_trim} />
             </div>
             <p className="mt-6 text-[10px] leading-6 text-[#858680]">
-              Ask our Concierge team about this vehicle&apos;s recorded specifications, availability, or inspection information.
+              Hubungi tim kami untuk menanyakan spesifikasi, ketersediaan, atau informasi pemeriksaan unit ini.
             </p>
             <div className="mt-6">
               <VehicleConcierge
@@ -785,16 +784,14 @@ function VehicleDetailContent() {
 
         <div className="relative mx-auto flex max-w-[1500px] flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <SectionLabel>03 / YOUR NEXT JOURNEY</SectionLabel>
+            <SectionLabel>03 / KONSULTASI KENDARAAN</SectionLabel>
 
             <h2 className="mt-4 text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl lg:text-4xl">
-              Your next drive begins here.
+              Tanyakan detail kendaraan ini.
             </h2>
 
             <p className="mt-5 max-w-lg text-sm leading-7 text-white/50">
-              Connect with the PRESTIGE CROWN team to discuss this
-              vehicle, review its recorded details, and ask about
-              availability or inspection information.
+              Hubungi tim PRESTIGE CROWN untuk membahas kendaraan ini, meninjau informasi yang tersedia, dan menanyakan jadwal kunjungan.
             </p>
           </div>
 
@@ -813,7 +810,7 @@ function VehicleDetailContent() {
         </p>
 
         <p className="mt-3 text-[8px] tracking-[.2em] text-white/40">
-          DRIVE YOUR PRESTIGE.
+          PILIHAN KENDARAAN PRESTIGE.
         </p>
 
         <div className="mx-auto mt-7 h-px max-w-32 bg-[#b49a62]/50" />
