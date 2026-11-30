@@ -368,3 +368,27 @@ button {
     transform: none !important;
   }
 }
+
+
+/* MOBILE HERO PERFORMANCE + IMAGE FRAMING */
+@media (max-width: 767px) {
+  .hero-image-layer {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .hero-background-image {
+    background-position: 56% center;
+  }
+
+  .hero-spatial-shell,
+  .hero-grain {
+    display: none !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-background-image {
+    background-position: 53% center;
+  }
+}
