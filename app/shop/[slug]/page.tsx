@@ -194,6 +194,7 @@ function VehicleDetailContent() {
     async function loadVehicle() {
       setVehicleLoading(true);
       setCar(null);
+      setActiveImage(0);
       setShow3d(false);
 
       try {
