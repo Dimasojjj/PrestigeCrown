@@ -407,6 +407,7 @@ export default function ShopPage() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- collection state is updated after the asynchronous inventory request.
     void loadVehicles();
   }, [loadVehicles]);
 
