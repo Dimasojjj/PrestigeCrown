@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { createSupabaseAuthBrowser } from "../../../../lib/supabase/auth-browser";
 
 type ImageSlot = {
   file: File | null;
@@ -391,38 +392,76 @@ export default function NewVehicleAdminPage() {
       return;
     }
 
-    const formData = new FormData();
-
-    formData.append("name", name.trim());
-    formData.append("brand", brand.trim());
-    formData.append("category", category);
-    formData.append("year", year);
-    formData.append("price", price);
-    formData.append("power", power.trim());
-    formData.append("condition", condition);
-    formData.append("mileage", mileage.trim());
-    formData.append("transmission", transmission);
-    formData.append("exterior_color", exteriorColor.trim());
-    formData.append("wheel_design", wheelDesign.trim());
-    formData.append("interior_trim", interiorTrim.trim());
-    formData.append("model_3d_url", modelUrl.trim());
-    if (modelFile) formData.append("model_3d", modelFile);
-    formData.append("description", description.trim());
-    formData.append("status", status);
-    formData.append("is_selected", String(isSelected));
-
-    images.forEach((image, index) => {
-      if (image.file) {
-        formData.append(`image_${index + 1}`, image.file);
-      }
-    });
-
     try {
       setIsSaving(true);
+      setFeedback({ type: "success", message: "Mengunggah foto dan model 3D..." });
 
-      const response = await fetch("/api/admin/vehicles", {
+      const supabase = createSupabaseAuthBrowser();
+
+      const uploadFile = async (file: File, kind: "image" | "model") => {
+        const signResponse = await fetch("/api/admin/vehicles/upload-url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            kind,
+            fileName: file.name,
+            fileType: file.type,
+            fileSize: file.size,
+          }),
+        });
+
+        const signed = await signResponse.json();
+        if (!signResponse.ok || !signed.success) {
+          throw new Error(signed.message || "Gagal menyiapkan unggahan file.");
+        }
+
+        const { error: uploadError } = await supabase.storage
+          .from(signed.bucket)
+          .uploadToSignedUrl(signed.path, signed.token, file, {
+            contentType: file.type || (kind === "model" ? "model/gltf-binary" : "application/octet-stream"),
+            upsert: false,
+          });
+
+        if (uploadError) {
+          throw new Error(`Gagal mengunggah ${file.name}: ${uploadError.message}`);
+        }
+
+        return signed.path as string;
+      };
+
+      const imagePaths: (string | null)[] = [null, null, null, null];
+      for (let index = 0; index < images.length; index++) {
+        const file = images[index].file;
+        if (file) imagePaths[index] = await uploadFile(file, "image");
+      }
+
+      const modelPath = modelFile ? await uploadFile(modelFile, "model") : null;
+
+      setFeedback({ type: "success", message: "Menyimpan data kendaraan..." });
+
+      const response = await fetch("/api/admin/vehicles/create", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          brand: brand.trim(),
+          category,
+          year,
+          price,
+          power: power.trim(),
+          condition,
+          mileage: mileage.trim(),
+          transmission,
+          exteriorColor: exteriorColor.trim(),
+          wheelDesign: wheelDesign.trim(),
+          interiorTrim: interiorTrim.trim(),
+          modelPath,
+          modelFileName: modelFile?.name || null,
+          description: description.trim(),
+          status,
+          isSelected,
+          imagePaths,
+        }),
       });
 
       const result = await response.json();
