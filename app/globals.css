@@ -261,16 +261,13 @@ button {
 
 
 
-/* MOBILE HERO: full-bleed image with a recessed, dimensional showroom frame */
+/* Homepage hero: original photograph, with only scroll-linked recession. */
 @media (max-width: 767px) {
   #home {
     height: clamp(250px, 64vw, 410px);
     min-height: 0;
     max-height: none;
     position: relative;
-    isolation: isolate;
-    perspective: 1000px;
-    perspective-origin: 50% 48%;
     overflow: hidden;
     background: #101315;
   }
@@ -285,117 +282,6 @@ button {
     background-position: center 56%;
     background-repeat: no-repeat;
     background-color: #101315;
-    transform: translateZ(-24px) scale(1.08);
-    filter: saturate(0.92) contrast(1.04);
-  }
-
-  .hero-depth-scene {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-    pointer-events: none;
-    transform-style: preserve-3d;
-  }
-
-  .hero-depth-portal {
-    position: absolute;
-    inset: 5.5% 4.5% 7%;
-    border: 1px solid rgba(231, 203, 139, 0.56);
-    box-shadow:
-      inset 0 0 0 5px rgba(10, 13, 14, 0.22),
-      inset 0 0 34px rgba(4, 7, 8, 0.54),
-      0 0 0 1px rgba(255, 255, 255, 0.08),
-      0 14px 36px rgba(0, 0, 0, 0.34);
-    transform: perspective(900px) translateZ(-34px) rotateX(1.8deg) scale(0.96);
-    transform-origin: center;
-  }
-
-  .hero-depth-portal::before {
-    position: absolute;
-    inset: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    content: "";
-  }
-
-  .hero-depth-side {
-    position: absolute;
-    top: 9%;
-    bottom: 13%;
-    width: 7%;
-    opacity: 0.78;
-    background: linear-gradient(90deg, rgba(5, 8, 9, 0.62), rgba(215, 183, 106, 0.12), transparent);
-    filter: blur(2px);
-  }
-
-  .hero-depth-side--left {
-    left: 0;
-    transform: perspective(500px) rotateY(22deg) translateZ(12px);
-    transform-origin: left center;
-  }
-
-  .hero-depth-side--right {
-    right: 0;
-    transform: perspective(500px) rotateY(-22deg) translateZ(12px);
-    transform-origin: right center;
-    scale: -1 1;
-  }
-
-  .hero-depth-floor {
-    position: absolute;
-    right: -8%;
-    bottom: -16%;
-    left: -8%;
-    height: 39%;
-    opacity: 0.72;
-    background:
-      linear-gradient(180deg, rgba(215, 183, 106, 0.2), rgba(8, 11, 12, 0.86) 55%),
-      repeating-linear-gradient(90deg, transparent 0 38px, rgba(215, 183, 106, 0.12) 39px 40px);
-    border-top: 1px solid rgba(215, 183, 106, 0.34);
-    transform: perspective(360px) rotateX(62deg) translateZ(18px);
-    transform-origin: center top;
-  }
-
-  .hero-depth-light {
-    position: absolute;
-    top: -18%;
-    width: 40%;
-    height: 70%;
-    opacity: 0.45;
-    background: radial-gradient(ellipse, rgba(215, 183, 106, 0.22), transparent 68%);
-    filter: blur(12px);
-  }
-
-  .hero-depth-light--left {
-    left: -16%;
-    transform: rotate(22deg) translateZ(20px);
-  }
-
-  .hero-depth-light--right {
-    right: -16%;
-    transform: rotate(-22deg) translateZ(20px);
-  }
-
-  .hero-depth-reflection {
-    position: absolute;
-    right: 12%;
-    bottom: 8%;
-    left: 12%;
-    height: 13%;
-    opacity: 0.42;
-    background: linear-gradient(180deg, rgba(215, 183, 106, 0.12), transparent);
-    filter: blur(13px);
-    transform: perspective(300px) rotateX(58deg) translateZ(24px);
-    transform-origin: center bottom;
-  }
-
-  #home > .bg-gradient-to-t {
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  .hero-grain {
-    display: none;
   }
 }
 
@@ -403,24 +289,7 @@ button {
   #home {
     height: clamp(238px, 64vw, 285px);
   }
-
-  .hero-depth-portal {
-    inset: 5% 3.5% 6%;
-  }
-
-  .hero-depth-floor {
-    height: 34%;
-  }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-depth-scene,
-  .hero-depth-portal,
-  .hero-depth-floor {
-    transform: none;
-  }
-}
-
 
 /* =========================================================
    PRESTIGE CROWN — DESIGN SYSTEM FOUNDATION
@@ -641,111 +510,14 @@ button {
   box-shadow: var(--pc-focus-ring);
 }
 
-/* Desktop hero depth frame. Mobile keeps its dedicated compact geometry below. */
-@media (min-width: 768px) {
-  .hero-image-layer {
-    transform-style: preserve-3d;
-  }
+/* The hero photo itself has no decorative layers or filters. */
+.hero-image-layer {
+  transform-style: flat;
+}
 
-  .hero-depth-scene {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-    pointer-events: none;
-    perspective: 1500px;
-    perspective-origin: 50% 48%;
-    transform-style: preserve-3d;
-  }
-
-  .hero-depth-portal {
-    position: absolute;
-    inset: 4.5% 4% 8%;
-    border: 1px solid rgb(231 203 139 / 0.48);
-    box-shadow:
-      inset 0 0 0 8px rgb(10 13 14 / 0.18),
-      inset 0 0 70px rgb(4 7 8 / 0.5),
-      0 0 0 1px rgb(255 255 255 / 0.08),
-      0 30px 90px rgb(0 0 0 / 0.32);
-    transform: perspective(1400px) translateZ(-72px) rotateX(1.1deg) scale(0.965);
-  }
-
-  .hero-depth-portal::before {
-    position: absolute;
-    inset: 16px;
-    border: 1px solid rgb(255 255 255 / 0.13);
-    content: "";
-  }
-
-  .hero-depth-side {
-    position: absolute;
-    top: 6%;
-    bottom: 10%;
-    width: 12%;
-    opacity: 0.7;
-    background: linear-gradient(90deg, rgb(5 8 9 / 0.72), rgb(215 183 106 / 0.12), transparent);
-    filter: blur(3px);
-  }
-
-  .hero-depth-side--left {
-    left: -1%;
-    transform: perspective(800px) rotateY(25deg) translateZ(20px);
-    transform-origin: left center;
-  }
-
-  .hero-depth-side--right {
-    right: -1%;
-    transform: perspective(800px) rotateY(-25deg) translateZ(20px);
-    transform-origin: right center;
-  }
-
-  .hero-depth-floor {
-    position: absolute;
-    right: -8%;
-    bottom: -25%;
-    left: -8%;
-    height: 48%;
-    opacity: 0.72;
-    border-top: 1px solid rgb(215 183 106 / 0.32);
-    background:
-      linear-gradient(180deg, rgb(215 183 106 / 0.18), rgb(8 11 12 / 0.88) 58%),
-      repeating-linear-gradient(90deg, transparent 0 70px, rgb(215 183 106 / 0.11) 71px 72px);
-    transform: perspective(520px) rotateX(64deg) translateZ(20px);
-    transform-origin: center top;
-  }
-
-  .hero-depth-light {
-    position: absolute;
-    top: -20%;
-    width: 38%;
-    height: 74%;
-    opacity: 0.42;
-    background: radial-gradient(ellipse, rgb(215 183 106 / 0.22), transparent 68%);
-    filter: blur(22px);
-  }
-
-  .hero-depth-light--left {
-    left: -12%;
-    transform: rotate(18deg) translateZ(28px);
-  }
-
-  .hero-depth-light--right {
-    right: -12%;
-    transform: rotate(-18deg) translateZ(28px);
-  }
-
-  .hero-depth-reflection {
-    position: absolute;
-    right: 18%;
-    bottom: 8%;
-    left: 18%;
-    height: 18%;
-    opacity: 0.36;
-    background: linear-gradient(180deg, rgb(215 183 106 / 0.16), transparent);
-    filter: blur(20px);
-    transform: perspective(460px) rotateX(62deg) translateZ(30px);
-    transform-origin: center bottom;
-  }
+.hero-background-image {
+  transform: none !important;
+  filter: none !important;
 }
 
 /* Reduced motion: preserve the finished state and disable continuous effects. */
