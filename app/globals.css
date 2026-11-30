@@ -566,6 +566,10 @@ button {
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
+.pc-marquee-track:hover .pc-marquee {
+  animation-play-state: paused;
+}
+
 @keyframes pc-marquee-travel {
   to { transform: translate3d(-50%, 0, 0); }
 }
