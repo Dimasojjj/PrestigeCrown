@@ -39,6 +39,7 @@ type Vehicle = {
   transmission: string | null;
   description: string | null;
   status: VehicleStatus;
+  is_selected?: boolean;
   image: string | null;
   image_2: string | null;
   image_3: string | null;
