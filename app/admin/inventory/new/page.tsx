@@ -661,7 +661,8 @@ export default function NewVehicleAdminPage() {
                       maxLength={1000}
                       disabled={isSaving}
                     />
-                  </FormField>
+</FormField>
+                  <a href="/admin/3d-models" className="text-[9px] font-semibold tracking-[.12em] text-[#806a3d] underline underline-offset-4">BROWSE 3D MODEL LIBRARY ↗</a>
                   <FormField label="OPTIONAL 3D VEHICLE MODEL (.GLB)">
                     <div className="border border-dashed border-[#c9c8c1] bg-[#fafaf8] p-4">
                       <input
