@@ -1,27 +1,41 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const displayFont = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const interfaceFont = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "PRESTIGE CROWN | Drive Your Prestige",
-  description: "Discover a curated collection of exceptional pre-owned automobiles, explore the showroom, and connect with the PRESTIGE CROWN concierge.",
+  title: {
+    default: "PRESTIGE CROWN | Drive Your Prestige",
+    template: "%s | PRESTIGE CROWN",
+  },
+  description:
+    "A considered destination for exceptional automobiles. Explore the PRESTIGE CROWN collection and connect with our automotive concierge.",
+  applicationName: "PRESTIGE CROWN",
+  appleWebApp: {
+    capable: true,
+    title: "PRESTIGE CROWN",
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${displayFont.variable} ${interfaceFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
