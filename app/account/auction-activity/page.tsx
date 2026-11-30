@@ -75,6 +75,7 @@ export default function AuctionActivityPage() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- state updates occur after the asynchronous activity request.
     void loadActivity();
   }, [loadActivity]);
 
