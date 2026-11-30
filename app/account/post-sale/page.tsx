@@ -89,15 +89,15 @@ export default function PostSaleAccountPage() {
   return (
     <main className="min-h-screen bg-[#151719] px-5 py-10 text-[#F4F2EC] md:px-10 md:py-14">
       <div className="mx-auto max-w-6xl">
-        <Link href="/account" className="text-[9px] tracking-[0.25em] text-[#D7B76A] transition hover:text-white">← MY ACCOUNT</Link>
+        <Link href="/auctions/account" className="text-[9px] tracking-[0.25em] text-[#D7B76A] transition hover:text-white">← MY ACCOUNT</Link>
         <header className="mb-9 mt-8">
           <p className="text-[9px] tracking-[0.32em] text-[#D7B76A]">PRESTIGE CROWN / CUSTOMER AREA</p>
           <h1 className="mt-3 text-3xl font-light tracking-wide md:text-4xl">AUCTION CASE CENTER</h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">Pusat riwayat keikutsertaan lelang, hasil menang atau kalah, catatan deposit, dan tindak lanjut Admin.</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/account/auction-settlements" className="border border-[#D7B76A] bg-[#D7B76A] px-5 py-3 text-[9px] font-semibold tracking-widest text-[#151719] hover:bg-transparent hover:text-[#D7B76A]">DATA PELUNASAN</Link>
+            <Link href="/auctions/settlement" className="border border-[#D7B76A] bg-[#D7B76A] px-5 py-3 text-[9px] font-semibold tracking-widest text-[#151719] hover:bg-transparent hover:text-[#D7B76A]">DATA PELUNASAN</Link>
             <Link href="/account/auction-deposits#deposit-history" className="border border-white/20 px-5 py-3 text-[9px] tracking-widest text-white/70 hover:border-[#D7B76A] hover:text-[#D7B76A]">RIWAYAT DEPOSIT</Link>
-            <Link href="/account/deposit-returns" className="border border-white/20 px-5 py-3 text-[9px] tracking-widest text-white/70 hover:border-[#D7B76A] hover:text-[#D7B76A]">PENGEMBALIAN DEPOSIT</Link>
+            <Link href="/auctions/returns" className="border border-white/20 px-5 py-3 text-[9px] tracking-widest text-white/70 hover:border-[#D7B76A] hover:text-[#D7B76A]">PENGEMBALIAN DEPOSIT</Link>
             <Link href="/account/concierge" className="border border-white/20 px-5 py-3 text-[9px] tracking-widest text-white/70 hover:border-[#D7B76A] hover:text-[#D7B76A]">CHAT DENGAN ADMIN</Link>
           </div>
         </header>
@@ -140,7 +140,7 @@ export default function PostSaleAccountPage() {
                   <div><p className="text-[8px] tracking-widest text-white/35">HASIL LELANG</p><p className="mt-2 text-sm">{auction.outcome === "winner" ? "Anda memenangkan lelang" : auction.outcome === "lost" ? "Penawaran peserta lain lebih tinggi" : auction.outcome === "no_winner" ? "Belum ada pemenang" : auction.outcome === "active" ? "Lelang masih berlangsung" : "Menunggu penetapan hasil"}</p></div>
                 </div>
                 {auction.own_bids?.length > 0 && <details className="mt-4 border-t border-white/10 pt-4"><summary className="cursor-pointer text-[8px] tracking-widest text-[#D7B76A]">LIHAT RIWAYAT BID ANDA ({auction.own_bids.length})</summary><div className="mt-3 space-y-2">{auction.own_bids.map((bid) => <div key={bid.id} className="flex justify-between gap-3 text-xs"><span>{money(bid.amount)}</span><span className="text-white/35">{date(bid.created_at)}</span></div>)}</div></details>}
-                <div className="mt-4 flex flex-wrap gap-3"><Link href={"/auctions/" + auction.id} className="text-[8px] tracking-widest text-[#D7B76A] hover:text-white">DETAIL LELANG →</Link>{auction.outcome === "winner" && <Link href="/account/auction-settlements" className="text-[8px] tracking-widest text-[#D7B76A] hover:text-white">TINDAK LANJUT PEMENANG →</Link>}{auction.outcome === "lost" && <Link href="/account/auction-deposits#deposit-history" className="text-[8px] tracking-widest text-white/55 hover:text-[#D7B76A]">PERIKSA RIWAYAT DEPOSIT →</Link>}</div>
+                <div className="mt-4 flex flex-wrap gap-3"><Link href={"/auctions/" + auction.id} className="text-[8px] tracking-widest text-[#D7B76A] hover:text-white">DETAIL LELANG →</Link>{auction.outcome === "winner" && <Link href="/auctions/settlement" className="text-[8px] tracking-widest text-[#D7B76A] hover:text-white">TINDAK LANJUT PEMENANG →</Link>}{auction.outcome === "lost" && <Link href="/account/auction-deposits#deposit-history" className="text-[8px] tracking-widest text-white/55 hover:text-[#D7B76A]">PERIKSA RIWAYAT DEPOSIT →</Link>}</div>
               </article>)}
             </div>}
           </section>}
