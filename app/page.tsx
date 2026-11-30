@@ -374,7 +374,7 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="pc-card-interactive relative min-h-[240px] overflow-hidden bg-[#EAE9E5] sm:min-h-[400px] md:min-h-[560px]"
+              className="pc-card-interactive relative min-h-[300px] overflow-hidden bg-[#EAE9E5] sm:min-h-[400px] md:min-h-[560px]"
             >
               <AnimatePresence mode="wait">
                 {activeVehicle.model3dUrl ? (
@@ -518,7 +518,7 @@ export default function Home() {
           </div>
           ) : vehiclesLoading ? (
             <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8" aria-label="Loading featured vehicles" aria-busy="true">
-              <div className="pc-skeleton pc-skeleton--light min-h-[240px] sm:min-h-[400px] md:min-h-[560px]" />
+              <div className="pc-skeleton pc-skeleton--light min-h-[300px] sm:min-h-[400px] md:min-h-[560px]" />
               <div className="space-y-5 border border-[#E7E5E0] p-5 sm:p-8">
                 <div className="pc-skeleton pc-skeleton--light h-3 w-28" />
                 <div className="pc-skeleton pc-skeleton--light h-9 w-3/4" />
