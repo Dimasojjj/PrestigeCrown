@@ -305,6 +305,7 @@ export default function NewVehicleAdminPage() {
   const [wheelDesign, setWheelDesign] = useState("");
   const [interiorTrim, setInteriorTrim] = useState("");
   const [modelFile, setModelFile] = useState<File | null>(null);
+  const [modelUrl, setModelUrl] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<VehicleStatus>("draft");
 
@@ -403,6 +404,7 @@ export default function NewVehicleAdminPage() {
     formData.append("exterior_color", exteriorColor.trim());
     formData.append("wheel_design", wheelDesign.trim());
     formData.append("interior_trim", interiorTrim.trim());
+    formData.append("model_3d_url", modelUrl.trim());
     if (modelFile) formData.append("model_3d", modelFile);
     formData.append("description", description.trim());
     formData.append("status", status);
@@ -646,6 +648,20 @@ export default function NewVehicleAdminPage() {
                   <FormField label="INTERIOR TRIM">
                     <input value={interiorTrim} onChange={(e) => setInteriorTrim(e.target.value)} placeholder="e.g. Black Leather" className={inputClass} maxLength={100} disabled={isSaving} />
                   </FormField>
+                  <FormField label="EXISTING GLB MODEL URL">
+                    <input
+                      type="url"
+                      value={modelUrl}
+                      onChange={(event) => {
+                        setModelUrl(event.target.value);
+                        setModelFile(null);
+                      }}
+                      placeholder="Paste a URL from the 3D Model Library"
+                      className={inputClass}
+                      maxLength={1000}
+                      disabled={isSaving}
+                    />
+                  </FormField>
                   <FormField label="OPTIONAL 3D VEHICLE MODEL (.GLB)">
                     <div className="border border-dashed border-[#c9c8c1] bg-[#fafaf8] p-4">
                       <input
@@ -665,6 +681,7 @@ export default function NewVehicleAdminPage() {
                             return;
                           }
                           setModelFile(file);
+                          if (file) setModelUrl("");
                           event.target.value = "";
                         }}
                         className="block w-full text-xs"
