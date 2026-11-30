@@ -12,7 +12,7 @@ const allowedStatuses = [
   "coming_soon",
 ] as const;
 
-const allowedConditions = ["New", "Pre-Owned"] as const;
+const allowedConditions = ["Pre-Owned"] as const;
 
 const allowedImageTypes = [
   "image/jpeg",
@@ -220,6 +220,12 @@ export async function POST(request: Request) {
     const condition = getText(formData, "condition");
     const mileage = getText(formData, "mileage");
     const transmission = getText(formData, "transmission");
+    const exteriorColor = getText(formData, "exterior_color");
+    const wheelDesign = getText(formData, "wheel_design");
+    const interiorTrim = getText(formData, "interior_trim");
+    const exteriorColor = getText(formData, "exterior_color");
+    const wheelDesign = getText(formData, "wheel_design");
+    const interiorTrim = getText(formData, "interior_trim");
     const description = getText(formData, "description");
     const status = getText(formData, "status");
 
@@ -333,6 +339,9 @@ export async function POST(request: Request) {
         condition,
         mileage: mileage || null,
         transmission: transmission || null,
+        exterior_color: exteriorColor || null,
+        wheel_design: wheelDesign || null,
+        interior_trim: interiorTrim || null,
         description: description || null,
         status,
         image: imageUrls[0],
@@ -572,6 +581,9 @@ export async function PATCH(request: Request) {
       condition,
       mileage: mileage || null,
       transmission: transmission || null,
+      exterior_color: exteriorColor || null,
+      wheel_design: wheelDesign || null,
+      interior_trim: interiorTrim || null,
       description: description || null,
       status,
       image: newImages[0],
