@@ -1,53 +1,139 @@
-
 @import "tailwindcss";
+@import "../design-system/prestige-crown/tokens.css";
+
+/* =========================================================
+   PRESTIGE CROWN — ATELIER OF MOTION
+   Global foundation. Keep legacy component hooks stable
+   while pages are migrated to semantic design tokens.
+   ========================================================= */
 
 :root {
-  --obsidian: #151719;
-  --graphite: #292d31;
-  --crown-gold: #d7b76a;
-  --ivory: #f4f2ec;
-  --steel-grey: #8a8d90;
+  --obsidian: var(--pc-color-obsidian);
+  --graphite: var(--pc-color-graphite);
+  --crown-gold: var(--pc-color-brass);
+  --ivory: var(--pc-color-porcelain);
+  --steel-grey: var(--pc-color-steel);
+
+  --pc-content-width: 1440px;
+  --pc-page-gutter: clamp(20px, 5vw, 80px);
+  --pc-header-height: 76px;
+  --pc-control-height: 48px;
+  --pc-focus-shadow: 0 0 0 3px rgb(197 166 106 / 28%);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
+  min-height: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: calc(var(--pc-header-height) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
+  min-height: 100%;
   margin: 0;
-  background: var(--ivory);
-  color: var(--obsidian);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--pc-bg-light);
+  color: var(--pc-text-on-light);
+  font-family: var(--pc-font-interface);
+  font-size: 15px;
+  line-height: 1.65;
+  font-feature-settings: "kern";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  text-decoration: none;
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--pc-font-interface);
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font: inherit;
 }
 
-::selection {
-  background: var(--crown-gold);
-  color: var(--obsidian);
+button {
+  color: inherit;
 }
 
-/* NAVIGATION */
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
 
+img,
+video {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--pc-color-brass);
+  color: var(--pc-color-obsidian);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--pc-color-brass);
+  outline-offset: 3px;
+  box-shadow: var(--pc-focus-shadow);
+}
+
+:where(input, select, textarea) {
+  min-width: 0;
+}
+
+:where(textarea) {
+  resize: vertical;
+}
+
+.pc-display,
+.pc-editorial-title {
+  font-family: var(--pc-font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.pc-eyebrow {
+  color: var(--pc-color-brass);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.pc-page-container {
+  width: min(100% - (var(--pc-page-gutter) * 2), var(--pc-content-width));
+  margin-inline: auto;
+}
+
+/* NAVIGATION — legacy hooks retained for the existing header. */
 .pc-nav-link {
   position: relative;
   padding: 12px 0;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  transition: color 300ms ease;
+  color: rgb(255 255 255 / 72%);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  transition: color var(--pc-motion-standard) ease;
 }
 
 .pc-nav-link::after {
@@ -56,363 +142,230 @@ button {
   bottom: 4px;
   left: 0;
   height: 1px;
-  background: var(--crown-gold);
+  background: var(--pc-color-brass);
   content: "";
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--pc-motion-editorial) var(--pc-ease-standard);
 }
 
-.pc-nav-link:hover {
-  color: var(--crown-gold);
+.pc-nav-link:hover,
+.pc-nav-link[aria-current="page"] {
+  color: var(--pc-color-pale-brass);
 }
 
-.pc-nav-link:hover::after {
+.pc-nav-link:hover::after,
+.pc-nav-link[aria-current="page"]::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
-/* HERO */
-
+/* HERO — preserve the original photograph and its crop. */
 .hero-grain {
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  background-image: none;
 }
 
+.hero-image-layer {
+  transform-style: flat;
+}
+
+.hero-background-image {
+  background-repeat: no-repeat;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* BUTTONS — restrained movement, clear tap feedback. */
 .pc-gold-button,
 .pc-dark-button,
 .pc-outline-button {
   display: inline-flex;
+  min-height: var(--pc-control-height);
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 17px 22px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  gap: 14px;
+  border: 1px solid transparent;
+  padding: 13px 20px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-align: center;
   transition:
-    background 350ms ease,
-    color 350ms ease,
-    border-color 350ms ease,
-    transform 350ms ease,
-    gap 350ms ease;
+    background-color var(--pc-motion-standard) ease,
+    color var(--pc-motion-standard) ease,
+    border-color var(--pc-motion-standard) ease,
+    transform var(--pc-motion-fast) var(--pc-ease-standard),
+    gap var(--pc-motion-standard) var(--pc-ease-standard);
 }
 
 .pc-gold-button {
-  background: var(--crown-gold);
-  color: var(--obsidian);
+  background: var(--pc-color-brass);
+  color: var(--pc-color-obsidian);
 }
 
 .pc-gold-button:hover {
-  gap: 28px;
-  background: white;
-  transform: translateY(-3px);
+  gap: 19px;
+  border-color: var(--pc-color-pale-brass);
+  background: var(--pc-color-pale-brass);
+  transform: translateY(-2px);
 }
 
 .pc-dark-button {
-  background: var(--obsidian);
-  color: white;
+  background: var(--pc-color-obsidian);
+  color: var(--pc-color-porcelain);
 }
 
 .pc-dark-button:hover {
-  gap: 28px;
-  background: #3a3d3e;
+  gap: 19px;
+  background: var(--pc-color-graphite);
+  transform: translateY(-2px);
 }
 
 .pc-outline-button {
-  border: 1px solid rgba(215, 183, 106, 0.7);
-  color: white;
+  border-color: rgb(197 166 106 / 65%);
+  background: transparent;
+  color: var(--pc-color-porcelain);
 }
 
 .pc-outline-button:hover {
-  gap: 28px;
-  border-color: var(--crown-gold);
-  background: var(--crown-gold);
-  color: var(--obsidian);
+  gap: 19px;
+  border-color: var(--pc-color-brass);
+  background: var(--pc-color-brass);
+  color: var(--pc-color-obsidian);
 }
 
 .pc-gold-button:active,
 .pc-dark-button:active,
-.pc-outline-button:active {
-  transform: scale(0.97);
-}
-
-.pc-scroll-line {
-  position: relative;
-  width: 48px;
-  height: 1px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.35);
-}
-
-.pc-scroll-line::after {
-  position: absolute;
-  inset: 0;
-  background: var(--crown-gold);
-  content: "";
-  animation: pc-scroll 1.8s ease-in-out infinite;
+.pc-outline-button:active,
+.pc-button-motion:active {
+  transform: scale(0.975);
 }
 
 /* TEXT LINKS */
-
 .pc-text-link {
   display: inline-flex;
   width: fit-content;
   align-items: center;
-  gap: 14px;
-  border-bottom: 1px solid var(--crown-gold);
-  padding-bottom: 12px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  gap: 12px;
+  border-bottom: 1px solid var(--pc-color-brass);
+  padding-bottom: 9px;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
   transition:
-    gap 300ms ease,
-    color 300ms ease;
+    gap var(--pc-motion-standard) var(--pc-ease-standard),
+    color var(--pc-motion-standard) ease;
 }
 
 .pc-text-link:hover {
-  gap: 22px;
-  color: #a78b51;
+  gap: 18px;
+  color: #8a6c35;
 }
 
 /* CAROUSEL */
-
 .pc-carousel-button {
-  display: flex;
-  width: 42px;
-  height: 42px;
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border: 1px solid #dedcd6;
-  color: var(--obsidian);
+  border: 1px solid var(--pc-border-light);
+  background: transparent;
+  color: var(--pc-color-ink);
   transition:
-    border-color 300ms ease,
-    background 300ms ease,
-    color 300ms ease;
+    border-color var(--pc-motion-standard) ease,
+    background-color var(--pc-motion-standard) ease,
+    color var(--pc-motion-standard) ease;
 }
 
 .pc-carousel-button:hover {
-  border-color: var(--crown-gold);
-  background: var(--crown-gold);
-  color: var(--obsidian);
+  border-color: var(--pc-color-brass);
+  background: var(--pc-color-brass);
+  color: var(--pc-color-obsidian);
 }
 
 /* FOOTER */
-
 .pc-footer-heading {
-  color: var(--crown-gold);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.23em;
+  color: var(--pc-color-brass);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.18em;
 }
 
 .pc-footer-link {
   width: fit-content;
   transition:
-    color 300ms ease,
-    transform 300ms ease;
+    color var(--pc-motion-standard) ease,
+    transform var(--pc-motion-standard) var(--pc-ease-standard);
 }
 
 .pc-footer-link:hover {
-  color: var(--crown-gold);
-  transform: translateX(5px);
+  color: var(--pc-color-pale-brass);
+  transform: translateX(4px);
 }
 
-/* ANIMATIONS */
-
-@keyframes pc-scroll {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-  .pc-gold-button,
-  .pc-dark-button,
-  .pc-outline-button {
-    padding: 15px 17px;
-    font-size: 8px;
-    gap: 12px;
-  }
-
-  .pc-nav-link {
-    font-size: 8px;
-  }
-}
-
-
-
-/* Homepage hero: original photograph, with only scroll-linked recession. */
-@media (max-width: 767px) {
-  #home {
-    height: clamp(250px, 64vw, 410px);
-    min-height: 0;
-    max-height: none;
-    position: relative;
-    overflow: hidden;
-    background: #101315;
-  }
-
-  .hero-image-layer {
-    z-index: 0;
-    transform-style: flat;
-  }
-
-  .hero-background-image {
-    background-size: cover;
-    background-position: center 56%;
-    background-repeat: no-repeat;
-    background-color: #101315;
-  }
-}
-
-@media (max-width: 380px) {
-  #home {
-    height: clamp(238px, 64vw, 285px);
-  }
-}
-
-/* =========================================================
-   PRESTIGE CROWN — DESIGN SYSTEM FOUNDATION
-   Primitive → semantic → component tokens
-   ========================================================= */
-
-:root {
-  /* Primitive tokens */
-  --pc-ink-950: #0b0e10;
-  --pc-ink-900: #101416;
-  --pc-ink-850: #151a1d;
-  --pc-ink-800: #1d2326;
-  --pc-ink-700: #2a3235;
-  --pc-ivory-100: #f7f5ef;
-  --pc-ivory-200: #eeeae0;
-  --pc-gold-300: #e5d09b;
-  --pc-gold-400: #d7b76a;
-  --pc-gold-500: #b89a58;
-  --pc-slate-300: #aeb5b5;
-  --pc-slate-500: #727b7d;
-  --pc-slate-700: #41494b;
-  --pc-space-1: 0.25rem;
-  --pc-space-2: 0.5rem;
-  --pc-space-3: 0.75rem;
-  --pc-space-4: 1rem;
-  --pc-space-6: 1.5rem;
-  --pc-space-8: 2rem;
-  --pc-space-12: 3rem;
-  --pc-radius-sm: 0.5rem;
-  --pc-radius-md: 0.875rem;
-  --pc-radius-lg: 1.25rem;
-  --pc-radius-xl: 1.75rem;
-
-  /* Semantic tokens */
-  --pc-color-bg: var(--pc-ink-950);
-  --pc-color-surface: var(--pc-ink-900);
-  --pc-color-surface-raised: var(--pc-ink-850);
-  --pc-color-text: var(--pc-ivory-100);
-  --pc-color-text-muted: #a6adae;
-  --pc-color-accent: var(--pc-gold-400);
-  --pc-color-accent-strong: var(--pc-gold-300);
-  --pc-color-border: rgb(255 255 255 / 0.12);
-  --pc-color-border-accent: rgb(215 183 106 / 0.42);
-  --pc-motion-fast: 180ms;
-  --pc-motion-base: 320ms;
-  --pc-motion-slow: 650ms;
-  --pc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --pc-ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-
-  /* Component tokens */
-  --pc-card-radius: var(--pc-radius-lg);
-  --pc-card-border: var(--pc-color-border);
-  --pc-card-shadow: 0 18px 60px rgb(0 0 0 / 0.22);
-  --pc-glass-bg: rgb(18 23 25 / 0.68);
-  --pc-glass-border: rgb(255 255 255 / 0.14);
-  --pc-focus-ring: 0 0 0 3px rgb(215 183 106 / 0.38);
-}
-
-/* Shared interactive card treatment */
+/* SURFACES — use glass only for floating UI, never as a page-wide skin. */
 .pc-card-interactive {
   position: relative;
   isolation: isolate;
-  border: 1px solid var(--pc-card-border);
-  border-radius: var(--pc-card-radius);
-  box-shadow: var(--pc-card-shadow);
+  border: 1px solid var(--pc-border-light);
+  border-radius: var(--pc-radius-card);
   transition:
-    transform var(--pc-motion-base) var(--pc-ease-out),
-    border-color var(--pc-motion-base) ease,
-    box-shadow var(--pc-motion-base) ease;
+    transform var(--pc-motion-standard) var(--pc-ease-standard),
+    border-color var(--pc-motion-standard) ease,
+    box-shadow var(--pc-motion-standard) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .pc-card-interactive:hover {
-    transform: translate3d(0, -5px, 0);
-    border-color: var(--pc-color-border-accent);
-    box-shadow: 0 24px 72px rgb(0 0 0 / 0.3);
+    transform: translate3d(0, -3px, 0);
+    border-color: rgb(197 166 106 / 58%);
+    box-shadow: var(--pc-shadow-raised);
   }
 }
 
-/* Glass surfaces: reserve for navigation, overlays and floating controls */
 .pc-glass {
-  border: 1px solid var(--pc-glass-border);
-  background: var(--pc-glass-bg);
-  -webkit-backdrop-filter: blur(16px) saturate(125%);
-  backdrop-filter: blur(16px) saturate(125%);
-  box-shadow: 0 16px 48px rgb(0 0 0 / 0.2);
+  border: 1px solid rgb(255 255 255 / 14%);
+  background: rgb(16 20 22 / 82%);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
+  backdrop-filter: blur(12px) saturate(115%);
 }
 
 .pc-glass-light {
-  border: 1px solid rgb(255 255 255 / 0.48);
-  background: rgb(255 255 255 / 0.68);
-  -webkit-backdrop-filter: blur(16px) saturate(120%);
-  backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid rgb(32 37 39 / 12%);
+  background: rgb(252 250 245 / 88%);
+  -webkit-backdrop-filter: blur(12px) saturate(110%);
+  backdrop-filter: blur(12px) saturate(110%);
 }
 
-/* Bento layout primitives */
+/* BENTO / DASHBOARD PRIMITIVES */
 .pc-bento-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  gap: clamp(12px, 1.5vw, 20px);
 }
 
-.pc-bento-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--pc-color-border);
-  border-radius: var(--pc-radius-lg);
-  background: linear-gradient(145deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.018));
-}
-
+.pc-bento-card,
 .pc-bento-card-dark {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  border-radius: var(--pc-radius-lg);
-  background: linear-gradient(145deg, #242a2d, #191e21);
+  border: 1px solid var(--pc-border-dark);
+  border-radius: var(--pc-radius-card);
+  background: var(--pc-surface-dark);
 }
 
-/* Shimmer skeletons keep the final content geometry reserved */
+.pc-bento-card-dark {
+  background: linear-gradient(145deg, #252d30, #171d20);
+}
+
+/* SKELETONS */
 .pc-skeleton {
   position: relative;
   overflow: hidden;
-  border-radius: var(--pc-radius-sm);
+  border-radius: 3px;
   background: linear-gradient(100deg, #242a2c 20%, #343b3d 38%, #242a2c 56%);
   background-size: 220% 100%;
   animation: pc-skeleton-shimmer 1.55s ease-in-out infinite;
@@ -428,13 +381,12 @@ button {
   100% { background-position: -120% 0; }
 }
 
-/* Brand marquee — decorative, never used as the only source of information */
+/* MARQUEE — decorative only, never essential information. */
 .pc-marquee {
   display: flex;
   width: max-content;
   align-items: center;
-  animation: pc-marquee-travel 34s linear infinite;
-  will-change: transform;
+  animation: pc-marquee-travel 38s linear infinite;
 }
 
 .pc-marquee-track {
@@ -450,7 +402,7 @@ button {
   to { transform: translate3d(-50%, 0, 0); }
 }
 
-/* Reveal primitives for short headings only */
+/* EDITORIAL REVEAL */
 .pc-reveal-mask {
   display: block;
   overflow: hidden;
@@ -458,26 +410,26 @@ button {
 
 .pc-reveal-mask > span {
   display: inline-block;
-  transform: translate3d(0, 110%, 0);
-  animation: pc-text-rise 850ms var(--pc-ease-out) forwards;
+  transform: translate3d(0, 105%, 0);
+  animation: pc-text-rise 760ms var(--pc-ease-standard) forwards;
 }
 
 @keyframes pc-text-rise {
   to { transform: translate3d(0, 0, 0); }
 }
 
-/* Purposeful horizontal rails; main page content remains vertically scrollable */
+/* HORIZONTAL RAILS */
 .pc-horizontal-rail {
   display: grid;
   grid-auto-columns: minmax(min(82vw, 340px), 1fr);
   grid-auto-flow: column;
-  gap: 1rem;
+  gap: 16px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scrollbar-color: rgb(197 166 106 / 55%) transparent;
   scrollbar-width: thin;
-  scrollbar-color: rgb(215 183 106 / 0.55) transparent;
-  padding: 0.25rem 0 1rem;
+  padding: 4px 0 16px;
 }
 
 .pc-horizontal-rail > * {
@@ -487,54 +439,65 @@ button {
 
 .pc-horizontal-rail--thumbs {
   grid-auto-columns: 96px;
-  gap: 0.75rem;
-  padding-bottom: 0.5rem;
+  gap: 12px;
+  padding-bottom: 8px;
 }
 
-/* Button feedback and keyboard visibility */
+/* BUTTON MOTION */
 .pc-button-motion {
   transform: translateZ(0);
   transition:
-    transform var(--pc-motion-fast) var(--pc-ease-out),
-    box-shadow var(--pc-motion-base) ease,
-    background-color var(--pc-motion-base) ease;
+    transform var(--pc-motion-fast) var(--pc-ease-standard),
+    box-shadow var(--pc-motion-standard) ease,
+    background-color var(--pc-motion-standard) ease;
 }
 
-.pc-button-motion:active {
-  transform: scale(0.975);
-}
-
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--pc-gold-300);
-  outline-offset: 3px;
-  box-shadow: var(--pc-focus-ring);
-}
-
-/* The hero photo itself has no decorative layers or filters. */
-.hero-image-layer {
-  transform-style: flat;
-}
-
-.hero-background-image {
-  transform: none !important;
-  filter: none !important;
-}
-
-/* Reduced motion: preserve the finished state and disable continuous effects. */
-@media (prefers-reduced-motion: reduce) {
-  .pc-skeleton,
-  .pc-marquee,
-  .pc-reveal-mask > span {
-    animation: none !important;
+/* HOMEPAGE HERO — responsive height without changing its source image. */
+@media (max-width: 767px) {
+  #home {
+    position: relative;
+    height: clamp(250px, 64vw, 410px);
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+    background: var(--pc-color-obsidian);
   }
 
-  .pc-reveal-mask > span {
-    transform: none;
+  .hero-image-layer {
+    z-index: 0;
+    transform-style: flat;
   }
 
-  .pc-card-interactive,
-  .pc-button-motion {
-    transition: none !important;
+  .hero-background-image {
+    background-color: var(--pc-color-obsidian);
+    background-position: center 56%;
+    background-size: cover;
+  }
+}
+
+@media (max-width: 380px) {
+  #home {
+    height: clamp(238px, 64vw, 285px);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  :root {
+    --pc-header-height: 68px;
+  }
+
+  .pc-gold-button,
+  .pc-dark-button,
+  .pc-outline-button {
+    min-height: 44px;
+    gap: 10px;
+    padding: 12px 15px;
+    font-size: 9px;
+  }
+
+  .pc-nav-link {
+    font-size: 9px;
   }
 }
 
@@ -548,12 +511,27 @@ button {
   }
 }
 
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .pc-reveal-mask > span {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .pc-glass,
   .pc-glass-light {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: #171d20;
+    background: var(--pc-color-carbon);
   }
 }
-
