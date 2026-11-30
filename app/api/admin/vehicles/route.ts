@@ -594,30 +594,7 @@ export async function PATCH(request: Request) {
         : null;
     const replacedModelPaths: string[] = [];
 
-    if (modelFile) {
-      const modelPath = `${existing.slug}/model-${crypto.randomUUID()}.glb`;
-      const { error: modelUploadError } = await supabase.storage
-        .from("vehicle-models")
-        .upload(modelPath, modelFile, {
-          contentType: "model/gltf-binary",
-          upsert: false,
-        });
 
-      if (modelUploadError) {
-        throw new Error(`Gagal mengunggah model 3D: ${modelUploadError.message}`);
-      }
-
-      uploadedModelPaths.push(modelPath);
-      model3dUrl = supabase.storage
-        .from("vehicle-models")
-        .getPublicUrl(modelPath).data.publicUrl;
-      model3dFileName = modelFile.name;
-
-      const oldModelPath = getModelStoragePath(
-        typeof existing.model_3d_url === "string" ? existing.model_3d_url : null
-      );
-      if (oldModelPath) replacedModelPaths.push(oldModelPath);
-    }
 
     const oldImages = imageColumns.map(
       (column) => existing[column] as string | null
@@ -658,6 +635,33 @@ export async function PATCH(request: Request) {
         );
       }
     }
+
+    if (modelFile) {
+      const modelPath = `${existing.slug}/model-${crypto.randomUUID()}.glb`;
+      const { error: modelUploadError } = await supabase.storage
+        .from("vehicle-models")
+        .upload(modelPath, modelFile, {
+          contentType: "model/gltf-binary",
+          upsert: false,
+        });
+
+      if (modelUploadError) {
+        throw new Error(`Gagal mengunggah model 3D: ${modelUploadError.message}`);
+      }
+
+      uploadedModelPaths.push(modelPath);
+      model3dUrl = supabase.storage
+        .from("vehicle-models")
+        .getPublicUrl(modelPath).data.publicUrl;
+      model3dFileName = modelFile.name;
+
+      const oldModelPath = getModelStoragePath(
+        typeof existing.model_3d_url === "string" ? existing.model_3d_url : null
+      );
+      if (oldModelPath) replacedModelPaths.push(oldModelPath);
+    }
+
+
 
     for (let index = 0; index < imageFiles.length; index++) {
       const file = imageFiles[index];
