@@ -253,9 +253,9 @@ export default function CustomerAccountPage() {
 
   return (
     <AccountGuard>
-      <main className="min-h-screen bg-[#151719] text-[#F4F2EC]">
+      <main className="min-h-screen overflow-x-clip bg-[#101315] text-[#F4F2EC]">
         <header className="border-b border-white/10 bg-[#1B1E20]">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6 sm:py-6">
             <Link href="/shop" className="block">
               <p className="text-sm font-semibold tracking-[0.3em]">
                 PRESTIGE CROWN
@@ -284,13 +284,13 @@ export default function CustomerAccountPage() {
           </div>
         </header>
 
-        <section className="mx-auto max-w-7xl px-6 py-14 sm:py-20">
-          <div className="mb-12">
+        <section className="mx-auto max-w-7xl px-5 py-9 sm:px-6 sm:py-14 lg:py-16">
+          <div className="mb-9 border-b border-white/10 pb-8 sm:mb-12 sm:pb-10">
             <p className="mb-4 text-[10px] tracking-[0.4em] text-[#D7B76A]">
               CUSTOMER PORTAL
             </p>
 
-            <h1 className="text-3xl font-light tracking-[0.12em] sm:text-5xl">
+            <h1 className="text-[clamp(2rem,5vw,3.8rem)] font-light tracking-[-0.045em]">
               WELCOME BACK,
               <br />
               <span className="text-[#D7B76A]">
