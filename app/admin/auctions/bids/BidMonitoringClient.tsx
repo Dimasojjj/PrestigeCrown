@@ -82,7 +82,7 @@ export default function BidMonitoringClient() {
       else live.push(auction);
     }
     return { live, scheduled, history };
-  }, [auctions]);
+  }, [auctions, now]);
 
   const visibleAuctions = useMemo(() => {
     const keyword = search.trim().toLowerCase();
