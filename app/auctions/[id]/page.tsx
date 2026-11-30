@@ -466,20 +466,20 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   AKTIVITAS PENAWARAN
                 </p>
                 <h2 className="mt-2 text-xl font-light">
-                  Bid history
+                  Riwayat penawaran
                 </h2>
               </div>
 
               <span className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                {bidRows.length} RECENT BIDS
+                {bidRows.length} PENAWARAN TERBARU
               </span>
             </div>
 
             {bidRows.length === 0 ? (
               <div className="px-6 py-12 text-center">
-                <p className="text-2xl text-[#b3975c]">♛</p>
+                <p className="text-2xl text-[#b3975c]">PRESTIGE CROWN</p>
                 <p className="mt-3 text-xs text-[#85867f]">
-                  No bids have been placed yet.
+                  Belum ada penawaran.
                 </p>
                 <p className="mt-2 text-[9px] text-[#aaa9a2]">
                   Penawaran akan tercatat setelah akses peserta disetujui.
@@ -546,7 +546,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             </div>
 
             <p className="mt-9 text-[8px] tracking-[0.2em] text-[#999a94]">
-              {bidRows.length > 0 ? "PENAWARAN TERTINGGI" : "STARTING BID"}
+              {bidRows.length > 0 ? "PENAWARAN TERTINGGI" : "HARGA PEMBUKA"}
             </p>
 
             <p className="mt-3 break-words text-[clamp(1.65rem,3vw,2.25rem)] font-light tracking-tight text-[#806a3d]">
@@ -560,7 +560,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             <div className="mt-7 space-y-5 border-y border-[#eeede8] py-6">
               <div className="flex justify-between gap-4">
                 <span className="text-[10px] text-[#85867f]">
-                  Starting bid
+                  Harga pembuka
                 </span>
                 <span className="text-xs">
                   {formatRupiah(Number(auction.starting_bid))}
@@ -569,7 +569,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
               <div className="flex justify-between gap-4">
                 <span className="text-[10px] text-[#85867f]">
-                  Bid increment
+                  Kelipatan penawaran
                 </span>
                 <span className="text-xs">
                   {formatRupiah(Number(auction.bid_increment))}
@@ -578,7 +578,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
               <div className="flex justify-between gap-4">
                 <span className="text-[10px] text-[#85867f]">
-                  Minimum next bid
+                  Minimum penawaran berikutnya
                 </span>
                 <span className="text-xs font-semibold text-[#806a3d]">
                   {formatRupiah(nextMinimumBid)}
@@ -688,23 +688,22 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               {!user ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Sign in to participate
+                    Masuk untuk berpartisipasi
                   </h3>
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Login dan daftarkan diri sebagai peserta lelang untuk
-                    mengikuti proses penawaran.
+                    Masuk dan daftarkan akun sebagai peserta untuk mengikuti proses penawaran.
                   </p>
                   <Link
                     href="/login"
                     className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]"
                   >
-                    SIGN IN TO CONTINUE →
+                    MASUK UNTUK MELANJUTKAN →
                   </Link>
                 </>
               ) : !customer ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Participant registration
+                    Pendaftaran peserta
                   </h3>
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                     Anda belum memiliki profil peserta lelang. Silakan
@@ -787,7 +786,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               ) : (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Bid access is active
+                    Akses penawaran aktif
                   </h3>
                   <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                     Akses penawaran Anda telah aktif. Pastikan setiap nilai penawaran telah diperiksa sebelum dikirim. Penetapan hasil dan tindak lanjut mengikuti konfirmasi resmi penyelenggara.
