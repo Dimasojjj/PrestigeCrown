@@ -339,8 +339,7 @@ export default function ShopPage() {
   const reduceMotion = useReducedMotion();
 
   const loadVehicles = useCallback(async () => {
-    setVehiclesLoading(true);
-    setVehiclesError("");
+    // Initial skeleton state is provided by useState; errors are cleared after a successful response.
 
     try {
       const response = await fetch("/api/vehicles", {
