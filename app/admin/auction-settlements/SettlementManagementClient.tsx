@@ -66,6 +66,7 @@ export default function SettlementManagementClient() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- settlement state is updated after the asynchronous request.
     void load();
   }, [load]);
 
