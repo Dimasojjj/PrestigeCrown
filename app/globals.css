@@ -456,7 +456,7 @@ a {
 @media (max-width: 767px) {
   #home {
     position: relative;
-    height: clamp(250px, 64vw, 410px);
+    height: clamp(340px, 90vw, 460px);
     min-height: 0;
     max-height: none;
     overflow: hidden;
@@ -477,7 +477,7 @@ a {
 
 @media (max-width: 380px) {
   #home {
-    height: clamp(238px, 64vw, 285px);
+    height: clamp(320px, 90vw, 360px);
   }
 }
 
