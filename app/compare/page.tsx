@@ -4,7 +4,32 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
-import { vehicles, formatPrice } from "../shop/vehicles";
+type Vehicle = {
+  slug: string;
+  name: string;
+  brand: string;
+  category: string;
+  year: number;
+  condition: string;
+  power: string;
+  transmission: string;
+  mileage: string;
+  price: number;
+  priceLabel: string;
+  image: string;
+  status: string;
+  exterior_color: string;
+  wheel_design: string;
+  interior_trim: string;
+};
+
+function formatPrice(price: number) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(price);
+}
 
 const COMPARE_KEY = "prestige-crown-compare";
 const VEHICLES_UPDATED_EVENT = "prestige-crown-vehicles-updated";
@@ -12,7 +37,7 @@ const MAX_COMPARE = 3;
 
 type Spec = {
   label: string;
-  getValue: (car: (typeof vehicles)[number]) => string;
+  getValue: (car: Vehicle) => string;
 };
 
 const specs: Spec[] = [
@@ -23,6 +48,9 @@ const specs: Spec[] = [
   { label: "ENGINE POWER", getValue: (car) => car.power },
   { label: "TRANSMISSION", getValue: (car) => car.transmission },
   { label: "MILEAGE", getValue: (car) => car.mileage },
+  { label: "EXTERIOR COLOUR", getValue: (car) => car.exterior_color },
+  { label: "WHEEL DESIGN", getValue: (car) => car.wheel_design },
+  { label: "INTERIOR TRIM", getValue: (car) => car.interior_trim },
   { label: "PRICE", getValue: (car) => car.priceLabel },
 ];
 
@@ -34,11 +62,7 @@ function readCompareList(): string[] {
     if (!Array.isArray(parsed)) return [];
 
     return parsed
-      .filter(
-        (item): item is string =>
-          typeof item === "string" &&
-          vehicles.some((car) => car.slug === item)
-      )
+      .filter((item): item is string => typeof item === "string")
       .slice(0, MAX_COMPARE);
   } catch {
     return [];
@@ -72,6 +96,8 @@ function formatCompactPrice(price: number) {
 
 export default function ComparePage() {
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [vehiclesLoading, setVehiclesLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [showSelector, setShowSelector] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -93,12 +119,65 @@ export default function ComparePage() {
     };
   }, [syncCompare]);
 
+  useEffect(() => {
+    let active = true;
+
+    async function loadVehicles() {
+      setVehiclesLoading(true);
+
+      try {
+        const response = await fetch("/api/vehicles", { cache: "no-store" });
+        const result = await response.json();
+
+        if (!response.ok || !result.success || !Array.isArray(result.data)) {
+          throw new Error("Unable to load comparison vehicles.");
+        }
+
+        const mapped: Vehicle[] = result.data.map((item: Record<string, unknown>) => {
+          const price = Number(item.price || 0);
+          return {
+            slug: String(item.slug || ""),
+            name: String(item.name || ""),
+            brand: String(item.brand || ""),
+            category: String(item.category || ""),
+            year: Number(item.year || 0),
+            condition: "Pre-Owned",
+            power: String(item.power || "Not specified"),
+            transmission: String(item.transmission || "Not specified"),
+            mileage: String(item.mileage || "Not specified"),
+            price,
+            priceLabel: price > 0 ? formatPrice(price) : "Price on request",
+            image: String(item.image || ""),
+            status: String(item.status || "unavailable"),
+            exterior_color: String(item.exterior_color || "Not recorded"),
+            wheel_design: String(item.wheel_design || "Not recorded"),
+            interior_trim: String(item.interior_trim || "Not recorded"),
+          };
+        }).filter((item: Vehicle) => Boolean(item.slug));
+
+        if (active) {
+          setVehicles(mapped);
+          const validSlugs = new Set(mapped.map((item) => item.slug));
+          setCompareSlugs((current) => current.filter((slug) => validSlugs.has(slug)));
+        }
+      } catch {
+        if (active) setVehicles([]);
+      } finally {
+        if (active) setVehiclesLoading(false);
+      }
+    }
+
+    void loadVehicles();
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const selectedCars = useMemo(
-    () =>
-      compareSlugs
-        .map((slug) => vehicles.find((car) => car.slug === slug))
-        .filter((car): car is (typeof vehicles)[number] => Boolean(car)),
-    [compareSlugs]
+    () => compareSlugs
+      .map((slug) => vehicles.find((car) => car.slug === slug))
+      .filter((car): car is Vehicle => Boolean(car)),
+    [compareSlugs, vehicles]
   );
 
   const availableCars = useMemo(() => {
@@ -114,7 +193,7 @@ export default function ComparePage() {
 
       return notSelected && matchesSearch;
     });
-  }, [search, compareSlugs]);
+  }, [search, compareSlugs, vehicles]);
 
   const addCar = (slug: string) => {
     if (compareSlugs.length >= MAX_COMPARE) return;
@@ -179,7 +258,7 @@ export default function ComparePage() {
     return "";
   };
 
-  if (!mounted) {
+  if (!mounted || vehiclesLoading) {
     return (
       <main className="min-h-screen bg-[#f8f8f6]">
         <SiteHeader />
