@@ -38,11 +38,11 @@
   ];
 
   const statusLabels: Record<string, string> = {
-    pending: "Pending",
-    processing: "Processing",
-    replied: "Replied",
-    completed: "Completed",
-    cancelled: "Cancelled",
+    pending: "Menunggu",
+    processing: "Diproses",
+    replied: "Dibalas",
+    completed: "Selesai",
+    cancelled: "Dibatalkan",
   };
 
   const statusStyles: Record<string, string> = {
@@ -141,7 +141,7 @@ useEffect(() => {
           throw new Error(result.message || "Failed to update status.");
         }
 
-        setSuccessMessage("Request status updated successfully.");
+        setSuccessMessage("Status permintaan berhasil diperbarui.");
       } catch (err) {
         setStatus(previousStatus);
         setError(
@@ -241,7 +241,7 @@ useEffect(() => {
         });
 
         setReply("");
-        setSuccessMessage("Your reply has been sent.");
+        setSuccessMessage("Balasan berhasil dikirim.");
 
         if (result.request_status_updated) {
           setStatus("replied");
@@ -410,7 +410,7 @@ useEffect(() => {
                 <div className="rounded-lg border border-white/[0.06] bg-[#151719] p-4">
                   <p className="text-[10px] text-white/35">ENQUIRY TYPE</p>
                   <p className="mt-2 text-sm capitalize text-white">
-                    {enquiryType?.replaceAll("_", " ") || "Not specified"}
+                    {enquiryType === "test_drive" ? "Jadwal test drive" : enquiryType?.replaceAll("_", " ") || "Belum ditentukan"}
                   </p>
                 </div>
               )}
@@ -422,7 +422,7 @@ useEffect(() => {
               </p>
               <div className="rounded-lg border border-white/[0.06] bg-[#151719] p-4">
                 <p className="whitespace-pre-wrap text-sm leading-relaxed text-white/70">
-                  {note || "No additional message provided."}
+                  {note || "Tidak ada pesan tambahan."}
                 </p>
               </div>
             </div>
