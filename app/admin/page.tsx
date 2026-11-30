@@ -200,7 +200,8 @@ async function getOperationsStats() {
         supabase
           .from("vehicle_enquiries")
           .select("*", { count: "exact", head: true })
-          .eq("enquiry_type", "test_drive"),
+          .eq("enquiry_type", "test_drive")
+          .eq("status", "pending"),
         supabase
           .from("vehicles")
           .select("*", { count: "exact", head: true })
@@ -339,7 +340,7 @@ async function AdminDashboardContent() {
     {
       label: "JADWAL TEST DRIVE",
       value: operations.connected ? String(operations.testDrives).padStart(2, "0") : "—",
-      note: "Permintaan test drive tercatat",
+      note: "Permintaan baru yang menunggu tindak lanjut",
     },
     {
       label: "UNIT TERJUAL",
