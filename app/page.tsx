@@ -289,7 +289,7 @@ export default function Home() {
       <section
         id="home"
         ref={heroRef}
-        aria-label="Prestige Crown automotive showcase"
+        aria-label="Showroom kendaraan Prestige Crown"
         className="relative h-[75svh] min-h-[520px] max-h-[950px] overflow-hidden bg-[#101315] sm:h-[85svh] md:h-screen"
       >
         <motion.div
@@ -343,15 +343,15 @@ export default function Home() {
         </div>
       </section>
       {/* BRAND MARQUEE */}
-      <section className="overflow-hidden border-y border-white/10 bg-[#101416] py-5 text-[#D7B76A]" aria-label="PRESTIGE CROWN brand statement">
+      <section className="overflow-hidden border-y border-white/10 bg-[#0D0E11] py-5 text-[#C8A96E]" aria-label="PRESTIGE CROWN brand statement">
         <div className="pc-marquee-track">
           <div className="pc-marquee gap-8 whitespace-nowrap text-[9px] font-medium tracking-[.28em] sm:gap-12 sm:text-[10px]">
             {Array.from({ length: 2 }).map((_, index) => (
               <span key={index} className="flex items-center gap-8 sm:gap-12" aria-hidden={index === 1}>
                 <span>PRESTIGE CROWN</span><span aria-hidden="true">✦</span>
-                <span>THE ART OF AUTOMOTIVE EXCELLENCE</span><span aria-hidden="true">✦</span>
-                <span>DRIVE YOUR PRESTIGE</span><span aria-hidden="true">✦</span>
-                <span>CURATED PRE-OWNED AUTOMOBILES</span><span aria-hidden="true">✦</span>
+                <span>KURASI MOBIL BEKAS PILIHAN</span><span aria-hidden="true">✦</span>
+                <span>PILIHAN KENDARAAN PRESTIGE CROWN</span><span aria-hidden="true">✦</span>
+                <span>KOLEKSI MOBIL BEKAS TERPILIH</span><span aria-hidden="true">✦</span>
               </span>
             ))}
           </div>
