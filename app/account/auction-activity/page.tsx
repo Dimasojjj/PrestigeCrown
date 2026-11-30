@@ -47,8 +47,8 @@ export default function AuctionActivityPage() {
   const [error, setError] = useState("");
 
   const loadActivity = useCallback(async () => {
-    setLoading(true);
-    setError("");
+    // Initial loading state is provided by useState; avoid a synchronous effect update.
+    
 
     try {
       const response = await fetch("/api/account/auction-activity", {
