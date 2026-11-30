@@ -138,6 +138,7 @@ export default function CustomerAccountPage() {
 
   useEffect(() => {
     const wishlistSync = window.setTimeout(updateWishlist, 0);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- account state is updated after the asynchronous profile request.
     void loadAccount();
 
     window.addEventListener("storage", updateWishlist);
