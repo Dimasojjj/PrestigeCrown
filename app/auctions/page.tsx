@@ -189,7 +189,7 @@ async function AuctionContent() {
         <div className="relative mx-auto grid max-w-[1440px] items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(260px,.75fr)] lg:gap-16">
           <div className="min-w-0">
             <p className="text-[8px] font-semibold tracking-[0.32em] text-[#C8A96E] sm:text-[9px]">
-              PRESTIGE CROWN / PRIVATE MOTOR AUCTIONS
+              PRESTIGE CROWN / LELANG KENDARAAN PRESTIGE
             </p>
 
             <h1 className="mt-5 max-w-3xl text-[clamp(2.6rem,7vw,5.8rem)] font-light leading-[0.98] tracking-[-0.055em]">
@@ -263,13 +263,19 @@ async function AuctionContent() {
                   BUKA AKUN →
                 </Link>
               </div>
-            ) : participantStatus === "guest" ||
-              participantStatus === "not_registered" ? (
+            ) : participantStatus === "guest" ? (
+              <Link
+                href="/login"
+                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
+              >
+                MASUK UNTUK MELANJUTKAN →
+              </Link>
+            ) : participantStatus === "not_registered" ? (
               <Link
                 href="/auctions/register"
                 className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
               >
-                MASUK UNTUK MELANJUTKAN →
+                DAFTAR SEBAGAI PESERTA →
               </Link>
             ) : (
               <Link
