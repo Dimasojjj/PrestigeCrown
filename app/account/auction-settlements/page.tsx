@@ -36,8 +36,8 @@ export default function AuctionSettlementsPage() {
   const [error, setError] = useState("");
 
   const loadSettlements = useCallback(async () => {
-    setLoading(true);
-    setError("");
+    // Initial loading state is provided by useState; avoid a synchronous effect update.
+    
 
     try {
       const response = await fetch("/api/account/auction-settlements", {
