@@ -538,7 +538,7 @@ export default function Home() {
               <p className="text-[9px] tracking-[.2em] text-[#9B804C]">PRESTIGE CROWN COLLECTION</p>
               <h3 className="mt-4 text-2xl font-light">A new collection is being prepared.</h3>
               <p className="mt-3 text-sm text-[#777A7B]">Visit the shop to explore the current inventory.</p>
-              <a href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></a>
+              <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></Link>
             </div>
           )}
 
