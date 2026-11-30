@@ -57,6 +57,7 @@ export async function GET() {
         model_3d_url,
         model_3d_file_name,
         description,
+        is_selected,
         status
       `)
       .in("status", [
