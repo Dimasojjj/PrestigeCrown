@@ -107,13 +107,16 @@ export default function ComparePage() {
   }, []);
 
   useEffect(() => {
-    setMounted(true);
-    syncCompare();
+    const hydration = window.setTimeout(() => {
+      setMounted(true);
+      syncCompare();
+    }, 0);
 
     window.addEventListener("storage", syncCompare);
     window.addEventListener(VEHICLES_UPDATED_EVENT, syncCompare);
 
     return () => {
+      window.clearTimeout(hydration);
       window.removeEventListener("storage", syncCompare);
       window.removeEventListener(VEHICLES_UPDATED_EVENT, syncCompare);
     };
@@ -123,7 +126,6 @@ export default function ComparePage() {
     let active = true;
 
     async function loadVehicles() {
-      setVehiclesLoading(true);
 
       try {
         const response = await fetch("/api/vehicles", { cache: "no-store" });
