@@ -223,9 +223,6 @@ export async function POST(request: Request) {
     const exteriorColor = getText(formData, "exterior_color");
     const wheelDesign = getText(formData, "wheel_design");
     const interiorTrim = getText(formData, "interior_trim");
-    const exteriorColor = getText(formData, "exterior_color");
-    const wheelDesign = getText(formData, "wheel_design");
-    const interiorTrim = getText(formData, "interior_trim");
     const description = getText(formData, "description");
     const status = getText(formData, "status");
 
@@ -452,6 +449,9 @@ export async function PATCH(request: Request) {
     const condition = getText(formData, "condition");
     const mileage = getText(formData, "mileage");
     const transmission = getText(formData, "transmission");
+    const exteriorColor = getText(formData, "exterior_color");
+    const wheelDesign = getText(formData, "wheel_design");
+    const interiorTrim = getText(formData, "interior_trim");
     const description = getText(formData, "description");
     const status = getText(formData, "status");
 
