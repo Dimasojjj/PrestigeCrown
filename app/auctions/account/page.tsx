@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createSupabaseAuthServer } from "@/lib/supabase/auth-server";
 
 const sections = [
@@ -12,6 +13,7 @@ const sections = [
 ];
 
 export default async function CustomerAuctionCenterPage() {
+  await connection();
   const supabase = await createSupabaseAuthServer();
   const { data: { user }, error } = await supabase.auth.getUser();
   if (error || !user) redirect("/login");
