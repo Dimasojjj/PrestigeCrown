@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   AnimatePresence,
@@ -12,143 +12,16 @@ import {
 } from "motion/react";
 import SiteHeader from "./components/SiteHeader";
 
-const cars = [
-  {
-    name: "INNOVA VENTURER",
-    brand: "TOYOTA",
-    type: "PREMIUM MPV",
-    year: "2021",
-    power: "170 PS",
-    price: "Rp 450 Juta (Demo)",
-    image: "https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "INNOVA REBORN 2.5 G",
-    brand: "TOYOTA",
-    type: "FAMILY MPV",
-    year: "2015",
-    power: "102 PS",
-    price: "Rp 280 Juta (Demo)",
-    image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "911 CARRERA GTS",
-    brand: "PORSCHE",
-    type: "HIGH-PERFORMANCE SPORTS CAR",
-    year: "2025",
-    power: "541 PS",
-    price: "Rp 5,9 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "118i F40",
-    brand: "BMW",
-    type: "PREMIUM HATCHBACK",
-    year: "2022",
-    power: "140 PS",
-    price: "Rp 650 Juta (Demo)",
-    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "AMG G 63",
-    brand: "MERCEDES-AMG",
-    type: "LUXURY PERFORMANCE SUV",
-    year: "2024",
-    power: "585 PS",
-    price: "Rp 8,5 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "M4 COMPETITION",
-    brand: "BMW",
-    type: "PERFORMANCE COUPE",
-    year: "2024",
-    power: "510 PS",
-    price: "Rp 2,8 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "AMG GT",
-    brand: "MERCEDES-BENZ",
-    type: "GRAND TOURING",
-    year: "2024",
-    power: "585 PS",
-    price: "Rp 5,9 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "GR SUPRA",
-    brand: "TOYOTA",
-    type: "SPORTS COUPE",
-    year: "2024",
-    power: "387 PS",
-    price: "Rp 2,2 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "RANGE ROVER SPORT",
-    brand: "LAND ROVER",
-    type: "LUXURY SUV",
-    year: "2024",
-    power: "400 PS",
-    price: "Rp 3,8 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "LM 350h",
-    brand: "LEXUS",
-    type: "ULTRA-LUXURY MPV",
-    year: "2024",
-    power: "250 PS",
-    price: "Rp 3,5 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "ROMA",
-    brand: "FERRARI",
-    type: "GRAND TOURER",
-    year: "2023",
-    power: "620 PS",
-    price: "Rp 7,5 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1592198084033-aece902d1aan?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "HURACÁN EVO",
-    brand: "LAMBORGHINI",
-    type: "SUPERCAR",
-    year: "2022",
-    power: "640 PS",
-    price: "Rp 9,5 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "CAYENNE GTS",
-    brand: "PORSCHE",
-    type: "PERFORMANCE SUV",
-    year: "2024",
-    power: "500 PS",
-    price: "Rp 3,9 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "S-CLASS",
-    brand: "MERCEDES-BENZ",
-    type: "LUXURY SEDAN",
-    year: "2024",
-    power: "367 PS",
-    price: "Rp 3,2 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1800&q=90",
-  },
-  {
-    name: "M5 COMPETITION",
-    brand: "BMW",
-    type: "PERFORMANCE SEDAN",
-    year: "2023",
-    power: "625 PS",
-    price: "Rp 3,1 Miliar (Demo)",
-    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=90",
-  },
-];
+type HomeVehicle = {
+  slug: string;
+  name: string;
+  brand: string;
+  type: string;
+  year: string;
+  power: string;
+  price: string;
+  image: string;
+};
 
 function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   return (
@@ -230,9 +103,60 @@ function SectionLabel({
 }
 
 export default function Home() {
+  const [cars, setCars] = useState<HomeVehicle[]>([]);
+  const [vehiclesLoading, setVehiclesLoading] = useState(true);
   const [activeCar, setActiveCar] = useState(0);
   const heroRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadFeaturedVehicles() {
+      try {
+        const response = await fetch("/api/vehicles", { cache: "no-store" });
+        const result = await response.json();
+
+        if (!response.ok || !result.success || !Array.isArray(result.data)) {
+          throw new Error("Unable to load featured vehicles.");
+        }
+
+        const featured: HomeVehicle[] = result.data
+          .filter((vehicle: Record<string, unknown>) => vehicle.status === "published")
+          .map((vehicle: Record<string, unknown>) => {
+            const price = Number(vehicle.price || 0);
+            return {
+              slug: String(vehicle.slug || ""),
+              name: String(vehicle.name || ""),
+              brand: String(vehicle.brand || ""),
+              type: String(vehicle.category || "PRE-OWNED VEHICLE").toUpperCase(),
+              year: String(vehicle.year || "—"),
+              power: String(vehicle.power || "Not specified"),
+              price: price > 0
+                ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(price)
+                : "Price on request",
+              image: String(vehicle.image || ""),
+            };
+          })
+          .filter((vehicle: HomeVehicle) => Boolean(vehicle.slug && vehicle.image))
+          .slice(0, 8);
+
+        if (active) {
+          setCars(featured);
+          setActiveCar(0);
+        }
+      } catch {
+        if (active) setCars([]);
+      } finally {
+        if (active) setVehiclesLoading(false);
+      }
+    }
+
+    void loadFeaturedVehicles();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -243,10 +167,12 @@ export default function Home() {
   const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
 
   const nextCar = () => {
+    if (cars.length < 2) return;
     setActiveCar((current) => (current + 1) % cars.length);
   };
 
   const previousCar = () => {
+    if (cars.length < 2) return;
     setActiveCar((current) => (current - 1 + cars.length) % cars.length);
   };
 
@@ -367,13 +293,14 @@ export default function Home() {
             </p>
           </motion.div>
 
+          {activeVehicle ? (
           <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="relative min-h-[240px] overflow-hidden bg-[#EAE9E5] sm:min-h-[400px] md:min-h-[560px]"
+              className="pc-card-interactive relative min-h-[240px] overflow-hidden bg-[#EAE9E5] sm:min-h-[400px] md:min-h-[560px]"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -412,7 +339,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="flex flex-col justify-between border border-[#E7E5E0] p-5 sm:p-8 md:p-9"
+              className="pc-card-interactive flex flex-col justify-between border border-[#E7E5E0] p-5 sm:p-8 md:p-9"
             >
               <div>
                 <SectionLabel>SELECTED FOR YOU</SectionLabel>
@@ -490,7 +417,7 @@ export default function Home() {
                 </div>
 
                 <a
-                  href="#contact"
+                  href={`/shop/${activeVehicle.slug}`}
                   className="pc-dark-button mt-5 w-full !px-4 !py-3 !text-[9px] sm:mt-7 sm:!px-6 sm:!py-4 sm:!text-[10px]"
                 >
                   DISCOVER THIS VEHICLE <ArrowIcon diagonal />
@@ -498,6 +425,28 @@ export default function Home() {
               </div>
             </motion.div>
           </div>
+          ) : vehiclesLoading ? (
+            <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8" aria-label="Loading featured vehicles" aria-busy="true">
+              <div className="pc-skeleton min-h-[240px] sm:min-h-[400px] md:min-h-[560px]" />
+              <div className="space-y-5 border border-[#E7E5E0] p-5 sm:p-8">
+                <div className="pc-skeleton h-3 w-28" />
+                <div className="pc-skeleton h-9 w-3/4" />
+                <div className="pc-skeleton h-3 w-1/2" />
+                <div className="grid grid-cols-2 gap-4 py-7">
+                  <div className="pc-skeleton h-14" />
+                  <div className="pc-skeleton h-14" />
+                </div>
+                <div className="pc-skeleton h-10 w-full" />
+              </div>
+            </div>
+          ) : (
+            <div className="border border-[#E7E5E0] px-6 py-16 text-center">
+              <p className="text-[9px] tracking-[.2em] text-[#9B804C]">PRESTIGE CROWN COLLECTION</p>
+              <h3 className="mt-4 text-2xl font-light">A new collection is being prepared.</h3>
+              <p className="mt-3 text-sm text-[#777A7B]">Visit the shop to explore the current inventory.</p>
+              <a href="/shop" className="pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></a>
+            </div>
+          )}
 
           <div className="mt-7 flex flex-col justify-between gap-3 border-t border-[#E7E5E0] pt-5 sm:mt-9 sm:flex-row sm:items-center">
             <p className="max-w-xl text-[9px] leading-5 text-[#999A97] sm:text-[10px]">
