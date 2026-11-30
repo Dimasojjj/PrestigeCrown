@@ -1,88 +1,80 @@
 # PRESTIGE CROWN — Design System Master
 
-## Product direction
+This file is the token and implementation companion to the brand direction in root `DESIGN.md`. Product truth lives in root `PRODUCT.md`. If older page CSS conflicts with these decisions, the new system wins during an explicitly scoped redesign; working behavior and data contracts do not.
 
-Premium pre-owned automotive showroom with a cinematic, spatial showroom experience. The interface should feel editorial, precise, quiet, and tactile—not like a generic ecommerce template.
+## Design world: Atelier of Motion
 
-## UI Pro Max recommendation applied
+A private automotive gallery shaped by coachbuilding, architectural exhibition design, concours judging catalogues, motorsport instrumentation, premium print editorial, precision watchmaking, and automotive photography studios.
 
-The repository's UI/UX Pro Max product catalog identifies:
-- **Automotive / Car Dealership:** Motion-Driven + 3D & Hyperrealism, with Dark Mode and Glassmorphism as supporting styles.
-- **Luxury / Premium Brand:** Liquid Glass + Glassmorphism, supported by Minimalism & Swiss Style and 3D & Hyperrealism.
+The identity is not a generic black-and-gold ecommerce template. It is defined by editorial asymmetry, real vehicle photography, mineral-paper light surfaces, a quiet graphite gallery, restrained brass details, and precise vehicle information.
 
-Implementation interpretation:
-- Use 3D for showroom/product exploration, not for dense forms or admin tables.
-- Use glass surfaces selectively for floating navigation, overlays, and contextual controls.
-- Keep catalog, customer account, and admin data surfaces readable and fast.
-- Use motion to communicate state and spatial hierarchy; do not animate every element.
+## UI/UX Pro Max selection
 
-## Brand palette
+The repository dataset's **E-commerce Luxury** and **Luxury/Premium Brand** profiles support premium imagery, restrained accents, storytelling, and selective 3D/glass treatment. The system deliberately rejects full-page glassmorphism, decorative gradients, repeated SaaS cards, and heavy 3D as defaults.
+
+- Public storytelling: editorial composition, photography, strong typography, clear enquiry.
+- Collection/detail: practical product discovery and trustworthy vehicle facts.
+- Customer/Admin: Operate mode; status clarity and task completion outrank visual spectacle.
+- Auction terms: Read mode; plain language and clear sequence outrank visual spectacle.
+
+## Core tokens
 
 | Token | Value | Purpose |
 |---|---|---|
-| Obsidian 950 | #0B0E10 | Deep page background |
-| Obsidian 900 | #101416 | Main dark surface |
-| Obsidian 850 | #151A1D | Raised dark surface |
-| Graphite 800 | #1D2326 | Panels and cards |
-| Crown Gold | #D7B76A | Brand accent and key actions |
-| Pale Gold | #E5D09B | Highlights and fine details |
-| Ivory | #F7F5EF | Primary light text / light surfaces |
-| Slate | #A6ADAE | Secondary text |
+| Obsidian | #101416 | Dark gallery canvas |
+| Carbon | #171D20 | Raised dark surface |
+| Graphite | #252D30 | Secondary dark surface |
+| Porcelain | #F3F0E8 | Main light canvas |
+| Chalk | #FCFAF5 | Light raised surface |
+| Crown Brass | #C5A66A | Restrained active/action accent |
+| Pale Brass | #E0CCA0 | Accent highlight |
+| Steel | #A5ADAE | Muted text on dark |
+| Ink | #202527 | Main text on light |
+| Muted Ink | #667073 | Secondary text on light |
 
-Gold is an accent, not a large-area fill. Status colors must remain semantic and include text/icons, not color alone.
+Semantic success, warning, and danger states must include visible text or icons and must not rely on color alone.
 
 ## Typography
 
-- Display: expressive, restrained headline scale; use short line lengths.
-- Interface: legible sans-serif with a consistent scale.
-- Body text: 16px minimum on mobile where practical, line-height 1.5–1.7.
-- Prices, IDs, bid amounts, and timers use tabular numerals.
-- Avoid tiny tracking-heavy labels for essential instructions.
+- Display: Cormorant Garamond for short editorial statements only.
+- Interface/body: Manrope for navigation, controls, paragraphs, forms, and tables.
+- Numeric information: tabular figures.
+- Mobile body copy: 16px minimum where practical.
+- Keep body measure around 65–75 characters; avoid tiny tracking-heavy essential labels.
 
-## Layout and components
+## Geometry and layout
 
-- Use a 12-column bento grid for editorial dashboards and landing sections.
-- Keep content containers consistent and avoid accidental horizontal overflow.
-- Use cards with a consistent radius/elevation scale; hover lift only on pointer devices.
-- Use glass only where it clarifies layering.
-- Forms, tables, and operational admin screens prioritize clarity over decorative effects.
-- Mobile is the baseline: reflow cards, retain visible tap controls, and preserve 44px+ comfortable touch targets.
+- 12-column editorial grid with consistent outer gutters.
+- Public pages may use asymmetric image/text compositions and full-bleed photography.
+- Collection is a single catalogue with practical filters and sort controls.
+- Vehicle details lead with real photos and verified facts; optional 3D is secondary.
+- Services is a distinct service journey, never another inventory category.
+- Admin is a clear operational workspace, not a marketing page disguised as a dashboard.
+- Use crisp rectangular geometry with restrained radii: 2px controls, 4px cards, 8px overlays.
+- Glass is limited to navigation, floating controls, and overlays.
+- Avoid repetitive rounded card grids, decorative gradients, glows, and arbitrary border/shadow treatments.
 
-## Motion language
+## Motion
 
-- Split text reveal: short headings only.
-- Marquee: decorative brand statements only; pause or disable under reduced motion.
-- Scramble: short eyebrow/brand labels only; never use for prices, forms, or important information.
-- Parallax: background/decorative layers only; subtle and disabled for reduced motion.
-- Pinned sections: at most one or two on a page; avoid pinning critical forms.
-- Horizontal rails: only for curated vehicle shelves, with visible controls and vertical-scroll-friendly touch behavior.
-- Button feedback: immediate press state, clear loading/disabled states, no double submission.
-- Skeleton shimmer: use for asynchronous waits that are long enough to need feedback; reserve final layout geometry.
+- Fast feedback: 160ms; standard transitions: 260ms; one-time editorial reveal: up to 650ms.
+- Use one focal authored moment per short page and no more than two on long pages.
+- Hover is a pointer-only enhancement; all actions work with tap and keyboard.
+- Skeleton shimmer reserves final geometry for meaningful asynchronous waits.
+- Respect reduced motion. Avoid scroll-jacking, autoplaying 3D, and continuous decorative animation.
+- Preserve the locked homepage hero image and crop; only restrained scroll recession is allowed.
 
-## Accessibility and performance gates
+## Accessibility and quality
 
-1. Contrast target WCAG AA (4.5:1 for normal text).
-2. Keyboard navigation and visible focus rings on all interactive controls.
-3. No hover-only actions; every important interaction works by tap/click.
-4. Respect prefers-reduced-motion and prefers-reduced-transparency.
-5. Avoid layout shift by reserving media and loading-state dimensions.
-6. Lazy-load 3D and below-the-fold media; use a 2D fallback.
-7. Limit simultaneous motion to one or two focal elements per viewport.
-8. No horizontal overflow on the main mobile page; only intentional, controlled carousels may scroll horizontally.
+- WCAG AA contrast: 4.5:1 for normal text.
+- Visible focus, semantic controls, keyboard navigation, meaningful image alternatives, proper labels, and inline form errors.
+- Touch targets 44px or larger where practical with adequate spacing.
+- No horizontal page overflow or clipped actions at 360, 390, 430, 768, 1024, 1280, and 1440px.
+- Reserve image dimensions, lazy-load below-fold media, and use Next.js image optimization where appropriate.
+- Keep 3D optional, lazy, low-cost, and backed by a real-photo fallback.
 
-## 3D implementation guardrails
+## Data and prototype integrity
 
-- 3D showroom scene is progressively enhanced and loaded only when needed.
-- Vehicle models are optional per inventory item; photos remain the reliable condition evidence.
-- Never imply a generic 3D model depicts the exact used vehicle's condition.
-- Provide orbit/zoom controls with keyboard and touch alternatives.
-- Reduce pixel ratio, model complexity, texture sizes, and animation on lower-power devices.
-- Preserve a static image/2D gallery fallback when WebGL is unavailable.
-
-## Application integration principles
-
-- Supabase remains the source of truth for vehicles, customer records, concierge requests, and auction state.
-- Admin and customer screens must read and mutate the same canonical records through authenticated server routes.
-- Mutations must validate ownership/role, return explicit state, and trigger appropriate revalidation/refresh.
-- A single domain event/status should not be represented by conflicting labels across pages.
-- Do not claim external payments, identity verification, or bank transfers are completed by a status-only workflow.
+- Supabase remains the source of truth.
+- Preserve route contracts, authentication, authorization, and database integrations.
+- Admin and customer status labels must represent the same canonical state.
+- Auction deposits, returns, settlements, and verification remain demo/status-only. No real money movement, payment credentials, bank-account capture, government-ID/NPWP capture, or identity-document uploads.
