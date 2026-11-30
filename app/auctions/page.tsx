@@ -203,7 +203,7 @@ async function AuctionContent() {
             </p>
           </div>
 
-          <aside className="border border-white/10 bg-white/[0.035] p-5 backdrop-blur-sm sm:p-6">
+          <aside className="border border-white/10 bg-[#22252C] p-5 sm:p-6">
             <p className="text-[8px] font-semibold tracking-[0.24em] text-[#C8A96E]">CARA MENGIKUTI</p>
             <ol className="mt-5 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
               <li className="flex gap-3">
@@ -287,7 +287,7 @@ async function AuctionContent() {
 
       {/* FOOTER CTA */}
       <section className="bg-[#16181D] px-6 py-16 text-center sm:px-10">
-        <p className="text-[9px] tracking-[0.3em] text-[#9b8252]">
+        <p className="text-[9px] tracking-[0.3em] text-[#C8A96E]">
           PRESTIGE CROWN
         </p>
         <h2 className="mt-4 text-2xl font-light sm:text-3xl">
@@ -295,7 +295,7 @@ async function AuctionContent() {
         </h2>
         <Link
           href="/shop"
-          className="mt-7 inline-flex bg-[#C8A96E] px-7 py-4 text-[9px] tracking-[0.15em] text-white transition hover:bg-[#806a3d]"
+          className="mt-7 inline-flex bg-[#C8A96E] px-7 py-4 text-[9px] tracking-[0.15em] text-[#0D0E11] transition hover:bg-[#E4D1A5]"
         >
           JELAJAHI KOLEKSI →
         </Link>
