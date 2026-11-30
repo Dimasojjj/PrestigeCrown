@@ -503,16 +503,16 @@ export default function Home() {
           </div>
           ) : vehiclesLoading ? (
             <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8" aria-label="Loading featured vehicles" aria-busy="true">
-              <div className="pc-skeleton min-h-[240px] sm:min-h-[400px] md:min-h-[560px]" />
+              <div className="pc-skeleton pc-skeleton--light min-h-[240px] sm:min-h-[400px] md:min-h-[560px]" />
               <div className="space-y-5 border border-[#E7E5E0] p-5 sm:p-8">
-                <div className="pc-skeleton h-3 w-28" />
-                <div className="pc-skeleton h-9 w-3/4" />
-                <div className="pc-skeleton h-3 w-1/2" />
+                <div className="pc-skeleton pc-skeleton--light h-3 w-28" />
+                <div className="pc-skeleton pc-skeleton--light h-9 w-3/4" />
+                <div className="pc-skeleton pc-skeleton--light h-3 w-1/2" />
                 <div className="grid grid-cols-2 gap-4 py-7">
-                  <div className="pc-skeleton h-14" />
-                  <div className="pc-skeleton h-14" />
+                  <div className="pc-skeleton pc-skeleton--light h-14" />
+                  <div className="pc-skeleton pc-skeleton--light h-14" />
                 </div>
-                <div className="pc-skeleton h-10 w-full" />
+                <div className="pc-skeleton pc-skeleton--light h-10 w-full" />
               </div>
             </div>
           ) : (
