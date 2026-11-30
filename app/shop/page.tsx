@@ -14,6 +14,7 @@ import {
   motion,
   useReducedMotion,
 } from "motion/react";
+import { useRouter } from "next/navigation";
 import SiteHeader from "../components/SiteHeader";
 
 type VehicleStatus = "published" | "coming_soon" | "reserved" | "sold";
