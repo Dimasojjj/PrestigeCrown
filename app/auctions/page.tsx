@@ -184,27 +184,47 @@ async function AuctionContent() {
       <SiteHeader />
       <main className="min-h-screen bg-[#f4f2ed] text-[#20201e]">
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#171817] px-6 py-24 text-white sm:px-10 lg:px-16 lg:py-32">
-        <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-[#c5a46d]/10" />
-        <div className="absolute -right-5 -top-16 h-64 w-64 rounded-full border border-[#c5a46d]/10" />
+      <section className="relative isolate overflow-hidden bg-[#151918] px-5 pb-12 pt-28 text-white sm:px-8 sm:pb-16 sm:pt-32 lg:px-14 lg:pb-20 lg:pt-36">
+        <div className="pointer-events-none absolute -right-24 top-10 h-[28rem] w-[28rem] rounded-full border border-[#c5a46d]/10 sm:-right-12" />
+        <div className="pointer-events-none absolute -right-8 top-24 h-[20rem] w-[20rem] rounded-full border border-[#c5a46d]/10" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(197,164,109,0.10),transparent_48%)]" />
 
-        <div className="relative mx-auto max-w-[1400px]">
-          <p className="text-[9px] tracking-[0.4em] text-[#c5a46d]">
-            PRESTIGE CROWN / EXCLUSIVE COLLECTION
-          </p>
+        <div className="relative mx-auto grid max-w-[1440px] items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(260px,.75fr)] lg:gap-16">
+          <div className="min-w-0">
+            <p className="text-[8px] font-semibold tracking-[0.32em] text-[#c5a46d] sm:text-[9px]">
+              PRESTIGE CROWN / PRIVATE MOTOR AUCTIONS
+            </p>
 
-          <h1 className="mt-7 max-w-3xl text-5xl font-light leading-tight tracking-tight sm:text-6xl lg:text-7xl">
-            The art of
-            <br />
-            <span className="italic text-[#c5a46d]">the auction.</span>
-          </h1>
+            <h1 className="mt-5 max-w-3xl text-[clamp(2.6rem,7vw,5.8rem)] font-light leading-[0.98] tracking-[-0.055em]">
+              The art of
+              <br />
+              <span className="italic text-[#c5a46d]">the acquisition.</span>
+            </h1>
 
-          <p className="mt-7 max-w-xl text-xs leading-7 text-white/55 sm:text-sm">
-            Discover exceptional vehicles and take part in an exclusive
-            bidding experience. Every opportunity begins with the right bid.
-          </p>
+            <p className="mt-6 max-w-xl text-xs leading-6 text-white/60 sm:text-sm sm:leading-7">
+              Temukan kendaraan pilihan, pelajari informasi setiap lot, dan ikuti proses penawaran dengan jadwal serta ketentuan yang jelas.
+            </p>
+          </div>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <aside className="border border-white/10 bg-white/[0.035] p-5 backdrop-blur-sm sm:p-6">
+            <p className="text-[8px] font-semibold tracking-[0.24em] text-[#c5a46d]">HOW IT WORKS</p>
+            <ol className="mt-5 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+              <li className="flex gap-3">
+                <span className="text-sm font-light text-[#c5a46d]">01</span>
+                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Explore each lot</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Review vehicle details, schedule, and auction terms.</span></span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-sm font-light text-[#c5a46d]">02</span>
+                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Check eligibility</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Read the participation requirements before joining.</span></span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-sm font-light text-[#c5a46d]">03</span>
+                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Follow the result</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Track your activity and the published auction outcome.</span></span>
+              </li>
+            </ol>
+          </aside>
+
+          <div className="flex flex-wrap gap-2.5 lg:col-span-2">
             <a
               href="#auction-list"
               className="inline-flex border border-[#c5a46d]/50 px-7 py-4 text-[9px] tracking-[0.2em] text-[#e0c99e] transition hover:bg-[#c5a46d] hover:text-[#171817]"
