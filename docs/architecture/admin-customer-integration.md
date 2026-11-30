@@ -36,7 +36,7 @@ For a pre-owned vehicle, exterior colour, wheel design, and interior trim descri
 ## Access boundaries
 
 - Admin mutations remain behind the existing admin authentication and `ADMIN_EMAIL` allowlist.
-- Customer endpoints require an authenticated customer and resolve records through the authenticated customer relationship.
+- Account endpoints require an authenticated customer and resolve records through the authenticated customer relationship. The public Concierge request flow may also accept guest enquiries under its existing guest-access workflow.
 - Public inventory only exposes `Pre-Owned` vehicles with customer-visible statuses.
 - Draft and unpublished vehicles are not exposed to customer pages or Concierge requests.
 - Deposit and settlement screens are status/record-management workflows only; they do not claim to execute bank transfers or process real-money payments.
