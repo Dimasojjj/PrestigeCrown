@@ -11,6 +11,7 @@ import {
   useTransform,
 } from "motion/react";
 import SiteHeader from "./components/SiteHeader";
+import VehicleModelViewer from "./components/VehicleModelViewer";
 
 type HomeVehicle = {
   slug: string;
@@ -21,6 +22,7 @@ type HomeVehicle = {
   power: string;
   price: string;
   image: string;
+  model3dUrl: string;
 };
 
 function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
@@ -179,6 +181,7 @@ export default function Home() {
                 ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(price)
                 : "Price on request",
               image: String(vehicle.image || ""),
+              model3dUrl: String(vehicle.model_3d_url || ""),
             };
           })
           .filter((vehicle: HomeVehicle) => Boolean(vehicle.slug && vehicle.image))
@@ -359,15 +362,32 @@ export default function Home() {
               className="pc-card-interactive relative min-h-[240px] overflow-hidden bg-[#EAE9E5] sm:min-h-[400px] md:min-h-[560px]"
             >
               <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeVehicle.name}
-                  initial={{ opacity: 0, scale: 1.06, x: 25 }}
-                  animate={{ opacity: 1, scale: 1, x: 0 }}
-                  exit={{ opacity: 0, scale: 0.98, x: -20 }}
-                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 bg-cover bg-center"
-                  style={{ backgroundImage: `url('${activeVehicle.image}')` }}
-                />
+                {activeVehicle.model3dUrl ? (
+                  <motion.div
+                    key={`${activeVehicle.name}-3d`}
+                    initial={{ opacity: 0, scale: 1.03 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.55 }}
+                    className="absolute inset-0"
+                  >
+                    <VehicleModelViewer
+                      modelUrl={activeVehicle.model3dUrl}
+                      imageUrl={activeVehicle.image}
+                      alt={`${activeVehicle.brand} ${activeVehicle.name} interactive 3D model`}
+                    />
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key={activeVehicle.name}
+                    initial={{ opacity: 0, scale: 1.06, x: 25 }}
+                    animate={{ opacity: 1, scale: 1, x: 0 }}
+                    exit={{ opacity: 0, scale: 0.98, x: -20 }}
+                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 bg-cover bg-center"
+                    style={{ backgroundImage: `url('${activeVehicle.image}')` }}
+                  />
+                )}
               </AnimatePresence>
 
               <div className="absolute left-5 top-5 text-[8px] tracking-[0.2em] text-white sm:left-8 sm:top-8 sm:text-[9px]">
