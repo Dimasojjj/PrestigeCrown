@@ -349,7 +349,7 @@ export async function POST(request: Request) {
       }
     }
 
-    const modelUrlError = validateModelUrl(modelUrlText);
+    const modelUrlError = modelFile ? null : validateModelUrl(modelUrlText);
     if (modelUrlError) {
       return NextResponse.json(
         { success: false, message: modelUrlError },
@@ -667,7 +667,7 @@ export async function PATCH(request: Request) {
       }
     }
 
-    const modelUrlError = validateModelUrl(modelUrlText);
+    const modelUrlError = modelFile ? null : validateModelUrl(modelUrlText);
     if (modelUrlError) {
       return NextResponse.json(
         { success: false, message: modelUrlError },
