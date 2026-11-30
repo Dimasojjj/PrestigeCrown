@@ -1,9 +1,9 @@
 # PRESTIGE CROWN — Design Direction
 
 ## World
-**ATELIER OF MOTION** — a private automotive gallery shaped by the visual disciplines of coachbuilding, architectural exhibition design, concours judging, and motorsport instrumentation.
+**QUIET LUXURY AUTOMOTIVE EDITORIAL** — a private automotive gallery shaped by the visual disciplines of coachbuilding, architectural exhibition design, concours judging, and motorsport instrumentation.
 
-This is not a generic black-and-gold ecommerce theme. The identity comes from the contrast between a quiet graphite gallery, warm mineral paper, brushed-metal details, and the precision of real vehicle data.
+The identity is a restrained dark automotive gallery: deep charcoal surfaces, champagne-metal accents, editorial serif headlines, precise sans-serif vehicle data, and real photography. It must feel considered rather than ornamental.
 
 ## First impression
 The homepage hero remains the existing photograph, source, and crop. Do not add filters, gradients, overlays, grain, borders, frames, or decorative lighting to it. Keep the existing restrained scroll-linked recession only. The hero's copy and controls must remain legible and correctly composed at every viewport.
@@ -13,16 +13,16 @@ Use semantic tokens, never ad-hoc hex values inside page components.
 
 | Token | Value | Role |
 |---|---|---|
-| Obsidian | #101416 | Main dark canvas |
-| Carbon | #171D20 | Raised dark surface |
-| Graphite | #252D30 | Secondary surface |
+| Obsidian | #0D0E11 | Main dark canvas |
+| Carbon | #16181D | Raised dark surface |
+| Graphite | #22252C | Secondary surface |
 | Porcelain | #F3F0E8 | Main light canvas |
 | Chalk | #FCFAF5 | Light raised surface |
-| Crown Brass | #C5A66A | Restrained brand accent |
-| Pale Brass | #E0CCA0 | Accent highlight |
-| Steel | #A5ADAE | Muted text on dark |
+| Crown Brass | #C8A96E | Restrained brand accent |
+| Pale Brass | #E4D1A5 | Accent highlight |
+| Steel | #A8ADB7 | Muted text on dark |
 | Ink | #202527 | Main text on light |
-| Muted Ink | #626C6F | Secondary text on light |
+| Muted Ink | #626875 | Secondary text on light |
 | Success | #567A68 | Positive state with text/icon |
 | Warning | #A77B3D | Warning state with text/icon |
 | Danger | #A9564F | Error state with text/icon |
