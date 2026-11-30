@@ -503,7 +503,7 @@ function VehicleDetailContent() {
         {/* ACTION BUTTONS */}
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#e9e8e2] py-3">
           <p className="text-[9px] tracking-[.2em] text-[#92928c]">
-            YOUR VEHICLE / PERSONAL SHOP
+            KENDARAAN ANDA / KOLEKSI PRESTIGE
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -582,7 +582,7 @@ function VehicleDetailContent() {
                   aria-pressed={!show3d}
                   className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${!show3d ? "border-[#17191b] bg-[#17191b] text-white" : "border-[#dedbd4] text-[#555]"}`}
                 >
-                  GALERI FOTO
+                  GALERI FOTO 2D
                 </button>
               </div>
             )}
@@ -673,7 +673,7 @@ function VehicleDetailContent() {
           <p className="mt-2 text-[8px] tracking-[.12em] text-[#999991]">
             {gallery.length > 1
               ? "SELECT AN IMAGE OR USE THE ARROW BUTTONS TO EXPLORE"
-              : "MAIN VEHICLE IMAGE — ADDITIONAL GALLERY GALERI FOTO CAN BE MANAGED LATER"}
+              : "MAIN VEHICLE IMAGE — ADDITIONAL GALLERY GALERI FOTO 2D CAN BE MANAGED LATER"}
           </p>
         </motion.div>
       </section>
