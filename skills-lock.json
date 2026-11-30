@@ -15,6 +15,13 @@
       "skillPath": "skills/frontend-design/SKILL.md",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c"
     },
+    "hue": {
+      "source": "dominikmartn/hue",
+      "commit": "6bdb9379166177db818a78f1e7a9688751600ecc",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "08bc612042062369b3aefbda0d94afca729a39585f98ea09e42d2997c6462a0b"
+    },
     "impeccable": {
       "source": "pbakaus/impeccable",
       "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
