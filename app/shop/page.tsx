@@ -634,6 +634,11 @@ export default function ShopPage() {
     cars,
     activeCategory,
     activeBrand,
+    activeYear,
+    saleType,
+    auctionSlugs,
+    minimumPrice,
+    maximumPrice,
     search,
     sortOrder,
   ]);
