@@ -557,7 +557,3 @@ button {
   }
 }
 
-
-/* The homepage hero uses only its scroll-recession motion; no decorative frame or filter. */
-.hero-image-layer { transform-style: flat; }
-.hero-background-image { transform: none !important; filter: none !important; }
