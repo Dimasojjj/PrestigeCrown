@@ -34,6 +34,7 @@ type Car = {
   exteriorColor: string;
   wheelDesign: string;
   interiorTrim: string;
+  model3dUrl: string;
   image: string;
   gallery: string[];
   status: VehicleStatus;
@@ -224,6 +225,7 @@ function mapApiVehicle(
     exteriorColor: String(vehicle.exterior_color || "Not recorded"),
     wheelDesign: String(vehicle.wheel_design || "Not recorded"),
     interiorTrim: String(vehicle.interior_trim || "Not recorded"),
+    model3dUrl: String(vehicle.model_3d_url || ""),
     image: mainImage,
     gallery,
     status: vehicle.status as VehicleStatus,
