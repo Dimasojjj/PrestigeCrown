@@ -49,7 +49,7 @@ export default function VehicleModelViewer({
         src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"
         type="module"
         strategy="lazyOnload"
-        onLoad={() => setScriptReady(true)}
+        onReady={() => setScriptReady(true)}
         onError={() => setScriptFailed(true)}
       />
       {fallbackImage}
