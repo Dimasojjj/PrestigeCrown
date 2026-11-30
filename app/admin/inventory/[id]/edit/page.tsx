@@ -43,6 +43,9 @@ type Vehicle = {
   image_2: string | null;
   image_3: string | null;
   image_4: string | null;
+  exterior_color?: string | null;
+  wheel_design?: string | null;
+  interior_trim?: string | null;
 };
 
 const adminNav = [
@@ -274,11 +277,12 @@ function EditVehicleAdminContent() {
   const [year, setYear] = useState("");
   const [price, setPrice] = useState("");
   const [power, setPower] = useState("");
-  const [condition, setCondition] = useState<"New" | "Pre-Owned">(
-    "Pre-Owned"
-  );
+  const condition = "Pre-Owned" as const;
   const [mileage, setMileage] = useState("");
   const [transmission, setTransmission] = useState("");
+  const [exteriorColor, setExteriorColor] = useState("");
+  const [wheelDesign, setWheelDesign] = useState("");
+  const [interiorTrim, setInteriorTrim] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<VehicleStatus>("draft");
 
@@ -352,6 +356,9 @@ function EditVehicleAdminContent() {
         setCondition(data.condition || "Pre-Owned");
         setMileage(data.mileage || "");
         setTransmission(data.transmission || "");
+        setExteriorColor(data.exterior_color || "");
+        setWheelDesign(data.wheel_design || "");
+        setInteriorTrim(data.interior_trim || "");
         setDescription(data.description || "");
         setStatus(data.status || "draft");
 
@@ -493,6 +500,9 @@ function EditVehicleAdminContent() {
     formData.append("condition", condition);
     formData.append("mileage", mileage.trim());
     formData.append("transmission", transmission);
+    formData.append("exterior_color", exteriorColor.trim());
+    formData.append("wheel_design", wheelDesign.trim());
+    formData.append("interior_trim", interiorTrim.trim());
     formData.append("description", description.trim());
     formData.append("status", status);
 
@@ -775,20 +785,6 @@ function EditVehicleAdminContent() {
                   />
                 </FormField>
 
-                <FormField label="CONDITION">
-                  <select
-                    value={condition}
-                    onChange={(e) =>
-                      setCondition(e.target.value as "New" | "Pre-Owned")
-                    }
-                    className={inputClass}
-                    disabled={isSaving}
-                  >
-                    <option value="New">New</option>
-                    <option value="Pre-Owned">Pre-Owned</option>
-                  </select>
-                </FormField>
-
                 <FormField label="MILEAGE">
                   <input
                     value={mileage}
@@ -813,6 +809,15 @@ function EditVehicleAdminContent() {
                     <option value="CVT">CVT</option>
                     <option value="Other">Other</option>
                   </select>
+                </FormField>
+                <FormField label="ACTUAL EXTERIOR COLOUR">
+                  <input value={exteriorColor} onChange={(e) => setExteriorColor(e.target.value)} placeholder="e.g. Jet Black Metallic" className={inputClass} maxLength={80} disabled={isSaving} />
+                </FormField>
+                <FormField label="WHEEL DESIGN">
+                  <input value={wheelDesign} onChange={(e) => setWheelDesign(e.target.value)} placeholder="e.g. 20-inch Sport Design" className={inputClass} maxLength={100} disabled={isSaving} />
+                </FormField>
+                <FormField label="INTERIOR TRIM">
+                  <input value={interiorTrim} onChange={(e) => setInteriorTrim(e.target.value)} placeholder="e.g. Black Leather" className={inputClass} maxLength={100} disabled={isSaving} />
                 </FormField>
               </div>
             </div>
