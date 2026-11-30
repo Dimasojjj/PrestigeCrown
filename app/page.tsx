@@ -115,10 +115,7 @@ function ScrambleText({
   const [display, setDisplay] = useState(text);
 
   useEffect(() => {
-    if (disabled) {
-      setDisplay(text);
-      return;
-    }
+    if (disabled) return;
 
     const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     let frame = 0;
@@ -145,7 +142,7 @@ function ScrambleText({
     return () => window.clearInterval(interval);
   }, [text, disabled]);
 
-  return <span aria-label={text}>{display}</span>;
+  return <span aria-label={text}>{disabled ? text : display}</span>;
 }
 
 export default function Home() {
