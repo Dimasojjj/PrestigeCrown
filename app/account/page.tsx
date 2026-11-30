@@ -304,8 +304,8 @@ export default function CustomerAccountPage() {
             </p>
           </div>
 
-          <div className="mb-12 grid gap-5 md:grid-cols-3">
-            <div className="border border-white/10 bg-[#202326] p-7">
+          <div className="pc-bento-grid mb-12">
+            <div className="pc-bento-card-dark pc-card-interactive col-span-12 p-7 md:col-span-4">
               <p className="text-[9px] tracking-[0.25em] text-white/40">
                 ACCOUNT STATUS
               </p>
