@@ -14,11 +14,7 @@ export async function POST(request: Request) {
       full_name,
       email,
       phone,
-      vehicle_name,
       vehicle_slug,
-      paint,
-      wheel,
-      interior,
       enquiry_type,
       note,
     } = body;
@@ -31,8 +27,6 @@ export async function POST(request: Request) {
       !email.trim() ||
       typeof phone !== "string" ||
       !phone.trim() ||
-      typeof vehicle_name !== "string" ||
-      !vehicle_name.trim() ||
       typeof vehicle_slug !== "string" ||
       !vehicle_slug.trim()
     ) {
@@ -59,19 +53,6 @@ export async function POST(request: Request) {
       );
     }
 
-    if (
-      type === "configuration" &&
-      (!paint?.trim() || !wheel?.trim() || !interior?.trim())
-    ) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Please complete the vehicle configuration.",
-        },
-        { status: 400 }
-      );
-    }
-
     const supabase = createSupabaseServer();
 
     const { data: canonicalVehicle, error: vehicleLookupError } = await supabase
@@ -82,6 +63,13 @@ export async function POST(request: Request) {
 
     if (vehicleLookupError) throw vehicleLookupError;
     if (!canonicalVehicle) {
+      return NextResponse.json(
+        { success: false, message: "Vehicle is no longer available in the collection." },
+        { status: 404 }
+      );
+    }
+
+    if (!["published", "coming_soon", "reserved", "sold"].includes(canonicalVehicle.status)) {
       return NextResponse.json(
         { success: false, message: "Vehicle is no longer available in the collection." },
         { status: 404 }
