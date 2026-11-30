@@ -302,6 +302,7 @@ function VehicleSkeleton({ index }: { index: number }) {
 }
 
 export default function ShopPage() {
+  const router = useRouter();
   const [cars, setCars] = useState<Car[]>([]);
   const [vehiclesLoading, setVehiclesLoading] = useState(true);
   const [vehiclesError, setVehiclesError] = useState("");
@@ -2124,9 +2125,28 @@ export default function ShopPage() {
                       </label>
                       <select
                         value={enquiryType}
-                        onChange={(event) =>
-                          setEnquiryType(event.target.value)
-                        }
+                        onChange={async (event) => {
+                          const nextType = event.target.value;
+                          if (nextType === "test_drive") {
+                            try {
+                              const response = await fetch("/api/auth/redirect", { cache: "no-store" });
+                              if (!response.ok) {
+                                router.push("/login");
+                                return;
+                              }
+                              const session = await response.json();
+                              if (session.destination !== "/account") {
+                                setRequestFeedback("Jadwal test drive tersedia melalui akun customer.");
+                                return;
+                              }
+                            } catch {
+                              setRequestFeedback("Sesi akun belum dapat diperiksa. Silakan masuk terlebih dahulu.");
+                              router.push("/login");
+                              return;
+                            }
+                          }
+                          setEnquiryType(nextType);
+                        }}
                         className="h-12 w-full border border-[#d5d1c8] bg-white/70 px-4 text-xs outline-none focus:border-[#b69a5c]"
                       >
                         <option value="availability">
