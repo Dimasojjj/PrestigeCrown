@@ -410,10 +410,10 @@ export default function Home() {
       >
         <div className="mx-auto max-w-[1400px]">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.62, ease: [0.22, 1, 0.36, 1] }}
             className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end"
           >
             <div>
@@ -443,10 +443,10 @@ export default function Home() {
                 {activeVehicle.model3dUrl ? (
                   <motion.div
                     key={`${activeVehicle.name}-3d`}
-                    initial={{ opacity: 0, scale: 1.03 }}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.02 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.55 }}
+                    transition={{ duration: reduceMotion ? 0.12 : 0.38, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0"
                   >
                     <VehicleModelViewer
@@ -458,10 +458,10 @@ export default function Home() {
                 ) : (
                   <motion.div
                     key={activeVehicle.name}
-                    initial={{ opacity: 0, scale: 1.06, x: 25 }}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.025, x: 12 }}
                     animate={{ opacity: 1, scale: 1, x: 0 }}
-                    exit={{ opacity: 0, scale: 0.98, x: -20 }}
-                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99, x: -8 }}
+                    transition={{ duration: reduceMotion ? 0.12 : 0.42, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0 bg-cover bg-center"
                     style={{ backgroundImage: `url('${activeVehicle.image}')` }}
                   />
@@ -495,9 +495,9 @@ export default function Home() {
 
             <motion.div
               key={`details-${activeVehicle.name}`}
-              initial={{ opacity: 0, y: 15 }}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
+              transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="pc-card-interactive flex flex-col justify-between border border-[#E7E5E0] p-5 sm:p-8 md:p-9"
             >
               <div>
