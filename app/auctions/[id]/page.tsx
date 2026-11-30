@@ -259,14 +259,14 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
         <div className="relative mx-auto max-w-[1440px]">
           <Link
             href="/auctions"
-            className="text-[9px] tracking-[0.2em] text-white/50 transition hover:text-[#d7b76a]"
+            className="text-[9px] tracking-[0.2em] text-white/50 transition hover:text-[#C8A96E]"
           >
-            ← BACK TO AUCTION ROOM
+            ← KEMBALI KE RUANG LELANG
           </Link>
 
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
-            <span className="border border-[#c5a46d]/40 px-3 py-2 text-[8px] tracking-[0.2em] text-[#c5a46d]">
-              PRESTIGE CROWN AUCTIONS
+            <span className="border border-[#C8A96E]/40 px-3 py-2 text-[8px] tracking-[0.2em] text-[#C8A96E]">
+              LELANG PRESTIGE CROWN
             </span>
 
             <span
@@ -275,10 +275,10 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   ? "bg-[#8c3027] text-white"
                   : isEnded
                     ? "bg-white/10 text-white/60"
-                    : "bg-[#c5a46d]/15 text-[#d7b76a]"
+                    : "bg-[#C8A96E]/15 text-[#C8A96E]"
               }`}
             >
-              {isLive ? "● LIVE AUCTION" : isCurrentUserWinner ? "THE WINNER" : hasAnotherWinner ? "YOU DID NOT WIN" : isEnded ? "AUCTION ENDED" : "UPCOMING"}
+              {isLive ? "● SEDANG BERLANGSUNG" : isCurrentUserWinner ? "PEMENANG" : hasAnotherWinner ? "ANDA TIDAK MENANG" : isEnded ? "LELANG SELESAI" : "AKAN DATANG"}
             </span>
           </div>
 
@@ -292,10 +292,16 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
         </div>
       </section>
 
+      <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-14">
+        <p className="border border-[#C8A96E]/25 bg-[#16181D] px-4 py-3 text-[10px] leading-5 text-white/60">
+          Catatan penawaran pada halaman ini hanya untuk demonstrasi. Tidak ada pembayaran atau perpindahan dana melalui situs ini.
+        </p>
+      </div>
+
       {/* MAIN CONTENT */}
       <section className="mx-auto grid max-w-[1440px] items-start gap-7 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,.75fr)] lg:gap-10 lg:px-14 lg:py-14">
         <div>
-          {/* VEHICLE GALLERY */}
+          {/* GALERI KENDARAAN */}
           <div className="grid gap-3">
             {gallery.length > 0 ? (
               <>
@@ -326,7 +332,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               </>
             ) : (
               <div className="flex aspect-[16/9] items-center justify-center bg-[#e8e5de] text-5xl text-[#b3975c]">
-                ♛
+                PRESTIGE CROWN
               </div>
             )}
           </div>
@@ -334,11 +340,11 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
           {/* VEHICLE INFORMATION */}
           <div className="mt-8 border-b border-[#dcd9d1] pb-6 sm:mt-10">
             <p className="text-[9px] tracking-[0.25em] text-[#9b8252]">
-              LOT INFORMATION
+              INFORMASI LOT
             </p>
 
             <h2 className="mt-3 text-xl font-light tracking-[-0.025em] sm:text-2xl">
-              Vehicle overview
+              Ringkasan kendaraan
             </h2>
 
             {vehicle.description && (
@@ -351,7 +357,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
           {/* SPECIFICATIONS */}
           <div className="mt-8">
             <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
-              VEHICLE SPECIFICATIONS
+              SPESIFIKASI KENDARAAN
             </p>
 
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -395,11 +401,11 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     ? "border-[#d9b9b4] bg-[#faf1ef]"
                     : "border-[#dedbd3] bg-white"
             }`}>
-              <p className="text-[9px] tracking-[0.22em] text-[#9b8252]">YOUR AUCTION POSITION</p>
+              <p className="text-[9px] tracking-[0.22em] text-[#9b8252]">POSISI PENAWARAN ANDA</p>
               {isEnded ? (
                 isCurrentUserWinner ? (
                   <>
-                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#806a3d]">THE WINNER</p>
+                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#806a3d]">PEMENANG</p>
                     <p className="mt-2 text-xs leading-6 text-[#777873]">Selamat, akun Anda tercatat sebagai pemenang pada hasil akhir lelang ini.</p>
                     <div className="mt-5 border-t border-[#b89b5e]/30 pt-4">
                       <p className="text-[8px] tracking-[0.18em] text-[#9b8252]">TAHAP SELANJUTNYA</p>
@@ -410,7 +416,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   </>
                 ) : hasAnotherWinner ? (
                   <>
-                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#963f35]">YOU DID NOT WIN</p>
+                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#963f35]">ANDA TIDAK MENANG</p>
                     <p className="mt-2 text-xs leading-6 text-[#777873]">Akun Anda tidak tercatat sebagai pemenang pada hasil akhir lelang ini.</p>
                     <div className="mt-5 border-t border-[#d9b9b4] pt-4">
                       <p className="text-[8px] tracking-[0.18em] text-[#963f35]">TAHAP SELANJUTNYA</p>
@@ -457,7 +463,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             <div className="flex items-center justify-between border-b border-[#e8e7e2] px-6 py-5">
               <div>
                 <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
-                  BID ACTIVITY
+                  AKTIVITAS PENAWARAN
                 </p>
                 <h2 className="mt-2 text-xl font-light">
                   Bid history
@@ -504,7 +510,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     <div className="shrink-0 text-right">
                       {index === 0 && (
                         <p className="mb-1 text-[8px] tracking-widest text-[#9b8252]">
-                          HIGHEST BID
+                          PENAWARAN TERTINGGI
                         </p>
                       )}
                       <p className="text-sm font-medium">
@@ -523,7 +529,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
           <div className="border border-[#dedbd3] bg-white p-5 shadow-[0_18px_50px_rgba(30,29,25,0.045)] sm:p-7 lg:sticky lg:top-6">
             <div className="flex items-center justify-between gap-3">
               <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
-                AUCTION SUMMARY
+                RINGKASAN LELANG
               </p>
 
               <span
@@ -535,12 +541,12 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                       : "bg-[#f0ede5] text-[#806a3d]"
                 }`}
               >
-                {isLive ? "● LIVE" : isCurrentUserWinner ? "THE WINNER" : hasAnotherWinner ? "NOT WON" : isEnded ? "ENDED" : "UPCOMING"}
+                {isLive ? "● LIVE" : isCurrentUserWinner ? "PEMENANG" : hasAnotherWinner ? "NOT WON" : isEnded ? "ENDED" : "AKAN DATANG"}
               </span>
             </div>
 
             <p className="mt-9 text-[8px] tracking-[0.2em] text-[#999a94]">
-              {bidRows.length > 0 ? "HIGHEST BID" : "STARTING BID"}
+              {bidRows.length > 0 ? "PENAWARAN TERTINGGI" : "STARTING BID"}
             </p>
 
             <p className="mt-3 break-words text-[clamp(1.65rem,3vw,2.25rem)] font-light tracking-tight text-[#806a3d]">
@@ -589,7 +595,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             <div className="mt-7 space-y-5">
               <div>
                 <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                  AUCTION START
+                  LELANG DIMULAI
                 </p>
                 <p className="mt-2 text-xs">
                   {formatDate(auction.start_at)}
@@ -598,7 +604,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
               <div>
                 <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                  AUCTION END
+                  LELANG BERAKHIR
                 </p>
                 <p className="mt-2 text-xs">
                   {formatDate(auction.end_at)}
@@ -609,18 +615,18 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             {isEnded && (
               <div className="mt-7 border border-[#dedbd3] bg-[#f8f7f3] p-5">
                 <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
-                  AUCTION OUTCOME
+                  HASIL LELANG
                 </p>
 
                 {auction.result_status === "winner_selected" && winnerBid ? (
                   <>
                     <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      HIGHEST BID RECORDED
+                      PENAWARAN TERTINGGI RECORDED
                     </p>
                     <div className="mt-4 space-y-3">
                       <div>
                         <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                          SUCCESSFUL BIDDER
+                          PENAWAR TERTINGGI
                         </p>
                         <p className="mt-1 text-sm font-medium">
                           {winnerBid.bidder_display_name}
@@ -628,7 +634,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                       </div>
                       <div>
                         <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                          FINAL BID
+                          PENAWARAN AKHIR
                         </p>
                         <p className="mt-1 text-xl font-semibold text-[#806a3d]">
                           {formatRupiah(Number(winnerBid.amount))}
@@ -639,7 +645,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 ) : auction.result_status === "reserve_not_met" ? (
                   <>
                     <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      RESERVE PRICE NOT MET
+                      HARGA RESERVASI TIDAK TERCAPAI
                     </p>
                     <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                       Lelang telah berakhir, tetapi penawaran tertinggi belum mencapai harga minimum yang ditetapkan.
@@ -648,7 +654,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 ) : auction.result_status === "no_bids" ? (
                   <>
                     <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      NO BIDS
+                      BELUM ADA PENAWARAN
                     </p>
                     <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                       Tidak ada penawaran yang tercatat pada lelang ini.
@@ -657,7 +663,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 ) : (
                   <>
                     <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      RESULT UNDER REVIEW
+                      HASIL SEDANG DITINJAU
                     </p>
                     <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
                       Lelang telah melewati waktu berakhir. Hasil resmi sedang menunggu pemrosesan sistem.
@@ -673,10 +679,10 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               </div>
             )}
 
-            {/* PARTICIPATION STATUS */}
+            {/* PARTISIPASI STATUS */}
             <div className="mt-8 border-t border-[#eeede8] pt-7">
               <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
-                PARTICIPATION
+                PARTISIPASI
               </p>
 
               {!user ? (
