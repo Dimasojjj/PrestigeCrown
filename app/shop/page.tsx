@@ -334,6 +334,8 @@ export default function ShopPage() {
   const [requestNote, setRequestNote] = useState("");
   const [enquiryType, setEnquiryType] =
     useState("availability");
+  const [preferredDate, setPreferredDate] = useState("");
+  const [preferredTime, setPreferredTime] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [requestFeedback, setRequestFeedback] = useState("");
   const [requestSuccess, setRequestSuccess] = useState(false);
@@ -662,6 +664,8 @@ export default function ShopPage() {
 
     setRequestType(type);
     setRequestNote("");
+    setPreferredDate("");
+    setPreferredTime("");
     setRequestFeedback("");
     setRequestSuccess(false);
     setEnquiryType("availability");
@@ -682,6 +686,11 @@ export default function ShopPage() {
       setRequestFeedback(
         "Configuration is only available for published vehicles."
       );
+      return;
+    }
+
+    if (requestType === "enquiry" && enquiryType === "test_drive" && (!preferredDate || !preferredTime)) {
+      setRequestFeedback("Pilih tanggal dan waktu yang diinginkan untuk test drive.");
       return;
     }
 
@@ -710,6 +719,7 @@ export default function ShopPage() {
             vehicle_name: `${selectedCar.brand} ${selectedCar.name}`,
             vehicle_slug: selectedCar.slug,
             enquiry_type: enquiryType,
+            ...(enquiryType === "test_drive" ? { preferred_date: preferredDate, preferred_time: preferredTime } : {}),
             note: requestNote.trim(),
           };
 
@@ -1969,7 +1979,7 @@ export default function ShopPage() {
               aria-modal="true"
               aria-label={
                 requestType === "configuration"
-                  ? "Vehicle specifications enquiry"
+                  ? "Spesifikasi kendaraan enquiry"
                   : "Vehicle enquiry"
               }
               initial={{
@@ -2122,7 +2132,7 @@ export default function ShopPage() {
                   {requestType === "enquiry" && (
                     <div>
                       <label className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#777a75]">
-                        ENQUIRY CATEGORY *
+                        JENIS PERTANYAAN *
                       </label>
                       <select
                         value={enquiryType}
@@ -2151,25 +2161,50 @@ export default function ShopPage() {
                         className="h-12 w-full border border-[#d5d1c8] bg-white/70 px-4 text-xs outline-none focus:border-[#b69a5c]"
                       >
                         <option value="availability">
-                          Vehicle availability
+                          Ketersediaan kendaraan
                         </option>
                         <option value="pricing">
-                          Pricing information
+                          Informasi harga
                         </option>
                         <option value="specifications">
                           Vehicle specifications
                         </option>
                         <option value="test_drive">
-                          Test drive
+                          Jadwal test drive
                         </option>
                         <option value="financing">
-                          Financing options
+                          Informasi pembiayaan
                         </option>
                         <option value="other">
-                          Other enquiry
+                          Pertanyaan lainnya
                         </option>
                       </select>
                     </div>
+                    
+                      {enquiryType === "test_drive" && (
+                        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                          <label className="block">
+                            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#777a75]">TANGGAL TEST DRIVE *</span>
+                            <input
+                              type="date"
+                              required
+                              value={preferredDate}
+                              onChange={(event) => setPreferredDate(event.target.value)}
+                              className="h-12 w-full border border-[#d5d1c8] bg-white/70 px-4 text-xs outline-none focus:border-[#C8A96E]"
+                            />
+                          </label>
+                          <label className="block">
+                            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#777a75]">WAKTU TEST DRIVE *</span>
+                            <input
+                              type="time"
+                              required
+                              value={preferredTime}
+                              onChange={(event) => setPreferredTime(event.target.value)}
+                              className="h-12 w-full border border-[#d5d1c8] bg-white/70 px-4 text-xs outline-none focus:border-[#C8A96E]"
+                            />
+                          </label>
+                        </div>
+                      )}
                   )}
 
                   <div>
