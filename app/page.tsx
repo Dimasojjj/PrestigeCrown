@@ -269,10 +269,10 @@ export default function Home() {
               ? undefined
               : { y: heroImageY, scale: heroImageScale }
           }
-          className="absolute inset-0"
+          className="hero-image-layer absolute inset-0"
         >
           <div
-            className="absolute inset-0 bg-cover bg-center"
+            className="hero-background-image absolute inset-0 bg-cover bg-center"
             style={{
              backgroundImage: "url('/images/hero-prestige.jpg')",
             }}
