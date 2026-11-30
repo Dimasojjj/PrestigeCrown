@@ -607,9 +607,6 @@ export default function ShopPage() {
   function openCar(car: Car) {
     setSelectedCar(car);
     setActiveImage(0);
-    setPaint(paintOptions[0]);
-    setWheel(wheelOptions[0]);
-    setInterior(interiorOptions[0]);
     setConfigureOpen(false);
     setZoomImage(false);
   }
@@ -2034,9 +2031,9 @@ export default function ShopPage() {
 
                 {requestType === "configuration" && (
                   <div className="mt-3 text-[10px] leading-6 text-[#55595a]">
-                    <p>Exterior preference: {paint.name}</p>
-                    <p>Wheel preference: {wheel}</p>
-                    <p>Interior preference: {interior}</p>
+                    <p>Exterior colour: {selectedCar?.exteriorColor || "Not recorded"}</p>
+                    <p>Wheel design: {selectedCar?.wheelDesign || "Not recorded"}</p>
+                    <p>Interior trim: {selectedCar?.interiorTrim || "Not recorded"}</p>
                   </div>
                 )}
               </div>
