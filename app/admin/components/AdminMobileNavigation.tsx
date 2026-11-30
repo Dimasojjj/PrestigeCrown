@@ -1,0 +1,108 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+
+type AdminNavigationItem = {
+  label: string;
+  href: string;
+  active?: boolean;
+};
+
+export default function AdminMobileNavigation({
+  items,
+}: {
+  items: AdminNavigationItem[];
+}) {
+  const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!open) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
+  return (
+    <div className="px-4 py-3 lg:hidden">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="admin-mobile-navigation"
+        onClick={() => setOpen((value) => !value)}
+        className="flex min-h-11 w-full items-center justify-between border border-white/15 px-4 text-[9px] font-semibold tracking-[0.18em] text-white/85 transition-colors hover:border-[#C8A96E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96E]"
+      >
+        <span>NAVIGASI ADMIN</span>
+        <span className="text-[#C8A96E]">{open ? "TUTUP" : "BUKA"}</span>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            key="admin-mobile-navigation-layer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0.12 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[90] lg:hidden"
+          >
+            <button
+              type="button"
+              aria-label="Tutup navigasi admin"
+              onClick={() => setOpen(false)}
+              className="absolute inset-0 bg-black/60"
+            />
+            <motion.nav
+              id="admin-mobile-navigation"
+              aria-label="Navigasi administrasi"
+              initial={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
+              animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
+              transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-y-0 left-0 flex w-[min(84vw,340px)] flex-col border-r border-white/10 bg-[#0D0E11] px-5 pb-6 pt-7 text-white shadow-2xl"
+            >
+              <div className="flex items-start justify-between border-b border-white/10 pb-6">
+                <div>
+                  <p className="text-[9px] font-semibold tracking-[0.28em] text-[#C8A96E]">PRESTIGE CROWN</p>
+                  <p className="mt-2 text-[9px] tracking-[0.2em] text-white/45">MENU ADMINISTRASI</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Tutup menu"
+                  className="flex h-11 w-11 items-center justify-center border border-white/15 text-lg text-white/75 transition-colors hover:border-[#C8A96E] hover:text-[#C8A96E]"
+                >
+                  ×
+                </button>
+              </div>
+
+              <div className="mt-6 grid gap-1">
+                {items.map((item, index) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={item.active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`flex min-h-12 items-center gap-4 border-b border-white/10 px-3 text-[10px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C8A96E] ${item.active ? "bg-[#C8A96E] text-[#0D0E11]" : "text-white/65 hover:bg-white/5 hover:text-white"}`}
+                  >
+                    <span className={item.active ? "text-[#0D0E11]/60" : "text-[#C8A96E]"}>{String(index + 1).padStart(2, "0")}</span>
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+              <p className="mt-auto pt-8 text-[8px] leading-5 tracking-[0.12em] text-white/35">
+                PRESTIGE CROWN · PANEL ADMINISTRASI
+              </p>
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
