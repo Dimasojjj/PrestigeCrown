@@ -532,6 +532,14 @@ button {
   background: linear-gradient(145deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.018));
 }
 
+.pc-bento-card-dark {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: var(--pc-radius-lg);
+  background: linear-gradient(145deg, #242a2d, #191e21);
+}
+
 /* Shimmer skeletons keep the final content geometry reserved */
 .pc-skeleton {
   position: relative;
