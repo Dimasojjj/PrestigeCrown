@@ -103,7 +103,7 @@ function StatusBadge({
     closed: "border-white/15 bg-white/5 text-white/50",
   };
 
-  const labels =
+  const labels: Record<string, string> =
     enquiryType === "test_drive"
       ? {
           pending: "Menunggu konfirmasi",
@@ -131,7 +131,7 @@ function StatusBadge({
         styles[normalized] || styles.pending
       }`}
     >
-      {labels[normalized as keyof typeof labels] || normalized.replaceAll("_", " ")}
+      {labels[normalized] || normalized.replaceAll("_", " ")}
     </span>
   );
 }
