@@ -62,7 +62,10 @@ export default function BidMonitoringClient() {
     }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- auction monitoring state is updated after the asynchronous request.
+    void load();
+  }, [load]);
 
   useEffect(() => {
     const clock = window.setInterval(() => setNow(Date.now()), 1000);
