@@ -789,6 +789,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
                   {canBid && (
                     <BidForm
+                      key={auction.id + "-" + nextMinimumBid}
                       auctionId={auction.id}
                       minimumBid={nextMinimumBid}
                       bidIncrement={Number(auction.bid_increment)}
