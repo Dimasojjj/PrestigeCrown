@@ -61,6 +61,7 @@ export default function AuctionSettlementsPage() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- state updates occur after the asynchronous settlements request.
     void loadSettlements();
   }, [loadSettlements]);
 
