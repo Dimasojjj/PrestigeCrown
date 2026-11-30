@@ -41,7 +41,7 @@ body {
   background: var(--pc-bg-light);
   color: var(--pc-text-on-light);
   font-family: var(--pc-font-interface);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.65;
   font-feature-settings: "kern";
   text-rendering: optimizeLegibility;
