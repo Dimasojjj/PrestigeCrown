@@ -12,73 +12,30 @@ import { useParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import SiteHeader from "../../components/SiteHeader";
 import VehicleConcierge from "../../components/VehicleConcierge";
-import { vehicles } from "../vehicles";
+type VehicleDetail = {
+  slug: string;
+  name: string;
+  brand: string;
+  category: string;
+  year: number;
+  power: string;
+  price: number;
+  priceLabel: string;
+  condition: string;
+  image: string;
+  gallery: string[];
+  mileage: string;
+  transmission: string;
+  description: string;
+  exterior_color: string;
+  wheel_design: string;
+  interior_trim: string;
+  status: string;
+};
 
 const WISHLIST_KEY = "prestige-crown-wishlist";
 const COMPARE_KEY = "prestige-crown-compare";
 const UPDATE_EVENT = "prestige-crown-vehicles-updated";
-
-const paints = [
-  {
-    name: "Carrara White",
-    hex: "#e9e8e3",
-    description: "Elegant solid finish",
-  },
-  {
-    name: "Jet Black",
-    hex: "#17191b",
-    description: "Deep metallic finish",
-  },
-  {
-    name: "Guards Red",
-    hex: "#9e2829",
-    description: "Sport-inspired finish",
-  },
-  {
-    name: "GT Silver",
-    hex: "#aeb1b1",
-    description: "Refined metallic finish",
-  },
-  {
-    name: "Crown Gold",
-    hex: "#b49a62",
-    description: "Exclusive premium finish",
-  },
-];
-
-const wheels = [
-  {
-    name: "Sport Design",
-    detail: "Dynamic multi-spoke appearance",
-  },
-  {
-    name: "Classic Multi-Spoke",
-    detail: "Timeless luxury styling",
-  },
-  {
-    name: "Performance Black",
-    detail: "Dark performance-inspired finish",
-  },
-];
-
-const interiors = [
-  {
-    name: "Black Leather",
-    detail: "Classic and understated",
-  },
-  {
-    name: "Cognac Brown",
-    detail: "Warm premium character",
-  },
-  {
-    name: "Ivory",
-    detail: "Light and sophisticated atmosphere",
-  },
-];
-
-type Paint = (typeof paints)[number];
-type Wheel = (typeof wheels)[number];
-type Interior = (typeof interiors)[number];
 
 function readStoredList(key: string): string[] {
   try {
@@ -215,42 +172,12 @@ function SpecItem({
   );
 }
 
-function OptionHeading({
-  step,
-  title,
-  subtitle,
-}: {
-  step: string;
-  title: string;
-  subtitle: string;
-}) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#e2e1dc] pb-4">
-      <div>
-        <p className="text-[9px] tracking-[.17em] text-[#a18a5c]">
-          {step}
-        </p>
-        <h3 className="mt-2 text-xl font-light">{title}</h3>
-      </div>
-      <span className="text-[8px] tracking-[.15em] text-[#92928c]">
-        {subtitle}
-      </span>
-    </div>
-  );
-}
-
 function VehicleDetailContent() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
 
-  const car = useMemo(
-    () => vehicles.find((item) => item.slug === slug),
-    [slug]
-  );
-
-  const [paint, setPaint] = useState<Paint>(paints[0]);
-  const [wheel, setWheel] = useState<Wheel>(wheels[0]);
-  const [interior, setInterior] = useState<Interior>(interiors[0]);
+  const [car, setCar] = useState<VehicleDetail | null>(null);
+  const [vehicleLoading, setVehicleLoading] = useState(true);
 
   const [activeImage, setActiveImage] = useState(0);
   const [wishlist, setWishlist] = useState<string[]>([]);
@@ -258,21 +185,83 @@ function VehicleDetailContent() {
   const [storageReady, setStorageReady] = useState(false);
   const [notice, setNotice] = useState("");
 
-  const gallery = useMemo(() => {
-    if (!car) return [];
+  useEffect(() => {
+    let active = true;
 
-    const additionalImages = (
-      car as typeof car & { gallery?: string[] }
-    ).gallery;
+    async function loadVehicle() {
+      setVehicleLoading(true);
+      setCar(null);
 
-    return Array.from(
-      new Set(
-        [car.image, ...(additionalImages || [])].filter(
-          (image): image is string => Boolean(image)
-        )
-      )
-    );
-  }, [car]);
+      try {
+        const response = await fetch("/api/vehicles", {
+          method: "GET",
+          cache: "no-store",
+        });
+        const result = await response.json();
+
+        if (!response.ok || !result.success || !Array.isArray(result.data)) {
+          throw new Error("Unable to load vehicle details.");
+        }
+
+        const vehicle = result.data.find(
+          (item: Record<string, unknown>) => item.slug === slug
+        );
+
+        if (!vehicle) {
+          if (active) setCar(null);
+          return;
+        }
+
+        const image = typeof vehicle.image === "string" ? vehicle.image : "";
+        const gallery = [
+          image,
+          vehicle.image_2,
+          vehicle.image_3,
+          vehicle.image_4,
+        ].filter((value): value is string => typeof value === "string" && value.length > 0);
+
+        const price = Number(vehicle.price || 0);
+
+        if (active) {
+          setCar({
+            slug: String(vehicle.slug),
+            name: String(vehicle.name || ""),
+            brand: String(vehicle.brand || ""),
+            category: String(vehicle.category || ""),
+            year: Number(vehicle.year || 0),
+            power: String(vehicle.power || "Not specified"),
+            price,
+            priceLabel: price > 0
+              ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(price)
+              : "Price on request",
+            condition: "Pre-Owned",
+            image,
+            gallery,
+            mileage: String(vehicle.mileage || "Not specified"),
+            transmission: String(vehicle.transmission || "Not specified"),
+            description: String(vehicle.description || ""),
+            exterior_color: String(vehicle.exterior_color || "Not recorded"),
+            wheel_design: String(vehicle.wheel_design || "Not recorded"),
+            interior_trim: String(vehicle.interior_trim || "Not recorded"),
+            status: String(vehicle.status || "unavailable"),
+          });
+        }
+      } catch {
+        if (active) setCar(null);
+      } finally {
+        if (active) setVehicleLoading(false);
+      }
+    }
+
+    if (slug) void loadVehicle();
+    else setVehicleLoading(false);
+
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const gallery = useMemo(() => car?.gallery ?? [], [car]);
 
   useEffect(() => {
     const updateStorage = () => {
@@ -352,6 +341,24 @@ function VehicleDetailContent() {
     );
   };
 
+  if (vehicleLoading) {
+    return (
+      <main className="min-h-screen bg-[#f8f8f6] text-[#17191b]">
+        <SiteHeader />
+        <section className="mx-auto max-w-[1500px] space-y-5 px-5 pb-20 pt-36 md:px-12 lg:px-[7.5vw]">
+          <div className="pc-skeleton h-3 w-28" />
+          <div className="pc-skeleton h-10 w-2/3 max-w-xl" />
+          <div className="pc-skeleton aspect-[16/8] w-full" />
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="pc-skeleton h-24" />
+            <div className="pc-skeleton h-24" />
+            <div className="pc-skeleton h-24" />
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   if (!car) {
     return (
       <main className="min-h-screen bg-[#f8f8f6] text-[#17191b]">
@@ -386,9 +393,9 @@ function VehicleDetailContent() {
   };
 
   const selectedConfiguration = {
-    paint: paint.name,
-    wheel: wheel.name,
-    interior: interior.name,
+    paint: car.exterior_color,
+    wheel: car.wheel_design,
+    interior: car.interior_trim,
   };
 
   return (
@@ -473,7 +480,7 @@ function VehicleDetailContent() {
                 href="#configure"
                 className="flex min-h-12 flex-1 items-center justify-center bg-[#17191b] px-5 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#a18a5c]"
               >
-                CONFIGURE YOURS ↗
+                VIEW RECORDED SPECS ↗
               </a>
 
               <VehicleConcierge
@@ -674,246 +681,61 @@ function VehicleDetailContent() {
         </div>
       </section>
 
-      {/* CONFIGURATOR */}
+      {/* RECORDED VEHICLE SPECIFICATIONS */}
       <section
         id="configure"
-        className="scroll-mt-24 px-5 py-16 md:px-12 md:py-24 lg:px-[7.5vw]"
+        className="scroll-mt-24 bg-[#f8f8f6] px-5 py-16 md:px-12 md:py-24 lg:px-[7.5vw]"
       >
-        <div className="mx-auto max-w-[1500px]">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65 }}
-            className="max-w-2xl"
-          >
-            <SectionLabel>02 / PERSONAL CONFIGURATION</SectionLabel>
-
-            <h2 className="mt-5 text-4xl font-light tracking-[-.05em] md:text-6xl">
-              Make it uniquely yours.
+        <div className="mx-auto grid max-w-[1500px] gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-16">
+          <div>
+            <SectionLabel>02 / RECORDED VEHICLE DETAILS</SectionLabel>
+            <h2 className="mt-5 max-w-2xl text-4xl font-light tracking-[-.05em] md:text-6xl">
+              The vehicle as it is.
             </h2>
-
-            <p className="mt-5 text-sm leading-8 text-[#777873]">
-              Explore a selection of exterior finishes, wheel designs,
-              and interior materials. Create your preferred combination
-              and send your configuration directly to our team.
+            <p className="mt-5 max-w-2xl text-sm leading-8 text-[#777873]">
+              These specifications describe this individual pre-owned vehicle and are maintained by the PRESTIGE CROWN inventory team. They are not customisation options. Refer to the actual photographs and inspection information when assessing its condition.
             </p>
-          </motion.div>
 
-          <div className="mt-14 grid gap-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-20">
-            {/* CONFIGURATION OPTIONS */}
-            <div className="space-y-12">
-              {/* PAINT */}
-              <div>
-                <OptionHeading
-                  step="STEP 01"
-                  title="Exterior colour"
-                  subtitle="SELECT YOUR FINISH"
-                />
-
-                <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                  {paints.map((option) => (
-                    <button
-                      key={option.name}
-                      type="button"
-                      onClick={() => setPaint(option)}
-                      aria-pressed={paint.name === option.name}
-                      className={`group flex items-center gap-3 border p-3 text-left transition ${
-                        paint.name === option.name
-                          ? "border-[#a18a5c] bg-[#faf9f5]"
-                          : "border-[#e5e4df] hover:border-[#aaa89f]"
-                      }`}
-                    >
-                      <span
-                        className="h-10 w-10 shrink-0 rounded-full border border-black/10 shadow-sm"
-                        style={{ backgroundColor: option.hex }}
-                      />
-
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[10px] font-medium">
-                          {option.name}
-                        </span>
-                        <span className="mt-1 block text-[8px] text-[#92928c]">
-                          {option.description}
-                        </span>
-                      </span>
-
-                      {paint.name === option.name && (
-                        <span className="ml-auto text-xs text-[#a18a5c]">
-                          ✓
-                        </span>
-                      )}
-                    </button>
-                  ))}
-                </div>
+            <div className="mt-10 grid gap-3 sm:grid-cols-2">
+              <div className="pc-card-interactive border border-[#e4e3dd] bg-white p-5">
+                <p className="text-[9px] tracking-[.16em] text-[#92928c]">EXTERIOR COLOUR</p>
+                <p className="mt-3 text-base font-medium">{car.exterior_color}</p>
               </div>
-
-              {/* WHEELS */}
-              <div>
-                <OptionHeading
-                  step="STEP 02"
-                  title="Wheel design"
-                  subtitle="SELECT YOUR DESIGN"
-                />
-
-                <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                  {wheels.map((option) => (
-                    <button
-                      key={option.name}
-                      type="button"
-                      onClick={() => setWheel(option)}
-                      aria-pressed={wheel.name === option.name}
-                      className={`min-h-28 border p-4 text-left transition ${
-                        wheel.name === option.name
-                          ? "border-[#17191b] bg-[#f7f6f2]"
-                          : "border-[#e5e4df] hover:border-[#aaa89f]"
-                      }`}
-                    >
-                      <span className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-medium">
-                          {option.name}
-                        </span>
-
-                        {wheel.name === option.name && (
-                          <span className="text-[#a18a5c]">✓</span>
-                        )}
-                      </span>
-
-                      <span className="mt-3 block text-[9px] leading-5 text-[#92928c]">
-                        {option.detail}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+              <div className="pc-card-interactive border border-[#e4e3dd] bg-white p-5">
+                <p className="text-[9px] tracking-[.16em] text-[#92928c]">WHEEL DESIGN</p>
+                <p className="mt-3 text-base font-medium">{car.wheel_design}</p>
               </div>
-
-              {/* INTERIOR */}
-              <div>
-                <OptionHeading
-                  step="STEP 03"
-                  title="Interior selection"
-                  subtitle="SELECT YOUR MATERIAL"
-                />
-
-                <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                  {interiors.map((option) => (
-                    <button
-                      key={option.name}
-                      type="button"
-                      onClick={() => setInterior(option)}
-                      aria-pressed={interior.name === option.name}
-                      className={`min-h-28 border p-4 text-left transition ${
-                        interior.name === option.name
-                          ? "border-[#17191b] bg-[#f7f6f2]"
-                          : "border-[#e5e4df] hover:border-[#aaa89f]"
-                      }`}
-                    >
-                      <span className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-medium">
-                          {option.name}
-                        </span>
-
-                        {interior.name === option.name && (
-                          <span className="text-[#a18a5c]">✓</span>
-                        )}
-                      </span>
-
-                      <span className="mt-3 block text-[9px] leading-5 text-[#92928c]">
-                        {option.detail}
-                      </span>
-                    </button>
-                  ))}
-                </div>
+              <div className="pc-card-interactive border border-[#e4e3dd] bg-white p-5">
+                <p className="text-[9px] tracking-[.16em] text-[#92928c]">INTERIOR TRIM</p>
+                <p className="mt-3 text-base font-medium">{car.interior_trim}</p>
+              </div>
+              <div className="pc-card-interactive border border-[#e4e3dd] bg-white p-5">
+                <p className="text-[9px] tracking-[.16em] text-[#92928c]">MILEAGE</p>
+                <p className="mt-3 text-base font-medium">{car.mileage}</p>
               </div>
             </div>
-
-            {/* LIVE SUMMARY */}
-            <aside className="h-fit border border-[#e4e3dd] bg-[#f8f8f6] lg:sticky lg:top-28">
-              <div className="relative overflow-hidden bg-[#17191b] px-6 py-7 text-white md:px-8">
-                <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full border border-white/10" />
-                <div className="pointer-events-none absolute -right-5 -top-9 h-32 w-32 rounded-full border border-white/10" />
-
-                <div className="relative">
-                  <SectionLabel>YOUR CONFIGURATION</SectionLabel>
-
-                  <h3 className="mt-4 text-2xl font-light tracking-tight">
-                    {car.name}
-                  </h3>
-
-                  <p className="mt-2 text-[9px] tracking-[.16em] text-white/50">
-                    {car.brand} / {car.year}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-6 md:p-8">
-                <div className="flex items-center justify-between border-b border-[#e2e1dc] pb-5">
-                  <span className="text-[9px] tracking-[.16em] text-[#858680]">
-                    VEHICLE PRICE
-                  </span>
-
-                  <span className="text-sm font-medium">
-                    {car.priceLabel}
-                  </span>
-                </div>
-
-                <div className="space-y-6 py-7">
-                  <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <p className="text-[8px] tracking-[.16em] text-[#92928c]">
-                        EXTERIOR FINISH
-                      </p>
-
-                      <p className="mt-2 text-xs font-medium">
-                        {paint.name}
-                      </p>
-                    </div>
-
-                    <span
-                      className="h-9 w-9 rounded-full border border-black/10 shadow-sm"
-                      style={{ backgroundColor: paint.hex }}
-                    />
-                  </div>
-
-                  <div>
-                    <p className="text-[8px] tracking-[.16em] text-[#92928c]">
-                      WHEEL DESIGN
-                    </p>
-
-                    <p className="mt-2 text-xs font-medium">
-                      {wheel.name}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-[8px] tracking-[.16em] text-[#92928c]">
-                      INTERIOR MATERIAL
-                    </p>
-
-                    <p className="mt-2 text-xs font-medium">
-                      {interior.name}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="border-t border-[#e2e1dc] pt-6">
-                  <p className="text-[9px] leading-6 text-[#858680]">
-                    Your selections will be included in your configuration
-                    request. Final specifications and availability will
-                    be confirmed by our team.
-                  </p>
-
-                  <div className="mt-6">
-                    <VehicleConcierge
-                      vehicle={conciergeVehicle}
-                      configuration={selectedConfiguration}
-                      mode="both"
-                    />
-                  </div>
-                </div>
-              </div>
-            </aside>
           </div>
+
+          <aside className="pc-glass-light h-fit border border-[#e4e3dd] bg-white p-6 md:p-8 lg:sticky lg:top-28">
+            <SectionLabel>PRESTIGE CROWN / VEHICLE RECORD</SectionLabel>
+            <h3 className="mt-4 text-2xl font-light">{car.name}</h3>
+            <p className="mt-2 text-[9px] tracking-[.16em] text-[#858680]">{car.brand} / {car.year}</p>
+            <div className="mt-7 space-y-5 border-t border-[#e2e1dc] pt-6">
+              <SpecItem label="EXTERIOR COLOUR" value={car.exterior_color} />
+              <SpecItem label="WHEEL DESIGN" value={car.wheel_design} />
+              <SpecItem label="INTERIOR TRIM" value={car.interior_trim} />
+            </div>
+            <p className="mt-6 text-[10px] leading-6 text-[#858680]">
+              Ask our Concierge team about this vehicle's recorded specifications, availability, or inspection information.
+            </p>
+            <div className="mt-6">
+              <VehicleConcierge
+                vehicle={conciergeVehicle}
+                configuration={selectedConfiguration}
+                mode="enquiry"
+              />
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -970,7 +792,7 @@ export default function VehicleDetailPage() {
       fallback={
         <main className="flex min-h-screen items-center justify-center bg-[#f8f8f6] text-[#17191b]">
           <p className="text-xs tracking-[0.2em] text-[#a18a5c]">
-            LOADING VEHICLE...
+            <span className="pc-skeleton inline-block h-3 w-36" />
           </p>
         </main>
       }
