@@ -124,8 +124,8 @@ async function VehicleDetailContent({ id }: { id: string }) {
   ].filter(Boolean) as string[];
 
   return (
-    <main className="min-h-screen bg-[#f4f3ef] text-[#1b1d1d]">
-      <header className="border-b border-[#deddd7] bg-white px-5 py-6 md:px-10">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#1b1d1d]">
+      <header className="border-b border-[#deddd7] bg-white/90 px-5 py-5 md:px-10">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-[9px] font-semibold tracking-[.28em] text-[#9b8252]">
@@ -146,7 +146,7 @@ async function VehicleDetailContent({ id }: { id: string }) {
       </header>
 
       {/* GLOBAL ADMIN NAVIGATION */}
-      <nav className="sticky top-0 z-30 border-b border-[#deddd7] bg-white/95 shadow-sm backdrop-blur-md">
+      <nav className="sticky top-0 z-30 border-b border-[#dedbd3] bg-white/90 shadow-sm backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-5 scrollbar-none md:px-10">
           {adminNav.map((item) => {
             const active = item.href === "/admin/inventory";
