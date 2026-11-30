@@ -266,8 +266,8 @@ export default function Home() {
   });
 
   // The hero photograph simply recedes into the page while scrolling.
-  const heroImageY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
+  const heroImageY = useTransform(scrollYProgress, [0, 1], ["0%", "7%"]);
+  const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
 
   const nextCar = () => {
     if (cars.length < 2) return;
@@ -432,10 +432,11 @@ export default function Home() {
           {activeVehicle ? (
           <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: reduceMotion ? 0.01 : 0.72, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={reduceMotion ? undefined : { y: -3 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.62, ease: [0.22, 1, 0.36, 1] }}
               className="pc-card-interactive relative min-h-[300px] overflow-hidden bg-[#EAE9E5] sm:min-h-[400px] md:min-h-[560px]"
             >
               <AnimatePresence mode="wait" initial={false}>
