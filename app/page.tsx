@@ -529,7 +529,7 @@ export default function Home() {
                       KILOMETER
                     </p>
                     <p className="mt-2 text-base sm:text-lg">
-                      {activeVehicle.mileage}
+                      {activeVehicle.mileage} km
                     </p>
                   </div>
                   <div className="col-span-2 sm:col-span-1">
