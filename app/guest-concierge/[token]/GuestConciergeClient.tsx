@@ -69,6 +69,7 @@ export default function GuestConciergeClient({
   }, [apiUrl]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- conversation state is updated after the asynchronous request.
     void loadConversation();
   }, [loadConversation]);
 
