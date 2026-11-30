@@ -6,7 +6,7 @@
 The identity is a restrained dark automotive gallery: deep charcoal surfaces, champagne-metal accents, editorial serif headlines, precise sans-serif vehicle data, and real photography. It must feel considered rather than ornamental.
 
 ## First impression
-The homepage hero remains the existing photograph, source, and crop. Do not add filters, gradients, overlays, grain, borders, frames, or decorative lighting to it. Keep the existing restrained scroll-linked recession only. The hero's copy and controls must remain legible and correctly composed at every viewport.
+The homepage hero remains the existing photograph, source, and crop. A single restrained left-edge gradient may support copy legibility, but do not alter the photograph, add grain, borders, frames, or decorative lighting. Keep the existing restrained scroll-linked recession only. The hero's copy and controls must remain legible and correctly composed at every viewport.
 
 ## Palette
 Use semantic tokens, never ad-hoc hex values inside page components.
