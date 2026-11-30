@@ -1,0 +1,78 @@
+/* PRESTIGE CROWN — Atelier of Motion design tokens
+   Source of truth for semantic UI colors, type, geometry and motion.
+   Components should consume these tokens instead of inline brand hex values.
+*/
+:root {
+  color-scheme: light;
+  --pc-color-obsidian: #101416;
+  --pc-color-carbon: #171d20;
+  --pc-color-graphite: #252d30;
+  --pc-color-porcelain: #f3f0e8;
+  --pc-color-chalk: #fcfaf5;
+  --pc-color-brass: #c5a66a;
+  --pc-color-pale-brass: #e0cca0;
+  --pc-color-steel: #a5adae;
+  --pc-color-ink: #202527;
+  --pc-color-muted-ink: #667073;
+  --pc-color-success: #567a68;
+  --pc-color-warning: #a77b3d;
+  --pc-color-danger: #a9564f;
+
+  --pc-bg-dark: var(--pc-color-obsidian);
+  --pc-surface-dark: var(--pc-color-carbon);
+  --pc-surface-raised-dark: var(--pc-color-graphite);
+  --pc-text-on-dark: var(--pc-color-porcelain);
+  --pc-text-muted-on-dark: var(--pc-color-steel);
+  --pc-bg-light: var(--pc-color-porcelain);
+  --pc-surface-light: var(--pc-color-chalk);
+  --pc-text-on-light: var(--pc-color-ink);
+  --pc-text-muted-on-light: var(--pc-color-muted-ink);
+  --pc-accent: var(--pc-color-brass);
+  --pc-accent-strong: var(--pc-color-pale-brass);
+  --pc-border-dark: rgb(255 255 255 / 12%);
+  --pc-border-light: rgb(32 37 39 / 14%);
+
+  --pc-font-display: "Cormorant Garamond", Georgia, serif;
+  --pc-font-interface: "Manrope", Arial, sans-serif;
+  --pc-font-numeric: "Manrope", Arial, sans-serif;
+
+  --pc-space-1: 0.25rem;
+  --pc-space-2: 0.5rem;
+  --pc-space-3: 0.75rem;
+  --pc-space-4: 1rem;
+  --pc-space-6: 1.5rem;
+  --pc-space-8: 2rem;
+  --pc-space-12: 3rem;
+  --pc-space-16: 4rem;
+  --pc-space-24: 6rem;
+
+  --pc-radius-control: 2px;
+  --pc-radius-card: 4px;
+  --pc-radius-overlay: 8px;
+  --pc-shadow-raised: 0 14px 36px rgb(0 0 0 / 18%);
+
+  --pc-motion-fast: 160ms;
+  --pc-motion-standard: 260ms;
+  --pc-motion-editorial: 650ms;
+  --pc-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --pc-content-max: 1440px;
+  --pc-page-gutter: clamp(20px, 5vw, 80px);
+  --pc-header-height: 76px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pc-color-brass);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
