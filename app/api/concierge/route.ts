@@ -106,6 +106,13 @@ if (
   throw authError;
 }
 
+    if (type === "enquiry" && enquiry_type === "test_drive" && !user) {
+      return NextResponse.json(
+        { success: false, message: "Silakan masuk ke akun customer untuk mengatur jadwal test drive." },
+        { status: 401 }
+      );
+    }
+
     let customerId: string;
 
     if (user) {
