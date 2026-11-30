@@ -60,7 +60,7 @@ export default function AdminVehiclePreview({
           type="button"
           aria-pressed={mode === "3d"}
           onClick={() => setMode("3d")}
-          className={`min-h-11 px-3 text-[8px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#806a3d] ${mode === "3d" ? "bg-[#17191b] text-white" : "bg-white text-[#777873] hover:bg-[#f8f7f3]"}`}
+          className={`min-h-11 px-3 text-[8px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#806a3d] ${mode === "3d" ? "bg-[#17191b] text-white" : "bg-white text-[#777873] hover:bg-[#f8f7f3]"}`}
         >
           MODEL 3D
         </button>
@@ -68,7 +68,7 @@ export default function AdminVehiclePreview({
           type="button"
           aria-pressed={mode === "2d"}
           onClick={() => setMode("2d")}
-          className={`min-h-11 px-3 text-[8px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#806a3d] ${mode === "2d" ? "bg-[#17191b] text-white" : "bg-white text-[#777873] hover:bg-[#f8f7f3]"}`}
+          className={`min-h-11 px-3 text-[8px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#806a3d] ${mode === "2d" ? "bg-[#17191b] text-white" : "bg-white text-[#777873] hover:bg-[#f8f7f3]"}`}
         >
           GALERI FOTO 2D
         </button>
