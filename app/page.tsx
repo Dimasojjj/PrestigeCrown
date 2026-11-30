@@ -88,14 +88,14 @@ function BrandLogo({ dark = false }: { dark?: boolean }) {
       aria-label="Prestige Crown Home"
       className={`flex items-center gap-3 ${dark ? "text-[#151719]" : "text-white"}`}
     >
-      <span className="flex h-10 w-10 items-center justify-center border border-[#D7B76A] text-[#D7B76A]">
+      <span className="flex h-10 w-10 items-center justify-center border border-[#C8A96E] text-[#C8A96E]">
         <CrownMark />
       </span>
       <span className="leading-none">
         <span className="block text-[14px] font-semibold tracking-[0.22em]">
           PRESTIGE
         </span>
-        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#D7B76A]">
+        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#C8A96E]">
           CROWN
         </span>
       </span>
@@ -113,10 +113,10 @@ function SectionLabel({
   return (
     <div
       className={`flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] ${
-        light ? "text-[#D7B76A]" : "text-[#9B804C]"
+        light ? "text-[#C8A96E]" : "text-[#9B804C]"
       }`}
     >
-      <span className="h-px w-8 bg-[#D7B76A]" />
+      <span className="h-px w-8 bg-[#C8A96E]" />
       {children}
     </div>
   );
@@ -321,11 +321,11 @@ export default function Home() {
               transition={{ duration: 0.85, delay: 0.35 }}
               className="max-w-3xl"
             >
-              <p className="mb-4 text-[9px] font-semibold tracking-[0.28em] text-[#E0CCA0] sm:text-[10px]">
+              <p className="mb-4 text-[9px] font-semibold tracking-[0.28em] text-[#E4D1A5] sm:text-[10px]">
                 PILIHAN OTOMOTIF PRESTIGE CROWN
               </p>
               <h1 className="pc-display max-w-3xl text-5xl leading-[0.94] tracking-[-0.035em] text-[#FCFAF5] sm:text-6xl md:text-7xl lg:text-[88px]">
-                Temukan mobil <span className="italic text-[#E0CCA0]">pilihan Anda.</span>
+                Temukan mobil <span className="italic text-[#E4D1A5]">pilihan Anda.</span>
               </h1>
               <p className="mt-5 max-w-lg text-xs leading-6 text-white/85 sm:mt-6 sm:text-sm sm:leading-7">
                 Koleksi mobil pilihan dengan informasi kendaraan yang jelas dan pendampingan langsung dari tim Prestige Crown.
@@ -478,7 +478,7 @@ export default function Home() {
 
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between sm:bottom-8 sm:left-8 sm:right-8">
                 <div>
-                  <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
+                  <p className="text-[9px] tracking-[0.25em] text-[#C8A96E]">
                     {activeVehicle.brand}
                   </p>
                   <h3 className="mt-2 text-2xl font-medium tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
@@ -573,7 +573,7 @@ export default function Home() {
 
                   <span className="text-[10px] tracking-[0.18em] text-[#888A87]">
                     {String(activeCar + 1).padStart(2, "0")}
-                    <span className="mx-2 text-[#D7B76A]">/</span>
+                    <span className="mx-2 text-[#C8A96E]">/</span>
                     {String(cars.length).padStart(2, "0")}
                   </span>
                 </div>
@@ -730,10 +730,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EXCLUSIVE SERVICE */}
+      {/* LAYANAN SHOWROOM */}
       <section
         id="experience"
-        className="overflow-hidden bg-[#171A1C] px-5 py-16 text-white sm:px-6 sm:py-24 md:px-12 md:py-32 lg:px-20"
+        className="overflow-hidden bg-[#16181D] px-5 py-16 text-white sm:px-6 sm:py-24 md:px-12 md:py-32 lg:px-20"
       >
         <div className="mx-auto max-w-[1400px]">
           <div className="grid items-center gap-9 md:grid-cols-[0.85fr_1.15fr] md:gap-16 lg:gap-24">
@@ -745,31 +745,29 @@ export default function Home() {
             >
               <SectionLabel light>EXCLUSIVE SERVICE</SectionLabel>
 
-              <p className="mt-7 text-[9px] tracking-[0.28em] text-[#D7B76A] sm:mt-10">
+              <p className="mt-7 text-[9px] tracking-[0.28em] text-[#C8A96E] sm:mt-10">
                 LEBIH DARI PEMBELIAN
               </p>
 
               <h2 className="mt-4 text-3xl font-medium leading-[1.08] tracking-[-0.06em] sm:text-4xl md:text-6xl">
-                Not just the
+                Pendampingan
                 <br />
-                destination.
+                sejak awal
                 <br />
-                <span className="font-light italic text-[#D7B76A]">
-                  The experience.
+                <span className="font-light italic text-[#C8A96E]">
+                  hingga serah terima.
                 </span>
               </h2>
 
               <p className="mt-6 max-w-md text-xs leading-6 text-white/55 sm:mt-8 sm:text-sm sm:leading-7">
-                From your first discovery to the moment you take the wheel,
-                every detail deserves thoughtful attention. Experience a more
-                personal approach to finding your next automobile.
+                Tim kami membantu menjawab pertanyaan, mengatur kunjungan, dan memberikan informasi yang diperlukan sebelum Anda menentukan pilihan.
               </p>
 
               <a
                 href="#contact"
                 className="pc-gold-button mt-7 w-fit !px-4 !py-3 !text-[9px] sm:mt-10 sm:!px-6 sm:!py-4 sm:!text-[10px]"
               >
-                DISCOVER OUR EXPERIENCE <ArrowIcon diagonal />
+                LIHAT LAYANAN <ArrowIcon diagonal />
               </a>
             </motion.div>
 
@@ -779,7 +777,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
-                className="group relative col-span-2 aspect-[16/8] overflow-hidden bg-[#292D31]"
+                className="group relative col-span-2 aspect-[16/8] overflow-hidden bg-[#22252C]"
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"
@@ -795,7 +793,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.12 }}
-                className="group relative aspect-square overflow-hidden bg-[#292D31]"
+                className="group relative aspect-square overflow-hidden bg-[#22252C]"
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110"
@@ -811,7 +809,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.24 }}
-                className="flex aspect-square flex-col justify-between border border-[#D7B76A]/40 p-4 transition-colors duration-500 hover:bg-[#D7B76A]/10 sm:p-7"
+                className="flex aspect-square flex-col justify-between border border-[#C8A96E]/40 p-4 transition-colors duration-500 hover:bg-[#C8A96E]/10 sm:p-7"
               >
                 <CrownMark />
 
@@ -855,7 +853,7 @@ export default function Home() {
                 transition={{ duration: 0.35 }}
                 className="flex gap-4 border-b border-white/10 py-5 sm:border-b-0 sm:border-r sm:px-5 sm:first:pl-0 sm:last:border-r-0"
               >
-                <span className="text-xl font-light text-[#D7B76A]">
+                <span className="text-xl font-light text-[#C8A96E]">
                   {item.number}
                 </span>
                 <div>
@@ -997,7 +995,7 @@ export default function Home() {
       {/* CONTACT */}
       <section
         id="contact"
-        className="relative overflow-hidden bg-[#D7B76A] px-5 py-16 sm:px-6 sm:py-20 md:px-12 md:py-32 lg:px-20"
+        className="relative overflow-hidden bg-[#C8A96E] px-5 py-16 sm:px-6 sm:py-20 md:px-12 md:py-32 lg:px-20"
       >
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -1007,7 +1005,7 @@ export default function Home() {
           className="mx-auto flex max-w-[1400px] flex-col justify-between gap-12 md:flex-row md:items-end"
         >
           <div>
-            <p className="text-[9px] font-semibold tracking-[0.3em] text-[#292D31]/65">
+            <p className="text-[9px] font-semibold tracking-[0.3em] text-[#22252C]/65">
               HUBUNGI PRESTIGE CROWN
             </p>
             <h2 className="mt-5 text-3xl font-semibold leading-[1.05] tracking-[-0.06em] text-[#151719] sm:mt-7 sm:text-4xl md:text-7xl">
