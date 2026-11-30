@@ -814,15 +814,15 @@ export default function Home() {
             </h2>
           </div>
 
-          <a
-            href="mailto:hello@prestigecrown.com"
+          <Link
+            href="/contact"
             className="group inline-flex items-center justify-between gap-6 border-b border-[#151719]/50 pb-3 text-[9px] font-bold tracking-[0.16em] transition-all hover:gap-8 sm:gap-10 sm:pb-4 sm:text-[10px] sm:tracking-[0.2em] sm:hover:gap-16"
           >
             CONNECT WITH US
             <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
               <ArrowIcon diagonal />
             </span>
-          </a>
+          </Link>
         </motion.div>
       </section>
 
@@ -842,10 +842,11 @@ export default function Home() {
               <p className="pc-footer-heading">EXPLORE</p>
               <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
                 <a href="#home" className="pc-footer-link">Home</a>
-                <a href="#collection" className="pc-footer-link">Collection</a>
-                <a href="#experience" className="pc-footer-link">Exclusive Service</a>
-                <a href="#driving-experience" className="pc-footer-link">Driving Experience</a>
-                <a href="#about" className="pc-footer-link">About us</a>
+                <Link href="/shop" className="pc-footer-link">Collection</Link>
+                <Link href="/auctions" className="pc-footer-link">Auctions</Link>
+                <Link href="/services" className="pc-footer-link">Services</Link>
+                <Link href="/about" className="pc-footer-link">Our Story</Link>
+                <Link href="/auctions/terms" className="pc-footer-link">Auction Terms</Link>
               </div>
             </div>
 
