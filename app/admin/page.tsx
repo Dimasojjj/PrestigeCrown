@@ -184,7 +184,7 @@ async function getInventoryStats() {
 async function getOperationsStats() {
   try {
     const supabase = createSupabaseServer();
-    const [inventoryValueResult, liveAuctionsResult, bidsResult, testDriveResult] =
+    const [inventoryValueResult, liveAuctionsResult, bidsResult, testDriveResult, soldVehiclesResult] =
       await Promise.all([
         supabase
           .from("vehicles")
@@ -201,13 +201,19 @@ async function getOperationsStats() {
           .from("vehicle_enquiries")
           .select("*", { count: "exact", head: true })
           .eq("enquiry_type", "test_drive"),
+        supabase
+          .from("vehicles")
+          .select("*", { count: "exact", head: true })
+          .eq("condition", "Pre-Owned")
+          .eq("status", "sold"),
       ]);
 
     const hasError =
       inventoryValueResult.error ||
       liveAuctionsResult.error ||
       bidsResult.error ||
-      testDriveResult.error;
+      testDriveResult.error ||
+      soldVehiclesResult.error;
 
     if (hasError) {
       console.error("Admin operations dashboard error:", hasError);
@@ -217,6 +223,7 @@ async function getOperationsStats() {
         liveAuctions: 0,
         totalBids: 0,
         testDrives: 0,
+        soldVehicles: 0,
       };
     }
 
@@ -231,6 +238,7 @@ async function getOperationsStats() {
       liveAuctions: liveAuctionsResult.count ?? 0,
       totalBids: bidsResult.count ?? 0,
       testDrives: testDriveResult.count ?? 0,
+      soldVehicles: soldVehiclesResult.count ?? 0,
     };
   } catch (error) {
     console.error("Admin operations dashboard error:", error);
@@ -332,7 +340,20 @@ async function AdminDashboardContent() {
       value: operations.connected ? String(operations.testDrives).padStart(2, "0") : "—",
       note: "Permintaan test drive tercatat",
     },
+    {
+      label: "UNIT TERJUAL",
+      value: operations.connected ? String(operations.soldVehicles).padStart(2, "0") : "—",
+      note: "Status unit yang telah terjual",
+    },
   ];
+
+  const activityBars = [
+    { label: "Unit terjual", value: operations.soldVehicles },
+    { label: "Lelang aktif", value: operations.liveAuctions },
+    { label: "Catatan bid", value: operations.totalBids },
+    { label: "Test drive", value: operations.testDrives },
+  ];
+  const activityMaximum = Math.max(1, ...activityBars.map((item) => item.value));
 
   return (
     <main className="min-h-screen overflow-x-clip bg-[#f2f0e9] text-[#1b1d1d] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
@@ -471,6 +492,33 @@ async function AdminDashboardContent() {
             ))}
           </div>
 
+          {/* OPERATION SNAPSHOT */}
+          <section className="mt-8 border border-[#deddd7] bg-white p-5 sm:p-7">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#e8e7e2] pb-5">
+              <div>
+                <p className="text-[8px] font-semibold tracking-[.2em] text-[#9b8252]">RINGKASAN OPERASIONAL</p>
+                <h3 className="mt-2 text-xl font-light">Aktivitas showroom</h3>
+              </div>
+              <p className="text-[9px] text-[#85867f]">Berdasarkan catatan inventaris dan lelang</p>
+            </div>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              {activityBars.map((item) => (
+                <div key={item.label}>
+                  <div className="mb-2 flex items-center justify-between gap-3 text-[10px]">
+                    <span className="text-[#626875]">{item.label}</span>
+                    <span className="font-semibold tabular-nums text-[#202527]">{operations.connected ? item.value.toLocaleString("id-ID") : "—"}</span>
+                  </div>
+                  <div className="h-2 overflow-hidden bg-[#eeece6]">
+                    <div
+                      className="h-full bg-[#C8A96E] transition-[width] duration-500"
+                      style={{ width: operations.connected ? (item.value / activityMaximum) * 100 + "%" : "0%" }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
           {/* DASHBOARD CONTENT */}
           <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,.8fr)]">
             {/* RECENT VEHICLES */}
@@ -478,10 +526,10 @@ async function AdminDashboardContent() {
               <div className="flex items-center justify-between gap-3 border-b border-[#e8e7e2] px-5 py-5 md:px-7">
                 <div>
                   <p className="text-[8px] font-semibold tracking-[.2em] text-[#9b8252]">
-                    SHOWROOM STOCK
+                    INVENTARIS SHOWROOM
                   </p>
                   <h3 className="mt-2 text-lg font-light">
-                    Recently added vehicles
+                    Kendaraan terbaru ditambahkan
                   </h3>
                 </div>
 
@@ -548,27 +596,26 @@ async function AdminDashboardContent() {
                       href="/admin/inventory/new"
                       className="mt-4 inline-block text-[9px] font-semibold tracking-wider text-[#806a3d] hover:underline"
                     >
-                      ADD YOUR FIRST VEHICLE →
+                      TAMBAHKAN KENDARAAN PERTAMA →
                     </Link>
                   </div>
                 )}
               </div>
             </div>
 
-            {/* QUICK ACCESS */}
+            {/* AKSES CEPAT */}
             <div className="space-y-4">
               <div className="border border-[#deddd7] bg-[#1b1d1f] p-6 text-white md:p-7">
                 <p className="text-[8px] font-semibold tracking-[.2em] text-[#d7b76a]">
-                  QUICK ACCESS
+                  AKSES CEPAT
                 </p>
 
                 <h3 className="mt-3 text-2xl font-light">
-                  Manage your collection.
+                  Kelola inventaris kendaraan.
                 </h3>
 
                 <p className="mt-3 text-xs leading-5 text-white/55">
-                  Akses inventaris, tambahkan kendaraan, atau kelola komunikasi
-                  dengan calon pelanggan.
+                  Akses inventaris, tambahkan kendaraan, atau kelola komunikasi dengan calon pelanggan.
                 </p>
 
                 <div className="mt-7 grid gap-2">
@@ -576,7 +623,7 @@ async function AdminDashboardContent() {
                     href="/admin/concierge"
                     className="flex items-center justify-between border border-[#d7b76a]/50 px-4 py-3 text-[9px] tracking-[.14em] text-[#d7b76a] transition hover:bg-[#d7b76a] hover:text-[#17191b]"
                   >
-                    <span>OPEN PESAN PELANGGAN</span>
+                    <span>BUKA PESAN PELANGGAN</span>
                     <span>↗</span>
                   </Link>
 
@@ -584,7 +631,7 @@ async function AdminDashboardContent() {
                     href="/admin/inventory"
                     className="flex items-center justify-between border border-white/20 px-4 py-3 text-[9px] tracking-[.14em] transition hover:border-[#d7b76a] hover:text-[#d7b76a]"
                   >
-                    <span>MANAGE INVENTARIS</span>
+                    <span>KELOLA INVENTARIS</span>
                     <span>↗</span>
                   </Link>
 
@@ -592,7 +639,7 @@ async function AdminDashboardContent() {
                     href="/admin/inventory/new"
                     className="flex items-center justify-between bg-[#d7b76a] px-4 py-3 text-[9px] font-semibold tracking-[.14em] text-[#17191b] transition hover:bg-white"
                   >
-                    <span>ADD A VEHICLE</span>
+                    <span>TAMBAH KENDARAAN</span>
                     <span>＋</span>
                   </Link>
                 </div>
@@ -601,22 +648,22 @@ async function AdminDashboardContent() {
               {/* AUCTION SHORTCUTS */}
               <div className="border border-[#deddd7] bg-white p-6">
                 <p className="text-[8px] font-semibold tracking-[.18em] text-[#9b8252]">
-                  AUCTION MANAGEMENT
+                  PENGELOLAAN LELANG
                 </p>
 
                 <h3 className="mt-3 text-lg font-light">
-                  Auction operations.
+                  Operasional lelang.
                 </h3>
 
                 <div className="mt-5 divide-y divide-[#eeede8]">
                   {[
-                    { label: "Auction Registry", description: "Jadwal, kendaraan, status, dan hasil lelang aktif.", href: "/admin/auctions", mark: "♛" },
-                    { label: "Bid Monitoring", description: "Riwayat dan pemantauan penawaran per lelang.", href: "/admin/auctions/bids", mark: "↗" },
-                    { label: "Participant Review", description: "Pemeriksaan status akses peserta.", href: "/admin/auction-approval", mark: "✓" },
-                    { label: "Deposit Review", description: "Pemeriksaan catatan pengajuan deposit.", href: "/admin/auction-deposits", mark: "◈" },
-                    { label: "Auction Results", description: "Ringkasan hasil dan status pemenang.", href: "/admin/auction-results", mark: "◎" },
-                    { label: "Settlement Records", description: "Catatan tindak lanjut pemenang.", href: "/admin/auction-settlements", mark: "▤" },
-                    { label: "Post-Sale Operations", description: "Kelola tahapan peserta, catatan, dan percakapan.", href: "/admin/post-sale", mark: "⇢" },
+                    { label: "Daftar Lelang", description: "Jadwal, kendaraan, status, dan hasil lelang aktif.", href: "/admin/auctions", mark: "♛" },
+                    { label: "Pemantauan Penawaran", description: "Riwayat dan pemantauan penawaran per lelang.", href: "/admin/auctions/bids", mark: "↗" },
+                    { label: "Status Peserta", description: "Pemeriksaan status akses peserta.", href: "/admin/auction-approval", mark: "✓" },
+                    { label: "Catatan Status Deposit", description: "Pemeriksaan catatan pengajuan deposit.", href: "/admin/auction-deposits", mark: "◈" },
+                    { label: "Hasil Lelang", description: "Ringkasan hasil dan status pemenang.", href: "/admin/auction-results", mark: "◎" },
+                    { label: "Catatan Penyelesaian", description: "Catatan tindak lanjut pemenang.", href: "/admin/auction-settlements", mark: "▤" },
+                    { label: "Tindak Lanjut Pascapenjualan", description: "Kelola tahapan peserta, catatan, dan percakapan.", href: "/admin/post-sale", mark: "⇢" },
                   ].map((item) => (
                     <Link
                       key={item.href}
