@@ -73,51 +73,51 @@ export default function CustomerRegisterPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#101315] px-5 py-12 text-[#F4F2EC] sm:py-16">
-      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#D7B76A]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#D7B76A]/10 blur-[120px]" />
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0D0E11] px-5 py-12 text-[#F4F2EC] sm:py-16">
+      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-[560px]">
         <Link
           href="/shop"
-          className="mb-10 inline-block text-xs tracking-[0.25em] text-[#D7B76A] hover:text-white"
+          className="mb-10 inline-block text-xs tracking-[0.25em] text-[#C8A96E] hover:text-white"
         >
-          ← BACK TO SHOWROOM
+          ← KEMBALI KE SHOWROOM
         </Link>
 
         <div className="mb-9 text-center">
-          <p className="mb-3 text-[10px] tracking-[0.45em] text-[#D7B76A]">
+          <p className="mb-3 text-[10px] tracking-[0.45em] text-[#C8A96E]">
             PRESTIGE CROWN
           </p>
           <h1 className="text-3xl font-light tracking-[0.16em] sm:text-4xl">
-            CREATE ACCOUNT
+            BUAT AKUN
           </h1>
           <p className="mt-4 text-sm text-white/45">
-            Begin your personalized automotive experience.
+            Buat akun untuk menyimpan kendaraan dan mengikuti aktivitas showroom.
           </p>
         </div>
 
         <form
           onSubmit={handleRegister}
-          className="space-y-5 border border-white/10 bg-[#202326]/90 p-6 shadow-2xl sm:p-9"
+          className="space-y-5 border border-white/10 bg-[#16181D]/90 p-6 shadow-2xl sm:p-9"
         >
           <div>
             <label className="mb-2 block text-[10px] tracking-[0.2em] text-white/55">
-              FULL NAME
+              NAMA LENGKAP
             </label>
             <input
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               autoComplete="name"
-              placeholder="Your full name"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D7B76A]"
+              placeholder="Masukkan nama lengkap"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
             />
           </div>
 
           <div>
             <label className="mb-2 block text-[10px] tracking-[0.2em] text-white/55">
-              EMAIL ADDRESS
+              ALAMAT EMAIL
             </label>
             <input
               required
@@ -126,26 +126,26 @@ export default function CustomerRegisterPage() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               placeholder="name@example.com"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D7B76A]"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
             />
           </div>
 
           <div>
             <label className="mb-2 block text-[10px] tracking-[0.2em] text-white/55">
-              PHONE NUMBER
+              NOMOR TELEPON
             </label>
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               autoComplete="tel"
-              placeholder="Your phone number"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D7B76A]"
+              placeholder="Masukkan nomor telepon"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
             />
           </div>
 
           <div>
             <label className="mb-2 block text-[10px] tracking-[0.2em] text-white/55">
-              PASSWORD
+              KATA SANDI
             </label>
             <input
               required
@@ -154,14 +154,14 @@ export default function CustomerRegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
-              placeholder="Minimum 8 characters"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D7B76A]"
+              placeholder="Minimal 8 karakter"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
             />
           </div>
 
           <div>
             <label className="mb-2 block text-[10px] tracking-[0.2em] text-white/55">
-              CONFIRM PASSWORD
+              CONFIRM KATA SANDI
             </label>
             <input
               required
@@ -169,8 +169,8 @@ export default function CustomerRegisterPage() {
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               autoComplete="new-password"
-              placeholder="Repeat your password"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D7B76A]"
+              placeholder="Masukkan kembali kata sandi"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
             />
           </div>
 
@@ -181,7 +181,7 @@ export default function CustomerRegisterPage() {
           )}
 
           {success && (
-            <div className="border border-[#D7B76A]/20 bg-[#D7B76A]/10 p-3 text-xs leading-6 text-[#D7B76A]">
+            <div className="border border-[#C8A96E]/20 bg-[#C8A96E]/10 p-3 text-xs leading-6 text-[#C8A96E]">
               {success}
             </div>
           )}
@@ -189,18 +189,18 @@ export default function CustomerRegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#D7B76A] px-5 py-4 text-xs font-semibold tracking-[0.22em] text-[#151719] transition hover:bg-[#E8D09A] disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full bg-[#C8A96E] px-5 py-4 text-xs font-semibold tracking-[0.22em] text-[#0D0E11] transition hover:bg-[#E4D1A5] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
+            {loading ? "MEMBUAT AKUN..." : "BUAT AKUN"}
           </button>
 
           <p className="text-center text-xs text-white/45">
-            Already have an account?{" "}
+            Sudah memiliki akun?{" "}
             <Link
               href="/account/login"
-              className="text-[#D7B76A] hover:text-white"
+              className="text-[#C8A96E] hover:text-white"
             >
-              Sign in
+              Masuk
             </Link>
           </p>
         </form>
