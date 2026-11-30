@@ -286,6 +286,7 @@ function EditVehicleAdminContent() {
   const [wheelDesign, setWheelDesign] = useState("");
   const [interiorTrim, setInteriorTrim] = useState("");
   const [modelFile, setModelFile] = useState<File | null>(null);
+  const [modelUrl, setModelUrl] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<VehicleStatus>("draft");
 
@@ -361,6 +362,7 @@ function EditVehicleAdminContent() {
         setExteriorColor(data.exterior_color || "");
         setWheelDesign(data.wheel_design || "");
         setInteriorTrim(data.interior_trim || "");
+        setModelUrl(data.model_3d_url || "");
         setDescription(data.description || "");
         setStatus(data.status || "draft");
 
@@ -505,6 +507,7 @@ function EditVehicleAdminContent() {
     formData.append("exterior_color", exteriorColor.trim());
     formData.append("wheel_design", wheelDesign.trim());
     formData.append("interior_trim", interiorTrim.trim());
+    formData.append("model_3d_url", modelUrl.trim());
     if (modelFile) formData.append("model_3d", modelFile);
     formData.append("description", description.trim());
     formData.append("status", status);
@@ -822,6 +825,20 @@ function EditVehicleAdminContent() {
                 <FormField label="INTERIOR TRIM">
                   <input value={interiorTrim} onChange={(e) => setInteriorTrim(e.target.value)} placeholder="e.g. Black Leather" className={inputClass} maxLength={100} disabled={isSaving} />
                 </FormField>
+                <FormField label="EXISTING GLB MODEL URL">
+                  <input
+                    type="url"
+                    value={modelUrl}
+                    onChange={(event) => {
+                      setModelUrl(event.target.value);
+                      setModelFile(null);
+                    }}
+                    placeholder="Paste a URL from the 3D Model Library"
+                    className={inputClass}
+                    maxLength={1000}
+                    disabled={isSaving}
+                  />
+                </FormField>
                 <FormField label="OPTIONAL 3D VEHICLE MODEL (.GLB)">
                   <div className="border border-dashed border-[#c9c8c1] bg-[#fafaf8] p-4">
                     <p className="mb-3 text-[10px] text-[#777873]">
@@ -844,6 +861,7 @@ function EditVehicleAdminContent() {
                           return;
                         }
                         setModelFile(file);
+                        if (file) setModelUrl("");
                         event.target.value = "";
                       }}
                       className="block w-full text-xs"
