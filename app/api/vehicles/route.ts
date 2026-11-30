@@ -54,6 +54,8 @@ export async function GET() {
         exterior_color,
         wheel_design,
         interior_trim,
+        model_3d_url,
+        model_3d_file_name,
         description,
         status
       `)
