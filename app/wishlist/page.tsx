@@ -93,8 +93,7 @@ export default function WishlistPage() {
   }, []);
 
   const loadVehicles = useCallback(async () => {
-    setVehiclesLoading(true);
-    setVehiclesError("");
+    // Initial skeleton state is provided by useState; errors are cleared after a successful response.
 
     try {
       const response = await fetch("/api/vehicles", {
@@ -138,13 +137,14 @@ export default function WishlistPage() {
   }, []);
 
   useEffect(() => {
-    readWishlist();
+    const wishlistSync = window.setTimeout(() => readWishlist(), 0);
     void loadVehicles();
 
     window.addEventListener("storage", readWishlist);
     window.addEventListener(VEHICLES_UPDATED_EVENT, readWishlist);
 
     return () => {
+      window.clearTimeout(wishlistSync);
       window.removeEventListener("storage", readWishlist);
       window.removeEventListener(
         VEHICLES_UPDATED_EVENT,
