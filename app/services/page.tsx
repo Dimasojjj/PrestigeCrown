@@ -62,6 +62,18 @@ const journey = [
   },
 ];
 
+function MotionArrow({ direction = "up-right" }: { direction?: "up-right" | "down" }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      {direction === "down" ? (
+        <path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+    </svg>
+  );
+}
+
 export default function ServicesPage() {
   const [activeStep, setActiveStep] = useState(0);
   const reduceMotion = useReducedMotion();
@@ -301,7 +313,7 @@ export default function ServicesPage() {
           </div>
           <div className="flex flex-col gap-3 sm:min-w-[230px]">
             <Link href="/shop" className="pc-experience-cta pc-experience-cta--primary">
-              EXPLORE COLLECTION <span aria-hidden="true">↗</span>
+              EXPLORE COLLECTION <span aria-hidden="true"><MotionArrow /></span>
             </Link>
             <Link href="/contact" className="pc-experience-cta pc-experience-cta--secondary">
               CONTACT CONCIERGE <span aria-hidden="true">↗</span>
