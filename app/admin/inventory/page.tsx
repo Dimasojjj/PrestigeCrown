@@ -11,6 +11,7 @@ const nav = [
   { label: "OVERVIEW", href: "/admin", mark: "◫" },
   { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉" },
   { label: "INVENTORY", href: "/admin/inventory", mark: "◇", active: true },
+  { label: "SELECTED COLLECTION", href: "/admin/selected-collection", mark: "✦" },
   { label: "3D MODEL LIBRARY", href: "/admin/3d-models", mark: "◈" },
   { label: "ADD VEHICLE", href: "/admin/inventory/new", mark: "+" },
   { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
@@ -401,11 +402,6 @@ async function AdminInventoryContent({
                       >
                         {getStatusLabel(car.status)}
                       </span>
-                      {car.is_selected && (
-                        <span className="ml-2 inline-flex border border-[#C5A66A]/50 bg-[#F3F0E8] px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#C5A66A]">
-                          SELECTED
-                        </span>
-                      )}
                       {car.model_3d_url && (
                         <span className="ml-2 inline-flex border border-[#C5A66A]/50 bg-[#C5A66A]/10 px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#C5A66A]">
                           3D MODEL
