@@ -1805,3 +1805,50 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 10 — VEHICLE SPECIFICATION ACCORDION */
+.pc-spec-accordion {
+  overflow: hidden;
+  border: 1px solid #D9D5CA;
+  background: rgb(252 250 245 / 72%);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.pc-spec-accordion:hover,
+.pc-spec-accordion.is-open {
+  border-color: rgb(197 166 106 / 72%);
+  background: #FCFAF5;
+}
+.pc-spec-accordion.is-open {
+  box-shadow: 0 10px 28px rgb(16 20 22 / 5%);
+}
+.pc-spec-accordion-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #D9D5CA;
+  border-radius: 50%;
+  color: #8C6D35;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 220ms ease, background-color 180ms ease, color 180ms ease;
+}
+.pc-spec-accordion-icon.is-open {
+  transform: rotate(45deg);
+  border-color: #C5A66A;
+  background: #101416;
+  color: #F3F0E8;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-spec-accordion:hover .pc-spec-accordion-icon {
+    border-color: #C5A66A;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-spec-accordion,
+  .pc-spec-accordion-icon {
+    transition: none;
+  }
+}
