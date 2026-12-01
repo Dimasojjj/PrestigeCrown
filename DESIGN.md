@@ -19,18 +19,18 @@ The new palette must move away from the previous charcoal-and-brass luxury templ
 
 | Token | Value | Role |
 |---|---|---|
-| Archive Ink | #171C19 | Deep green-black anchor |
-| Racing Green | #263B32 | Primary brand field |
-| Workshop Slate | #424A45 | Secondary dark surface |
-| Limestone | #E8E3D7 | Main light canvas |
-| Archive Paper | #F5F2E9 | Raised light surface |
-| Oxide | #A64F3D | Small, purposeful accent |
-| Brushed Alloy | #A9AEA8 | Technical neutral |
-| Carbon Text | #202723 | Main text on light |
-| Muted Graphite | #68716B | Secondary text on light |
+| Archive Ink | #18211D | Deep green-black anchor |
+| Racing Green | #26372F | Primary brand field |
+| Workshop Slate | #39463F | Secondary dark surface |
+| Limestone | #F0EEE7 | Main light canvas |
+| Archive Paper | #FAF9F5 | Raised light surface |
+| Oxide | #A98D5C | Small, purposeful accent |
+| Brushed Alloy | #B8BDB6 | Technical neutral |
+| Carbon Text | #252D28 | Main text on light |
+| Muted Graphite | #747A73 | Secondary text on light |
 | Signal Green | #557A62 | Positive state |
 | Caution Ochre | #98713A | Warning state |
-| Alert Red | #A64F3D | Error state |
+| Alert Red | #A98D5C | Error state |
 
 Use Racing Green and Archive Ink as structural colors, Limestone and Archive Paper as generous editorial surfaces, and Oxide only for selective emphasis. Do not use gold as the default brand accent. Status meaning must never rely on color alone.
 
