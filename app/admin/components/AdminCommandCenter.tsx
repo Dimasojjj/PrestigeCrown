@@ -353,12 +353,12 @@ export default function AdminCommandCenter({
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {metrics.map((metric) => (
-              <article key={metric.label} className="border border-[#D9D5CA] bg-[#FCFAF5] p-5 transition-colors hover:border-[#C5A66A]">
+              <article key={metric.label} className="pc-card-interactive group bg-[#FCFAF5] p-5 transition-colors hover:border-[#8B6E3F]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs text-[#626B70]">{metric.label}</p>
                   <span className="text-[#9B7B43]"><Icon name={metric.icon} size={18} /></span>
                 </div>
-                <p className="mt-5 text-3xl font-semibold tracking-[-.04em] tabular-nums">{metric.value}</p>
+                <p className="mt-5 text-3xl font-semibold tracking-[-.04em] tabular-nums transition-transform duration-300 group-hover:translate-x-1">{metric.value}</p>
                 <p className="mt-2 text-xs leading-5 text-[#626B70]">{metric.note}</p>
               </article>
             ))}
