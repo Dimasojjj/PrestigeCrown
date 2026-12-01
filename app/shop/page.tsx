@@ -25,7 +25,7 @@ type Car = {
   brand: string;
   category: string;
   year: string;
-  condition: "MOBIL BEKAS";
+  condition: "NEW" | "PRE-OWNED";
   price: string;
   power: string;
   engine: string;
@@ -214,7 +214,7 @@ function mapApiVehicle(
       vehicle.category || "OTHER"
     ).toUpperCase(),
     year: String(vehicle.year || ""),
-    condition: "MOBIL BEKAS",
+    condition: String(vehicle.condition || "").toLowerCase() === "new" ? "NEW" : "PRE-OWNED",
     price: formatVehiclePrice(price),
     power: String(vehicle.power || "Belum tersedia"),
     engine: "Belum tersedia",
@@ -1552,7 +1552,7 @@ export default function ShopPage() {
                           {car.name}
                         </h3>
                         <p className="mt-2 text-[9px] tracking-wider text-[#747A73]">
-                          {car.category} · {car.year} · MOBIL BEKAS
+                          {car.category} · {car.year} · {car.condition}
                         </p>
                         <p className="mt-3 text-sm font-semibold">
                           {car.price}
@@ -1721,7 +1721,7 @@ export default function ShopPage() {
                   <p className="text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">
                     {selectedCar.brand}
                     <span className="mx-2">/</span>
-                    MOBIL BEKAS
+                    {selectedCar.condition}
                   </p>
 
                   <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-.06em] sm:text-5xl">
@@ -2049,7 +2049,7 @@ export default function ShopPage() {
                         <div className="mt-4 space-y-3 border-t border-[#C9C5BA] pt-4">
                           {[
                             ["YEAR", car.year],
-                            ["CONDITION", "MOBIL BEKAS"],
+                            ["CONDITION", car.condition],
                             ["STATUS", getStatusLabel(car.status)],
                             ["ENGINE", car.engine],
                             ["POWER", car.power],
@@ -2167,7 +2167,7 @@ export default function ShopPage() {
                   {selectedCar.brand} {selectedCar.name}
                 </p>
                 <p className="mt-1 text-[10px] text-[#747A73]">
-                  {selectedCar.year} · MOBIL BEKAS ·{" "}
+                  {selectedCar.year} · {selectedCar.condition} ·{" "}
                   {selectedCar.price}
                 </p>
 
