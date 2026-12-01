@@ -655,7 +655,8 @@ const loadData = useCallback(async (silent = false) => {
                                   </div>
                                 )}
                               </div>
-                              {item.enquiry_type === "purchase_intention" && (
+                            )}
+                            {item.enquiry_type === "purchase_intention" && (
                                 <div className="mt-3 rounded-lg border border-white/[0.08] bg-white/[0.025] p-3">
                                   <p className="text-[9px] tracking-wider text-white/40">VEHICLE HANDOVER</p>
                                   <p className="mt-2 text-xs text-white/80">{(item.handover_status || "not_scheduled").replaceAll("_", " ")}</p>
