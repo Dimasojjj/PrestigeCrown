@@ -717,3 +717,79 @@ time,
     will-change: auto;
   }
 }
+
+
+/* 3D MODEL STUDIO — architectural cyclorama, independent from vehicle cover photography. */
+.pc-model-studio {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 37%, rgb(91 104 106 / 30%) 0%, rgb(37 45 48 / 14%) 38%, transparent 70%),
+    linear-gradient(155deg, #252D30 0%, #171D20 52%, #101416 100%);
+}
+.pc-model-studio__architecture {
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 12%, rgb(255 255 255 / 3%) 12.1% 12.25%, transparent 12.35% 87.6%, rgb(255 255 255 / 3%) 87.7% 87.85%, transparent 88%),
+    linear-gradient(180deg, transparent 0 68%, rgb(255 255 255 / 4%) 68.1% 68.25%, transparent 68.4%);
+}
+.pc-model-studio__light {
+  position: absolute;
+  top: -22%;
+  left: 50%;
+  width: min(72vw, 720px);
+  height: 58%;
+  border-radius: 50%;
+  background: rgb(197 166 106 / 12%);
+  filter: blur(70px);
+  transform: translateX(-50%);
+}
+.pc-model-studio__floor {
+  position: absolute;
+  right: -12%;
+  bottom: -35%;
+  left: -12%;
+  height: 64%;
+  border-top: 1px solid rgb(197 166 106 / 23%);
+  background: repeating-linear-gradient(90deg, transparent 0 12%, rgb(255 255 255 / 2%) 12.1% 12.2%, transparent 12.3% 24%);
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: top center;
+}
+.pc-model-studio__plinth {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  width: min(66%, 560px);
+  height: 8%;
+  border: 1px solid rgb(197 166 106 / 34%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(197 166 106 / 15%), rgb(16 20 22 / 0%) 68%);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 36%);
+  transform: translateX(-50%);
+}
+.pc-model-studio model-viewer {
+  --poster-color: transparent;
+}
+.pc-selected-specs > div {
+  position: relative;
+}
+.pc-selected-specs > div::after {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  width: 18px;
+  height: 1px;
+  background: rgb(197 166 106 / 42%);
+  content: "";
+  transition: width 240ms ease;
+}
+.pc-selected-specs > div:hover::after {
+  width: 42px;
+}
+@media (max-width: 640px) {
+  .pc-model-studio__light { filter: blur(48px); }
+  .pc-model-studio__floor { bottom: -28%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-selected-specs > div::after { transition: none; }
+}
