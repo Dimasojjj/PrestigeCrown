@@ -1232,3 +1232,52 @@ a:hover .pc-brand-submark {
     filter: none !important;
   }
 }
+
+
+/* 3D MODEL STUDIO — explicit controls, optional motion, and immersive view. */
+.pc-model-studio:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  background: #171d20;
+}
+
+.pc-model-control {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 20%);
+  background: rgb(16 20 22 / 88%);
+  padding: 0 12px;
+  color: rgb(255 255 255 / 84%);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .09em;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.pc-model-control:hover,
+.pc-model-control--active {
+  border-color: var(--pc-color-brass);
+  background: var(--pc-color-brass);
+  color: var(--pc-color-obsidian);
+}
+
+.pc-model-control:active {
+  transform: scale(.97);
+}
+
+@media (max-width: 480px) {
+  .pc-model-control {
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-model-control {
+    transition: none;
+  }
+}
