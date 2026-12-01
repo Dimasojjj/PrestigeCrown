@@ -34,7 +34,7 @@ async function BidMonitoringContent() {
       activeHref="/admin/auctions/bids"
       title="Bid Monitoring"
       eyebrow="AUCTION MANAGEMENT"
-      description="Pantau setiap lelang secara terpisah, lihat penawaran tertinggi, dan periksa riwayat aktivitas peserta."
+      description="Monitor each auction individually, review the highest bid, and inspect participant activity."
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -42,7 +42,7 @@ async function BidMonitoringContent() {
             LIVE AUCTION OVERSIGHT
           </p>
           <p className="mt-2 text-sm text-[#77746B]">
-            Pantau aktivitas penawaran dan perkembangan setiap sesi lelang.
+            Monitor bidding activity and the progress of each auction.
           </p>
         </div>
 
@@ -65,7 +65,7 @@ function BidMonitoringLoading() {
       activeHref="/admin/auctions/bids"
       title="Bid Monitoring"
       eyebrow="AUCTION MANAGEMENT"
-      description="Memuat aktivitas penawaran lelang."
+      description="Loading auction bidding activity."
     >
       <div className="animate-pulse space-y-5">
         <div className="h-10 w-64 max-w-full bg-[#D9D5CA]" />
