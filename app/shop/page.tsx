@@ -1218,12 +1218,12 @@ export default function ShopPage() {
                     delay: reduceMotion ? 0 : (index % 3) * 0.06,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`group min-w-0 ${layoutClass}`}
+                  className={`pc-vehicle-card group min-w-0 ${layoutClass}`}
                 >
                   <button
                     type="button"
                     onClick={() => openCar(car)}
-                    className="pc-button-motion relative block w-full overflow-hidden bg-[#E7E3D9] text-left"
+                    className="pc-vehicle-card__media pc-button-motion relative block w-full overflow-hidden bg-[#E7E3D9] text-left"
                     aria-label={`View ${car.name}`}
                   >
                     <div
@@ -1237,7 +1237,7 @@ export default function ShopPage() {
                         src={car.image}
                         alt={`${car.brand} ${car.name}`}
                         loading={index > 2 ? "lazy" : "eager"}
-                        className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.045]"
+                        className="pc-vehicle-card__image h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.045]"
                       />
                     </div>
 
@@ -1264,7 +1264,7 @@ export default function ShopPage() {
                       )}
                     </div>
 
-                    <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#E7E3D9] text-[#202527] transition-all duration-300 group-hover:bg-[#C5A66A] md:bottom-5 md:right-5">
+                    <span className="pc-vehicle-card__open absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#E7E3D9] text-[#202527] transition-all duration-300 group-hover:bg-[#C5A66A] md:bottom-5 md:right-5">
                       <Arrow diagonal />
                     </span>
 
@@ -1280,7 +1280,7 @@ export default function ShopPage() {
                       type="button"
                       onClick={() => toggleFavorite(car.slug)}
                       aria-pressed={favorites.includes(car.slug)}
-                      className={`text-[8px] font-semibold tracking-[.14em] transition ${
+                      className={`pc-vehicle-card__action text-[8px] font-semibold tracking-[.14em] transition ${
                         favorites.includes(car.slug)
                           ? "text-[#C5A66A]"
                           : "text-[#626B70] hover:text-[#202527]"
