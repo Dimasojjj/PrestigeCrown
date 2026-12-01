@@ -2470,3 +2470,97 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+/* ADMIN OPERATIONS — shared readability and control states */
+.pc-admin {
+  --pc-admin-paper: #FCFAF5;
+  --pc-admin-canvas: #F3F0E8;
+  --pc-admin-ink: #202527;
+  --pc-admin-muted: #626B70;
+  --pc-admin-rule: #D9D5CA;
+  --pc-admin-brass: #A17D43;
+  color: var(--pc-admin-ink);
+  color-scheme: light;
+}
+
+.pc-admin :where(input, select, textarea) {
+  accent-color: var(--pc-admin-brass);
+  max-width: 100%;
+}
+
+.pc-admin :where(input, select, textarea):focus-visible {
+  outline: 2px solid var(--pc-admin-brass);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgb(197 166 106 / 16%);
+}
+
+.pc-admin :where(input, select, textarea)::placeholder {
+  color: #737B7E;
+  opacity: 1;
+}
+
+.pc-admin :where(button, input, select, textarea, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pc-admin :where(button, input, select, textarea)[disabled],
+.pc-admin :where(button, input, select, textarea)[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.pc-admin :where(table) {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.pc-admin :where(th) {
+  color: #4D575B;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .055em;
+  text-align: left;
+}
+
+.pc-admin :where(td, th) {
+  overflow-wrap: anywhere;
+}
+
+.pc-admin :where(tbody tr:last-child td) {
+  border-bottom-color: transparent;
+}
+
+.pc-admin :where(summary) {
+  cursor: pointer;
+}
+
+.pc-admin :where(a, button):focus-visible {
+  outline: 2px solid var(--pc-admin-brass);
+  outline-offset: 3px;
+}
+
+.pc-admin :where([data-numeric="true"], .tabular-nums, time) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (max-width: 640px) {
+  .pc-admin :where(table) {
+    font-size: 12px;
+  }
+
+  .pc-admin :where(th, td) {
+    padding-inline: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-admin *,
+  .pc-admin *::before,
+  .pc-admin *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
