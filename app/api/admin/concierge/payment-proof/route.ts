@@ -52,7 +52,8 @@ export async function GET(request: Request) {
 export async function PATCH(request: Request) {
   try {
     const { user, response } = await requireAdmin();
-    if (response || !user) return response;
+    if (response) return response;
+    if (!user) return NextResponse.json({ success: false, message: "Unauthorized." }, { status: 401 });
 
     const body = await request.json();
     if (!body || typeof body !== "object" || Array.isArray(body)) {
@@ -98,14 +99,20 @@ export async function PATCH(request: Request) {
         updated_at: reviewedAt,
       })
       .eq("id", proof.id)
-      .eq("status", "submitted");
+      .eq("status", "submitted")
+      .select("id")
+      .maybeSingle();
     if (updateProofError) throw updateProofError;
+    if (!updateProof) return NextResponse.json({ success: false, message: "This proof has already been reviewed." }, { status: 409 });
 
     const { error: updateEnquiryError } = await supabase
       .from("vehicle_enquiries")
       .update({ [statusColumn]: nextStatus, updated_at: reviewedAt })
       .eq("id", enquiry.id);
-    if (updateEnquiryError) throw updateEnquiryError;
+    if (updateEnquiryError) {
+      await supabase.from("vehicle_enquiry_payment_proofs").update({ status: "submitted", review_note: null, reviewed_at: null, reviewed_by: null, updated_at: new Date().toISOString() }).eq("id", proof.id);
+      throw updateEnquiryError;
+    }
 
     const { error: historyError } = await supabase.from("vehicle_enquiry_status_history").insert({
       enquiry_id: enquiry.id,
