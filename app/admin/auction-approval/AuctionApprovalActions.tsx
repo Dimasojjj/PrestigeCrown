@@ -30,22 +30,22 @@ export default function AuctionApprovalActions({
     if (nextStatus !== "approved") {
       adminNote = window.prompt(
         nextStatus === "needs_revision"
-          ? "Tuliskan informasi yang perlu diperbaiki pada profil peserta:"
-          : "Tuliskan alasan penolakan pengajuan:"
+          ? "Describe the information that needs to be corrected in the participant profile:"
+          : "Enter the reason for rejecting this application:"
       )?.trim() || "";
 
       if (!adminNote) {
-        alert("Catatan admin wajib diisi.");
+        alert("An admin note is required.");
         return;
       }
     }
 
     const confirmation = window.confirm(
       nextStatus === "approved"
-        ? "Setujui pendaftaran peserta ini?"
+        ? "Approve this participant registration?"
         : nextStatus === "needs_revision"
-          ? "Kembalikan pendaftaran nama tampilan untuk diperbaiki?"
-          : "Tolak pendaftaran peserta ini?"
+          ? "Return this display-name registration for revision?"
+          : "Reject this participant registration?"
     );
 
     if (!confirmation) return;
@@ -69,17 +69,17 @@ export default function AuctionApprovalActions({
 
       if (!response.ok) {
         throw new Error(
-          result.error || "Gagal memperbarui pengajuan."
+          result.error || "Unable to update the application."
         );
       }
 
-      alert(result.message || "Status berhasil diperbarui.");
+      alert(result.message || "Status updated successfully.");
       router.refresh();
     } catch (error) {
       alert(
         error instanceof Error
           ? error.message
-          : "Terjadi kesalahan."
+          : "Something went wrong."
       );
     } finally {
       setLoading(false);
