@@ -42,18 +42,18 @@ const services = [
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-[#F0EEE7] text-[#18211D]">
+    <main className="min-h-screen bg-[#F3F0E8] text-[#101416]">
       <SiteHeader />
 
-      <section className="bg-[#18211D] px-5 pb-14 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14 lg:pb-20">
+      <section className="bg-[#101416] px-5 pb-14 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14 lg:pb-20">
         <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[1.05fr_.95fr] lg:items-end">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#D1BC91]">
+            <p className="text-[9px] font-semibold tracking-[.24em] text-[#D8C49A]">
               PRESTIGE CROWN / THE EXPERIENCE
             </p>
             <h1 className="mt-5 max-w-3xl text-[clamp(2.2rem,6vw,5rem)] font-light leading-[.98] tracking-[-.055em]">
               A considered journey.
-              <span className="block text-[#D1BC91]">Beyond the collection.</span>
+              <span className="block text-[#D8C49A]">Beyond the collection.</span>
             </h1>
           </div>
           <p className="max-w-lg text-[13px] leading-6 text-white/60 sm:text-sm sm:leading-7 lg:justify-self-end">
@@ -66,54 +66,54 @@ export default function ServicesPage() {
 
       <section className="px-5 py-12 sm:px-8 sm:py-16 lg:px-14 lg:py-20">
         <div className="mx-auto max-w-[1320px]">
-          <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#D2D0C6] pb-5">
+          <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#D9D5CA] pb-5">
             <div>
-              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">
+              <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">
                 THE COLLECTOR'S JOURNEY
               </p>
               <h2 className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-3xl">
                 A journey, thoughtfully considered.
               </h2>
             </div>
-            <span className="hidden text-[9px] tracking-[.16em] text-[#747A73] sm:block">
+            <span className="hidden text-[9px] tracking-[.16em] text-[#626B70] sm:block">
               01 — 04
             </span>
           </div>
 
-          <div className="divide-y divide-[#D2D0C6]">
+          <div className="divide-y divide-[#D9D5CA]">
             {services.map((service, index) => (
               <article
                 key={service.number}
                 className="grid gap-5 py-6 sm:grid-cols-[52px_minmax(0,.9fr)_minmax(220px,1fr)] sm:items-center sm:gap-7 sm:py-8 lg:grid-cols-[70px_minmax(0,1fr)_minmax(280px,.9fr)]"
               >
-                <p className="text-[10px] tracking-[.18em] text-[#A98D5C]">
+                <p className="text-[10px] tracking-[.18em] text-[#C5A66A]">
                   {service.number}
                 </p>
                 <div className="min-w-0">
-                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#A98D5C]">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
                     {service.eyebrow}
                   </p>
                   <h3 className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-3xl">
                     {service.title}
                   </h3>
-                  <p className="mt-3 max-w-xl text-xs leading-6 text-[#747A73] sm:text-[13px] sm:leading-7">
+                  <p className="mt-3 max-w-xl text-xs leading-6 text-[#626B70] sm:text-[13px] sm:leading-7">
                     {service.description}
                   </p>
                   <Link
                     href="/contact"
-                    className="mt-4 inline-flex min-h-11 items-center gap-3 border-b border-[#A98D5C] pb-1 text-[9px] font-semibold tracking-[.16em] transition hover:gap-5"
+                    className="mt-4 inline-flex min-h-11 items-center gap-3 border-b border-[#C5A66A] pb-1 text-[9px] font-semibold tracking-[.16em] transition hover:gap-5"
                   >
                     DISCUSS THIS EXPERIENCE <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#D2D0C6] sm:aspect-[5/3]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#D9D5CA] sm:aspect-[5/3]">
                   <div
                     className="absolute inset-0 bg-cover bg-center"
                     style={{ backgroundImage: `url("${service.image}")` }}
                     role="img"
                     aria-label={service.title}
                   />
-                  <span className="absolute bottom-3 left-3 bg-[#18211D]/80 px-3 py-2 text-[8px] tracking-[.18em] text-white">
+                  <span className="absolute bottom-3 left-3 bg-[#101416]/80 px-3 py-2 text-[8px] tracking-[.18em] text-white">
                     PRESTIGE CROWN / {service.number}
                   </span>
                 </div>
@@ -123,30 +123,30 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-[#F0EEE7] px-5 py-12 sm:px-8 sm:py-16 lg:px-14">
+      <section className="bg-[#F3F0E8] px-5 py-12 sm:px-8 sm:py-16 lg:px-14">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">
+            <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">
               A PERSONAL CONVERSATION
             </p>
             <h2 className="mt-3 max-w-2xl text-3xl font-light leading-tight tracking-[-.045em] sm:text-4xl">
               Tell us what you are looking for.
             </h2>
-            <p className="mt-3 max-w-xl text-xs leading-6 text-[#747A73]">
+            <p className="mt-3 max-w-xl text-xs leading-6 text-[#626B70]">
               Share your enquiry with the Concierge team. Service requests are
               coordinated through the available contact workflow.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex min-h-11 w-fit items-center justify-center bg-[#18211D] px-5 py-3 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#A98D5C]"
+            className="inline-flex min-h-11 w-fit items-center justify-center bg-[#101416] px-5 py-3 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C5A66A]"
           >
             SPEAK WITH CONCIERGE <span className="ml-4">↗</span>
           </Link>
         </div>
       </section>
 
-      <footer className="bg-[#18211D] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
+      <footer className="bg-[#101416] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-3 text-[9px] tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 PRESTIGE CROWN</span>
           <span>DRIVE YOUR PRESTIGE.</span>
