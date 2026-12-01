@@ -1218,7 +1218,6 @@ export default function ShopPage() {
                     aria-label={`View ${car.name}`}
                   >
                     <div className="aspect-[16/10] overflow-hidden">
-                    >
                       <img
                         src={car.image}
                         alt={`${car.brand} ${car.name}`}
@@ -1253,8 +1252,6 @@ export default function ShopPage() {
                     <span className="pc-vehicle-card__open absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#E7E3D9] text-[#202527] transition-all duration-300 group-hover:bg-[#C5A66A] md:bottom-5 md:right-5">
                       <Arrow diagonal />
                     </span>
-
-                    )}
                   </button>
 
                   <div className="flex items-center justify-between border-b border-[#D9D5CA] py-3">
@@ -1307,7 +1304,6 @@ export default function ShopPage() {
                       )}
 
                       <h3 className="mt-2 text-xl font-medium leading-[1.08] tracking-[-.045em]">
-                      >
                         {car.name}
                       </h3>
 
