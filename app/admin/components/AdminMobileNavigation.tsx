@@ -67,10 +67,10 @@ export default function AdminMobileNavigation({
         aria-expanded={open}
         aria-controls="admin-mobile-navigation"
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-11 w-full items-center justify-between border border-white/15 px-4 text-[9px] font-semibold tracking-[0.18em] text-white/85 transition-colors hover:border-[#D18A75] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D18A75]"
+        className="flex min-h-11 w-full items-center justify-between border border-white/15 px-4 text-[9px] font-semibold tracking-[0.18em] text-white/85 transition-colors hover:border-[#C5A66A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
       >
         <span>NAVIGASI ADMIN</span>
-        <span className="text-[#D18A75]">{open ? "TUTUP" : "BUKA"}</span>
+        <span className="text-[#C5A66A]">{open ? "TUTUP" : "BUKA"}</span>
       </button>
 
       <AnimatePresence initial={false}>
@@ -102,18 +102,18 @@ export default function AdminMobileNavigation({
             animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
             transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-y-0 left-0 z-[91] flex w-[min(84vw,340px)] flex-col border-r border-white/10 bg-[#171C19] px-5 pb-6 pt-7 text-white shadow-2xl lg:hidden"
+            className="fixed inset-y-0 left-0 z-[91] flex w-[min(84vw,340px)] flex-col border-r border-white/10 bg-[#101416] px-5 pb-6 pt-7 text-white shadow-2xl lg:hidden"
           >
             <div className="flex items-start justify-between border-b border-white/10 pb-6">
               <div>
-                <p className="text-[9px] font-semibold tracking-[0.28em] text-[#D18A75]">PRESTIGE CROWN</p>
+                <p className="text-[9px] font-semibold tracking-[0.28em] text-[#C5A66A]">PRESTIGE CROWN</p>
                 <p className="mt-2 text-[9px] tracking-[0.2em] text-white/45">MENU ADMINISTRASI</p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Tutup menu"
-                className="flex h-11 w-11 items-center justify-center border border-white/15 text-lg text-white/75 transition-colors hover:border-[#D18A75] hover:text-[#D18A75]"
+                className="flex h-11 w-11 items-center justify-center border border-white/15 text-lg text-white/75 transition-colors hover:border-[#C5A66A] hover:text-[#C5A66A]"
               >
                 ×
               </button>
@@ -126,9 +126,9 @@ export default function AdminMobileNavigation({
                   href={item.href}
                   aria-current={item.active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`flex min-h-12 items-center gap-4 border-b border-white/10 px-3 text-[10px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D18A75] ${item.active ? "bg-[#D18A75] text-[#171C19]" : "text-white/65 hover:bg-white/5 hover:text-white"}`}
+                  className={`flex min-h-12 items-center gap-4 border-b border-white/10 px-3 text-[10px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A66A] ${item.active ? "bg-[#C5A66A] text-[#101416]" : "text-white/65 hover:bg-white/5 hover:text-white"}`}
                 >
-                  <span className={item.active ? "text-[#171C19]/60" : "text-[#D18A75]"}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={item.active ? "text-[#101416]/60" : "text-[#C5A66A]"}>{String(index + 1).padStart(2, "0")}</span>
                   {item.label}
                 </Link>
               ))}
