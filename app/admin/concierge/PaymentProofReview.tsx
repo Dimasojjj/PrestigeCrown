@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type Proof = {
   id: string;
-  payment_type: "inspection_fee" | "down_payment";
+  payment_type: "inspection_fee" | "down_payment" | "final_payment";
   original_filename: string;
   mime_type: string;
   file_size: number;
@@ -16,7 +16,7 @@ type Proof = {
 
 type Props = {
   enquiryId: string;
-  paymentType: "inspection_fee" | "down_payment";
+  paymentType: "inspection_fee" | "down_payment" | "final_payment";
   onReviewed?: (status: "verified" | "rejected") => void;
 };
 
@@ -74,7 +74,7 @@ export default function PaymentProofReview({ enquiryId, paymentType, onReviewed 
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-[10px] tracking-wider text-white/45">
-            {paymentType === "inspection_fee" ? "INSPECTION PAYMENT PROOFS" : "DOWN PAYMENT PROOFS"}
+            {paymentType === "inspection_fee" ? "INSPECTION PAYMENT PROOFS" : paymentType === "down_payment" ? "DOWN PAYMENT PROOFS" : "FINAL PAYMENT PROOFS"}
           </p>
           <p className="mt-1 text-[10px] text-white/30">Private files · Admin access only</p>
         </div>
