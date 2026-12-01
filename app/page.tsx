@@ -26,6 +26,7 @@ type HomeVehicle = {
   price: string;
   image: string;
   model3dUrl: string;
+  presentationMode: "photo" | "3d";
 };
 
 function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
@@ -111,7 +112,7 @@ export default function Home() {
   const [cars, setCars] = useState<HomeVehicle[]>([]);
   const [vehiclesLoading, setVehiclesLoading] = useState(true);
   const [activeCar, setActiveCar] = useState(0);
-  const [displayMode, setDisplayMode] = useState<"3d" | "photo">("3d");
+  const [displayMode, setDisplayMode] = useState<"3d" | "photo">("photo");
   const [quickViewOpen, setQuickViewOpen] = useState(false);
   const collectionThumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const heroRef = useRef<HTMLElement | null>(null);
@@ -123,7 +124,7 @@ export default function Home() {
 
     async function loadFeaturedVehicles() {
       try {
-        const response = await fetch("/api/vehicles", { cache: "no-store" });
+        const response = await fetch("/api/selected-collection", { cache: "no-store" });
         const result = await response.json();
 
         if (!response.ok || !result.success || !Array.isArray(result.data)) {
@@ -131,7 +132,6 @@ export default function Home() {
         }
 
         const featured: HomeVehicle[] = result.data
-          .filter((vehicle: Record<string, unknown>) => vehicle.status === "published" && vehicle.is_selected === true)
           .map((vehicle: Record<string, unknown>) => {
             const price = Number(vehicle.price || 0);
             return {
@@ -148,6 +148,7 @@ export default function Home() {
                 : "Hubungi kami",
               image: String(vehicle.image || ""),
               model3dUrl: String(vehicle.model_3d_url || ""),
+              presentationMode: vehicle.presentation_mode === "3d" ? "3d" : "photo",
             };
           })
           .filter((vehicle: HomeVehicle) => Boolean(vehicle.slug && vehicle.image))
@@ -156,6 +157,7 @@ export default function Home() {
         if (active) {
           setCars(featured);
           setActiveCar(0);
+          setDisplayMode(featured[0]?.presentationMode === "3d" && featured[0]?.model3dUrl ? "3d" : "photo");
         }
       } catch {
         if (active) setCars([]);
@@ -191,7 +193,7 @@ export default function Home() {
     if (!nextVehicle) return;
 
     setActiveCar(index);
-    setDisplayMode(nextVehicle.model3dUrl ? "3d" : "photo");
+    setDisplayMode(nextVehicle.presentationMode === "3d" && nextVehicle.model3dUrl ? "3d" : "photo");
     setQuickViewOpen(false);
   };
 
@@ -340,9 +342,9 @@ export default function Home() {
                     type="button"
                     onClick={() => setDisplayMode("3d")}
                     aria-controls="pc-home-vehicle-visual"
-                    disabled={!activeVehicle.model3dUrl}
-                    aria-pressed={displayMode === "3d" && Boolean(activeVehicle.model3dUrl)}
-                    title={activeVehicle.model3dUrl ? "Tampilkan model 3D" : "Model 3D belum tersedia"}
+                    disabled={!activeVehicle.model3dUrl || activeVehicle.presentationMode !== "3d"}
+                    aria-pressed={displayMode === "3d" && Boolean(activeVehicle.model3dUrl) && activeVehicle.presentationMode === "3d"}
+                    title={activeVehicle.presentationMode === "3d" && activeVehicle.model3dUrl ? "Tampilkan model 3D" : "Presentasi kendaraan menggunakan foto"}
                     className={`min-h-10 px-3 text-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${displayMode === "3d" && activeVehicle.model3dUrl ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}
                   >
                     3D
@@ -579,7 +581,7 @@ export default function Home() {
                       <span className="block truncate text-[9px] tracking-[.08em] text-[#626B70]">{car.brand}</span>
                       <span className="mt-1 block truncate text-xs font-semibold text-[#202527]">{car.name}</span>
                       <span className="mt-1.5 block text-[8px] font-semibold tracking-[.12em] text-[#A17F42]">
-                        {activeCar === index ? "NOW VIEWING" : car.model3dUrl ? "3D AVAILABLE" : "PHOTO VIEW"}
+                        {activeCar === index ? "NOW VIEWING" : car.presentationMode === "3d" && car.model3dUrl ? "3D PRESENTATION" : "PHOTO PRESENTATION"}
                       </span>
                     </span>
                     <span className="pc-collection-thumb__indicator" aria-hidden="true" />
