@@ -51,7 +51,7 @@ const statusOptions: {
   {
     value: "unpublished",
     label: "Unpublished",
-    description: "Disembunyikan sementara dari Shop.",
+    description: "Temporarily hidden from Shop.",
   },
   {
     value: "coming_soon",
@@ -61,7 +61,7 @@ const statusOptions: {
   {
     value: "reserved",
     label: "Reserved",
-    description: "Sedang dipesan oleh calon pembeli.",
+    description: "Reserved by a prospective buyer.",
   },
   {
     value: "sold",
@@ -173,7 +173,7 @@ function UploadSlot({
           <>
             <img
               src={slot.preview}
-              alt={`Preview gambar ${index + 1}`}
+              alt={`Image ${index + 1} preview`}
               className="h-full w-full object-cover"
             />
             <span className="absolute bottom-3 right-3 bg-white/95 px-3 py-2 text-[8px] font-semibold tracking-[.14em] text-[#101416] shadow-sm">
@@ -884,8 +884,8 @@ export default function NewVehicleAdminPage() {
                   READY TO SAVE
                 </p>
                 <p className="mt-2 text-xs leading-5 text-[#626B70]">
-                  Pastikan informasi kendaraan dan foto utama sudah benar
-                  sebelum menyimpan.
+                  Make sure the vehicle information and primary image are correct
+                  before saving.
                 </p>
               </div>
 
