@@ -1760,3 +1760,48 @@ a:hover .pc-brand-submark {
     filter: none;
   }
 }
+
+
+
+/* SESSION 09 — VEHICLE DETAIL SECTION INDEX */
+.pc-detail-index-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid transparent;
+  color: #8C6D35;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  white-space: nowrap;
+  transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.pc-detail-index-link span {
+  color: #4D575B;
+}
+.pc-detail-index-link:hover,
+.pc-detail-index-link:focus-visible {
+  border-color: #C5A66A;
+  color: #101416;
+  outline: none;
+}
+.pc-detail-index-link:hover span,
+.pc-detail-index-link:focus-visible span {
+  color: #101416;
+}
+.pc-detail-index-link:active {
+  transform: translateY(1px);
+}
+@media (max-width: 420px) {
+  .pc-detail-index-link {
+    gap: 5px;
+    font-size: 7px;
+    letter-spacing: .08em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-detail-index-link {
+    transition: none;
+  }
+}
