@@ -1,6 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { createClient } from "@supabase/supabase-js";
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+);
 
 type PaymentProofUploadProps = {
   enquiryId: string;
@@ -38,24 +44,50 @@ export default function PaymentProofUpload({
     event.preventDefault();
     if (!file || !canUpload || busy) return;
 
-    const form = new FormData();
-    form.set("enquiry_id", enquiryId);
-    form.set("payment_type", paymentType);
-    form.set("file", file);
-
     setBusy(true);
     setError("");
     setSuccess("");
 
     try {
-      const response = await fetch("/api/account/concierge/payment-proof", {
+      const signResponse = await fetch("/api/account/concierge/payment-proof", {
         method: "POST",
-        body: form,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          enquiry_id: enquiryId,
+          payment_type: paymentType,
+          file_name: file.name,
+          file_type: file.type,
+          file_size: file.size,
+        }),
       });
-      const result = await response.json();
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Unable to submit payment proof.");
+      const signed = await signResponse.json();
+      if (!signResponse.ok || !signed.success) {
+        throw new Error(signed.message || "Unable to prepare secure upload.");
       }
+
+      const { error: uploadError } = await supabase.storage
+        .from(signed.bucket)
+        .uploadToSignedUrl(signed.path, signed.token, file, {
+          contentType: file.type,
+        });
+      if (uploadError) throw new Error(uploadError.message || "File upload failed.");
+
+      const completeResponse = await fetch("/api/account/concierge/payment-proof/complete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          enquiry_id: enquiryId,
+          payment_type: paymentType,
+          path: signed.path,
+          original_filename: signed.original_filename,
+          expected_file_size: file.size,
+        }),
+      });
+      const completed = await completeResponse.json();
+      if (!completeResponse.ok || !completed.success) {
+        throw new Error(completed.message || "Unable to finalize payment proof.");
+      }
+
       setFile(null);
       setSuccess("File submitted. The Concierge team will review it.");
       onUploaded();
