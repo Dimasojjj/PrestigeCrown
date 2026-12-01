@@ -209,6 +209,8 @@ function VehicleDetailContent() {
 
   const [activeImage, setActiveImage] = useState(0);
   const [show3d, setShow3d] = useState(false);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [lightboxZoom, setLightboxZoom] = useState(1);
   const [configuration, setConfiguration] = useState({ paint: "Carrara White", wheel: "Classic", interior: "Black Leather" });
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
@@ -323,6 +325,34 @@ function VehicleDetailContent() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the gallery index when navigating to a different vehicle.
     setActiveImage(0);
   }, [slug]);
+
+
+  useEffect(() => {
+    if (!galleryOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleGalleryKeys = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setGalleryOpen(false);
+      if (event.key === "ArrowLeft" && gallery.length > 1) {
+        event.preventDefault();
+        setActiveImage((current) => (current === 0 ? gallery.length - 1 : current - 1));
+        setLightboxZoom(1);
+      }
+      if (event.key === "ArrowRight" && gallery.length > 1) {
+        event.preventDefault();
+        setActiveImage((current) => (current + 1) % gallery.length);
+        setLightboxZoom(1);
+      }
+    };
+
+    window.addEventListener("keydown", handleGalleryKeys);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleGalleryKeys);
+    };
+  }, [galleryOpen, gallery.length]);
 
   const isFavorite = Boolean(car && wishlist.includes(car.slug));
   const isCompared = Boolean(car && compare.includes(car.slug));
@@ -653,6 +683,17 @@ function VehicleDetailContent() {
               </AnimatePresence>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
+            {!show3d && (
+              <button
+                type="button"
+                onClick={() => { setLightboxZoom(1); setGalleryOpen(true); }}
+                aria-label="Buka galeri dalam layar penuh"
+                className="absolute right-5 top-5 z-10 inline-flex min-h-11 items-center gap-2 border border-white/60 bg-[#101416]/65 px-4 text-[9px] font-semibold tracking-[.14em] text-white backdrop-blur-md transition hover:border-[#C5A66A] hover:bg-[#C5A66A] hover:text-[#101416] md:right-8 md:top-8"
+              >
+                <span aria-hidden="true">⤢</span> FULLSCREEN GALLERY
+              </button>
+            )}
+
             <div className="absolute bottom-5 left-5 flex items-center gap-3 md:bottom-8 md:left-8">
               <span className="bg-white/90 px-4 py-3 text-[8px] font-semibold tracking-[.18em] backdrop-blur-md">
                 {show3d ? "3D" : String(activeImage + 1).padStart(2, "0")}{" "}
@@ -716,7 +757,68 @@ function VehicleDetailContent() {
               ? "Pilih foto atau gunakan tombol panah untuk melihat gambar lainnya"
               : "Foto utama kendaraan. Galeri tambahan dikelola melalui panel Admin."}
           </p>
+
         </motion.div>
+
+        <AnimatePresence>
+          {galleryOpen && !show3d && (
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={car.name + " photo gallery"}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="pc-gallery-lightbox fixed inset-0 z-[120] flex flex-col bg-[#080B0C]/[.98] text-white"
+            >
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-4 sm:px-8">
+                <div className="min-w-0">
+                  <p className="text-[8px] tracking-[.2em] text-[#D8C49A]">PRESTIGE CROWN / PHOTO ARCHIVE</p>
+                  <p className="mt-1 truncate text-sm font-medium">{car.brand} {car.name}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <span className="hidden text-[9px] tracking-[.15em] text-white/55 sm:block">{String(activeImage + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}</span>
+                  <button type="button" onClick={() => setLightboxZoom((zoom) => zoom === 1 ? 1.5 : zoom === 1.5 ? 2 : 1)} aria-label="Ubah tingkat zoom foto" className="min-h-10 border border-white/20 px-3 text-[9px] font-semibold tracking-[.1em] hover:border-[#C5A66A]">{lightboxZoom === 1 ? "ZOOM +" : lightboxZoom === 1.5 ? "ZOOM 2×" : "RESET ZOOM"}</button>
+                  <button type="button" autoFocus onClick={() => setGalleryOpen(false)} aria-label="Tutup galeri layar penuh" className="flex h-10 w-10 items-center justify-center border border-white/25 text-xl transition hover:border-[#C5A66A] hover:bg-[#C5A66A] hover:text-[#101416]">×</button>
+                </div>
+              </div>
+
+              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 py-4 sm:px-16 sm:py-8">
+                {gallery.length > 1 && (
+                  <button type="button" onClick={() => { setActiveImage((current) => current === 0 ? gallery.length - 1 : current - 1); setLightboxZoom(1); }} aria-label="Foto sebelumnya" className="absolute left-3 z-10 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/30 text-white backdrop-blur-sm transition hover:border-[#C5A66A] hover:bg-[#C5A66A] hover:text-[#101416] sm:left-6">
+                    <ArrowIcon direction="left" />
+                  </button>
+                )}
+                <motion.img
+                  key={gallery[activeImage] || car.image}
+                  src={gallery[activeImage] || car.image}
+                  alt={car.brand + " " + car.name + " photo " + (activeImage + 1)}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1, scale: lightboxZoom }}
+                  transition={{ duration: reduceMotion ? 0.01 : 0.28 }}
+                  className="max-h-full max-w-full select-none object-contain"
+                  draggable={false}
+                />
+                {gallery.length > 1 && (
+                  <button type="button" onClick={() => { setActiveImage((current) => (current + 1) % gallery.length); setLightboxZoom(1); }} aria-label="Foto berikutnya" className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/30 text-white backdrop-blur-sm transition hover:border-[#C5A66A] hover:bg-[#C5A66A] hover:text-[#101416] sm:right-6">
+                    <ArrowIcon />
+                  </button>
+                )}
+              </div>
+
+              <div className="border-t border-white/10 px-4 py-3 sm:px-8">
+                <div className="pc-gallery-lightbox__thumbs flex gap-2 overflow-x-auto pb-1">
+                  {gallery.map((image, index) => (
+                    <button key={image + "-lightbox-" + index} type="button" onClick={() => { setActiveImage(index); setLightboxZoom(1); }} aria-label={"Pilih foto " + (index + 1)} aria-pressed={activeImage === index} className={"w-20 shrink-0 overflow-hidden border transition sm:w-28 " + (activeImage === index ? "border-[#C5A66A] opacity-100" : "border-white/10 opacity-45 hover:opacity-100")}>
+                      <img src={image} alt="" className="aspect-[1.5/1] w-full object-cover" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-2 text-[8px] tracking-[.12em] text-white/35">GUNAKAN TOMBOL PANAH PADA KEYBOARD UNTUK BERPINDAH FOTO · ESC UNTUK MENUTUP</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
       {car.condition === "New" && (
