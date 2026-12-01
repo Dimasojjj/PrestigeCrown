@@ -25,6 +25,8 @@ const enquiryOptions = [
   { value: "pricing", label: "Pricing information" },
   { value: "specifications", label: "Vehicle specifications" },
   { value: "test_drive", label: "Request a test-drive appointment" },
+  { value: "vehicle_inspection", label: "Request a vehicle inspection" },
+  { value: "purchase_intention", label: "Purchase intention" },
   { value: "financing", label: "Financing information" },
   { value: "other", label: "Other questions" },
 ];
@@ -44,6 +46,8 @@ export default function VehicleConcierge({
   const [enquiryType, setEnquiryType] = useState("availability");
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredTime, setPreferredTime] = useState("");
+  const [driverEligibilityConfirmed, setDriverEligibilityConfirmed] = useState(false);
+  const [driverLicenseConfirmed, setDriverLicenseConfirmed] = useState(false);
   const [note, setNote] = useState("");
 
   const [loading, setLoading] = useState(false);
@@ -122,6 +126,8 @@ export default function VehicleConcierge({
               ? {
                   preferred_date: preferredDate,
                   preferred_time: preferredTime,
+                  driver_eligibility_confirmed: driverEligibilityConfirmed,
+                  driver_license_confirmed: driverLicenseConfirmed,
                 }
               : {}),
           };
@@ -420,6 +426,19 @@ export default function VehicleConcierge({
                         </div>
                       )}
 
+                      {formType === "enquiry" && enquiryType === "test_drive" && (
+                        <div className="space-y-3 sm:col-span-2">
+                          <p className="text-xs leading-5 text-[#777873]">A test drive can only be conducted by a legally eligible adult with a valid driving licence. The appointment remains subject to Concierge approval.</p>
+                          <label className="flex items-start gap-3 text-xs leading-5 text-[#555]">
+                            <input type="checkbox" required checked={driverEligibilityConfirmed} onChange={(event) => setDriverEligibilityConfirmed(event.target.checked)} className="mt-1 accent-[#C8A96E]" />
+                            <span>I confirm the intended driver meets the applicable legal age requirement.</span>
+                          </label>
+                          <label className="flex items-start gap-3 text-xs leading-5 text-[#555]">
+                            <input type="checkbox" required checked={driverLicenseConfirmed} onChange={(event) => setDriverLicenseConfirmed(event.target.checked)} className="mt-1 accent-[#C8A96E]" />
+                            <span>I confirm the intended driver holds a valid driving licence for this vehicle.</span>
+                          </label>
+                        </div>
+                      )}
                       {formType === "enquiry" && (
                         <label className="block sm:col-span-2">
                           <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
