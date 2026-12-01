@@ -35,7 +35,7 @@ async function BidMonitoringContent() {
         <aside className="hidden min-w-0 border-r border-white/10 bg-[#252D28] px-6 py-8 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
           <Link
             href="/admin"
-            className="text-xl font-semibold tracking-[0.25em] text-[#c5a46d]"
+            className="text-xl font-semibold tracking-[0.25em] text-[#C5A66A]"
           >
             PRESTIGE CROWN
           </Link>
@@ -61,7 +61,7 @@ async function BidMonitoringContent() {
 
             <Link
               href="/admin/auctions/bids"
-              className="block rounded-lg border border-[#c5a46d]/20 bg-[#c5a46d]/10 px-4 py-3 text-xs tracking-widest text-[#c5a46d]"
+              className="block rounded-lg border border-[#C5A66A]/20 bg-[#C5A66A]/10 px-4 py-3 text-xs tracking-widest text-[#C5A66A]"
             >
               BID MONITORING
             </Link>
@@ -75,7 +75,7 @@ async function BidMonitoringContent() {
         <section className="min-w-0 px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
           <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-7">
             <div>
-              <p className="text-[10px] tracking-[0.3em] text-[#c5a46d]">
+              <p className="text-[10px] tracking-[0.3em] text-[#C5A66A]">
                 AUCTION MANAGEMENT
               </p>
               <h1 className="mt-2 text-[clamp(1.7rem,3vw,2.5rem)] font-light tracking-[-0.04em]">
@@ -88,7 +88,7 @@ async function BidMonitoringContent() {
 
             <Link
               href="/admin/auctions"
-              className="rounded-full border border-[#c5a46d]/40 px-5 py-3 text-[10px] tracking-[0.2em] text-[#c5a46d] transition hover:bg-[#c5a46d] hover:text-black"
+              className="rounded-full border border-[#C5A66A]/40 px-5 py-3 text-[10px] tracking-[0.2em] text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-black"
             >
               AUCTION REGISTRY
             </Link>
