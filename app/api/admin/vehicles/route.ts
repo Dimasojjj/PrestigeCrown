@@ -280,7 +280,6 @@ export async function POST(request: Request) {
     const interiorTrim = getText(formData, "interior_trim");
     const description = getText(formData, "description");
     const status = getText(formData, "status");
-    const isSelected = formData.get("is_selected") === "true";
     const modelFileValue = formData.get("model_3d");
     const modelFile =
       modelFileValue instanceof File && modelFileValue.size > 0
@@ -446,7 +445,7 @@ export async function POST(request: Request) {
         model_3d_file_name: model3dFileName,
         description: description || null,
         status,
-        is_selected: isSelected,
+        is_selected: false,
         image: imageUrls[0],
         image_2: imageUrls[1],
         image_3: imageUrls[2],
@@ -770,7 +769,7 @@ export async function PATCH(request: Request) {
       model_3d_file_name: model3dFileName,
       description: description || null,
       status,
-      is_selected: isSelected,
+
       image: newImages[0],
       image_2: newImages[1],
       image_3: newImages[2],
