@@ -1033,7 +1033,7 @@ export default function ShopPage() {
             className="flex h-11 items-center justify-center gap-3 border border-[#D9D5CA] px-5 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#C5A66A] hover:bg-[#202527] hover:text-white"
           >
             <span className="text-base">♡</span>
-            TERSIMPAN
+            SAVED
             <span className="text-[#C5A66A]">
               {favorites.length}
             </span>
@@ -1054,9 +1054,9 @@ export default function ShopPage() {
             </select>
           </label>
           <label className="block">
-            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">KATEGORI PENJUALAN</span>
+            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">SALE TYPE</span>
             <select
-              aria-label="Filter kategori penjualan"
+              aria-label="Filter sale type"
               value={saleType}
               onChange={(event) => setSaleType(event.target.value)}
               className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
@@ -1268,7 +1268,7 @@ export default function ShopPage() {
                       title={favorites.includes(car.slug) ? "Remove from wishlist" : "Save to wishlist"}
                     >
                       {favorites.includes(car.slug)
-                        ? "♥ TERSIMPAN"
+                        ? "♥ SAVED"
                         : "♡ SAVE VEHICLE"}
                     </button>
 
@@ -1411,14 +1411,14 @@ export default function ShopPage() {
         <div className="relative mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <SectionEyebrow light>
-              STANDAR PRESTIGE CROWN
+              THE PRESTIGE CROWN STANDARD
             </SectionEyebrow>
 
             <h2 className="mt-5 max-w-3xl text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
               More than a vehicle.
               <br />
               <span className="font-light italic text-[#C5A66A]">
-                Cara untuk bergerak.
+                A way to move.
               </span>
             </h2>
 
@@ -1722,7 +1722,7 @@ export default function ShopPage() {
                   <p className="mt-3 text-[9px] tracking-[.16em] text-[#626B70]">
                     {selectedCar.category}
                     <span className="mx-2">/</span>
-                    MODEL {selectedCar.year}
+                    MODEL YEAR {selectedCar.year}
                   </p>
 
                   <div className="mt-5 inline-flex items-center gap-2 border border-[#D9D5CA] px-3 py-2">
@@ -2315,7 +2315,7 @@ export default function ShopPage() {
                       {enquiryType === "test_drive" && (
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
                           <label className="block">
-                            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">TANGGAL TEST DRIVE *</span>
+                            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">TEST DRIVE DATE *</span>
                             <input
                               type="date"
                               required
