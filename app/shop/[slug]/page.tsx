@@ -976,7 +976,7 @@ function VehicleDetailContent() {
       )}
 
       {/* VEHICLE SECTION INDEX */}
-      <nav aria-label="Navigasi informasi kendaraan" className="sticky top-[var(--pc-header-height,72px)] z-30 border-y border-[#D9D5CA] bg-[#FCFAF5]/95 px-5 py-3 backdrop-blur-md sm:px-8 lg:px-14">
+      <nav aria-label="Navigasi informasi kendaraan" className="pc-vehicle-chapter-nav sticky top-[var(--pc-header-height,72px)] z-30 border-y border-[#D9D5CA] bg-[#FCFAF5]/95 px-5 py-3 backdrop-blur-md sm:px-8 lg:px-14">
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-3 overflow-x-auto">
           <span className="hidden shrink-0 text-[8px] font-semibold tracking-[.18em] text-[#8C6D35] sm:block">VEHICLE INDEX</span>
           <div className="flex min-w-max items-center gap-2 sm:gap-5">
@@ -985,6 +985,16 @@ function VehicleDetailContent() {
             <a href="#recorded-specification" aria-current={activeDetailSection === "recorded-specification" ? "location" : undefined} className={"pc-detail-index-link " + (activeDetailSection === "recorded-specification" ? "is-active" : "")}>03 <span>DETAILS</span></a>
             <a href="#private-enquiry" aria-current={activeDetailSection === "private-enquiry" ? "location" : undefined} className={"pc-detail-index-link " + (activeDetailSection === "private-enquiry" ? "is-active" : "")}>04 <span>ENQUIRY</span></a>
           </div>
+          <span className="hidden shrink-0 font-mono text-[9px] tabular-nums text-[#8C6D35] md:block" aria-live="polite">
+            {String(["vehicle-media", "vehicle-overview", "recorded-specification", "private-enquiry"].indexOf(activeDetailSection) + 1).padStart(2, "0")} / 04
+          </span>
+        </div>
+        <div className="pc-vehicle-chapter-progress mx-auto mt-2 max-w-[1500px]" role="progressbar" aria-label="Progres eksplorasi kendaraan" aria-valuemin={1} aria-valuemax={4} aria-valuenow={Math.max(1, ["vehicle-media", "vehicle-overview", "recorded-specification", "private-enquiry"].indexOf(activeDetailSection) + 1)}>
+          <motion.span
+            initial={false}
+            animate={{ width: `${Math.max(1, (["vehicle-media", "vehicle-overview", "recorded-specification", "private-enquiry"].indexOf(activeDetailSection) + 1)) * 25}%` }}
+            transition={{ duration: reduceMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+          />
         </div>
       </nav>
 
@@ -1130,7 +1140,7 @@ function VehicleDetailContent() {
 
         <div className="relative mx-auto flex max-w-[1500px] flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <SectionLabel>03 / PRIVATE ENQUIRY</SectionLabel>
+            <SectionLabel>04 / PRIVATE ENQUIRY</SectionLabel>
 
             <h2 className="mt-4 text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl lg:text-4xl">
               Tanyakan detail kendaraan ini.
