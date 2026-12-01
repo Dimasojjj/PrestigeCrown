@@ -34,7 +34,7 @@ async function CreateAuctionContent() {
       activeHref="/admin/auctions/new"
       title="Create New Auction"
       eyebrow="AUCTION MANAGEMENT"
-      description="Buat jadwal lelang dan tentukan ketentuan penawaran kendaraan."
+      description="Create an auction schedule and define the vehicle bidding terms."
     >
       <section className="mx-auto max-w-[1600px] px-5 py-9 md:px-10 md:py-14">
         <div className="mb-10 border-b border-black/10 pb-8">
@@ -74,7 +74,7 @@ function CreateAuctionSkeleton() {
       activeHref="/admin/auctions/new"
       title="Create New Auction"
       eyebrow="AUCTION MANAGEMENT"
-      description="Memuat formulir pembuatan lelang..."
+      description="Loading the auction creation form..."
     >
       <div className="animate-pulse space-y-6 rounded-sm border border-[#D9D5CA] bg-white p-8">
         <div className="h-6 w-48 rounded bg-black/10" />
