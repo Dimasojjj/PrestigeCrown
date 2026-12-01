@@ -177,6 +177,7 @@ export default function AdminCommandCenter({
   operations: OperationsStats;
 }) {
   const [activeView, setActiveView] = useState<"overview" | "inventory" | "customers">("overview");
+  const [navQuery, setNavQuery] = useState("");
   const mobileItems = useMemo(() => navigationGroups.flatMap((group) => group.items), []);
   const statusItems = [
     { label: "Published", value: inventory.published, color: "bg-[#C5A66A]" },
@@ -213,11 +214,26 @@ export default function AdminCommandCenter({
         </div>
 
         <nav aria-label="Admin navigation" className="min-h-0 flex-1 space-y-7 overflow-y-auto px-4 py-6">
-          {navigationGroups.map((group) => (
+          <label className="flex min-h-11 items-center gap-3 border border-white/15 px-3 text-white/45 focus-within:border-[#C5A66A]">
+            <Icon name="search" size={16} />
+            <input
+              value={navQuery}
+              onChange={(event) => setNavQuery(event.target.value)}
+              placeholder="Cari menu..."
+              aria-label="Cari menu administrasi"
+              className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/35"
+            />
+          </label>
+          {navigationGroups.map((group) => {
+            const visibleItems = group.items.filter((item) =>
+              item.label.toLowerCase().includes(navQuery.trim().toLowerCase())
+            );
+            if (visibleItems.length === 0) return null;
+            return (
             <div key={group.label}>
               <p className="px-3 text-[10px] font-semibold tracking-[.16em] text-white/40">{group.label}</p>
               <div className="mt-3 space-y-1">
-                {group.items.map((item) => (
+                {visibleItems.map((item) => (
                   <Link key={item.href} href={item.href} aria-current={item.active ? "page" : undefined} className={`group flex min-h-11 items-center gap-3 px-3 text-sm transition-colors ${item.active ? "bg-[#252D30] text-[#F3F0E8]" : "text-white/65 hover:bg-white/[.06] hover:text-white"}`}>
                     <span className={item.active ? "text-[#C5A66A]" : "text-white/45 group-hover:text-[#C5A66A]"}><Icon name={item.icon} size={17} /></span>
                     <span className="flex-1">{item.label}</span>
@@ -226,7 +242,8 @@ export default function AdminCommandCenter({
                 ))}
               </div>
             </div>
-          ))}
+            );
+          })}
         </nav>
 
         <div className="border-t border-white/10 px-6 py-5">
