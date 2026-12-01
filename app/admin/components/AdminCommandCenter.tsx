@@ -333,7 +333,7 @@ export default function AdminCommandCenter({
                 ["inventory", "Inventory"],
                 ["customers", "Customer activity"],
               ] as const).map(([key, label]) => (
-                <button key={key} type="button" role="tab" aria-selected={activeView === key} onClick={() => setActiveView(key)} className={`min-h-11 border px-4 text-xs font-semibold transition-colors ${activeView === key ? "border-[#171D20] bg-[#171D20] text-white" : "border-[#D9D5CA] bg-white text-[#626B70] hover:border-[#C5A66A] hover:text-[#202527]"}`}>
+                <button key={key} id={`dashboard-tab-${key}`} type="button" role="tab" aria-controls="dashboard-panel" aria-selected={activeView === key} onClick={() => setActiveView(key)} className={`min-h-11 border px-4 text-xs font-semibold transition-colors ${activeView === key ? "border-[#171D20] bg-[#171D20] text-white" : "border-[#D9D5CA] bg-white text-[#626B70] hover:border-[#C5A66A] hover:text-[#202527]"}`}>
                   {label}
                 </button>
               ))}
@@ -354,6 +354,7 @@ export default function AdminCommandCenter({
             ))}
           </div>
 
+          <div id="dashboard-panel" role="tabpanel" aria-labelledby={`dashboard-tab-${activeView}`} tabIndex={0}>
           {activeView === "overview" && (
             <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,.75fr)]">
               <section className="border border-[#D9D5CA] bg-[#FCFAF5]">
@@ -435,6 +436,8 @@ export default function AdminCommandCenter({
               </section>
             </div>
           )}
+
+          </div>
 
           <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#D9D5CA] pt-5 text-xs text-[#626B70]">
             <span>PRESTIGE CROWN · SHOWROOM OPERATIONS</span>
