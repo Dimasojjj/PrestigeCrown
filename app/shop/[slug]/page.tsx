@@ -649,7 +649,8 @@ function VehicleDetailContent() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.12 }}
-          className="mt-6"
+          id="vehicle-media"
+          className="mt-6 scroll-mt-32"
         >
           {car.model_3d_url && (
               <div className="pc-visual-mode-switch mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Pilih tampilan kendaraan">
@@ -963,15 +964,16 @@ function VehicleDetailContent() {
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-3 overflow-x-auto">
           <span className="hidden shrink-0 text-[8px] font-semibold tracking-[.18em] text-[#8C6D35] sm:block">VEHICLE INDEX</span>
           <div className="flex min-w-max items-center gap-2 sm:gap-5">
-            <a href="#vehicle-overview" className="pc-detail-index-link">01 <span>OVERVIEW</span></a>
-            <a href="#recorded-specification" className="pc-detail-index-link">02 <span>SPECIFICATION</span></a>
-            <a href="#private-enquiry" className="pc-detail-index-link">03 <span>ENQUIRY</span></a>
+            <a href="#vehicle-media" className="pc-detail-index-link">01 <span>MEDIA</span></a>
+            <a href="#vehicle-overview" className="pc-detail-index-link">02 <span>DOSSIER</span></a>
+            <a href="#recorded-specification" className="pc-detail-index-link">03 <span>DETAILS</span></a>
+            <a href="#private-enquiry" className="pc-detail-index-link">04 <span>ENQUIRY</span></a>
           </div>
         </div>
       </nav>
 
-      {/* VEHICLE OVERVIEW */}
-      <section id="vehicle-overview" className="scroll-mt-28 border-y border-[#D9D5CA] bg-[#E7E3D9] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
+      {/* COLLECTOR DOSSIER */}
+      <section id="vehicle-overview" className="scroll-mt-28 border-y border-[#D9D5CA] bg-[#F3F0E8] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -979,20 +981,31 @@ function VehicleDetailContent() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65 }}
           >
-            <SectionLabel>01 / VEHICLE RECORD</SectionLabel>
+            <SectionLabel>02 / THE COLLECTOR DOSSIER</SectionLabel>
 
             <h2 className="mt-4 max-w-md text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl lg:text-4xl">
-              Informasi kendaraan yang tercatat untuk membantu Anda menilai pilihan.
+              Setiap unit memiliki karakter dan catatan tersendiri.
             </h2>
 
             <p className="mt-4 max-w-md text-xs leading-6 text-[#626B70] sm:text-[13px] sm:leading-7">
-              {car.description}
+              {car.description || "Jelajahi identitas, spesifikasi, dan informasi unit yang tersedia dalam arsip koleksi Prestige Crown."}
             </p>
 
-            <div className="mt-8 flex items-center gap-3">
+            <div className="mt-8 grid grid-cols-2 gap-3 border-y border-[#D9D5CA] py-5">
+              <div>
+                <p className="text-[8px] font-semibold tracking-[.16em] text-[#8C6D35]">COLLECTION STATUS</p>
+                <p className="mt-2 text-xs font-medium text-[#202527]">{car.status === "published" ? "Available" : car.status === "coming_soon" ? "Coming Soon" : car.status === "reserved" ? "Reserved" : car.status === "sold" ? "Sold" : "Contact for details"}</p>
+              </div>
+              <div>
+                <p className="text-[8px] font-semibold tracking-[.16em] text-[#8C6D35]">VEHICLE CONDITION</p>
+                <p className="mt-2 text-xs font-medium text-[#202527]">{car.condition}</p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex items-center gap-3">
               <span className="h-px w-10 bg-[#C5A66A]" />
-              <span className="text-[9px] font-semibold tracking-[.18em] text-[#C5A66A]">
-                A VEHICLE WORTH KNOWING
+              <span className="text-[9px] font-semibold tracking-[.18em] text-[#8C6D35]">
+                A CLOSER LOOK AT THE DETAILS
               </span>
             </div>
           </motion.div>
@@ -1023,7 +1036,7 @@ function VehicleDetailContent() {
               Kondisi unit sebagaimana tercatat.
             </h2>
             <p className="mt-4 max-w-2xl text-xs leading-6 text-[#626B70] sm:text-[13px] sm:leading-7">
-              Spesifikasi ini merujuk pada unit bekas yang ditampilkan dan diperbarui melalui data inventaris PRESTIGE CROWN. Informasi tersebut bukan opsi kustomisasi. Gunakan foto aktual dan keterangan kondisi sebagai bahan pertimbangan.
+              Rincian berikut merangkum informasi kendaraan sebagaimana tercatat dalam inventaris PRESTIGE CROWN. Gunakan foto dan keterangan yang tersedia untuk memahami karakter unit sebelum menghubungi tim kami.
             </p>
 
             <div className="mt-10 space-y-2">
