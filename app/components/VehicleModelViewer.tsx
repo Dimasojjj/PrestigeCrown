@@ -76,6 +76,11 @@ export default function VehicleModelViewer({
   const [availableAnimations, setAvailableAnimations] = useState<string[]>([]);
   const [activeAnimation, setActiveAnimation] = useState("");
   const [animationPlaying, setAnimationPlaying] = useState(false);
+  const [supportedMaterials, setSupportedMaterials] = useState({ paint: false, wheel: false, interior: false });
+  const [materialsPanelOpen, setMaterialsPanelOpen] = useState(false);
+  const [selectedPaint, setSelectedPaint] = useState("carrara white");
+  const [selectedWheel, setSelectedWheel] = useState("classic");
+  const [selectedInterior, setSelectedInterior] = useState("black leather");
   const modelViewerRef = useRef<ModelViewerElement | null>(null);
 
   useEffect(() => {
@@ -85,6 +90,8 @@ export default function VehicleModelViewer({
     setAvailableAnimations([]);
     setActiveAnimation("");
     setAnimationPlaying(false);
+    setSupportedMaterials({ paint: false, wheel: false, interior: false });
+    setMaterialsPanelOpen(false);
   }, [modelUrl]);
 
   useEffect(() => {
@@ -93,9 +100,9 @@ export default function VehicleModelViewer({
     const materials = modelViewerRef.current?.model?.materials;
     if (!materials?.length) return;
 
-    const paint = configuration?.paint?.toLowerCase() || "";
-    const wheel = configuration?.wheel?.toLowerCase() || "";
-    const interior = configuration?.interior?.toLowerCase() || "";
+    const paint = (configuration?.paint || selectedPaint).toLowerCase();
+    const wheel = (configuration?.wheel || selectedWheel).toLowerCase();
+    const interior = (configuration?.interior || selectedInterior).toLowerCase();
 
     for (const material of materials) {
       const name = material.name?.toLowerCase() || "";
@@ -105,7 +112,7 @@ export default function VehicleModelViewer({
       else if (/interior|seat|dashboard|trim/.test(name)) factor = interiorFactors[interior];
       if (factor) material.pbrMetallicRoughness?.setBaseColorFactor?.(factor);
     }
-  }, [configuration?.paint, configuration?.wheel, configuration?.interior, modelLoaded]);
+  }, [configuration?.paint, configuration?.wheel, configuration?.interior, selectedPaint, selectedWheel, selectedInterior, modelLoaded]);
 
   const setView = (orbit: string) => {
     setCameraOrbit(orbit);
@@ -127,6 +134,9 @@ export default function VehicleModelViewer({
   const handleModelLoad = () => {
     setModelLoaded(true);
     setModelFailed(false);
+    const materials = modelViewerRef.current?.model?.materials || [];
+    const materialNames = materials.map((material) => material.name?.toLowerCase() || "").join(" ");
+    setSupportedMaterials({ paint: /body|paint|exterior|carros/.test(materialNames), wheel: /wheel|rim/.test(materialNames), interior: /interior|seat|dashboard|trim/.test(materialNames) });
     const animations = modelViewerRef.current?.availableAnimations || [];
     setAvailableAnimations(animations);
     if (animations.length) {
@@ -186,7 +196,6 @@ export default function VehicleModelViewer({
             "camera-orbit": cameraOrbit,
             "min-camera-orbit": "auto 15deg 70%",
             "max-camera-orbit": "auto 150deg 180%",
-            "disable-pan": "false",
             style: {
               position: "absolute",
               inset: 0,
@@ -220,6 +229,19 @@ export default function VehicleModelViewer({
           </div>
 
           <div className="absolute inset-x-3 bottom-3 z-10 flex flex-col gap-2 sm:inset-x-5 sm:bottom-5">
+            {(supportedMaterials.paint || supportedMaterials.wheel || supportedMaterials.interior) && (
+              <div className="self-start">
+                <button type="button" onClick={() => setMaterialsPanelOpen((open) => !open)} aria-expanded={materialsPanelOpen} className="min-h-10 border border-white/15 bg-[#101416]/85 px-4 text-[9px] font-semibold tracking-[.12em] text-white backdrop-blur-sm transition hover:border-[#C5A66A]">{materialsPanelOpen ? "TUTUP MATERIAL" : "PREVIEW MATERIAL"}</button>
+                {materialsPanelOpen && (
+                  <div className="mt-2 grid max-w-full gap-3 border border-white/15 bg-[#101416]/90 p-3 backdrop-blur-sm sm:grid-cols-3">
+                    {supportedMaterials.paint && <fieldset><legend className="mb-2 text-[9px] tracking-[.1em] text-white/65">FINISH EKSTERIOR</legend><div className="flex flex-wrap gap-2">{Object.keys(paintFactors).map((paint) => <button key={paint} type="button" onClick={() => setSelectedPaint(paint)} aria-label={paint} aria-pressed={selectedPaint === paint} title={paint} className={"h-8 w-8 rounded-full border-2 transition " + (selectedPaint === paint ? "border-[#C5A66A] ring-2 ring-[#C5A66A]/30" : "border-white/30")} style={{ background: ({ "carrara white": "#e2dfd5", "jet black": "#17191b", "guards red": "#a51e22", "racing blue": "#123b82", "crown gold": "#9e7130" } as Record<string, string>)[paint] }} />)}</div></fieldset>}
+                    {supportedMaterials.wheel && <fieldset><legend className="mb-2 text-[9px] tracking-[.1em] text-white/65">FINISH RODA</legend><div className="flex flex-wrap gap-1">{Object.keys(wheelFactors).map((wheel) => <button key={wheel} type="button" onClick={() => setSelectedWheel(wheel)} aria-pressed={selectedWheel === wheel} className={"min-h-9 border px-2 text-[9px] capitalize " + (selectedWheel === wheel ? "border-[#C5A66A] bg-[#C5A66A] text-[#101416]" : "border-white/20 text-white")}>{wheel}</button>)}</div></fieldset>}
+                    {supportedMaterials.interior && <fieldset><legend className="mb-2 text-[9px] tracking-[.1em] text-white/65">FINISH INTERIOR</legend><div className="flex flex-wrap gap-1">{Object.keys(interiorFactors).map((interior) => <button key={interior} type="button" onClick={() => setSelectedInterior(interior)} aria-pressed={selectedInterior === interior} className={"min-h-9 border px-2 text-[9px] capitalize " + (selectedInterior === interior ? "border-[#C5A66A] bg-[#C5A66A] text-[#101416]" : "border-white/20 text-white")}>{interior}</button>)}</div></fieldset>}
+                    <p className="text-[9px] leading-4 text-white/50 sm:col-span-3">Pratinjau visual material pada model 3D. Bukan konfirmasi warna atau spesifikasi unit aktual.</p>
+                  </div>
+                )}
+              </div>
+            )}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Sudut pandang model">
                 {cameraViews.map((view) => (
