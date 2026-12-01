@@ -82,7 +82,7 @@ export async function GET() {
       : { data: [], error: null };
     if (paymentProofError) throw paymentProofError;
 
-    const latestProofByPayment = new Map<string, (typeof paymentProofs)[number]>();
+    const latestProofByPayment = new Map<string, { enquiry_id: string; payment_type: string; review_note: string | null }>();
     for (const proof of paymentProofs || []) {
       const key = `${proof.enquiry_id}:${proof.payment_type}`;
       if (!latestProofByPayment.has(key)) latestProofByPayment.set(key, proof);
