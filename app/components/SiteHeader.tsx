@@ -28,8 +28,8 @@ type HeaderNotification = {
 const menuItems = [
   {
     number: "01",
-    title: "Koleksi",
-    subtitle: "Jelajahi seluruh unit kendaraan",
+    title: "Collection",
+    subtitle: "Explore the full vehicle collection",
     href: "/shop",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
@@ -37,23 +37,23 @@ const menuItems = [
   {
     number: "02",
     title: "Experience",
-    subtitle: "Pendampingan dan pengalaman bersama showroom",
+    subtitle: "Personal assistance and showroom experiences",
     href: "/services",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "03",
-    title: "Lelang",
-    subtitle: "Agenda dan informasi lelang",
+    title: "Auction",
+    subtitle: "Auction events and information",
     href: "/auctions",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "04",
-    title: "Tentang Kami",
-    subtitle: "Kenali Prestige Crown",
+    title: "About Us",
+    subtitle: "Discover Prestige Crown",
     href: "/about",
     image:
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
@@ -344,7 +344,7 @@ export default function SiteHeader() {
         <div className="mx-auto flex h-[68px] sm:h-[72px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
           <BrandLogo />
 
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
             <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
             <Link href="/compare" aria-current={pathname === "/compare" ? "page" : undefined} className="pc-nav-link whitespace-nowrap">Compare{compareCount > 0 ? <span className="ml-1.5 text-[10px] text-[#C5A66A]">{compareCount}/{MAX_COMPARE_VEHICLES}</span> : null}</Link>
@@ -376,7 +376,7 @@ export default function SiteHeader() {
 <div className="relative">
   <button
     type="button"
-    aria-label={`Pemberitahuan, ${unreadCount} belum dibaca`}
+    aria-label={`Notifications, ${unreadCount} unread`}
     aria-expanded={notificationOpen}
     onClick={() => setNotificationOpen((open) => !open)}
     className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C5A66A]"
@@ -392,7 +392,7 @@ export default function SiteHeader() {
       <>
         <button
           type="button"
-          aria-label="Tutup pemberitahuan"
+          aria-label="Close notifications"
           onClick={() => setNotificationOpen(false)}
           className="fixed inset-0 z-[70] cursor-default"
         />
@@ -406,7 +406,7 @@ export default function SiteHeader() {
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
             <div>
               <p className="text-[9px] tracking-[0.25em] text-[#C5A66A]">PRESTIGE CROWN</p>
-              <h3 className="mt-1 text-sm tracking-[0.12em] text-white">Pemberitahuan</h3>
+              <h3 className="mt-1 text-sm tracking-[0.12em] text-white">Notifications</h3>
             </div>
             <button
               type="button"
@@ -421,8 +421,8 @@ export default function SiteHeader() {
           <div className="max-h-[min(65vh,440px)] overflow-y-auto">
             {notifications.length === 0 ? (
               <div className="px-6 py-12 text-center">
-                <p className="text-sm text-white/75">Belum ada pemberitahuan</p>
-                <p className="mt-2 text-xs leading-6 text-white/35">Pembaruan lelang dan Concierge akan tampil di sini.</p>
+                <p className="text-sm text-white/75">No notifications yet</p>
+                <p className="mt-2 text-xs leading-6 text-white/35">Auction and Concierge updates will appear here.</p>
               </div>
             ) : (
               notifications.map((item) => (
@@ -464,7 +464,7 @@ export default function SiteHeader() {
       onClick={() => setAccountMenuOpen((open) => !open)}
       className="inline-flex min-h-11 items-center border border-[#C5A66A]/70 px-4 text-[9px] font-semibold tracking-[0.14em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416]"
     >
-      {accountDestination === "/admin" ? "ADMIN" : "AKUN SAYA"}
+      {accountDestination === "/admin" ? "ADMIN" : "MY ACCOUNT"}
     </button>
     <AnimatePresence>
       {accountMenuOpen && (
@@ -501,7 +501,7 @@ export default function SiteHeader() {
     href="/login"
     className="hidden min-h-11 items-center justify-center border border-[#C5A66A]/70 px-5 text-[9px] font-semibold tracking-[0.16em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416] md:inline-flex"
   >
-    Masuk / Daftar
+    Sign In / Register
   </Link>
 )}
 
@@ -552,7 +552,7 @@ export default function SiteHeader() {
               <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
                 <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#C5A66A]">
                   <span className="h-px w-8 bg-[#C5A66A]" />
-                  Jelajahi Prestige Crown
+                  Explore Prestige Crown
                 </div>
 
                 <div className="mt-9">
@@ -623,9 +623,9 @@ export default function SiteHeader() {
                     onClick={closeMenu}
                     className="hover:text-[#C5A66A]"
                   >
-                    TENTANG KAMI
+                    ABOUT US
                   </Link>
-                  <span>PILIHAN KENDARAAN PRESTIGE CROWN.</span>
+                  <span>THE PRESTIGE CROWN COLLECTION.</span>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {accountDestination ? (
@@ -651,7 +651,7 @@ export default function SiteHeader() {
                       onClick={closeMenu}
                       className="inline-flex min-h-11 items-center border border-[#C5A66A]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416]"
                     >
-                      Masuk / Daftar
+                      Sign In / Register
                     </Link>
                   )}
                 </div>
