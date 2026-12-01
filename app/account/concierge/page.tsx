@@ -131,7 +131,7 @@ function StatusBadge({
         styles[normalized] || styles.pending
       }`}
     >
-      {labels[normalized] || normalized.replaceSemua("_", " ")}
+      {labels[normalized] || normalized.replaceAll("_", " ")}
     </span>
   );
 }
@@ -563,7 +563,7 @@ const loadData = useCallback(async (silent = false) => {
                               JENIS PERMINTAAN
                             </p>
                             <p className="mt-2 text-xs capitalize text-white/80">
-                              {(item.enquiry_type || "Umum").replaceSemua(
+                              {(item.enquiry_type || "Umum").replaceAll(
                                 "_",
                                 " "
                               )}
