@@ -64,7 +64,8 @@ export async function POST(request: Request) {
     const year = Number(body.year);
     const price = Number(body.price);
     const status = typeof body.status === "string" ? body.status : "";
-    const condition = "Pre-Owned";
+    const allowedConditions = ["New", "Pre-Owned"];
+    const condition = typeof body.condition === "string" ? body.condition : "Pre-Owned";
     const description = typeof body.description === "string" ? body.description.trim() : "";
     const power = typeof body.power === "string" ? body.power.trim() : "";
     const mileage = typeof body.mileage === "string" ? body.mileage.trim() : "";
@@ -79,7 +80,7 @@ export async function POST(request: Request) {
 
     if (!name || !brand || !category || !Number.isInteger(year) || year < 1900 || year > 2100 ||
       !Number.isSafeInteger(price) || price < 0 || name.length > 120 || brand.length > 80 ||
-      description.length > 5000 || !allowedStatuses.includes(status as VehicleStatus)) {
+      description.length > 5000 || !allowedConditions.includes(condition) || !allowedStatuses.includes(status as VehicleStatus)) {
       return NextResponse.json(
         { success: false, message: "Data kendaraan tidak lengkap atau tidak valid." },
         { status: 400 }
