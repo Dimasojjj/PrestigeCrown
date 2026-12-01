@@ -18,6 +18,14 @@ type DashboardVehicle = {
   status: string;
 };
 
+type RecentConciergeRequest = {
+  id: string;
+  category: "Configuration" | "Enquiry";
+  vehicleName: string | null;
+  status: string;
+  createdAt: string;
+};
+
 async function getConciergeStats() {
   try {
     const supabase = createSupabaseServer();
@@ -29,6 +37,8 @@ async function getConciergeStats() {
       pendingEnquiryResult,
       openConversationResult,
       customerResult,
+      recentConfigurationResult,
+      recentEnquiryResult,
     ] = await Promise.all([
       supabase
         .from("configuration_requests")
@@ -56,6 +66,18 @@ async function getConciergeStats() {
       supabase
         .from("customers")
         .select("*", { count: "exact", head: true }),
+
+      supabase
+        .from("configuration_requests")
+        .select("id, vehicle_name, status, created_at")
+        .order("created_at", { ascending: false })
+        .limit(4),
+
+      supabase
+        .from("vehicle_enquiries")
+        .select("id, vehicle_name, status, created_at")
+        .order("created_at", { ascending: false })
+        .limit(4),
     ]);
 
     const hasError =
@@ -64,7 +86,9 @@ async function getConciergeStats() {
       pendingConfigurationResult.error ||
       pendingEnquiryResult.error ||
       openConversationResult.error ||
-      customerResult.error;
+      customerResult.error ||
+      recentConfigurationResult.error ||
+      recentEnquiryResult.error;
 
     if (hasError) {
       return {
@@ -74,8 +98,28 @@ async function getConciergeStats() {
         pending: 0,
         openConversations: 0,
         customers: 0,
+        recentRequests: [] as RecentConciergeRequest[],
       };
     }
+
+    const recentRequests: RecentConciergeRequest[] = [
+      ...(recentConfigurationResult.data ?? []).map((item) => ({
+        id: item.id,
+        category: "Configuration" as const,
+        vehicleName: item.vehicle_name,
+        status: item.status,
+        createdAt: item.created_at,
+      })),
+      ...(recentEnquiryResult.data ?? []).map((item) => ({
+        id: item.id,
+        category: "Enquiry" as const,
+        vehicleName: item.vehicle_name,
+        status: item.status,
+        createdAt: item.created_at,
+      })),
+    ]
+      .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
+      .slice(0, 4);
 
     return {
       connected: true,
@@ -86,6 +130,7 @@ async function getConciergeStats() {
         (pendingEnquiryResult.count ?? 0),
       openConversations: openConversationResult.count ?? 0,
       customers: customerResult.count ?? 0,
+      recentRequests,
     };
   } catch {
     return {
@@ -95,6 +140,7 @@ async function getConciergeStats() {
       pending: 0,
       openConversations: 0,
       customers: 0,
+      recentRequests: [] as RecentConciergeRequest[],
     };
   }
 }
