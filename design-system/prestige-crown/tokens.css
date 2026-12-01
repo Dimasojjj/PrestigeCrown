@@ -6,20 +6,20 @@
   color-scheme: light;
 
   /* Brand palette */
-  --pc-color-archive-ink: #171c19;
-  --pc-color-racing-green: #263b32;
-  --pc-color-workshop-slate: #424a45;
-  --pc-color-limestone: #e8e3d7;
-  --pc-color-archive-paper: #f5f2e9;
-  --pc-color-oxide: #a64f3d;
-  --pc-color-brushed-alloy: #a9aea8;
-  --pc-color-carbon-text: #202723;
-  --pc-color-muted-graphite: #68716b;
+  --pc-color-archive-ink: #101315;
+  --pc-color-racing-green: #1B2022;
+  --pc-color-workshop-slate: #34393B;
+  --pc-color-limestone: #F4F2EC;
+  --pc-color-archive-paper: #F4F2EC;
+  --pc-color-oxide: #D7B76A;
+  --pc-color-brushed-alloy: #A8AAA5;
+  --pc-color-carbon-text: #202326;
+  --pc-color-muted-graphite: #777A78;
 
   /* Semantic status */
   --pc-color-success: #557a62;
   --pc-color-warning: #98713a;
-  --pc-color-danger: #a64f3d;
+  --pc-color-danger: #D7B76A;
 
   /* New semantic surfaces */
   --pc-bg-dark: var(--pc-color-archive-ink);
@@ -31,8 +31,8 @@
   --pc-surface-light: var(--pc-color-archive-paper);
   --pc-text-on-light: var(--pc-color-carbon-text);
   --pc-text-muted-on-light: var(--pc-color-muted-graphite);
-  --pc-accent: var(--pc-color-oxide);
-  --pc-accent-strong: #c16a55;
+  --pc-accent: var(--pc-color-brass);
+  --pc-accent-strong: #E5CB8B;
   --pc-border-dark: rgb(245 242 233 / 14%);
   --pc-border-light: rgb(32 39 35 / 16%);
 
@@ -56,7 +56,7 @@
   --pc-radius-control: 2px;
   --pc-radius-card: 3px;
   --pc-radius-overlay: 6px;
-  --pc-shadow-raised: 0 18px 42px rgb(23 28 25 / 16%);
+  --pc-shadow-raised: 0 18px 42px rgb(16 19 21 / 14%);
 
   /* Motion */
   --pc-motion-fast: 160ms;
@@ -77,7 +77,7 @@
   --pc-color-porcelain: var(--pc-color-limestone);
   --pc-color-chalk: var(--pc-color-archive-paper);
   --pc-color-brass: var(--pc-color-oxide);
-  --pc-color-pale-brass: var(--pc-color-accent-legacy, #c16a55);
+  --pc-color-pale-brass: var(--pc-color-accent-legacy, #E5CB8B);
   --pc-color-steel: var(--pc-color-brushed-alloy);
   --pc-color-ink: var(--pc-color-carbon-text);
   --pc-color-muted-ink: var(--pc-color-muted-graphite);
