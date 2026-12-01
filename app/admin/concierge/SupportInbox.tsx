@@ -176,7 +176,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
                 ))}
               </div>
               <form onSubmit={sendReply} className="border-t border-white/10 p-4">
-                <textarea value={reply} onChange={(event) => setReply(event.target.value)} rows={3} maxLength={5000} placeholder="Tulis balasan..." className="w-full rounded-lg border border-white/10 bg-[#202527] p-3 text-sm text-white outline-none focus:border-[#C5A66A]/50" />
+                <textarea value={reply} onChange={(event) => setReply(event.target.value)} rows={3} maxLength={5000} placeholder="Write a reply..." className="w-full rounded-lg border border-white/10 bg-[#202527] p-3 text-sm text-white outline-none focus:border-[#C5A66A]/50" />
                 <button type="submit" disabled={!reply.trim() || sending || loading} className="mt-3 rounded-lg bg-[#C5A66A] px-5 py-3 text-xs font-semibold text-[#101416] disabled:opacity-40">{sending ? "SENDING..." : "SEND REPLY"}</button>
               </form>
             </>
