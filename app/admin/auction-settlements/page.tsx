@@ -15,7 +15,7 @@ function SettlementLoading() {
       activeHref="/admin/auction-settlements"
       title="Auction History"
       eyebrow="AUCTION MANAGEMENT"
-      description="Riwayat hasil lelang untuk kebutuhan administrasi."
+      description="Auction result history for administrative reference."
     >
       <div className="animate-pulse space-y-4">
         <div className="h-28 rounded-sm bg-[#E8E4DA]" />
@@ -53,7 +53,7 @@ async function AuctionSettlementsContent() {
       activeHref="/admin/auction-settlements"
       title="Auction History"
       eyebrow="AUCTION MANAGEMENT"
-      description="Riwayat hasil lelang yang tersimpan sebagai catatan administrasi."
+      description="Stored auction results for administrative reference."
     >
       <SettlementManagementClient />
     </AdminShell>
