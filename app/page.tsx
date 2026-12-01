@@ -262,6 +262,7 @@ export default function Home() {
           </motion.div>
 
           {activeVehicle ? (
+          <>
           <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
             <motion.div
               whileHover={reduceMotion ? undefined : { y: -5, rotateX: 1.25, rotateY: -1.5, scale: 1.003 }}
@@ -466,6 +467,7 @@ export default function Home() {
               </motion.section>
             )}
           </AnimatePresence>
+          </>
           ) : vehiclesLoading ? (
             <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8" aria-label="Loading featured vehicles" aria-busy="true">
               <div className="pc-skeleton pc-skeleton--light min-h-[300px] sm:min-h-[400px] md:min-h-[560px]" />
