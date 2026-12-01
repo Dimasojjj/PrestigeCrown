@@ -509,7 +509,7 @@ export default function SiteHeader() {
   href="/contact"
   className="hidden items-center gap-3 border border-[#C5A66A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#C5A66A] hover:text-[#101416] md:inline-flex"
 >
-  Hubungi kami <ArrowIcon diagonal />
+  Contact us <ArrowIcon diagonal />
 </Link>
             <button
               type="button"
