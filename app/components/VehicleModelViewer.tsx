@@ -112,6 +112,19 @@ export default function VehicleModelViewer({
   }, []);
 
   useEffect(() => {
+    const viewer = modelViewerRef.current;
+    if (!modelLoaded || !viewer) return;
+
+    const syncCameraStatus = (event: Event) => {
+      const cameraEvent = event as Event & { detail?: { source?: string } };
+      if (cameraEvent.detail?.source === "user") setActiveCameraView("FREE VIEW");
+    };
+
+    viewer.addEventListener("camera-change", syncCameraStatus);
+    return () => viewer.removeEventListener("camera-change", syncCameraStatus);
+  }, [modelLoaded]);
+
+  useEffect(() => {
     if (!modelLoaded) return;
 
     const materials = modelViewerRef.current?.model?.materials;
@@ -244,12 +257,6 @@ export default function VehicleModelViewer({
               opacity: showFallback ? 0 : 1,
             },
             onLoad: handleModelLoad,
-            onCameraChange: (event: Event) => {
-              const cameraEvent = event as Event & { detail?: { source?: string } };
-              if (cameraEvent.detail?.source === "user") {
-                setActiveCameraView("FREE VIEW");
-              }
-            },
             onError: () => {
               setModelFailed(true);
               setModelLoaded(false);
