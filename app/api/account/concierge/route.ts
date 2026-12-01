@@ -57,7 +57,7 @@ export async function GET() {
 
       supabase
         .from("vehicle_enquiries")
-        .select("*")
+        .select("id, vehicle_slug, vehicle_name, enquiry_type, message, status, created_at, updated_at, approval_status, scheduled_at, inspection_fee_amount, inspection_payment_status, dp_amount, dp_payment_status")
         .eq("customer_id", customer.id)
         .order("created_at", { ascending: false }),
 
