@@ -133,7 +133,7 @@
     const displayStatusLabels: Record<string, string> =
       enquiryType === "test_drive"
         ? {
-            pending: "Pending konfirmasi",
+            pending: "Awaiting confirmation",
             processing: "Approved",
             replied: "Schedule updated",
             completed: "Completed",
