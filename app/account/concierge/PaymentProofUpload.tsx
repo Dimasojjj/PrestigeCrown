@@ -7,6 +7,7 @@ type PaymentProofUploadProps = {
   paymentType: "inspection_fee" | "down_payment";
   amount: number | null | undefined;
   status: string | undefined;
+  approved: boolean;
   onUploaded: () => void;
 };
 
@@ -23,6 +24,7 @@ export default function PaymentProofUpload({
   paymentType,
   amount,
   status = "not_required",
+  approved,
   onUploaded,
 }: PaymentProofUploadProps) {
   const [file, setFile] = useState<File | null>(null);
@@ -30,7 +32,7 @@ export default function PaymentProofUpload({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const canUpload = Number(amount) > 0 && ["pending", "rejected"].includes(status);
+  const canUpload = approved && Number(amount) > 0 && ["pending", "rejected"].includes(status);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
