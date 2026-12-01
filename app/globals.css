@@ -18,7 +18,7 @@
   --pc-page-gutter: clamp(20px, 5vw, 80px);
   --pc-header-height: 76px;
   --pc-control-height: 48px;
-  --pc-focus-shadow: 0 0 0 3px rgb(166 79 61 / 26%);
+  --pc-focus-shadow: 0 0 0 3px rgb(215 183 106 / 28%);
 }
 
 *,
