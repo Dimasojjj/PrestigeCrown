@@ -108,7 +108,7 @@ export default function AuctionResultsClient() {
 
       <section className="border border-[#dedbd3] bg-white">
         <div className="flex flex-col justify-between gap-4 border-b border-[#e8e7e2] p-5 md:flex-row md:items-end md:p-7">
-          <div><p className="text-[9px] tracking-[0.25em] text-[#9b8252]">RESULT MANAGEMENT</p><h2 className="mt-2 text-xl font-light">Participant outcomes by auction</h2><p className="mt-2 text-xs text-[#85867f]">Setiap kartu menampilkan kendaraan dan peserta yang terkait dengan hasil akhir lelang.</p></div>
+          <div><p className="text-[9px] tracking-[0.25em] text-[#9b8252]">RESULT MANAGEMENT</p><h2 className="mt-2 text-xl font-light">Participant outcomes by auction</h2><p className="mt-2 text-xs text-[#85867f]">Each card shows the vehicle and participants associated with the final auction outcome.</p></div>
           <button type="button" onClick={() => void load(true)} disabled={refreshing} className="border border-[#dedbd3] px-5 py-3 text-[9px] tracking-[0.16em] transition hover:border-[#b3975c] hover:text-[#806a3d] disabled:opacity-50">{refreshing ? "REFRESHING..." : "REFRESH DATA"}</button>
         </div>
 
@@ -132,13 +132,13 @@ export default function AuctionResultsClient() {
                 <div className="flex flex-col gap-5 border-b border-[#eeede8] pb-5 md:flex-row md:items-center">
                   {auction.vehicle?.image ? <img src={auction.vehicle.image} alt={auction.vehicle.name} className="h-24 w-36 object-cover" /> : <div className="flex h-24 w-36 items-center justify-center bg-[#f1f0ec] text-3xl text-[#b3975c]">♛</div>}
                   <div className="min-w-0 flex-1"><p className="text-[8px] tracking-[0.2em] text-[#9b8252]">{auction.vehicle?.brand ?? "PRESTIGE CROWN"} · {auction.vehicle?.year ?? "—"}</p><h3 className="mt-2 text-lg font-medium">{auction.vehicle?.name ?? "Vehicle unavailable"}</h3><p className="mt-2 text-[9px] text-[#999a94]">Auction ID: {auction.id}</p><p className="mt-1 text-[9px] text-[#999a94]">Ended: {date(auction.ended_at || auction.end_at)}</p></div>
-                  <div className="md:text-right"><p className="text-[8px] tracking-[0.18em] text-[#999a94]">HASIL AKHIR</p><p className="mt-2 text-xs font-semibold text-[#806a3d]">{auction.result_status === "winner_selected" ? "WINNER SELECTED" : auction.result_status === "reserve_not_met" ? "RESERVE NOT MET" : auction.result_status === "no_bids" ? "NO BIDS" : "RESULT PENDING"}</p>{auction.winner && <p className="mt-2 text-xs text-[#806a3d]">{rupiah(auction.winner.amount)}</p>}</div>
+                  <div className="md:text-right"><p className="text-[8px] tracking-[0.18em] text-[#999a94]">FINAL RESULT</p><p className="mt-2 text-xs font-semibold text-[#806a3d]">{auction.result_status === "winner_selected" ? "WINNER SELECTED" : auction.result_status === "reserve_not_met" ? "RESERVE NOT MET" : auction.result_status === "no_bids" ? "NO BIDS" : "RESULT PENDING"}</p>{auction.winner && <p className="mt-2 text-xs text-[#806a3d]">{rupiah(auction.winner.amount)}</p>}</div>
                 </div>
 
                 {tab === "no_winner" ? (
-                  <div className="mt-5 border border-[#dedbd3] bg-[#faf9f6] p-4"><p className="text-[9px] tracking-[0.15em] text-[#806a3d]">NO WINNER</p><p className="mt-2 text-xs text-[#777873]">{auction.result_status === "reserve_not_met" ? "Harga cadangan tidak tercapai." : "Tidak ada penawaran yang tercatat."}</p></div>
+                  <div className="mt-5 border border-[#dedbd3] bg-[#faf9f6] p-4"><p className="text-[9px] tracking-[0.15em] text-[#806a3d]">NO WINNER</p><p className="mt-2 text-xs text-[#777873]">{auction.result_status === "reserve_not_met" ? "The reserve price was not met." : "No bids were recorded."}</p></div>
                 ) : auction.participants.length === 0 ? (
-                  <p className="mt-5 text-xs text-[#999a94]">Tidak ada peserta untuk filter ini.</p>
+                  <p className="mt-5 text-xs text-[#999a94]">No participants match this filter.</p>
                 ) : (
                   <div className="mt-5 grid gap-3 md:grid-cols-2">
                     {auction.participants.map((participant) => (
@@ -155,7 +155,7 @@ export default function AuctionResultsClient() {
           </div>
         )}
       </section>
-      <p className="text-[10px] leading-6 text-[#85867f]">Halaman ini merupakan tampilan hasil dan riwayat penawaran. Status yang ditampilkan tidak menjalankan pembayaran atau pengembalian dana.</p>
+      <p className="text-[10px] leading-6 text-[#85867f]">This page displays auction outcomes and bid history. Payment and deposit refunds are handled separately.</p>
     </div>
   );
 }
