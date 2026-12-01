@@ -455,8 +455,8 @@ useEffect(() => {
             </div>
             {enquiryType !== "test_drive" && (
               <div className="mt-4 grid gap-3 lg:grid-cols-2">
-                <PaymentProofReview enquiryId={id} paymentType="inspection_fee" />
-                {enquiryType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" />}
+                <PaymentProofReview enquiryId={id} paymentType="inspection_fee" onReviewed={setInspectionPayment} />
+                {enquiryType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" onReviewed={setDpPayment} />}
               </div>
             )}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
