@@ -245,9 +245,11 @@ export default function VehicleModelViewer({
 
       {modelLoaded && !modelFailed && (
         <>
-          <div className="absolute left-4 top-4 z-10 flex items-center gap-2 border border-white/15 bg-[#101416]/75 px-3 py-2 text-[9px] tracking-[.14em] text-white backdrop-blur-sm">
+          <div className="absolute left-4 top-4 z-10 flex items-center gap-2 border border-white/15 bg-[#101416]/75 px-3 py-2 text-[9px] tracking-[.14em] text-white backdrop-blur-sm" role="status" aria-live="polite">
             <span className="h-1.5 w-1.5 rounded-full bg-[#C5A66A]" />
-            INTERACTIVE MODEL
+            MODEL READY
+            <span className="mx-1 h-3 w-px bg-white/20" aria-hidden="true" />
+            <span className="text-white/55">{activeCameraView || "FREE VIEW"}</span>
           </div>
 
           <div className="absolute inset-x-3 bottom-3 z-10 flex flex-col gap-2 sm:inset-x-5 sm:bottom-5">
@@ -267,20 +269,20 @@ export default function VehicleModelViewer({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Sudut pandang model">
                 {cameraViews.map((view) => (
-                  <button key={view.label} type="button" onClick={() => setView(view.orbit, view.label)} aria-pressed={activeCameraView === view.label} className={`min-h-10 px-3 text-[9px] font-semibold tracking-[.08em] transition ${cameraOrbit === view.orbit ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>
+                  <button key={view.label} type="button" onClick={() => setView(view.orbit, view.label)} aria-label={"Sudut kamera " + view.label.toLowerCase()} aria-pressed={activeCameraView === view.label} className={`pc-model-view-preset min-h-11 px-3 text-[9px] font-semibold tracking-[.08em] transition ${activeCameraView === view.label ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>
                     {view.label}
                   </button>
                 ))}
               </div>
               <div className="flex gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Zoom model">
-                <button type="button" onClick={() => changeZoom(-1)} aria-label="Perkecil model" className="h-10 w-10 text-lg text-white transition hover:bg-white/10">−</button>
-                <button type="button" onClick={() => changeZoom(1)} aria-label="Perbesar model" className="h-10 w-10 text-lg text-white transition hover:bg-white/10">+</button>
+                <button type="button" onClick={() => changeZoom(-1)} aria-label="Perkecil model" className="h-11 w-11 text-lg text-white transition hover:bg-white/10">−</button>
+                <button type="button" onClick={() => changeZoom(1)} aria-label="Perbesar model" className="h-11 w-11 text-lg text-white transition hover:bg-white/10">+</button>
               </div>
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Kontrol tambahan model">
-              <button type="button" onClick={() => setView(cameraViews[0].orbit, cameraViews[0].label)} className="pc-model-control">RESET VIEW</button>
+              <button type="button" onClick={() => { setView(cameraViews[0].orbit, cameraViews[0].label); setAutoRotate(false); if (modelViewerRef.current) modelViewerRef.current.autoRotate = false; }} className="pc-model-control">RESET VIEW</button>
               <button type="button" onClick={() => { const next = !autoRotate; setAutoRotate(next); if (modelViewerRef.current) modelViewerRef.current.autoRotate = next; }} aria-pressed={autoRotate} className={`pc-model-control ${autoRotate ? "pc-model-control--active" : ""}`}>{autoRotate ? "JEDA ROTASI" : "ROTASI OTOMATIS"}</button>
-              <button type="button" onClick={() => { const root = studioRef.current; if (!root) return; if (document.fullscreenElement === root) void document.exitFullscreen(); else if (root.requestFullscreen) void root.requestFullscreen(); }} className="pc-model-control">{isFullscreen ? "KELUAR LAYAR PENUH" : "LAYAR PENUH"}</button>
+              <button type="button" onClick={() => { const root = studioRef.current; if (!root) return; if (document.fullscreenElement === root) void document.exitFullscreen(); else if (root.requestFullscreen) void root.requestFullscreen(); }} aria-pressed={isFullscreen} className="pc-model-control">{isFullscreen ? "KELUAR LAYAR PENUH" : "LAYAR PENUH"}</button>
               {supportsAR && <button type="button" onClick={() => { void modelViewerRef.current?.activateAR?.(); }} className="pc-model-control pc-model-control--active">LIHAT DI RUANG ANDA · AR</button>}
             </div>
             {availableAnimations.length > 0 && (
@@ -289,7 +291,7 @@ export default function VehicleModelViewer({
                 <select id="pc-model-animation" value={activeAnimation} onChange={(event) => { setActiveAnimation(event.target.value); if (modelViewerRef.current) modelViewerRef.current.animationName = event.target.value; setAnimationPlaying(false); }} className="min-h-10 min-w-0 flex-1 bg-[#252D30] px-3 text-xs text-white">
                   {availableAnimations.map((name) => <option key={name} value={name}>{name}</option>)}
                 </select>
-                <button type="button" onClick={() => { const viewer = modelViewerRef.current; if (!viewer) return; if (animationPlaying) viewer.pause?.(); else viewer.play?.(); setAnimationPlaying(!animationPlaying); }} className="min-h-10 border border-[#C5A66A] px-4 text-[9px] font-semibold tracking-[.1em] text-[#E7D5AE] hover:bg-[#C5A66A] hover:text-[#101416]">
+                <button type="button" onClick={() => { const viewer = modelViewerRef.current; if (!viewer) return; if (animationPlaying) viewer.pause?.(); else viewer.play?.(); setAnimationPlaying(!animationPlaying); }} aria-pressed={animationPlaying} className="min-h-11 border border-[#C5A66A] px-4 text-[9px] font-semibold tracking-[.1em] text-[#E7D5AE] hover:bg-[#C5A66A] hover:text-[#101416]">
                   {animationPlaying ? "JEDA ANIMASI" : "PUTAR ANIMASI"}
                 </button>
               </div>
