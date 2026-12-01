@@ -79,7 +79,7 @@ export async function PATCH(request: Request) {
 
     const { data: enquiry, error: enquiryError } = await supabase
       .from("vehicle_enquiries")
-      .select("id, inspection_payment_status, dp_payment_status, final_payment_status")
+      .select("id, inspection_payment_status, dp_payment_status, final_payment_status, final_payment_amount")
       .eq("id", proof.enquiry_id)
       .maybeSingle();
     if (enquiryError) throw enquiryError;
@@ -112,9 +112,18 @@ export async function PATCH(request: Request) {
     if (updateProofError) throw updateProofError;
     if (!updateProof) return NextResponse.json({ success: false, message: "This proof has already been reviewed." }, { status: 409 });
 
+    const enquiryUpdate: Record<string, unknown> = { [statusColumn]: nextStatus, updated_at: reviewedAt };
+    if (
+      proof.payment_type === "down_payment" &&
+      nextStatus === "verified" &&
+      Number(enquiry.final_payment_amount) > 0 &&
+      !["submitted", "verified"].includes(String(enquiry.final_payment_status))
+    ) {
+      enquiryUpdate.final_payment_status = "pending";
+    }
     const { error: updateEnquiryError } = await supabase
       .from("vehicle_enquiries")
-      .update({ [statusColumn]: nextStatus, updated_at: reviewedAt })
+      .update(enquiryUpdate)
       .eq("id", enquiry.id);
     if (updateEnquiryError) {
       await supabase.from("vehicle_enquiry_payment_proofs").update({ status: "submitted", review_note: null, reviewed_at: null, reviewed_by: null, updated_at: new Date().toISOString() }).eq("id", proof.id);
