@@ -2259,3 +2259,59 @@ a:hover .pc-brand-submark {
     will-change: auto;
   }
 }
+
+ 
+/* SESSION 26 — VEHICLE CARD CURATION & ACTION STATES */
+.pc-vehicle-card {
+  position: relative;
+  min-width: 0;
+}
+.pc-vehicle-card--selected {
+  padding: 10px;
+  border: 1px solid rgb(197 166 106 / 58%);
+  background: linear-gradient(145deg, rgb(197 166 106 / 9%), rgb(197 166 106 / 2%) 48%, transparent);
+}
+.pc-vehicle-card--selected .pc-vehicle-card__media {
+  outline: 1px solid rgb(197 166 106 / 24%);
+  outline-offset: -1px;
+}
+.pc-vehicle-card--selected .pc-vehicle-card__action[aria-pressed="true"] {
+  color: #8C6D35;
+}
+.pc-vehicle-card__action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 5px;
+  border-radius: 1px;
+  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+.pc-vehicle-card__action[aria-pressed="true"] {
+  color: #8C6D35;
+}
+.pc-vehicle-card__action:focus-visible {
+  outline: 2px solid #A17D43;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-vehicle-card__action:hover {
+    background: rgb(197 166 106 / 11%);
+    color: #6F542A;
+  }
+}
+@media (max-width: 640px) {
+  .pc-vehicle-card--selected {
+    padding: 7px;
+  }
+  .pc-vehicle-card__action {
+    font-size: 7px;
+    letter-spacing: .09em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-vehicle-card__action {
+    transition: none;
+  }
+}
