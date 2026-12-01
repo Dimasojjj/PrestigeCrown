@@ -2140,3 +2140,32 @@ a:hover .pc-brand-submark {
     min-height: 42px;
   }
 }
+
+
+/* SESSION 22 — VEHICLE STORY CHAPTER PROGRESS */
+.pc-vehicle-chapter-progress {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background: #E5E1D8;
+}
+.pc-vehicle-chapter-progress > span {
+  display: block;
+  height: 100%;
+  background: #C5A66A;
+  transform-origin: left center;
+  box-shadow: 0 0 10px rgb(197 166 106 / 28%);
+}
+.pc-vehicle-chapter-nav {
+  isolation: isolate;
+}
+@media (max-width: 640px) {
+  .pc-vehicle-chapter-progress {
+    margin-top: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-vehicle-chapter-progress > span {
+    transition: none;
+  }
+}
