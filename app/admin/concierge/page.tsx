@@ -150,6 +150,13 @@ async function ConciergeInboxContent() {
       inspectionPaymentStatus: item.inspection_payment_status ?? "not_required",
       dpAmount: item.dp_amount ?? null,
       dpPaymentStatus: item.dp_payment_status ?? "not_required",
+      finalPaymentAmount: item.final_payment_amount ?? null,
+      finalPaymentStatus: item.final_payment_status ?? "not_required",
+      finalPaymentDueAt: item.final_payment_due_at ?? null,
+      handoverScheduledAt: item.handover_scheduled_at ?? null,
+      handoverLocation: item.handover_location ?? null,
+      handoverStatus: item.handover_status ?? "not_scheduled",
+      handoverNote: item.handover_note ?? null,
       adminNote: item.admin_note ?? null,
     };
   });
