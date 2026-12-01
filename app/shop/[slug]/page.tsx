@@ -652,12 +652,13 @@ function VehicleDetailContent() {
           className="mt-6"
         >
           {car.model_3d_url && (
-              <div className="mb-3 flex flex-wrap items-center gap-2">
+              <div className="pc-visual-mode-switch mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Pilih tampilan kendaraan">
+                <span className="pc-visual-mode-switch__label">VIEW MODE</span>
                 <button
                   type="button"
                   onClick={() => setShow3d(true)}
                   aria-pressed={show3d}
-                  className={`min-h-11 border px-4 text-[10px] font-semibold tracking-[.08em] transition ${show3d ? "border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
+                  className={`pc-visual-mode-switch__button min-h-11 border px-4 text-[10px] font-semibold tracking-[.08em] transition ${show3d ? "is-active border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
                 >
                   INTERACTIVE 3D
                 </button>
@@ -665,7 +666,7 @@ function VehicleDetailContent() {
                   type="button"
                   onClick={() => { setShow3d(false); setActiveImage(0); }}
                   aria-pressed={!show3d}
-                  className={`min-h-11 border px-4 text-[10px] font-semibold tracking-[.08em] transition ${!show3d ? "border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
+                  className={`pc-visual-mode-switch__button min-h-11 border px-4 text-[10px] font-semibold tracking-[.08em] transition ${!show3d ? "is-active border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
                 >
                   PHOTO GALLERY
                 </button>
