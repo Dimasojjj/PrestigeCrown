@@ -30,6 +30,16 @@ type RequestItem = {
   inspection_payment_status?: string;
   dp_amount?: number | null;
   dp_payment_status?: string;
+  final_payment_amount?: number | null;
+  final_payment_status?: string;
+  final_payment_due_at?: string | null;
+  final_payment_review_note?: string | null;
+  handover_scheduled_at?: string | null;
+  handover_location?: string | null;
+  handover_status?: string;
+  handover_completed_at?: string | null;
+  handover_note?: string | null;
+  status_history?: Array<{ id: string; field_name: string; old_value: string | null; new_value: string | null; created_at: string }>;
   inspection_payment_review_note?: string | null;
   dp_payment_review_note?: string | null;
   admin_note?: string | null;
@@ -626,7 +636,51 @@ const loadData = useCallback(async (silent = false) => {
                                     />
                                   </div>
                                 )}
+                                {item.enquiry_type === "purchase_intention" && (
+                                  <div className="rounded-lg bg-white/[0.04] p-3">
+                                    <p className="text-[9px] text-white/35">FINAL PAYMENT</p>
+                                    <p className="mt-1 text-xs text-white/75">
+                                      {item.final_payment_amount == null ? "To be confirmed" : "IDR " + item.final_payment_amount.toLocaleString("id-ID")} · {(item.final_payment_status || "not_required").replaceAll("_", " ")}
+                                    </p>
+                                    {item.final_payment_due_at && <p className="mt-1 text-[10px] text-white/45">Due: {new Date(item.final_payment_due_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
+                                    {item.final_payment_review_note && <p className="mt-2 text-[10px] text-amber-200/80">{item.final_payment_review_note}</p>}
+                                    <PaymentProofUpload
+                                      enquiryId={item.id}
+                                      paymentType="final_payment"
+                                      amount={item.final_payment_amount}
+                                      status={item.final_payment_status}
+                                      approved={item.approval_status === "approved" && item.dp_payment_status === "verified"}
+                                      onUploaded={() => loadData(true)}
+                                    />
+                                  </div>
+                                )}
                               </div>
+                              {item.enquiry_type === "purchase_intention" && (
+                                <div className="mt-3 rounded-lg border border-white/[0.08] bg-white/[0.025] p-3">
+                                  <p className="text-[9px] tracking-wider text-white/40">VEHICLE HANDOVER</p>
+                                  <p className="mt-2 text-xs text-white/80">{(item.handover_status || "not_scheduled").replaceAll("_", " ")}</p>
+                                  {item.handover_scheduled_at && <p className="mt-1 text-xs text-white/65">{new Date(item.handover_scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
+                                  {item.handover_location && <p className="mt-1 text-xs text-white/65">{item.handover_location}</p>}
+                                  {item.handover_note && <p className="mt-2 text-xs leading-5 text-white/55">{item.handover_note}</p>}
+                                  {item.handover_completed_at && <p className="mt-2 text-[10px] text-emerald-300">Handover completed · {new Date(item.handover_completed_at).toLocaleString("id-ID")}</p>}
+                                </div>
+                              )}
+                              {item.enquiry_type === "purchase_intention" && !!item.status_history?.length && (
+                                <div className="mt-3 rounded-lg border border-white/[0.08] bg-white/[0.025] p-3">
+                                  <p className="text-[9px] tracking-wider text-white/40">PURCHASE TIMELINE</p>
+                                  <ol className="mt-3 space-y-3">
+                                    {item.status_history.map((entry) => (
+                                      <li key={entry.id} className="flex gap-3 text-xs">
+                                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D18A75]" />
+                                        <span className="min-w-0">
+                                          <span className="block text-white/75">{entry.field_name.replaceAll("_", " ")}: {(entry.new_value || "updated").replaceAll("_", " ")}</span>
+                                          <span className="mt-1 block text-[10px] text-white/35">{new Date(entry.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</span>
+                                        </span>
+                                      </li>
+                                    ))}
+                                  </ol>
+                                </div>
+                              )}
                             )}
                           </div>
                         )}
