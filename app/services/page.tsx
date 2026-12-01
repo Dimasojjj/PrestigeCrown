@@ -77,7 +77,7 @@ function MotionArrow({ direction = "up-right" }: { direction?: "up-right" | "dow
 export default function ServicesPage() {
   const [activeStep, setActiveStep] = useState(0);
   const reduceMotion = useReducedMotion();
-  const journeyRef = useRef<HTMLElement>(null);
+  const journeyRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: journeyRef,
     offset: ["start 72%", "end 62%"],
