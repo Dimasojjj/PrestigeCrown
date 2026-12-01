@@ -2125,3 +2125,36 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 21 — VEHICLE DETAIL SCROLLSPY */
+.pc-detail-index-link.is-active {
+  border-color: #C5A66A;
+  color: #101416;
+}
+.pc-detail-index-link.is-active span {
+  color: #101416;
+}
+.pc-detail-index-link.is-active::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: #C5A66A;
+  transform: translateY(-9px);
+}
+.pc-detail-index-link {
+  position: relative;
+}
+@media (max-width: 640px) {
+  .pc-detail-index-link {
+    min-height: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-detail-index-link.is-active::after {
+    transition: none;
+  }
+}
