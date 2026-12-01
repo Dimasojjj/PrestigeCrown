@@ -902,8 +902,7 @@ function EditVehicleAdminContent() {
                   PRIMARY COVER
                 </p>
                 <p className="mt-1 text-xs leading-5 text-[#626B70]">
-                  Gambar 1 digunakan sebagai foto utama di Shop dan daftar
-                  kendaraan.
+                  Image 1 is used as the primary photo in Shop and vehicle listings.
                 </p>
               </div>
             </div>
