@@ -70,7 +70,7 @@ const statusOptions: {
   {
     value: "unpublished",
     label: "Unpublished",
-    description: "Disembunyikan sementara dari Shop.",
+    description: "Temporarily hidden from Shop.",
   },
   {
     value: "coming_soon",
@@ -80,7 +80,7 @@ const statusOptions: {
   {
     value: "reserved",
     label: "Reserved",
-    description: "Sedang dipesan oleh calon pembeli.",
+    description: "Reserved by a prospective buyer.",
   },
   {
     value: "sold",
@@ -189,7 +189,7 @@ function UploadSlot({
           <>
             <img
               src={slot.preview}
-              alt={`Preview gambar ${index + 1}`}
+              alt={`Image ${index + 1} preview`}
               className="h-full w-full object-cover"
             />
             <span className="absolute bottom-3 right-3 bg-white/95 px-3 py-2 text-[8px] font-semibold tracking-[.14em] text-[#101416] shadow-sm transition group-hover:bg-[#101416] group-hover:text-white">
@@ -224,7 +224,7 @@ function UploadSlot({
           {slot.file
             ? slot.file.name
             : slot.original
-              ? "Foto tersimpan"
+              ? "Saved photo"
               : "No image selected"}
         </p>
 
@@ -880,8 +880,8 @@ function EditVehicleAdminContent() {
                   Manage four image slots
                 </h3>
                 <p className="mt-2 text-xs leading-5 text-[#626B70]">
-                  Foto lama tetap tersimpan jika tidak diganti. Pilih foto
-                  baru hanya pada slot yang ingin diperbarui.
+                  Existing photos remain unchanged unless replaced. Select a
+                  new photo only for the slots you want to update.
                 </p>
               </div>
 
@@ -1076,7 +1076,7 @@ export default function EditVehicleAdminPage() {
           activeHref="/admin/inventory"
           title="Edit Vehicle"
           eyebrow="INVENTORY MANAGEMENT"
-          description="Menyiapkan halaman kendaraan..."
+          description="Preparing the vehicle page..."
         >
           <div className="mx-auto max-w-[1400px] animate-pulse">
             <div className="h-5 w-48 bg-[#D9D5CA]" />
