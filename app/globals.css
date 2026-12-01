@@ -2427,3 +2427,45 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 30 — SELECTED COLLECTION KEYBOARD & ACTIVE STATE */
+.pc-collection-thumb[aria-current="true"] {
+  border-color: #C5A66A;
+  background: #F3F0E8;
+}
+.pc-collection-thumb:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #A17F42;
+  outline-offset: 3px;
+}
+.pc-collection-thumb[aria-current="true"] .pc-collection-thumb__indicator {
+  transform: scaleX(1);
+}
+.pc-collection-navigation [role="group"] {
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+}
+.pc-collection-navigation .pc-collection-thumb {
+  min-height: 76px;
+  scroll-snap-align: start;
+}
+.pc-carousel-button:focus-visible {
+  outline: 2px solid #A17F42;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .pc-collection-navigation .pc-collection-thumb {
+    min-height: 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-collection-navigation [role="group"] {
+    scroll-behavior: auto;
+  }
+  .pc-collection-thumb,
+  .pc-carousel-button {
+    transition: none;
+  }
+}
