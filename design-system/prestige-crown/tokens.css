@@ -6,15 +6,15 @@
   color-scheme: light;
 
   /* Brand palette */
-  --pc-color-archive-ink: #101315;
-  --pc-color-racing-green: #1B2022;
-  --pc-color-workshop-slate: #34393B;
-  --pc-color-limestone: #F4F2EC;
-  --pc-color-archive-paper: #F4F2EC;
-  --pc-color-oxide: #D7B76A;
-  --pc-color-brushed-alloy: #A8AAA5;
-  --pc-color-carbon-text: #202326;
-  --pc-color-muted-graphite: #777A78;
+  --pc-color-archive-ink: #171A18;
+  --pc-color-racing-green: #252A26;
+  --pc-color-workshop-slate: #353A35;
+  --pc-color-limestone: #F3F0E8;
+  --pc-color-archive-paper: #F8F6F0;
+  --pc-color-oxide: #A68B57;
+  --pc-color-brushed-alloy: #B6B7AF;
+  --pc-color-carbon-text: #252A26;
+  --pc-color-muted-graphite: #747970;
 
   /* Semantic status */
   --pc-color-success: #557a62;
