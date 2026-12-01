@@ -163,6 +163,14 @@ const { id, category, status, workflow } = body;
     const { data: previous, error: previousError } = await supabase.from(table).select("*").eq("id", id).maybeSingle();
     if (previousError) throw previousError;
     if (!previous) return NextResponse.json({ success: false, message: "Request not found." }, { status: 404 });
+    if (
+      category === "enquiry" &&
+      previous.enquiry_type === "purchase_intention" &&
+      status === "completed" &&
+      String(updatePayload.handover_status ?? previous.handover_status) !== "completed"
+    ) {
+      return NextResponse.json({ success: false, message: "Complete the verified vehicle handover before closing this purchase request." }, { status: 409 });
+    }
 
     if (category === "enquiry" && workflow && typeof workflow === "object" && !Array.isArray(workflow)) {
       const input = workflow as Record<string, unknown>;
@@ -181,9 +189,6 @@ const { id, category, status, workflow } = body;
       }
       const effectiveFinalStatus = String(updatePayload.final_payment_status ?? previous.final_payment_status);
       const effectiveHandoverStatus = String(updatePayload.handover_status ?? previous.handover_status);
-      if (previous.enquiry_type === "purchase_intention" && status === "completed" && effectiveHandoverStatus !== "completed") {
-        return NextResponse.json({ success: false, message: "Complete the verified vehicle handover before closing this purchase request." }, { status: 409 });
-      }
       const effectiveHandoverAt = updatePayload.handover_scheduled_at === undefined
         ? previous.handover_scheduled_at
         : updatePayload.handover_scheduled_at;
@@ -232,7 +237,7 @@ const { id, category, status, workflow } = body;
 
     if (category === "enquiry" && workflow && typeof workflow === "object" && !Array.isArray(workflow)) {
       const changes = Object.entries(updatePayload).filter(([key, value]) => key !== "updated_at" && String((previous as Record<string, unknown>)[key] ?? "") !== String(value ?? ""));
-      if (previous.status !== status) changes.push(["status", status]);
+      if (previous.status !== status && !changes.some(([field]) => field === "status")) changes.push(["status", status]);
       if (changes.length) {
         const rows = changes.map(([field, value]) => ({
           enquiry_id: id,
