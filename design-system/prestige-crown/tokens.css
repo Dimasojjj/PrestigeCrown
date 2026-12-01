@@ -1,41 +1,47 @@
-/* PRESTIGE CROWN — Quiet Luxury Automotive Editorial design tokens
-   Source of truth for semantic UI colors, type, geometry and motion.
-   Components should consume these tokens instead of inline brand hex values.
+/* PRESTIGE CROWN — THE COLLECTOR'S WORLD
+   Semantic tokens: Collector's Dossier / Motorsport / Industrial Atelier.
+   Legacy aliases remain available while existing components are migrated.
 */
 :root {
-  color-scheme: dark;
-  --pc-color-obsidian: #0d0e11;
-  --pc-color-carbon: #16181d;
-  --pc-color-graphite: #22252c;
-  --pc-color-porcelain: #f3f0e8;
-  --pc-color-chalk: #fcfaf5;
-  --pc-color-brass: #c8a96e;
-  --pc-color-pale-brass: #e4d1a5;
-  --pc-color-steel: #a8adb7;
-  --pc-color-ink: #202527;
-  --pc-color-muted-ink: #626875;
-  --pc-color-success: #567a68;
-  --pc-color-warning: #a77b3d;
-  --pc-color-danger: #a9564f;
+  color-scheme: light;
 
-  --pc-bg-dark: var(--pc-color-obsidian);
-  --pc-surface-dark: var(--pc-color-carbon);
-  --pc-surface-raised-dark: var(--pc-color-graphite);
-  --pc-text-on-dark: var(--pc-color-porcelain);
-  --pc-text-muted-on-dark: var(--pc-color-steel);
-  --pc-bg-light: var(--pc-color-porcelain);
-  --pc-surface-light: var(--pc-color-chalk);
-  --pc-text-on-light: var(--pc-color-ink);
-  --pc-text-muted-on-light: var(--pc-color-muted-ink);
-  --pc-accent: var(--pc-color-brass);
-  --pc-accent-strong: var(--pc-color-pale-brass);
-  --pc-border-dark: rgb(255 255 255 / 9%);
-  --pc-border-light: rgb(32 37 39 / 14%);
+  /* Brand palette */
+  --pc-color-archive-ink: #171c19;
+  --pc-color-racing-green: #263b32;
+  --pc-color-workshop-slate: #424a45;
+  --pc-color-limestone: #e8e3d7;
+  --pc-color-archive-paper: #f5f2e9;
+  --pc-color-oxide: #a64f3d;
+  --pc-color-brushed-alloy: #a9aea8;
+  --pc-color-carbon-text: #202723;
+  --pc-color-muted-graphite: #68716b;
 
+  /* Semantic status */
+  --pc-color-success: #557a62;
+  --pc-color-warning: #98713a;
+  --pc-color-danger: #a64f3d;
+
+  /* New semantic surfaces */
+  --pc-bg-dark: var(--pc-color-archive-ink);
+  --pc-surface-dark: var(--pc-color-racing-green);
+  --pc-surface-raised-dark: var(--pc-color-workshop-slate);
+  --pc-text-on-dark: var(--pc-color-archive-paper);
+  --pc-text-muted-on-dark: var(--pc-color-brushed-alloy);
+  --pc-bg-light: var(--pc-color-limestone);
+  --pc-surface-light: var(--pc-color-archive-paper);
+  --pc-text-on-light: var(--pc-color-carbon-text);
+  --pc-text-muted-on-light: var(--pc-color-muted-graphite);
+  --pc-accent: var(--pc-color-oxide);
+  --pc-accent-strong: #c16a55;
+  --pc-border-dark: rgb(245 242 233 / 14%);
+  --pc-border-light: rgb(32 39 35 / 16%);
+
+  /* Typography: keep existing loaded font variables */
   --pc-font-display: var(--font-cormorant), Georgia, serif;
   --pc-font-interface: var(--font-manrope), Arial, sans-serif;
   --pc-font-numeric: var(--font-manrope), Arial, sans-serif;
 
+  /* Spacing */
   --pc-space-1: 0.25rem;
   --pc-space-2: 0.5rem;
   --pc-space-3: 0.75rem;
@@ -46,23 +52,39 @@
   --pc-space-16: 4rem;
   --pc-space-24: 6rem;
 
+  /* Geometry */
   --pc-radius-control: 2px;
-  --pc-radius-card: 4px;
-  --pc-radius-overlay: 8px;
-  --pc-shadow-raised: 0 14px 36px rgb(0 0 0 / 18%);
+  --pc-radius-card: 3px;
+  --pc-radius-overlay: 6px;
+  --pc-shadow-raised: 0 18px 42px rgb(23 28 25 / 16%);
 
+  /* Motion */
   --pc-motion-fast: 160ms;
   --pc-motion-standard: 260ms;
   --pc-motion-editorial: 650ms;
   --pc-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Layout */
   --pc-content-max: 1440px;
   --pc-page-gutter: clamp(20px, 5vw, 80px);
   --pc-header-height: 76px;
+  --pc-control-height: 48px;
+
+  /* Backward-compatible aliases for existing UI hooks */
+  --pc-color-obsidian: var(--pc-color-archive-ink);
+  --pc-color-carbon: var(--pc-color-racing-green);
+  --pc-color-graphite: var(--pc-color-workshop-slate);
+  --pc-color-porcelain: var(--pc-color-limestone);
+  --pc-color-chalk: var(--pc-color-archive-paper);
+  --pc-color-brass: var(--pc-color-oxide);
+  --pc-color-pale-brass: var(--pc-color-accent-legacy, #c16a55);
+  --pc-color-steel: var(--pc-color-brushed-alloy);
+  --pc-color-ink: var(--pc-color-carbon-text);
+  --pc-color-muted-ink: var(--pc-color-muted-graphite);
 }
 
 :focus-visible {
-  outline: 2px solid var(--pc-color-brass);
+  outline: 2px solid var(--pc-color-oxide);
   outline-offset: 3px;
 }
 
