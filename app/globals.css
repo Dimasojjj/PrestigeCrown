@@ -2169,3 +2169,50 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 24 — TOUCH-FIRST 3D SHOWROOM CONTROLS */
+.pc-model-studio__controls {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(197 166 106 / 45%) transparent;
+}
+.pc-model-studio__viewer {
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 640px) {
+  .pc-model-studio__controls {
+    max-height: 54%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 3px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, transparent, rgb(16 20 22 / 12%) 12%, rgb(16 20 22 / 22%));
+    -webkit-overflow-scrolling: touch;
+  }
+  .pc-model-studio__controls > * {
+    max-width: 100%;
+  }
+  .pc-model-studio__controls button,
+  .pc-model-studio__controls select {
+    touch-action: manipulation;
+  }
+}
+@media (max-width: 380px) {
+  .pc-model-studio__controls {
+    max-height: 58%;
+    gap: 6px;
+  }
+  .pc-model-studio__controls .pc-model-control {
+    min-height: 44px;
+    flex-basis: calc(50% - 6px);
+    padding-inline: 6px;
+    font-size: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-model-studio__controls {
+    scroll-behavior: auto;
+  }
+}
