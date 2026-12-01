@@ -641,7 +641,8 @@ time,
 }
 
 .pc-nav-link {
-  letter-spacing: .16em;
+  font-size: 11px;
+  letter-spacing: .07em;
 }
 
 @media (max-width: 767px) {
