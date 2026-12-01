@@ -147,7 +147,7 @@ async function AuctionManagementContent() {
       activeHref="/admin/auctions"
       title="Auction Management"
       eyebrow="AUCTION MANAGEMENT"
-      description="Kelola jadwal lelang, pantau penawaran, dan tinjau hasil setiap kendaraan."
+      description="Manage auction schedules, monitor bids, and review results for every vehicle."
     >
           <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
             {/* INTRO */}
@@ -223,7 +223,7 @@ async function AuctionManagementContent() {
                     mark: "◇",
                     title: "All Auctions",
                     description:
-                      "Lihat dan kelola seluruh daftar kendaraan yang masuk ke dalam sistem lelang.",
+                      "View and manage all vehicles listed for auction.",
                     action: "VIEW AUCTIONS",
                   },
                   {
@@ -231,7 +231,7 @@ async function AuctionManagementContent() {
                     mark: "＋",
                     title: "Create Auction",
                     description:
-                      "Pilih kendaraan dari inventory dan buat jadwal lelang baru.",
+                      "Select a vehicle from inventory and create a new auction schedule.",
                     action: "CREATE NOW",
                   },
                   {
@@ -239,7 +239,7 @@ async function AuctionManagementContent() {
                     mark: "⌁",
                     title: "Bid Monitoring",
                     description:
-                      "Pantau aktivitas penawaran, riwayat bid, dan perkembangan setiap lelang.",
+                      "Monitor bidding activity, bid history, and the progress of each auction.",
                     action: "MONITOR BIDS",
                   },
                 ].map((item) => (
@@ -305,7 +305,7 @@ async function AuctionManagementContent() {
                   </h4>
 
                   <p className="mt-3 text-xs text-[#85867f]">
-                    Semua lelang yang dibuat akan muncul di sini.
+                    All created auctions will appear here.
                   </p>
 
                   <Link
@@ -545,7 +545,7 @@ function AuctionLoading() {
       activeHref="/admin/auctions"
       title="Auction Management"
       eyebrow="AUCTION MANAGEMENT"
-      description="Memuat data lelang..."
+      description="Loading auction data..."
     >
       <div className="grid animate-pulse gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
