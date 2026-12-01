@@ -352,8 +352,8 @@ console.log("AUCTION FORM DEBUG", {
 
           {!vehicles.length && (
             <p className="mt-3 text-xs leading-5 text-black/45">
-              Tidak ada kendaraan yang memenuhi syarat. Pastikan kendaraan
-              sudah berstatus published dan belum memiliki auction aktif.
+              No eligible vehicles found. Make sure the vehicle is published
+              and does not already have an active auction.
             </p>
           )}
         </div>
