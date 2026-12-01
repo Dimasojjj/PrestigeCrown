@@ -95,7 +95,7 @@ function SectionLabel({
   children: React.ReactNode;
 }) {
   return (
-    <p className="text-[9px] font-semibold uppercase tracking-[.25em] text-[#C5A66A]">
+    <p className="text-[10px] font-semibold tracking-[.12em] text-[#C5A66A]">
       {children}
     </p>
   );
@@ -606,7 +606,7 @@ function VehicleDetailContent() {
                   type="button"
                   onClick={() => setShow3d(true)}
                   aria-pressed={show3d}
-                  className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${show3d ? "border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
+                  className={`min-h-11 border px-4 text-[10px] font-semibold tracking-[.08em] transition ${show3d ? "border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
                 >
                   INTERACTIVE 3D
                 </button>
@@ -614,7 +614,7 @@ function VehicleDetailContent() {
                   type="button"
                   onClick={() => { setShow3d(false); setActiveImage(0); }}
                   aria-pressed={!show3d}
-                  className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${!show3d ? "border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
+                  className={`min-h-11 border px-4 text-[10px] font-semibold tracking-[.08em] transition ${!show3d ? "border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
                 >
                   PHOTO GALLERY
                 </button>
