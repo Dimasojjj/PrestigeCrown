@@ -681,7 +681,6 @@ const loadData = useCallback(async (silent = false) => {
                                   </ol>
                                 </div>
                               )}
-                            )}
                           </div>
                         )}
                         <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
