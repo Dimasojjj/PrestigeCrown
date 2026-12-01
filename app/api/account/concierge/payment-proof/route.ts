@@ -91,7 +91,7 @@ export async function POST(request: Request) {
 
     const { error: uploadError } = await supabase.storage
       .from(BUCKET)
-      .upload(storagePath, new Blob([bytes], { type: file.type }), {
+      .upload(storagePath, file, {
         contentType: file.type,
         cacheControl: "3600",
         upsert: false,
