@@ -42,18 +42,18 @@ const services = [
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-[#f4f2ec] text-[#17191b]">
+    <main className="min-h-screen bg-[#E8E3D7] text-[#171C19]">
       <SiteHeader />
 
-      <section className="bg-[#111416] px-5 pb-14 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14 lg:pb-20">
+      <section className="bg-[#171C19] px-5 pb-14 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14 lg:pb-20">
         <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[1.05fr_.95fr] lg:items-end">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#d7b76a]">
-              PRESTIGE CROWN / SERVICES
+            <p className="text-[9px] font-semibold tracking-[.24em] text-[#D18A75]">
+              PRESTIGE CROWN / THE EXPERIENCE
             </p>
             <h1 className="mt-5 max-w-3xl text-[clamp(2.2rem,6vw,5rem)] font-light leading-[.98] tracking-[-.055em]">
-              Considered service.
-              <span className="block text-[#d7b76a]">Beyond the vehicle.</span>
+              A considered journey.
+              <span className="block text-[#D18A75]">Beyond the collection.</span>
             </h1>
           </div>
           <p className="max-w-lg text-[13px] leading-6 text-white/60 sm:text-sm sm:leading-7 lg:justify-self-end">
@@ -66,54 +66,54 @@ export default function ServicesPage() {
 
       <section className="px-5 py-12 sm:px-8 sm:py-16 lg:px-14 lg:py-20">
         <div className="mx-auto max-w-[1320px]">
-          <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#d8d5cc] pb-5">
+          <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#C9C5BA] pb-5">
             <div>
-              <p className="text-[9px] font-semibold tracking-[.22em] text-[#9b8252]">
-                THE PRESTIGE EXPERIENCE
+              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
+                THE COLLECTOR'S JOURNEY
               </p>
               <h2 className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-3xl">
-                Services, thoughtfully arranged.
+                A journey, thoughtfully considered.
               </h2>
             </div>
-            <span className="hidden text-[9px] tracking-[.16em] text-[#8b8b84] sm:block">
+            <span className="hidden text-[9px] tracking-[.16em] text-[#68716B] sm:block">
               01 — 04
             </span>
           </div>
 
-          <div className="divide-y divide-[#d8d5cc]">
+          <div className="divide-y divide-[#C9C5BA]">
             {services.map((service, index) => (
               <article
                 key={service.number}
                 className="grid gap-5 py-6 sm:grid-cols-[52px_minmax(0,.9fr)_minmax(220px,1fr)] sm:items-center sm:gap-7 sm:py-8 lg:grid-cols-[70px_minmax(0,1fr)_minmax(280px,.9fr)]"
               >
-                <p className="text-[10px] tracking-[.18em] text-[#a18a5c]">
+                <p className="text-[10px] tracking-[.18em] text-[#A64F3D]">
                   {service.number}
                 </p>
                 <div className="min-w-0">
-                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#A64F3D]">
                     {service.eyebrow}
                   </p>
                   <h3 className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-3xl">
                     {service.title}
                   </h3>
-                  <p className="mt-3 max-w-xl text-xs leading-6 text-[#777873] sm:text-[13px] sm:leading-7">
+                  <p className="mt-3 max-w-xl text-xs leading-6 text-[#68716B] sm:text-[13px] sm:leading-7">
                     {service.description}
                   </p>
                   <Link
                     href="/contact"
-                    className="mt-4 inline-flex min-h-11 items-center gap-3 border-b border-[#b49a62] pb-1 text-[9px] font-semibold tracking-[.16em] transition hover:gap-5"
+                    className="mt-4 inline-flex min-h-11 items-center gap-3 border-b border-[#A64F3D] pb-1 text-[9px] font-semibold tracking-[.16em] transition hover:gap-5"
                   >
-                    DISCUSS THIS SERVICE <span aria-hidden="true">↗</span>
+                    DISCUSS THIS EXPERIENCE <span aria-hidden="true">↗</span>
                   </Link>
                 </div>
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#dedbd3] sm:aspect-[5/3]">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#C9C5BA] sm:aspect-[5/3]">
                   <div
                     className="absolute inset-0 bg-cover bg-center"
                     style={{ backgroundImage: `url("${service.image}")` }}
                     role="img"
                     aria-label={service.title}
                   />
-                  <span className="absolute bottom-3 left-3 bg-[#111416]/80 px-3 py-2 text-[8px] tracking-[.18em] text-white">
+                  <span className="absolute bottom-3 left-3 bg-[#171C19]/80 px-3 py-2 text-[8px] tracking-[.18em] text-white">
                     PRESTIGE CROWN / {service.number}
                   </span>
                 </div>
@@ -123,30 +123,30 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-[#e9e6de] px-5 py-12 sm:px-8 sm:py-16 lg:px-14">
+      <section className="bg-[#F5F2E9] px-5 py-12 sm:px-8 sm:py-16 lg:px-14">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.22em] text-[#9b8252]">
+            <p className="text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
               A PERSONAL CONVERSATION
             </p>
             <h2 className="mt-3 max-w-2xl text-3xl font-light leading-tight tracking-[-.045em] sm:text-4xl">
               Tell us what you are looking for.
             </h2>
-            <p className="mt-3 max-w-xl text-xs leading-6 text-[#777873]">
+            <p className="mt-3 max-w-xl text-xs leading-6 text-[#68716B]">
               Share your enquiry with the Concierge team. Service requests are
               coordinated through the available contact workflow.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex min-h-11 w-fit items-center justify-center bg-[#17191b] px-5 py-3 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#806a3d]"
+            className="inline-flex min-h-11 w-fit items-center justify-center bg-[#171C19] px-5 py-3 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#A64F3D]"
           >
-            CONTACT CONCIERGE <span className="ml-4">↗</span>
+            SPEAK WITH CONCIERGE <span className="ml-4">↗</span>
           </Link>
         </div>
       </section>
 
-      <footer className="bg-[#111416] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
+      <footer className="bg-[#171C19] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-3 text-[9px] tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 PRESTIGE CROWN</span>
           <span>DRIVE YOUR PRESTIGE.</span>
