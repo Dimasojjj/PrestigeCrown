@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { connection } from "next/server";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 
@@ -10,8 +11,8 @@ function json(body: Record<string, unknown>, status = 200) {
 }
 
 async function verifyAdmin(request: Request) {
-  // Reading the incoming request marks this GET handler as request-time work.
-  if (!request.headers.get("cookie")) return false;
+  const cookie = request.headers.get("cookie");
+  if (!cookie) return false;
 
   const auth = await createSupabaseAuthServer();
   const { data: { user }, error } = await auth.auth.getUser();
@@ -26,6 +27,10 @@ async function verifyAdmin(request: Request) {
 }
 
 export async function GET(request: Request) {
+  // GET handlers can be prerendered; connection() makes the request-bound
+  // authentication below run only when an actual request arrives.
+  await connection();
+
   try {
     if (!(await verifyAdmin(request))) {
       return json({ success: false, message: "Akses ditolak." }, 403);
