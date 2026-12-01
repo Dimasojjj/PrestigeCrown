@@ -265,7 +265,10 @@ export default function Home() {
       >
         <div className="mx-auto max-w-[1400px]">
           <motion.div
-            initial={false}
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: reduceMotion ? 0.12 : 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end"
           >
             <div>
@@ -614,7 +617,12 @@ export default function Home() {
         <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-32">
           {activeVehicle ? (
             <>
-              <div className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-white/15 pb-6 sm:mb-14 sm:pb-8">
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: reduceMotion ? 0.12 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-white/15 pb-6 sm:mb-14 sm:pb-8">
                 <div>
                   <p className="pc-section-index !text-[#D8C49A]">A CLOSER LOOK / SELECTED COLLECTION</p>
                   <h2 id="vehicle-story-title" className="pc-editorial-title mt-5 max-w-3xl text-white">
@@ -624,11 +632,16 @@ export default function Home() {
                 <p className="max-w-xs text-xs leading-6 text-white/55 sm:text-sm sm:leading-7">
                   Telusuri kendaraan pilihan melalui informasi yang tercatat pada katalog. Kenali detailnya sebelum menentukan langkah berikutnya.
                 </p>
-              </div>
+              </motion.div>
 
-              <div className="grid items-start gap-10 lg:grid-cols-[.92fr_1.08fr] lg:gap-20">
+              <div className="grid items-start gap-8 lg:grid-cols-[1.12fr_.88fr] lg:gap-14">
                 <div className="lg:sticky lg:top-24">
-                  <div className="relative aspect-[4/5] max-h-[720px] overflow-hidden bg-[#171D20] sm:aspect-[5/4] lg:aspect-[4/5]">
+                  <motion.div
+                    initial={reduceMotion ? false : { opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: reduceMotion ? 0.12 : 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative aspect-[5/4] max-h-[720px] overflow-hidden bg-[#171D20] sm:aspect-[16/10] lg:aspect-[4/3]">
                     <motion.div
                       className="absolute inset-0"
                       style={reduceMotion ? undefined : { y: storyImageY, scale: storyImageScale }}
@@ -654,7 +667,7 @@ export default function Home() {
                     <div className="absolute right-4 top-4 border border-white/25 bg-[#101416]/70 px-3 py-2 text-[8px] font-semibold tracking-[.2em] text-white sm:right-6 sm:top-6">
                       PRESTIGE / {String(activeCar + 1).padStart(2, "0")}
                     </div>
-                  </div>
+                  </motion.div>
 
                   <div className="mt-5 flex items-center justify-between gap-4">
                     <p className="text-[8px] tracking-[.18em] text-white/45">SCROLL TO EXPLORE</p>
@@ -687,7 +700,7 @@ export default function Home() {
                     </p>
                   </motion.div>
 
-                  <div className="border-t border-white/15">
+                  <div className="grid grid-cols-1 border-t border-white/15 sm:grid-cols-2 sm:gap-x-7">
                     {[
                       { number: "01", label: "MODEL YEAR", value: activeVehicle.year, note: "Tahun kendaraan sebagaimana tercatat pada katalog." },
                       { number: "02", label: "POWER OUTPUT", value: activeVehicle.power, note: "Informasi tenaga mesin sesuai data unit yang tersedia." },
@@ -699,11 +712,11 @@ export default function Home() {
                         initial={reduceMotion ? false : { opacity: 0, y: 22 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: reduceMotion ? 0.12 : 0.55, delay: reduceMotion ? 0 : Number(fact.number) * 0.045, ease: [0.22, 1, 0.36, 1] }}
-                        className="grid grid-cols-[38px_1fr] gap-3 border-b border-white/15 py-6 sm:grid-cols-[54px_1fr] sm:gap-5 sm:py-8"
+                        transition={{ duration: reduceMotion ? 0.12 : 0.55, delay: reduceMotion ? 0 : Number(fact.number) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                        className="grid grid-cols-[30px_1fr] gap-3 border-b border-white/15 py-5 sm:grid-cols-[38px_1fr] sm:gap-3 sm:py-6"
                       >
                         <span className="pt-1 text-[9px] tabular-nums tracking-[.18em] text-[#D8C49A]">{fact.number}</span>
-                        <div className="grid gap-2 sm:grid-cols-[.8fr_1.2fr] sm:items-start sm:gap-6">
+                        <div className="grid gap-2">
                           <div>
                             <p className="text-[9px] font-semibold tracking-[.18em] text-white/45">{fact.label}</p>
                             <p className="mt-2 text-xl font-medium tracking-[-.025em] text-white sm:text-2xl">{fact.value}</p>
