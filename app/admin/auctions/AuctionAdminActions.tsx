@@ -58,20 +58,20 @@ export default function AuctionAdminActions({ auction }: Props) {
         }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Gagal menyimpan perubahan.");
+      if (!response.ok) throw new Error(result.error || "Unable to save changes.");
 
-      setMessage("Perubahan berhasil disimpan.");
+      setMessage("Changes saved successfully.");
       setEditing(false);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setSaving(false);
     }
   }
 
   async function cancelAuction() {
-    if (!window.confirm("Batalkan lelang ini? Data lelang akan tetap tersimpan sebagai riwayat.")) return;
+    if (!window.confirm("Cancel this auction? The auction record will remain in the history.")) return;
 
     setSaving(true);
     setError("");
@@ -82,12 +82,12 @@ export default function AuctionAdminActions({ auction }: Props) {
         method: "DELETE",
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Gagal membatalkan lelang.");
+      if (!response.ok) throw new Error(result.error || "Unable to cancel the auction.");
 
-      setMessage("Lelang berhasil dibatalkan.");
+      setMessage("Auction cancelled successfully.");
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setSaving(false);
     }
