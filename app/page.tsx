@@ -112,6 +112,7 @@ export default function Home() {
   const [vehiclesLoading, setVehiclesLoading] = useState(true);
   const [activeCar, setActiveCar] = useState(0);
   const [displayMode, setDisplayMode] = useState<"3d" | "photo">("3d");
+  const [quickViewOpen, setQuickViewOpen] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
 
@@ -263,9 +264,10 @@ export default function Home() {
           {activeVehicle ? (
           <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
             <motion.div
-              whileHover={reduceMotion ? undefined : { y: -2 }}
-              transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-              className="pc-card-interactive relative min-h-[300px] overflow-hidden bg-[#E7E3D9] sm:min-h-[400px] md:min-h-[560px]"
+              whileHover={reduceMotion ? undefined : { y: -5, rotateX: 1.25, rotateY: -1.5, scale: 1.003 }}
+              style={{ transformPerspective: 1400, transformStyle: "preserve-3d" }}
+              transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}
+              className="pc-card-interactive pc-showroom-3d-stage relative min-h-[300px] overflow-hidden bg-[#E7E3D9] sm:min-h-[400px] md:min-h-[560px]"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {activeVehicle.model3dUrl && displayMode === "3d" ? (
@@ -394,8 +396,8 @@ export default function Home() {
               </div>
 
               <div className="mt-8 sm:mt-12">
-                <div className="flex items-center justify-between border-t border-[#D9D5CA] pt-5 sm:pt-6">
-                  <div className="flex gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D9D5CA] pt-5 sm:pt-6">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={previousCar}
@@ -417,11 +419,16 @@ export default function Home() {
                     </button>
                   </div>
 
-                  <span className="text-[10px] tracking-[0.18em] text-[#626B70]">
+                  <div className="flex items-center gap-3">
+                    <button type="button" onClick={() => setQuickViewOpen((open) => !open)} aria-expanded={quickViewOpen} aria-controls="selected-vehicle-quick-view" className="min-h-11 border border-[#D9D5CA] px-3 text-[9px] font-semibold tracking-[.1em] text-[#202527] transition hover:border-[#C5A66A] hover:bg-[#F3F0E8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A66A]">
+                      {quickViewOpen ? "TUTUP DETAIL" : "QUICK SPECS"}
+                    </button>
+                    <span className="text-[10px] tracking-[0.18em] text-[#626B70]">
                     {String(activeCar + 1).padStart(2, "0")}
                     <span className="mx-2 text-[#C5A66A]">/</span>
                     {String(cars.length).padStart(2, "0")}
-                  </span>
+                    </span>
+                  </div>
                 </div>
 
                 <a
@@ -433,6 +440,32 @@ export default function Home() {
               </div>
             </motion.div>
           </div>
+          <AnimatePresence initial={false}>
+            {quickViewOpen && (
+              <motion.section
+                id="selected-vehicle-quick-view"
+                role="region"
+                aria-label={`Detail cepat ${activeVehicle.name}`}
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0, y: 12 }}
+                animate={{ opacity: 1, height: "auto", y: 0 }}
+                exit={{ opacity: 0, height: 0, y: 8 }}
+                transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.2, 0.8, 0.2, 1] }}
+                className="mt-4 grid overflow-hidden border border-[#D9D5CA] bg-[#FCFAF5] sm:grid-cols-2 lg:grid-cols-4"
+              >
+                {[
+                  { label: "ENGINE / POWER", value: activeVehicle.power },
+                  { label: "MODEL YEAR", value: activeVehicle.year },
+                  { label: "TRANSMISSION", value: activeVehicle.transmission },
+                  { label: "MILEAGE", value: activeVehicle.mileage ? `${activeVehicle.mileage} km` : "—" },
+                ].map((item) => (
+                  <div key={item.label} className="border-b border-[#D9D5CA] p-5 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0">
+                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#8B6E3F]">{item.label}</p>
+                    <p className="mt-2 text-base font-medium text-[#202527]">{item.value || "—"}</p>
+                  </div>
+                ))}
+              </motion.section>
+            )}
+          </AnimatePresence>
           ) : vehiclesLoading ? (
             <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8" aria-label="Loading featured vehicles" aria-busy="true">
               <div className="pc-skeleton pc-skeleton--light min-h-[300px] sm:min-h-[400px] md:min-h-[560px]" />
