@@ -342,9 +342,9 @@ export default function Home() {
                     type="button"
                     onClick={() => setDisplayMode("3d")}
                     aria-controls="pc-home-vehicle-visual"
-                    disabled={!activeVehicle.model3dUrl || activeVehicle.presentationMode !== "3d"}
-                    aria-pressed={displayMode === "3d" && Boolean(activeVehicle.model3dUrl) && activeVehicle.presentationMode === "3d"}
-                    title={activeVehicle.presentationMode === "3d" && activeVehicle.model3dUrl ? "Tampilkan model 3D" : "Presentasi kendaraan menggunakan foto"}
+                    disabled={!activeVehicle.model3dUrl}
+                    aria-pressed={displayMode === "3d" && Boolean(activeVehicle.model3dUrl)}
+                    title={activeVehicle.model3dUrl ? "Tampilkan model 3D" : "Model 3D belum tersedia"}
                     className={`min-h-10 px-3 text-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${displayMode === "3d" && activeVehicle.model3dUrl ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}
                   >
                     3D
@@ -581,7 +581,7 @@ export default function Home() {
                       <span className="block truncate text-[9px] tracking-[.08em] text-[#626B70]">{car.brand}</span>
                       <span className="mt-1 block truncate text-xs font-semibold text-[#202527]">{car.name}</span>
                       <span className="mt-1.5 block text-[8px] font-semibold tracking-[.12em] text-[#A17F42]">
-                        {activeCar === index ? "NOW VIEWING" : car.presentationMode === "3d" && car.model3dUrl ? "3D PRESENTATION" : "PHOTO PRESENTATION"}
+                        {activeCar === index ? "NOW VIEWING" : car.model3dUrl ? "3D AVAILABLE" : "PHOTO PRESENTATION"}
                       </span>
                     </span>
                     <span className="pc-collection-thumb__indicator" aria-hidden="true" />
