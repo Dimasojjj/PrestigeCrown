@@ -21,9 +21,9 @@ const nav = [
 
 function AdminSidebar() {
   return (
-    <aside className="flex min-w-0 flex-col bg-[#171C19] text-white lg:sticky lg:top-0 lg:h-screen">
+    <aside className="flex min-w-0 flex-col bg-[#101416] text-white lg:sticky lg:top-0 lg:h-screen">
       <div className="border-b border-white/10 px-6 py-7">
-        <p className="text-[9px] font-semibold tracking-[.28em] text-[#D18A75]">
+        <p className="text-[9px] font-semibold tracking-[.28em] text-[#C5A66A]">
           PRESTIGE CROWN
         </p>
         <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
@@ -39,8 +39,8 @@ function AdminSidebar() {
             aria-current={item.active ? "page" : undefined}
             className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
               item.active
-                ? "bg-[#D18A75] text-[#171C19]"
-                : "text-white/60 hover:bg-white/5 hover:text-[#D18A75]"
+                ? "bg-[#C5A66A] text-[#101416]"
+                : "text-white/60 hover:bg-white/5 hover:text-[#C5A66A]"
             }`}
           >
             <span className="text-base">{item.mark}</span>
@@ -54,13 +54,13 @@ function AdminSidebar() {
           STORE STATUS
         </p>
         <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#A9AEA8]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#A8B0B2]" />
           Preview environment
         </p>
 
         <Link
           href="/"
-          className="mt-6 block text-[9px] tracking-[.15em] text-[#D18A75] transition hover:text-white"
+          className="mt-6 block text-[9px] tracking-[.15em] text-[#C5A66A] transition hover:text-white"
         >
           ← BACK TO WEBSITE
         </Link>
@@ -227,19 +227,19 @@ async function ConciergeInboxContent() {
   );
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#171C19] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#101416] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
       <AdminSidebar />
 
       <section className="min-w-0">
         <header className="border-b border-[#C9C5BA] bg-white/90 px-5 py-5 md:px-10">
-          <p className="text-[9px] tracking-[.2em] text-[#A98D5C]">
+          <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">
             PRESTIGE CROWN / CUSTOMER RELATIONS
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <h1 className="text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-[-.045em]">
               Vehicle Concierge
             </h1>
-            <span className="text-[9px] tracking-[.15em] text-[#92928c]">
+            <span className="text-[9px] tracking-[.15em] text-[#626B70]">
               {allRequests.length} VEHICLE REQUESTS
             </span>
           </div>
@@ -247,13 +247,13 @@ async function ConciergeInboxContent() {
 
         <div className="mx-auto max-w-6xl px-5 py-7 md:px-10 md:py-10">
           <div className="mb-8">
-            <p className="mb-2 text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">
+            <p className="mb-2 text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">
               CUSTOMER EXPERIENCE
             </p>
             <h2 className="text-3xl font-light tracking-[-.04em]">
               Manage vehicle requests.
             </h2>
-            <p className="mt-3 max-w-2xl text-xs leading-6 text-[#747A73]">
+            <p className="mt-3 max-w-2xl text-xs leading-6 text-[#626B70]">
               Kelola permintaan konfigurasi kendaraan dan vehicle enquiries dalam inbox khusus.
             </p>
           </div>
@@ -304,7 +304,7 @@ async function ConciergeInboxContent() {
 function ConciergeLoading() {
   return (
     <main className="min-h-screen bg-[#F5F2E9] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="hidden bg-[#171C19] lg:block">
+      <aside className="hidden bg-[#101416] lg:block">
         <div className="border-b border-white/10 px-6 py-7">
           <div className="h-3 w-32 animate-pulse rounded bg-white/10" />
           <div className="mt-3 h-2 w-24 animate-pulse rounded bg-white/10" />
