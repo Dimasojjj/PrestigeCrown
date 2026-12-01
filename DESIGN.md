@@ -1,98 +1,123 @@
-# PRESTIGE CROWN — THE COLLECTOR'S WORLD
+# PRESTIGE CROWN — ATELIER OF MOTION
 
-## Design premise
-**THE COLLECTOR'S WORLD** is a contemporary automotive collector's dossier: part private collection archive, part precision engineering atelier, part editorial journal. It should feel like entering a considered world built around exceptional vehicles—not a generic luxury ecommerce template.
+## Design authority
+This document follows the project-specific `prestige-crown-design` skill and the product truth in `PRODUCT.md`. The project skill is the brand authority; upstream design skills guide craft, not a replacement brand palette.
 
-The visual language combines four disciplines:
-- **Collector's Dossier (primary):** archival indexing, provenance-inspired information hierarchy, collection records, considered typography, and deliberate sequencing.
-- **Motorsport Engineering:** precision markings, technical annotations, measured motion, engineering-inspired layouts, and clear vehicle specifications.
-- **Industrial Atelier:** tactile material references, architectural space, workshop craft, brushed metal, dark racing green, paper, and restrained oxide accents.
-- **Luxury Editorial:** confident image scale, expressive typography, asymmetrical spreads, and purposeful negative space.
+## Product character
+PRESTIGE CROWN is a private automotive gallery for considered pre-owned vehicles, evidence-led product information, and personal concierge assistance. The website should feel like entering a contemporary collector's atelier: part automotive editorial, part engineering studio, part carefully curated archive.
 
-Do not reproduce another automotive brand's website, logo, signature layout, or proprietary visual assets. Use references as quality benchmarks only.
+## Combined visual references
+Use the following references as design research, never as templates:
+- **Porsche — cinematic precision:** disciplined image scale, product-first storytelling, clear configurator steps.
+- **Stone Island — material research and archive:** collection stories, experimental detail, product provenance, and a considered editorial voice.
+- **Ducati — mechanical interaction:** purposeful controls, technical clarity, and hands-on product exploration.
+- **BMW — guided configuration:** progressive choices, clear selected states, and reversible configuration.
+- **adidas — product discovery:** efficient category navigation, filters, and shortlist behavior.
+- **Ferrari and other coachbuilt marques — occasion and craft:** restrained theatre, confident photography, and material detail.
 
-## First impression — locked hero
-The existing homepage hero is a protected asset. Keep its exact source image, source path, crop, composition, and existing copy unless the user explicitly requests a change. Do not replace, regenerate, recolor, reframe, or cover it. If layout changes are needed, adjust the sections around it. Keep the current responsive focal point intact.
+Do not reproduce any competitor's logo, proprietary imagery, exact layout, copy, or signature brand treatment. Translate useful principles into Prestige Crown's own identity.
 
-## Palette — Archive / Atelier
-The new palette must move away from the previous charcoal-and-brass luxury template.
+## Visual grammar
+- **Gallery / coachbuilt:** generous vehicle photography, architectural framing, quiet materials, deliberate negative space.
+- **Collector's dossier:** evidence-led vehicle records, collection indexing, condition details, and clear provenance-style information hierarchy.
+- **Motorsport engineering:** precise technical labels, useful measurements, mechanical controls, and restrained data visualization.
+- **Luxury editorial:** asymmetrical spreads, typographic contrast, image-led storytelling, and varied section compositions.
+- **Interactive studio:** 3D vehicle exploration and guided configuration where the model supports it.
 
+The result must not become a generic black-and-gold ecommerce template, a generic green editorial template, or a software dashboard dressed as a car website.
+
+## Palette — fixed brand authority
 | Token | Value | Role |
 |---|---|---|
-| Archive Ink | #18211D | Deep green-black anchor |
-| Racing Green | #26372F | Primary brand field |
-| Workshop Slate | #39463F | Secondary dark surface |
-| Limestone | #F0EEE7 | Main light canvas |
-| Archive Paper | #FAF9F5 | Raised light surface |
-| Oxide | #A98D5C | Small, purposeful accent |
-| Brushed Alloy | #B8BDB6 | Technical neutral |
-| Carbon Text | #252D28 | Main text on light |
-| Muted Graphite | #747A73 | Secondary text on light |
-| Signal Green | #557A62 | Positive state |
-| Caution Ochre | #98713A | Warning state |
-| Alert Red | #A98D5C | Error state |
+| Obsidian | #101416 | Deep gallery canvas |
+| Carbon | #171D20 | Primary dark surface |
+| Graphite | #252D30 | Raised dark surface and technical panels |
+| Porcelain | #F3F0E8 | Main light editorial canvas |
+| Chalk | #FCFAF5 | Raised light surface |
+| Ink | #202527 | Primary text on light |
+| Crown Brass | #C5A66A | Selective focus, active state, and key action |
+| Brushed Alloy | #A8B0B2 | Technical neutral |
+| Muted Graphite | #626B70 | Secondary text on light |
 
-Use Racing Green and Archive Ink as structural colors, Limestone and Archive Paper as generous editorial surfaces, and Oxide only for selective emphasis. Do not use gold as the default brand accent. Status meaning must never rely on color alone.
+Status colors remain semantic and distinct: success, warning, and error must include labels or icons. Crown Brass is not a universal status color.
 
 ## Typography
-- Display: existing Cormorant family, used for short editorial titles and collector-story moments.
-- Interface/body: existing Manrope family for navigation, controls, body copy, forms, and technical facts.
-- Numeric data: Manrope with tabular numerals.
-- Use mixed case for most section headings. Reserve uppercase for actual identifiers, vehicle codes, and compact technical labels.
-- Maintain readable line lengths and comfortable mobile sizing. Do not add font dependencies without a clear reason.
+- Display: existing Cormorant Garamond for a few editorial statements and short titles.
+- Interface: existing Manrope for navigation, body copy, controls, forms, and technical information.
+- Numeric: Manrope with tabular figures for prices, counts, and specifications.
+- Use sentence case for most headings. Uppercase is reserved for concise technical identifiers.
+- Keep body text readable at 16px or larger where practical; avoid tiny labels used only as decoration.
 
-## Composition
-- Use an editorial dossier grid: broad image fields paired with compact, well-structured vehicle records.
-- Vary section composition. Alternate full-width imagery, split spreads, precise technical bands, and selective multi-column layouts; do not repeat one card pattern down the page.
-- Use crisp geometry, subtle rules, and material contrast. Rounded cards are not the default.
-- Real vehicle photography is the primary evidence. 3D is an interactive enhancement, not a replacement for real condition photography.
-- Collection: one canonical catalogue with practical search, filters, sort, and clear vehicle facts.
-- Vehicle detail: photo gallery, verified specifications, condition disclosure, optional 3D viewer, and one clear enquiry action.
-- Services/Experience: explain the ownership and showroom journey; never duplicate the vehicle catalogue.
-- About: communicate the showroom's purpose, values, curation standards, and identity.
-- Homepage: preserve hero, then feature the Selected Collection 3D experience, followed by collection discovery, Experience, About/Identity, and useful next actions.
-- Admin/customer: preserve familiar task flows and prioritize clarity. Apply the new identity through typography, spacing, surfaces, and details—not decorative marketing layouts.
+## Surface and composition
+- Alternate dark gallery sections and light editorial surfaces according to content.
+- Use asymmetric image/text compositions, wide photography, technical specification bands, and a few purposeful bento layouts.
+- Vary section composition; do not repeat identical cards down a page.
+- Use crisp geometry, controlled radii, clear separators, and limited elevation.
+- Glass is reserved for one or two floating controls such as the main header or a modal surface; never make every panel glass.
+- No decorative glow, gratuitous gradients, endless ticker, or fake technical grid.
 
-## Selected Collection and 3D
-- Keep the existing Selected Collection data flow and is_selected selection behavior.
-- Keep the existing Admin 3D Model Library and extend it rather than creating a parallel uploader.
-- Admin-managed models should support upload/replace/preview and selection where the current schema and storage permit.
-- Prefer optimized .glb models. Treat .gltf external texture dependencies carefully and do not imply they are self-contained.
-- Load the 3D viewer on demand, provide a real-photo fallback, and keep touch interaction usable on mobile.
-- Never make a continuous animated 3D scene the only way to view a vehicle.
+## Interaction contract
+Every screen has one clear primary action.
+- Collection filters are visible, understandable, and reversible.
+- Vehicle cards expose a useful quick preview or clear detail route; hover is never the only way to discover an action.
+- Compare and wishlist retain their existing behavior.
+- Galleries have visible controls and keyboard/touch alternatives.
+- 3D viewers provide camera controls, photo fallback, and a clear loading/error state.
+- Configuration controls show selected values and only claim a visual change when the model's named materials support it.
+- Forms retain values on errors and show inline feedback.
+- Every control has visible focus, pressed, disabled, and loading states where relevant.
 
-## Motion
-- Motion should express mechanical precision and editorial pacing: controlled reveals, purposeful section transitions, responsive interaction feedback, and restrained model interaction.
-- Use one signature motion moment per short page and at most two on long pages.
-- Do not add perpetual animation, scroll-jacking, or autoplaying 3D.
-- Hover is enhancement only; all actions must work with touch and keyboard.
-- Use skeleton shimmer for meaningful loading states while reserving final layout geometry.
-- Respect prefers-reduced-motion.
+## 3D and motion
+- Real vehicle photos remain the source of truth for condition, paint, trim, and specifications.
+- 3D is optional exploration, never a substitute for actual vehicle photographs.
+- Prefer optimized GLB. GLTF may depend on external texture files.
+- Load 3D only when the viewer is near/needed; do not run a continuous scene by default.
+- Motion should communicate a real state change or create one memorable editorial moment.
+- No scroll-jacking, perpetual decorative motion, autoplaying vehicle rotation, or repeated fade-up reveals on every section.
+- Hover effects work only for fine pointers; tap and keyboard remain complete.
+- Respect `prefers-reduced-motion`.
 
-## Accessibility and responsive behavior
-- Meet WCAG AA contrast for normal text.
-- Keep visible focus, semantic controls, labels, inline errors, keyboard support, and meaningful alt text.
-- Aim for touch targets of at least 44px.
-- Review 360, 390, 430, 768, 1024, 1280, and 1440 CSS-pixel widths.
-- Prevent page-level horizontal overflow, clipped controls, and text over busy photography without sufficient contrast.
+## Page modes
+- Home, Collection, About, Experience, Contact: Persuade / Experience. Vehicle imagery leads; the primary action is immediately clear.
+- Vehicle detail and 3D gallery: Experience. Actual photos and verified facts remain primary.
+- Customer account: Operate. Status, next action, history, and support are immediately clear.
+- Auction terms: Read. Plain language and transparency outrank visual theatre.
+- Admin: Operate. Scanability, reliable controls, compact information density, and responsive data views outrank decorative effects.
 
-## Performance
-- Preserve image dimensions and lazy-load below-fold assets.
-- Use Next.js image optimization where appropriate.
-- Keep 3D optional, lazy, and conservative for integrated graphics and mobile devices.
-- Avoid large shader scenes, expensive blur stacks, and unnecessary client-side animation.
-- Preserve existing Next.js 16 conventions and all established data contracts.
+## Homepage — locked hero
+The existing `public/images/hero-prestige.jpg` hero is protected. Preserve its exact source, crop, composition, and existing copy. Do not replace, regenerate, recolor, reframe, overlay, or cover it. Its only permitted motion is the already-approved restrained scroll recession. Improve the sections around it.
 
-## Product and implementation constraints
-- Preserve existing routes, APIs, Supabase integrations, authentication, authorization, inventory, concierge, wishlist, compare, notifications, and admin workflows.
-- Do not duplicate Collection, Services, About, Experience, or Admin model management routes.
-- The auction interface remains a clearly labelled classroom/demo workflow; do not implement real deposits, payments, bank transfers, refunds, or sensitive identity-data collection.
+## Homepage sequence
+1. Locked hero photograph.
+2. Editorial introduction with a direct route to Collection.
+3. Selected Collection 3D, sourced from the existing `is_selected` inventory subset.
+4. Collection discovery with practical category and filter entry points.
+5. Experience and showroom assistance.
+6. About / brand identity and curation standards.
+7. Concierge and clearly labelled auction demonstration information.
+
+## Admin command center
+- Preserve the existing server-side admin allowlist and authorization checks.
+- Keep Supabase as the canonical data source.
+- Replace static metric tiles with a purposeful operational hierarchy: inventory overview, status distribution, recent vehicles, customer request queue, and quick actions.
+- Charts must use actual database values; no invented trend lines or placeholder metrics.
+- Group navigation by work area and expose the real existing routes only.
+- Auction records remain demonstration/status-only. Do not add real payments, bank transfers, refunds, bank-account capture, or identity-document collection.
+
+## Responsive and accessibility
+- Mobile-first; review 360, 390, 430, 768, 1024, 1280, and 1440 CSS-pixel widths.
+- No page-level horizontal overflow or clipped primary actions.
+- WCAG AA text contrast, visible focus, semantic controls, keyboard support, descriptive image alternatives, and labels for icon controls.
+- Target at least 44px touch targets for primary controls.
+- Do not convey status by color alone.
+
+## Performance and preservation
+- Preserve routes, API contracts, Supabase integrations, authentication, authorization, inventory, Concierge, wishlist, compare, notifications, and established customer/admin workflows.
+- Supabase remains the single source of truth.
+- Keep optional 3D lazy and conservative for integrated graphics and mobile hardware.
+- Reserve image dimensions and lazy-load below-fold media.
+- Do not add dependencies without a clear need.
 - Do not claim a feature is tested unless the relevant test was actually run.
 
-## Design review checklist
-- Does the page feel like a collector's archive and engineering atelier rather than a generic luxury shop?
-- Is the real vehicle or real showroom experience the visual focus?
-- Does each section have its own composition and hierarchy?
-- Does the mobile layout preserve the same design intent without clipping?
-- Is 3D useful, optional, and performant?
-- Are all existing workflows and data contracts still intact?
+## Review gate
+Inspect rendered output on desktop and mobile; check populated, empty, loading, error, disabled, hover, focus, and reduced-motion states. Verify data and route integration. If browser rendering is unavailable, state that visual verification remains outstanding.
