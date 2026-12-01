@@ -1,78 +1,80 @@
-# PRESTIGE CROWN — Collector's World Design System
+# PRESTIGE CROWN — ATELIER OF MOTION
 
-This is the implementation companion to root DESIGN.md. Product truth and data contracts remain in PRODUCT.md. When a page is redesigned, this system replaces the former Quiet Luxury visual language while preserving its working behavior.
+The implementation companion to root `DESIGN.md`. The project-specific `prestige-crown-design` skill and `PRODUCT.md` are authoritative. This system combines collector editorial, coachbuilt material restraint, motorsport information clarity, and purposeful interactive product exploration.
 
-## Design world
-**THE COLLECTOR'S WORLD** — a collector's dossier shaped by motorsport engineering, industrial atelier materials, and luxury automotive editorial.
+## Brand premise
+A private automotive gallery built around curated pre-owned vehicles, evidence-led information, and personal concierge assistance. The experience is tactile and cinematic on public pages, precise and restrained in operational areas.
 
-The primary design grammar is archival but contemporary: deep forest-green fields, warm limestone paper, restrained brushed-brass accents, technical indexing, confident photography, and carefully paced motion. It must not collapse into a generic black-and-gold template.
+## Visual direction
+- Collector's Dossier: collection indexing, evidence-led records, considered typography.
+- Coachbuilt Gallery: architectural composition, material restraint, generous vehicle photography.
+- Motorsport Engineering: technical precision, measurement, useful controls, and readable specifications.
+- Luxury Editorial: asymmetry, strong image scale, and varied section rhythm.
+- Interactive Studio: optional 3D exploration and guided configuration.
+
+Competitor references inform principles only; do not reproduce their brand assets, exact layouts, copy, or signature visual language.
 
 ## Palette tokens
-
 | Token | Value | Purpose |
 |---|---|---|
-| Archive Ink | #18211D | Deep anchor surface |
-| Racing Green | #26372F | Primary brand field |
-| Workshop Slate | #39463F | Secondary dark surface |
-| Limestone | #F0EEE7 | Main light canvas |
-| Archive Paper | #FAF9F5 | Raised light surface |
-| Oxide | #A98D5C | Selective brand accent |
-| Brushed Alloy | #B8BDB6 | Technical neutral |
-| Carbon Text | #252D28 | Main text on light |
-| Muted Graphite | #747A73 | Secondary text on light |
+| Obsidian | #101416 | Deep gallery canvas |
+| Carbon | #171D20 | Primary dark surface |
+| Graphite | #252D30 | Raised dark surface |
+| Porcelain | #F3F0E8 | Main light canvas |
+| Chalk | #FCFAF5 | Raised light surface |
+| Ink | #202527 | Primary text |
+| Crown Brass | #C5A66A | Selective accent |
+| Brushed Alloy | #A8B0B2 | Technical neutral |
+| Muted Graphite | #626B70 | Secondary light-surface text |
 
-Semantic status colors must pair with readable labels/icons; never rely on color alone.
+Status colors are semantic and distinct from the brand accent. Always pair color with text or an icon.
 
 ## Typography
-- Display: existing Cormorant family for short editorial titles.
-- Interface/body: existing Manrope family for controls, paragraphs, forms, and tables.
-- Numeric: Manrope tabular figures.
-- Use a clear scale and comfortable line-height. Uppercase is reserved for genuine technical labels, not every section heading.
+- Cormorant Garamond: short editorial titles only.
+- Manrope: interface, navigation, body, forms, technical facts, and numeric data.
+- Numeric values use tabular figures.
+- Sentence case is the default. Avoid decorative uppercase eyebrows.
 
-## Layout and geometry
-- Use a consistent content grid and equal outer edges.
-- Editorial surfaces may use asymmetrical image/text compositions, full-bleed photography, and technical information bands.
-- Vary composition according to content; avoid repeated identical cards.
-- Prefer crisp geometry and restrained radii. Avoid full-page glassmorphism and decorative glow.
-- Collection remains one practical catalogue.
-- Vehicle detail prioritizes real photos, verified facts, condition disclosure, optional 3D, and enquiry.
-- Services/Experience describe the customer journey and assistance, not another catalogue.
-- About and Identity explain who the showroom is, what it stands for, and how it curates vehicles.
-- Admin remains an operational workspace; customer pages remain status-led and actionable.
+## Layout
+- Shared outer edges and a stable content grid.
+- Vary compositions: image-led spreads, technical specification bands, practical catalogues, and selective bento layouts.
+- Avoid repetitive identical cards, full-page glass, gratuitous gradients, and decorative grids.
+- Public pages may alternate dark and light surfaces. Admin/customer operate screens prioritize readability and task completion.
 
-## Homepage composition
-1. Existing hero: locked source, crop, and composition; do not redesign it.
-2. Selected Collection: a featured 3D experience powered by existing selected inventory records, with photography fallback.
-3. Collection preview: practical access to the canonical catalogue.
-4. Experience: the showroom and ownership journey.
-5. About/Identity: purpose, standards, and brand philosophy.
-6. Auction/demo and Concierge: clear, honest next actions.
+## Interactive behavior
+- One clear primary action per screen.
+- Filters are reversible; state is visible.
+- Cards and links respond to hover, focus, and press without relying on hover.
+- 3D controls support touch and keyboard; photo fallback is always available.
+- Forms use visible labels and inline feedback.
+- Loading uses stable skeletons; error and empty states explain recovery.
+- Reduced motion is respected.
 
-## 3D model behavior
-- Extend the existing Admin 3D Model Library; do not build a second asset manager.
-- Keep existing is_selected, model_3d_url, and model_3d_file_name data contracts.
-- Prefer optimized GLB; explain external texture requirements if GLTF is accepted.
-- Lazy-load model viewers and preserve photo fallbacks.
-- Support pointer, touch, and keyboard interaction where applicable; avoid continuous autoplay.
+## 3D and vehicle truth
+- Actual photographs remain the evidence of the vehicle and its condition.
+- A generic 3D model is illustrative and must not imply exact condition, trim, color, or specification.
+- Extend the existing Admin 3D Model Library; do not create a parallel uploader.
+- Keep `is_selected`, `model_3d_url`, and `model_3d_file_name` contracts.
+- Prefer optimized GLB and lazy-load the viewer.
+
+## Admin command center
+- Operate mode, not a marketing page.
+- Use real Supabase metrics, inventory status distribution, recent vehicles, customer request queue, and contextual quick actions.
+- Navigation is grouped by task and links only to existing routes.
+- Charts show actual values, labels, and accessible summaries.
+- Keep tables and controls dense enough for work but readable on mobile.
 
 ## Motion
-- Fast interaction feedback: 160ms.
-- Standard state transition: 260ms.
-- Editorial reveal: up to 650ms.
-- Use motion to communicate state or create a single memorable editorial moment.
-- No scroll-jacking, perpetual decorative loops, or auto-rotating product scenes.
-- Skeleton shimmer must preserve final content dimensions.
-- Respect reduced-motion preferences.
+- Micro-interactions are quick and purposeful.
+- Use one memorable editorial moment per short page and no more than two on a long page.
+- No scroll-jacking, autoplaying 3D, or perpetual decorative loops.
+- Motion never carries essential information.
 
-## Accessibility and performance
-- WCAG AA text contrast, visible focus, semantic controls, keyboard support, and meaningful image alternatives.
-- Touch targets 44px or larger where practical.
-- Validate responsive behavior at 360, 390, 430, 768, 1024, 1280, and 1440px.
-- Lazy-load below-fold media and optional 3D.
-- Avoid unnecessary client components, large blur filters, and heavy WebGL scenes.
+## Responsive, accessibility, performance
+- Review 360, 390, 430, 768, 1024, 1280, and 1440px.
+- WCAG AA text contrast, visible focus, keyboard access, semantic controls, meaningful alt text, and 44px primary touch targets.
+- Avoid page-level horizontal overflow and layout shifts.
+- Lazy-load below-fold imagery and optional 3D.
 
-## Preservation contract
-- Supabase remains the source of truth.
-- Keep routes, APIs, authentication, authorization, database schemas, and existing customer/admin workflows.
-- Do not duplicate the public Collection or Admin model manager.
-- Auction stays a non-monetary demonstration experience.
+## Preservation
+Keep existing routes, APIs, Supabase data contracts, authentication, authorization, inventory, Concierge, wishlist, compare, notifications, and customer/admin workflows. Auction stays a non-monetary demonstration/status experience.
