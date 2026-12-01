@@ -218,6 +218,7 @@ export default function VehicleModelViewer({
             src: modelUrl,
             alt,
             "camera-controls": "true",
+            "interpolation-decay": "80",
             ar: true,
             "ar-modes": "webxr scene-viewer",
             "auto-rotate": autoRotate,
@@ -243,6 +244,12 @@ export default function VehicleModelViewer({
               opacity: showFallback ? 0 : 1,
             },
             onLoad: handleModelLoad,
+            onCameraChange: (event: Event) => {
+              const cameraEvent = event as Event & { detail?: { source?: string } };
+              if (cameraEvent.detail?.source === "user") {
+                setActiveCameraView("FREE VIEW");
+              }
+            },
             onError: () => {
               setModelFailed(true);
               setModelLoaded(false);
@@ -310,7 +317,10 @@ export default function VehicleModelViewer({
                 </button>
               </div>
             )}
-            <p className="px-1 text-[9px] tracking-[.08em] text-white/60">Seret untuk mengitari kendaraan · scroll atau gunakan + / − untuk zoom</p>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-[9px] tracking-[.08em] text-white/60">
+              <p>Seret untuk mengitari kendaraan · scroll atau gunakan + / − untuk zoom</p>
+              <p className="text-white/40">SUDUT: {activeCameraView || "FREE VIEW"}</p>
+            </div>
           </div>
         </>
       )}
