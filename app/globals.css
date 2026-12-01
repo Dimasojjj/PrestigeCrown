@@ -2216,3 +2216,46 @@ a:hover .pc-brand-submark {
     scroll-behavior: auto;
   }
 }
+
+
+/* SESSION 25 — SHOP COLLECTION FILTER FEEDBACK */
+#vehicle-collection input:focus-visible,
+#vehicle-collection select:focus-visible,
+#vehicle-collection button:focus-visible {
+  outline: 2px solid #A17D43;
+  outline-offset: 3px;
+}
+#vehicle-collection input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+#vehicle-collection > div:first-of-type {
+  min-width: 0;
+}
+#vehicle-collection .pc-vehicle-card {
+  transform-origin: center;
+  will-change: transform;
+}
+@media (max-width: 640px) {
+  #vehicle-collection .flex.gap-7.overflow-x-auto {
+    gap: 22px;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+  }
+  #vehicle-collection .flex.gap-7.overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+  #vehicle-collection .flex.gap-7.overflow-x-auto > button {
+    min-height: 42px;
+    scroll-snap-align: start;
+  }
+  #vehicle-collection .pc-vehicle-card {
+    will-change: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #vehicle-collection .pc-vehicle-card {
+    will-change: auto;
+  }
+}
