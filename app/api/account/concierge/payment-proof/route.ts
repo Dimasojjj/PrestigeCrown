@@ -119,7 +119,7 @@ export async function POST(request: Request) {
 
     const statusColumn = isInspection ? "inspection_payment_status" : "dp_payment_status";
     const pathColumn = isInspection ? "inspection_payment_proof_path" : "dp_payment_proof_path";
-    const { error: updateError } = await supabase
+    const { data: updatedEnquiry, error: updateError } = await supabase
       .from("vehicle_enquiries")
       .update({
         [statusColumn]: "submitted",
@@ -127,12 +127,16 @@ export async function POST(request: Request) {
         updated_at: new Date().toISOString(),
       })
       .eq("id", enquiry.id)
-      .eq("customer_id", customer.id);
+      .eq("customer_id", customer.id)
+      .eq(statusColumn, currentStatus)
+      .select("id")
+      .maybeSingle();
 
-    if (updateError) {
+    if (updateError || !updatedEnquiry) {
       await supabase.from("vehicle_enquiry_payment_proofs").delete().eq("id", proof.id);
       await supabase.storage.from(BUCKET).remove([storagePath]);
-      throw updateError;
+      if (updateError) throw updateError;
+      return NextResponse.json({ success: false, message: "Another proof was submitted at the same time. Refresh the page and try again." }, { status: 409 });
     }
 
     await supabase.from("vehicle_enquiry_status_history").insert({
