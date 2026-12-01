@@ -145,7 +145,7 @@ export default function Home() {
               transmission: String(vehicle.transmission || "—"),
               price: price > 0
                 ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(price)
-                : "Hubungi kami",
+                : "Contact us",
               image: String(vehicle.image || ""),
               model3dUrl: String(vehicle.model_3d_url || ""),
               presentationMode: vehicle.presentation_mode === "3d" ? "3d" : "photo",
@@ -217,7 +217,7 @@ export default function Home() {
       <section
         id="home"
         ref={heroRef}
-        aria-label="Showroom kendaraan Prestige Crown"
+        aria-label="Prestige Crown showroom"
         className="relative h-[75svh] min-h-[520px] max-h-[950px] overflow-hidden bg-[#101416] sm:h-[85svh] md:h-screen"
       >
         <motion.div
@@ -244,15 +244,15 @@ export default function Home() {
           <div>
             <p className="text-[9px] font-semibold tracking-[.24em] text-[#C5A66A]">PRESTIGE CROWN / AUTOMOTIVE COLLECTION</p>
             <h1 className="pc-display mt-3 max-w-3xl text-3xl leading-[1.02] tracking-[-.045em] sm:text-4xl md:text-5xl">
-              Temukan kendaraan <span className="italic text-[#C5A66A]">pilihan Anda.</span>
+              Discover your next <span className="italic text-[#C5A66A]">remarkable drive.</span>
             </h1>
             <p className="mt-3 max-w-xl text-xs leading-6 text-[#626B70] sm:text-sm">
-              Jelajahi koleksi terkurasi, lihat detail kendaraan, dan temukan informasi yang Anda perlukan.
+              Explore a considered collection, discover each vehicle in detail, and find the information that matters.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 md:justify-end">
-            <Link href="/shop" className="pc-dark-button">JELAJAHI KOLEKSI <ArrowIcon diagonal /></Link>
-            <Link href="/about" className="inline-flex min-h-12 items-center gap-3 border border-[#D9D5CA] px-5 py-3 text-[10px] font-semibold tracking-[.12em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">TENTANG KAMI <ArrowIcon diagonal /></Link>
+            <Link href="/shop" className="pc-dark-button">EXPLORE THE COLLECTION <ArrowIcon diagonal /></Link>
+            <Link href="/about" className="inline-flex min-h-12 items-center gap-3 border border-[#D9D5CA] px-5 py-3 text-[10px] font-semibold tracking-[.12em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">OUR STORY <ArrowIcon diagonal /></Link>
           </div>
         </div>
       </section>
@@ -274,13 +274,13 @@ export default function Home() {
             <div>
               <SectionLabel>Selected collection · 3D experience</SectionLabel>
               <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
-                <span>Kendaraan dengan</span>
-                <span className="font-light italic text-[#C5A66A]">karakter.</span>
+                <span>Vehicles with</span>
+                <span className="font-light italic text-[#C5A66A]">character.</span>
               </h2>
             </div>
 
             <p className="max-w-xs text-xs leading-6 text-[#626B70] sm:text-sm sm:leading-7">
-              Pilihan unit dengan perhatian pada desain, kondisi, dan spesifikasi kendaraan.
+              A considered selection, chosen for design, condition, and specification.
             </p>
           </motion.div>
 
@@ -299,13 +299,13 @@ export default function Home() {
             >
               <span id="pc-home-view-mode-help" className="sr-only">
                 {activeVehicle.model3dUrl
-                  ? "Pilih tampilan model 3D interaktif atau foto kendaraan."
-                  : "Model 3D belum tersedia. Galeri foto sedang ditampilkan."}
+                  ? "Choose the interactive 3D model or vehicle photography."
+                  : "A 3D model is not available. Showing vehicle photography."}
               </span>
               <p className="sr-only" aria-live="polite" aria-atomic="true">
-                {displayMode === "3d" && activeVehicle.model3dUrl ? "Tampilan model 3D dipilih." : "Tampilan foto dipilih."}
+                {displayMode === "3d" && activeVehicle.model3dUrl ? "3D model view selected." : "Photo view selected."}
               </p>
-              <div id="pc-home-vehicle-visual" className="absolute inset-0" aria-label={displayMode === "3d" && activeVehicle.model3dUrl ? "Tampilan model 3D kendaraan" : "Foto kendaraan"}>
+              <div id="pc-home-vehicle-visual" className="absolute inset-0" aria-label={displayMode === "3d" && activeVehicle.model3dUrl ? "Interactive 3D vehicle view" : "Vehicle photograph"}>
               <AnimatePresence mode="wait" initial={false}>
                 {activeVehicle.model3dUrl && displayMode === "3d" ? (
                   <motion.div
@@ -340,14 +340,14 @@ export default function Home() {
                 <span className="text-[8px] font-medium tracking-[0.12em] text-white sm:text-[9px]">
                   SELECTED COLLECTION · {String(activeCar + 1).padStart(2, "0")}
                 </span>
-                <div className="flex items-center gap-1 border border-white/25 bg-[#101416]/70 p-1 backdrop-blur-sm" role="group" aria-label="Pilih tampilan kendaraan" aria-describedby="pc-home-view-mode-help">
+                <div className="flex items-center gap-1 border border-white/25 bg-[#101416]/70 p-1 backdrop-blur-sm" role="group" aria-label="Choose vehicle view" aria-describedby="pc-home-view-mode-help">
                   <button
                     type="button"
                     onClick={() => setDisplayMode("3d")}
                     aria-controls="pc-home-vehicle-visual"
                     disabled={!activeVehicle.model3dUrl}
                     aria-pressed={displayMode === "3d" && Boolean(activeVehicle.model3dUrl)}
-                    title={activeVehicle.model3dUrl ? "Tampilkan model 3D" : "Model 3D belum tersedia"}
+                    title={activeVehicle.model3dUrl ? "Show 3D model" : "3D model unavailable"}
                     className={`min-h-10 px-3 text-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${displayMode === "3d" && activeVehicle.model3dUrl ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}
                   >
                     3D
@@ -405,7 +405,7 @@ export default function Home() {
                 <div className="mt-6 grid grid-cols-2 gap-4 border-y border-[#D9D5CA] py-5 sm:mt-10 sm:grid-cols-3 sm:gap-6 sm:py-7">
                   <div>
                     <p className="text-[9px] tracking-[0.18em] text-[#626B70]">
-                      TAHUN
+                      YEAR
                     </p>
                     <p className="mt-2 text-base sm:text-lg">
                       {activeVehicle.year}
@@ -414,20 +414,20 @@ export default function Home() {
 
                   <div>
                     <p className="text-[9px] tracking-[0.18em] text-[#626B70]">
-                      KILOMETER
+                      MILEAGE
                     </p>
                     <p className="mt-2 text-base sm:text-lg">
                       {activeVehicle.mileage} km
                     </p>
                   </div>
                   <div className="col-span-2 sm:col-span-1">
-                    <p className="text-[9px] tracking-[0.18em] text-[#626B70] sm:text-[10px]">TRANSMISI</p>
+                    <p className="text-[9px] tracking-[0.18em] text-[#626B70] sm:text-[10px]">TRANSMISSION</p>
                     <p className="mt-2 text-base sm:text-lg">{activeVehicle.transmission}</p>
                   </div>
                 </div>
 
                 <p className="mt-6 text-[9px] tracking-[0.2em] text-[#626B70] sm:mt-8">
-                  HARGA
+                  PRICE
                 </p>
 
                 <p className="mt-2 text-xl font-semibold tabular-nums sm:text-2xl">
@@ -441,8 +441,8 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={previousCar}
-                      aria-label="Kendaraan sebelumnya"
-                      title="Kendaraan sebelumnya"
+                      aria-label="Previous vehicle"
+                      title="Previous vehicle"
                       disabled={cars.length < 2}
                       className="pc-carousel-button disabled:cursor-not-allowed disabled:opacity-35"
                     >
@@ -454,8 +454,8 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={nextCar}
-                      aria-label="Kendaraan berikutnya"
-                      title="Kendaraan berikutnya"
+                      aria-label="Next vehicle"
+                      title="Next vehicle"
                       disabled={cars.length < 2}
                       className="pc-carousel-button disabled:cursor-not-allowed disabled:opacity-35"
                     >
@@ -465,7 +465,7 @@ export default function Home() {
 
                   <div className="flex items-center gap-3">
                     <button type="button" onClick={() => setQuickViewOpen((open) => !open)} aria-expanded={quickViewOpen} aria-controls="selected-vehicle-quick-view" className="min-h-11 border border-[#D9D5CA] px-3 text-[9px] font-semibold tracking-[.1em] text-[#202527] transition hover:border-[#C5A66A] hover:bg-[#F3F0E8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A66A]">
-                      {quickViewOpen ? "TUTUP DETAIL" : "QUICK SPECS"}
+                      {quickViewOpen ? "CLOSE DETAILS" : "QUICK SPECS"}
                     </button>
                     <span className="text-[10px] tracking-[0.18em] text-[#626B70]">
                     {String(activeCar + 1).padStart(2, "0")}
@@ -527,10 +527,10 @@ export default function Home() {
             </div>
           ) : (
             <div className="border border-[#D9D5CA] px-6 py-16 text-center">
-              <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">KOLEKSI PRESTIGE CROWN</p>
-              <h3 className="mt-4 text-2xl font-light">Koleksi pilihan sedang disiapkan.</h3>
+              <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">PRESTIGE CROWN COLLECTION</p>
+              <h3 className="mt-4 text-2xl font-light">A considered collection is being prepared.</h3>
               <p className="mt-3 text-sm text-[#626B70]">Visit the shop to explore the current inventory.</p>
-              <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">JELAJAHI KOLEKSI <ArrowIcon diagonal /></Link>
+              <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE KOLEKSI <ArrowIcon diagonal /></Link>
             </div>
           )}
 
@@ -552,8 +552,8 @@ export default function Home() {
                   transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
-              <p id="pc-collection-keyboard-help" className="sr-only">Gunakan tombol panah kiri dan kanan untuk berpindah kendaraan saat salah satu pilihan terfokus.</p>
-              <div className="flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Pilih kendaraan dalam Selected Collection" aria-describedby="pc-collection-keyboard-help">
+              <p id="pc-collection-keyboard-help" className="sr-only">Use the left and right arrow keys to move between vehicles when a selection is focused.</p>
+              <div className="flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Choose a vehicle in the Selected Collection" aria-describedby="pc-collection-keyboard-help">
                 {cars.map((car, index) => (
                   <button
                     key={car.slug}
@@ -571,7 +571,7 @@ export default function Home() {
                     }}
                     aria-pressed={activeCar === index}
                     aria-current={activeCar === index ? "true" : undefined}
-                    aria-label={`Pilih ${car.brand} ${car.name}, nomor ${index + 1}`}
+                    aria-label={`Select ${car.brand} ${car.name}, item ${index + 1}`}
                     className={`pc-collection-thumb group relative flex min-w-[180px] max-w-[220px] flex-1 items-center gap-3 border p-2 text-left transition-colors sm:min-w-[205px] ${activeCar === index ? "is-active border-[#C5A66A] bg-[#F3F0E8]" : "border-[#D9D5CA] bg-white hover:border-[#A8B0B2]"}`}
                   >
                     <span className="relative h-14 w-20 shrink-0 overflow-hidden bg-[#252D30]">
@@ -600,7 +600,7 @@ export default function Home() {
             </p>
 
             <Link href="/shop" className="pc-text-link">
-              LIHAT SEMUA KOLEKSI <ArrowIcon diagonal />
+              VIEW THE FULL COLLECTION <ArrowIcon diagonal />
             </Link>
           </div>
         </div>
@@ -626,11 +626,11 @@ export default function Home() {
                 <div>
                   <p className="pc-section-index !text-[#D8C49A]">A CLOSER LOOK / SELECTED COLLECTION</p>
                   <h2 id="vehicle-story-title" className="pc-editorial-title mt-5 max-w-3xl text-white">
-                    Setiap detail punya <span className="font-light italic text-[#D8C49A]">ceritanya.</span>
+                    Every detail has <span className="font-light italic text-[#D8C49A]">a story.</span>
                   </h2>
                 </div>
                 <p className="max-w-xs text-xs leading-6 text-white/55 sm:text-sm sm:leading-7">
-                  Telusuri kendaraan pilihan melalui informasi yang tercatat pada katalog. Kenali detailnya sebelum menentukan langkah berikutnya.
+                  Explore each vehicle through its recorded catalogue information. Get to know the details before deciding what comes next.
                 </p>
               </motion.div>
 
@@ -696,15 +696,15 @@ export default function Home() {
                       {activeVehicle.name}
                     </h3>
                     <p className="mt-5 max-w-lg text-sm leading-7 text-white/60">
-                      {activeVehicle.brand} {activeVehicle.name} ditampilkan melalui detail kendaraan yang tersedia pada katalog Prestige Crown. Gunakan informasi ini sebagai titik awal untuk mengenal unit lebih dekat.
+                      {activeVehicle.brand} {activeVehicle.name} is presented through the vehicle details recorded in the Prestige Crown catalogue. Use this information as a starting point to explore the vehicle.
                     </p>
                   </motion.div>
 
                   <div className="grid grid-cols-1 border-t border-white/15 sm:grid-cols-2 sm:gap-x-7">
                     {[
-                      { number: "01", label: "MODEL YEAR", value: activeVehicle.year, note: "Tahun kendaraan sebagaimana tercatat pada katalog." },
-                      { number: "02", label: "POWER OUTPUT", value: activeVehicle.power, note: "Informasi tenaga mesin sesuai data unit yang tersedia." },
-                      { number: "03", label: "TRANSMISSION", value: activeVehicle.transmission, note: "Konfigurasi transmisi yang tercantum pada katalog." },
+                      { number: "01", label: "MODEL YEAR", value: activeVehicle.year, note: "Model year as recorded in the catalogue." },
+                      { number: "02", label: "POWER OUTPUT", value: activeVehicle.power, note: "Engine output as recorded in the vehicle data." },
+                      { number: "03", label: "TRANSMISSION", value: activeVehicle.transmission, note: "Transmission configuration listed in the catalogue." },
                       { number: "04", label: "ODOMETER", value: activeVehicle.mileage && activeVehicle.mileage !== "—" ? activeVehicle.mileage + " km" : "—", note: "Jarak tempuh yang tercatat untuk unit ini." },
                     ].filter((fact) => Boolean(fact.value && fact.value !== "—")).map((fact) => (
                       <motion.article
@@ -731,7 +731,7 @@ export default function Home() {
                     <div>
                       <p className="text-[9px] font-semibold tracking-[.18em] text-[#D8C49A]">LISTED PRICE</p>
                       <p className="mt-2 text-2xl font-semibold tracking-[-.035em] text-white sm:text-3xl">{activeVehicle.price}</p>
-                      <p className="mt-2 max-w-sm text-[11px] leading-5 text-white/45">Konfirmasi harga dan ketersediaan unit bersama tim Concierge.</p>
+                      <p className="mt-2 max-w-sm text-[11px] leading-5 text-white/45">Confirm pricing and availability with our Concierge team.</p>
                     </div>
                     <Link href={"/shop/" + activeVehicle.slug} className="pc-gold-button w-fit">
                       VIEW VEHICLE DETAILS <ArrowIcon diagonal />
@@ -747,7 +747,7 @@ export default function Home() {
                 Vehicle stories begin with <span className="font-light italic text-[#D8C49A]">the details.</span>
               </h2>
               <p className="max-w-lg text-sm leading-7 text-white/55">
-                Koleksi pilihan sedang dimuat atau belum tersedia. Kunjungi halaman koleksi untuk melihat kendaraan yang saat ini tercantum.
+                The collection is loading or currently unavailable. Visit the Collection page to view the vehicles currently listed.
               </p>
               <Link href="/shop" className="pc-gold-button w-fit">EXPLORE COLLECTION <ArrowIcon diagonal /></Link>
             </div>
@@ -769,15 +769,15 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-7 text-white/55 lg:justify-self-end">
-              Setiap perjalanan dimulai dari rasa ingin tahu. Kami menghadirkan informasi kendaraan yang jelas, ruang untuk mengeksplorasi, dan jalur komunikasi yang lebih personal.
+              Every journey begins with curiosity. We bring together clear vehicle information, room to explore, and a more personal way to connect.
             </p>
           </div>
 
           <div className="mt-8 grid gap-px bg-white/15 sm:grid-cols-3">
             {[
-              { number: "01", title: "Discover", description: "Jelajahi kendaraan, spesifikasi, foto, dan detail yang tersedia." },
-              { number: "02", title: "Explore", description: "Kenali karakter kendaraan melalui galeri dan pengalaman 3D pilihan." },
-              { number: "03", title: "Connect", description: "Diskusikan pertanyaan dan jadwalkan langkah berikutnya bersama Concierge." },
+              { number: "01", title: "Discover", description: "Explore vehicles, specifications, photography, and available details." },
+              { number: "02", title: "Explore", description: "Discover each vehicle through its gallery and selected 3D experiences." },
+              { number: "03", title: "Connect", description: "Discuss your questions and plan the next step with our Concierge team." },
             ].map((item) => (
               <article key={item.number} className="pc-home-journey-card group min-h-[210px] bg-[#101416] p-6 transition-colors duration-300 hover:bg-[#171D20] sm:p-8 lg:min-h-[250px] lg:p-10">
                 <div className="flex items-center justify-between">
@@ -795,7 +795,7 @@ export default function Home() {
               PERSONAL ATTENTION. CLEAR INFORMATION. A MORE CONSIDERED WAY TO EXPLORE.
             </p>
             <Link href="/services" className="pc-outline-button w-fit !border-white/30 !text-white hover:!border-[#C5A66A] hover:!bg-[#C5A66A] hover:!text-[#101416]">
-              KENALI EXPERIENCE KAMI <ArrowIcon diagonal />
+              DISCOVER THE EXPERIENCE <ArrowIcon diagonal />
             </Link>
           </div>
         </div>
@@ -807,16 +807,16 @@ export default function Home() {
           <div className="flex flex-col justify-between gap-5 border-b border-[#D9D5CA] pb-6 sm:flex-row sm:items-end">
             <div>
               <p className="text-[9px] font-semibold tracking-[.24em] text-[#C5A66A]">EXPLORE PRESTIGE CROWN</p>
-              <h2 className="mt-3 max-w-2xl text-3xl font-light tracking-[-.05em] text-[#202527] sm:text-5xl">Lebih dekat dengan dunia Prestige Crown.</h2>
+              <h2 className="mt-3 max-w-2xl text-3xl font-light tracking-[-.05em] text-[#202527] sm:text-5xl">A closer look at the world of Prestige Crown.</h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#626B70]">Informasi lengkap kami susun dalam halaman tersendiri agar lebih mudah dijelajahi.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#626B70]">Explore each part of the Prestige Crown experience in its dedicated section.</p>
           </div>
           <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { number: "01", title: "Collection", description: "Jelajahi seluruh kendaraan pilihan.", href: "/shop" },
-              { number: "02", title: "Experience", description: "Kenali layanan dan pendampingan kami.", href: "/services" },
+              { number: "01", title: "Collection", description: "Explore the full collection.", href: "/shop" },
+              { number: "02", title: "Experience", description: "Discover our services and personal assistance.", href: "/services" },
               { number: "03", title: "About Us", description: "Cerita, prinsip, dan identitas showroom.", href: "/about" },
-              { number: "04", title: "Auction", description: "Lihat agenda dan informasi lelang.", href: "/auctions" },
+              { number: "04", title: "Auction", description: "Explore auction information and upcoming sessions.", href: "/auctions" },
             ].map((item) => (
               <Link key={item.number} href={item.href} className="pc-route-card group flex min-h-[170px] flex-col justify-between border border-[#D9D5CA] bg-white p-5 transition-colors duration-300 hover:border-[#C5A66A] sm:p-6">
                 <div className="flex items-center justify-between">
@@ -869,7 +869,7 @@ export default function Home() {
 
           <div className="flex flex-col justify-between gap-4 pt-7 text-[9px] tracking-[0.15em] text-white/35 md:flex-row">
             <p>© 2026 PRESTIGE CROWN. HAK CIPTA DILINDUNGI.</p>
-            <p>PILIHAN KENDARAAN PRESTIGE CROWN.</p>
+            <p>A CONSIDERED AUTOMOTIVE COLLECTION.</p>
           </div>
         </div>
       </footer>
