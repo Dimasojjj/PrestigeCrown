@@ -60,7 +60,7 @@ const specs: Spec[] = [
 
 function readCompareList(): string[] {
   try {
-    const stored = localStorage.getItem(COMPARE_KEY);
+    const stored = localStorage.getItem(COMPARE_STORAGE_KEY);
     const parsed = stored ? JSON.parse(stored) : [];
 
     return normalizeCompareSlugs(parsed);
@@ -79,11 +79,11 @@ function saveCompareList(slugs: string[]) {
 }
 
 function parseNumericMetric(value: string): number | null {
-  const match = value.match(/-?\\d[\\d.,]*/);
+  const match = value.match(/-?\d[\d.,]*/);
   if (!match) return null;
 
   const normalized = match[0]
-    .replace(/\\.(?=\\d{3}(?:\\D|$))/g, "")
+    .replace(/\.(?=\d{3}(?:\D|$))/g, "")
     .replace(/,(?=\\d{3}(?:\\D|$))/g, "")
     .replace(",", ".");
   const parsed = Number(normalized);
@@ -665,13 +665,13 @@ export default function ComparePage() {
                   <div className="border border-[#e5e4de] bg-white p-6">
                     <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">HIGHEST RECORDED POWER</p>
                     <p className="mt-4 text-lg font-medium">{highestPower !== null ? selectedCars.find((car) => parseNumericMetric(car.power) === highestPower)?.name : "Not recorded"}</p>
-                    <p className="mt-2 text-sm text-[#8C6D35]">{highestPower !== null ? String(highestPower) + " PS" : "No verified power value"}</p>
+                    <p className="mt-2 text-sm text-[#8C6D35]">{highestPower !== null ? selectedCars.find((car) => parseNumericMetric(car.power) === highestPower)?.power : "No verified power value"}</p>
                   </div>
 
                   <div className="border border-[#e5e4de] bg-white p-6">
                     <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">LOWEST RECORDED MILEAGE</p>
                     <p className="mt-4 text-lg font-medium">{lowestMileage !== null ? selectedCars.find((car) => parseNumericMetric(car.mileage) === lowestMileage)?.name : "Not recorded"}</p>
-                    <p className="mt-2 text-sm text-[#8C6D35]">{lowestMileage !== null ? new Intl.NumberFormat("id-ID").format(lowestMileage) + " km" : "No numeric mileage recorded"}</p>
+                    <p className="mt-2 text-sm text-[#8C6D35]">{lowestMileage !== null ? selectedCars.find((car) => parseNumericMetric(car.mileage) === lowestMileage)?.mileage : "No numeric mileage recorded"}</p>
                   </div>
 
                   <div className="border border-[#e5e4de] bg-white p-6">
