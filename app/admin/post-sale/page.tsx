@@ -28,7 +28,7 @@ async function Content() {
       activeHref="/admin/post-sale"
       eyebrow="AUCTION MANAGEMENT"
       title="Post-Sale Operations"
-      description="Kelola tindak lanjut peserta dan kendaraan setelah sesi lelang berakhir."
+      description="Manage participant and vehicle follow-ups after an auction ends."
     >
       <PostSaleClient />
     </AdminShell>
