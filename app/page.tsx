@@ -291,6 +291,15 @@ export default function Home() {
               transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}
               className="pc-card-interactive pc-showroom-3d-stage relative min-h-[300px] overflow-hidden border-[#C5A66A]/45 bg-[#101416] shadow-[0_28px_70px_rgba(16,20,22,.2)] sm:min-h-[400px] md:min-h-[560px]"
             >
+              <span id="pc-home-view-mode-help" className="sr-only">
+                {activeVehicle.model3dUrl
+                  ? "Pilih tampilan model 3D interaktif atau foto kendaraan."
+                  : "Model 3D belum tersedia. Galeri foto sedang ditampilkan."}
+              </span>
+              <p className="sr-only" aria-live="polite" aria-atomic="true">
+                {displayMode === "3d" && activeVehicle.model3dUrl ? "Tampilan model 3D dipilih." : "Tampilan foto dipilih."}
+              </p>
+              <div id="pc-home-vehicle-visual" className="absolute inset-0" aria-label={displayMode === "3d" && activeVehicle.model3dUrl ? "Tampilan model 3D kendaraan" : "Foto kendaraan"}>
               <AnimatePresence mode="wait" initial={false}>
                 {activeVehicle.model3dUrl && displayMode === "3d" ? (
                   <motion.div
@@ -319,15 +328,17 @@ export default function Home() {
                   />
                 )}
               </AnimatePresence>
+              </div>
 
               <div className="absolute left-4 right-4 top-4 flex flex-wrap items-center justify-between gap-3 sm:left-8 sm:right-8 sm:top-8">
                 <span className="text-[8px] font-medium tracking-[0.12em] text-white sm:text-[9px]">
                   SELECTED COLLECTION · {String(activeCar + 1).padStart(2, "0")}
                 </span>
-                <div className="flex items-center gap-1 border border-white/25 bg-[#101416]/70 p-1 backdrop-blur-sm" role="group" aria-label="Pilih tampilan kendaraan">
+                <div className="flex items-center gap-1 border border-white/25 bg-[#101416]/70 p-1 backdrop-blur-sm" role="group" aria-label="Pilih tampilan kendaraan" aria-describedby="pc-home-view-mode-help">
                   <button
                     type="button"
                     onClick={() => setDisplayMode("3d")}
+                    aria-controls="pc-home-vehicle-visual"
                     disabled={!activeVehicle.model3dUrl}
                     aria-pressed={displayMode === "3d" && Boolean(activeVehicle.model3dUrl)}
                     title={activeVehicle.model3dUrl ? "Tampilkan model 3D" : "Model 3D belum tersedia"}
@@ -338,6 +349,7 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => setDisplayMode("photo")}
+                    aria-controls="pc-home-vehicle-visual"
                     aria-pressed={displayMode === "photo" || !activeVehicle.model3dUrl}
                     className={`min-h-10 px-3 text-[10px] font-semibold transition-colors ${displayMode === "photo" || !activeVehicle.model3dUrl ? "bg-[#FCFAF5] text-[#101416]" : "text-white hover:bg-white/10"}`}
                   >
@@ -453,12 +465,12 @@ export default function Home() {
                   </div>
                 </div>
 
-                <a
+                <Link
                   href={`/shop/${activeVehicle.slug}`}
                   className="pc-button-motion pc-dark-button mt-5 w-full !px-4 !py-3 !text-[9px] sm:mt-7 sm:!px-6 sm:!py-4 sm:!text-[10px]"
                 >
                   DISCOVER THIS VEHICLE <ArrowIcon diagonal />
-                </a>
+                </Link>
               </div>
             </motion.div>
           </div>
