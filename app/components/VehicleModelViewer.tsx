@@ -75,6 +75,7 @@ export default function VehicleModelViewer({
   const [scriptFailed, setScriptFailed] = useState(false);
   const [modelLoaded, setModelLoaded] = useState(false);
   const [modelFailed, setModelFailed] = useState(false);
+  const [loadingProgress, setLoadingProgress] = useState(0);
   const [cameraOrbit, setCameraOrbit] = useState(cameraViews[0].orbit);
   const [activeCameraView, setActiveCameraView] = useState<string>(cameraViews[0].label);
   const [availableAnimations, setAvailableAnimations] = useState<string[]>([]);
@@ -94,6 +95,7 @@ export default function VehicleModelViewer({
   useEffect(() => {
     setModelLoaded(false);
     setModelFailed(false);
+    setLoadingProgress(0);
     setCameraOrbit(cameraViews[0].orbit);
     setActiveCameraView(cameraViews[0].label);
     setAvailableAnimations([]);
@@ -110,6 +112,20 @@ export default function VehicleModelViewer({
     document.addEventListener("fullscreenchange", syncFullscreen);
     return () => document.removeEventListener("fullscreenchange", syncFullscreen);
   }, []);
+
+  useEffect(() => {
+    const viewer = modelViewerRef.current;
+    if (!scriptReady || !viewer) return;
+
+    const syncLoadingProgress = (event: Event) => {
+      const progressEvent = event as CustomEvent<{ totalProgress?: number }>;
+      const progress = Number(progressEvent.detail?.totalProgress ?? 0);
+      setLoadingProgress(Math.max(0, Math.min(100, Math.round(progress * 100))));
+    };
+
+    viewer.addEventListener("progress", syncLoadingProgress);
+    return () => viewer.removeEventListener("progress", syncLoadingProgress);
+  }, [scriptReady, modelUrl]);
 
   useEffect(() => {
     const viewer = modelViewerRef.current;
@@ -165,6 +181,7 @@ export default function VehicleModelViewer({
   const handleModelLoad = () => {
     setModelLoaded(true);
     setModelFailed(false);
+    setLoadingProgress(100);
     const materials = modelViewerRef.current?.model?.materials || [];
     const materialNames = materials.map((material) => material.name?.toLowerCase() || "").join(" ");
     setSupportedMaterials({ paint: /body|paint|exterior|carros/.test(materialNames), wheel: /wheel|rim/.test(materialNames), interior: /interior|seat|dashboard|trim/.test(materialNames) });
@@ -265,9 +282,17 @@ export default function VehicleModelViewer({
         : null}
 
       {!modelLoaded && !showFallback && (
-        <div className="absolute inset-x-4 bottom-5 z-10 flex items-center gap-3 border border-white/15 bg-[#101416]/85 px-4 py-3 text-white backdrop-blur-sm">
-          <span className="pc-skeleton h-2 w-2 rounded-full" />
-          <span className="text-[10px] tracking-[.12em]">{scriptFailed ? "3D VIEWER TIDAK DAPAT DIMUAT" : "MENYIAPKAN MODEL 3D"}</span>
+        <div className="absolute inset-x-4 bottom-5 z-10 border border-white/15 bg-[#101416]/90 px-4 py-3 text-white backdrop-blur-md sm:inset-x-6 sm:bottom-6">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-[9px] font-semibold tracking-[.16em]">{scriptFailed ? "3D VIEWER TIDAK DAPAT DIMUAT" : "MENYIAPKAN MODEL 3D"}</span>
+            {!scriptFailed && <span className="font-mono text-[10px] tabular-nums text-[#D8C49A]">{loadingProgress}%</span>}
+          </div>
+          {!scriptFailed && (
+            <div className="mt-3 h-[2px] overflow-hidden bg-white/15" role="progressbar" aria-label="Progres pemuatan model 3D" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadingProgress}>
+              <div className="h-full bg-[#C5A66A] transition-[width] duration-200" style={{ width: loadingProgress + "%" }} />
+            </div>
+          )}
+          <p className="mt-2 text-[8px] tracking-[.08em] text-white/45">{scriptFailed ? "Gunakan galeri foto untuk melihat kendaraan." : "Memuat aset 3D kendaraan · Foto tetap tersedia sebagai alternatif."}</p>
         </div>
       )}
 
