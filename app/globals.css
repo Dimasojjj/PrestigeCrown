@@ -793,3 +793,236 @@ time,
 @media (prefers-reduced-motion: reduce) {
   .pc-selected-specs > div::after { transition: none; }
 }
+
+
+/* EXPERIENCE — a guided collector journey with restrained, authored motion. */
+.pc-experience-page {
+  --pc-experience-brass: #C5A66A;
+  --pc-experience-ink: #101416;
+}
+.pc-experience-display {
+  font-family: var(--pc-font-display);
+}
+.pc-experience-opening {
+  isolation: isolate;
+}
+.pc-experience-ambient {
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 76% 64%, rgb(197 166 106 / 12%), transparent 38%),
+    radial-gradient(ellipse at 18% 20%, rgb(111 129 133 / 14%), transparent 34%);
+  transform: translate3d(0,0,0);
+  animation: pc-experience-ambient-drift 22s ease-in-out infinite alternate;
+}
+.pc-experience-opening__line {
+  position: absolute;
+  top: 18%;
+  right: -8%;
+  width: min(58vw, 900px);
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(197 166 106 / 48%), transparent);
+  transform: rotate(-28deg);
+  transform-origin: right center;
+  animation: pc-experience-line-draw 1.5s cubic-bezier(.16,1,.3,1) both;
+}
+.pc-experience-discover {
+  transition: gap 220ms ease, color 220ms ease;
+}
+.pc-experience-discover:hover {
+  gap: 28px;
+  color: var(--pc-experience-brass);
+}
+.pc-experience-selector {
+  perspective: 1000px;
+}
+.pc-experience-tab {
+  transform-style: preserve-3d;
+  transition:
+    border-color 240ms ease,
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms ease;
+}
+.pc-experience-tab > span:nth-child(2) {
+  transition: transform 280ms cubic-bezier(.16,1,.3,1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-experience-tab:not(.is-active):hover {
+    box-shadow: 0 12px 24px rgb(16 20 22 / 8%);
+  }
+  .pc-experience-tab:not(.is-active):hover > span:nth-child(2) {
+    transform: translate3d(5px,0,12px);
+  }
+}
+.pc-experience-tab__line {
+  width: 0;
+  transition: width 380ms cubic-bezier(.16,1,.3,1);
+}
+.pc-experience-tab__line.is-active {
+  width: 100%;
+}
+.pc-experience-feature {
+  box-shadow: 0 26px 70px rgb(16 20 22 / 13%);
+}
+.pc-experience-feature__image {
+  perspective: 1200px;
+}
+.pc-experience-feature__image img {
+  transform: translateZ(0) scale(1.001);
+  transition: transform 850ms cubic-bezier(.16,1,.3,1), filter 500ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-experience-feature__image:hover img {
+    transform: translate3d(0,0,28px) scale(1.035);
+  }
+}
+.pc-experience-arrow {
+  display: inline-flex;
+  width: 46px;
+  height: 46px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 26%);
+  color: #FCFAF5;
+  font-size: 18px;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+.pc-experience-arrow:hover {
+  border-color: var(--pc-experience-brass);
+  background: var(--pc-experience-brass);
+  color: var(--pc-experience-ink);
+  transform: translateY(-2px);
+}
+.pc-experience-arrow:active {
+  transform: scale(.95);
+}
+.pc-experience-principles {
+  isolation: isolate;
+}
+.pc-experience-principles__orbit {
+  position: absolute;
+  top: -34%;
+  right: -10%;
+  width: min(65vw, 850px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  border: 1px solid rgb(197 166 106 / 14%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 54px rgb(197 166 106 / 3%),
+    0 0 0 108px rgb(197 166 106 / 2%);
+  animation: pc-experience-orbit 32s linear infinite;
+}
+.pc-experience-principle {
+  min-height: 160px;
+  border-bottom: 1px solid rgb(255 255 255 / 15%);
+  padding: 25px 18px 25px 0;
+  transition: background-color 240ms ease, padding-left 240ms ease;
+}
+.pc-experience-principle:nth-child(odd) {
+  border-right: 1px solid rgb(255 255 255 / 15%);
+}
+.pc-experience-principle:nth-child(even) {
+  padding-left: 22px;
+}
+.pc-experience-principle h3 {
+  font-family: var(--pc-font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.pc-experience-principle p {
+  max-width: 29ch;
+  margin-top: 12px;
+  color: rgb(255 255 255 / 58%);
+  font-size: 12px;
+  line-height: 1.8;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-experience-principle:hover {
+    padding-left: 10px;
+    background: rgb(255 255 255 / 2%);
+  }
+}
+.pc-experience-cta {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 0 18px;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .14em;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    gap 220ms ease,
+    transform 180ms ease;
+}
+.pc-experience-cta span {
+  transition: transform 220ms ease;
+}
+.pc-experience-cta:hover span {
+  transform: translate(3px,-3px);
+}
+.pc-experience-cta:active {
+  transform: scale(.98);
+}
+.pc-experience-cta--primary {
+  background: var(--pc-experience-ink);
+  color: #FCFAF5;
+}
+.pc-experience-cta--primary:hover {
+  background: var(--pc-experience-brass);
+  color: var(--pc-experience-ink);
+}
+.pc-experience-cta--secondary {
+  border: 1px solid rgb(32 37 39 / 30%);
+  color: var(--pc-experience-ink);
+}
+.pc-experience-cta--secondary:hover {
+  border-color: var(--pc-experience-ink);
+  background: var(--pc-experience-ink);
+  color: #FCFAF5;
+}
+@keyframes pc-experience-ambient-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  100% { transform: translate3d(1.5%, 1%, 0) scale(1.06); }
+}
+@keyframes pc-experience-line-draw {
+  from { opacity: 0; transform: rotate(-28deg) scaleX(0); }
+  to { opacity: 1; transform: rotate(-28deg) scaleX(1); }
+}
+@keyframes pc-experience-orbit {
+  to { transform: rotate(360deg); }
+}
+@media (max-width: 640px) {
+  .pc-experience-opening { min-height: 690px; }
+  .pc-experience-principle { min-height: 0; padding: 22px 12px 22px 0; }
+  .pc-experience-principle:nth-child(even) { padding-left: 14px; }
+  .pc-experience-principle p { font-size: 11px; }
+  .pc-experience-principles__orbit { top: -8%; right: -38%; width: 100vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-experience-ambient,
+  .pc-experience-opening__line,
+  .pc-experience-principles__orbit {
+    animation: none !important;
+  }
+  .pc-experience-tab,
+  .pc-experience-feature__image img,
+  .pc-experience-arrow,
+  .pc-experience-cta {
+    transition-duration: .01ms !important;
+  }
+}
