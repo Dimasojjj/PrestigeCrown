@@ -175,7 +175,7 @@ async function ConciergeInboxContent() {
       activeHref="/admin/concierge"
       title="Vehicle Concierge"
       eyebrow="CUSTOMER RELATIONS"
-      description="Kelola permintaan konfigurasi kendaraan dan pertanyaan pelanggan melalui satu inbox khusus."
+      description="Manage vehicle configuration requests and customer enquiries in one dedicated inbox."
     >
       {(configurationError ||
         enquiryError ||
@@ -225,7 +225,7 @@ function ConciergeLoading() {
       activeHref="/admin/concierge"
       title="Vehicle Concierge"
       eyebrow="CUSTOMER RELATIONS"
-      description="Memuat permintaan konfigurasi kendaraan dan pertanyaan pelanggan."
+      description="Loading vehicle configuration requests and customer enquiries."
     >
       <div className="space-y-8 animate-pulse">
         <div>
