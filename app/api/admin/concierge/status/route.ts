@@ -129,6 +129,31 @@ const { id, category, status, workflow } = body;
           updatePayload[field] = paymentStatus;
         }
       }
+      if (input.final_payment_amount !== undefined) {
+        const amount = input.final_payment_amount;
+        if (amount !== null && (!Number.isSafeInteger(amount) || Number(amount) < 0)) return NextResponse.json({ success: false, message: "Final payment must be a non-negative whole number." }, { status: 400 });
+        updatePayload.final_payment_amount = amount;
+      }
+      if (input.final_payment_due_at !== undefined) {
+        if (input.final_payment_due_at !== null && (typeof input.final_payment_due_at !== "string" || Number.isNaN(Date.parse(input.final_payment_due_at)))) return NextResponse.json({ success: false, message: "Invalid final payment due date." }, { status: 400 });
+        updatePayload.final_payment_due_at = input.final_payment_due_at;
+      }
+      if (input.handover_scheduled_at !== undefined) {
+        if (input.handover_scheduled_at !== null && (typeof input.handover_scheduled_at !== "string" || Number.isNaN(Date.parse(input.handover_scheduled_at)))) return NextResponse.json({ success: false, message: "Invalid handover date." }, { status: 400 });
+        updatePayload.handover_scheduled_at = input.handover_scheduled_at;
+      }
+      if (input.handover_location !== undefined) {
+        if (typeof input.handover_location !== "string" || input.handover_location.length > 250) return NextResponse.json({ success: false, message: "Handover location must be 250 characters or fewer." }, { status: 400 });
+        updatePayload.handover_location = input.handover_location.trim() || null;
+      }
+      if (input.handover_status !== undefined) {
+        if (!["not_scheduled", "scheduled", "completed", "cancelled"].includes(String(input.handover_status))) return NextResponse.json({ success: false, message: "Invalid handover status." }, { status: 400 });
+        updatePayload.handover_status = input.handover_status;
+      }
+      if (input.handover_note !== undefined) {
+        if (typeof input.handover_note !== "string" || input.handover_note.length > 1000) return NextResponse.json({ success: false, message: "Handover note must be 1000 characters or fewer." }, { status: 400 });
+        updatePayload.handover_note = input.handover_note.trim() || null;
+      }
       if (input.admin_note !== undefined) {
         if (typeof input.admin_note !== "string" || input.admin_note.length > 2000) return NextResponse.json({ success: false, message: "Admin note must be 2000 characters or fewer." }, { status: 400 });
         updatePayload.admin_note = input.admin_note;
@@ -138,6 +163,43 @@ const { id, category, status, workflow } = body;
     const { data: previous, error: previousError } = await supabase.from(table).select("*").eq("id", id).maybeSingle();
     if (previousError) throw previousError;
     if (!previous) return NextResponse.json({ success: false, message: "Request not found." }, { status: 404 });
+
+    if (category === "enquiry" && workflow && typeof workflow === "object" && !Array.isArray(workflow)) {
+      const input = workflow as Record<string, unknown>;
+      const effectiveDpStatus = String(updatePayload.dp_payment_status ?? previous.dp_payment_status);
+      const effectiveFinalAmount = updatePayload.final_payment_amount === undefined
+        ? previous.final_payment_amount
+        : updatePayload.final_payment_amount;
+      const finalAmountChanged = updatePayload.final_payment_amount !== undefined &&
+        String(updatePayload.final_payment_amount ?? "") !== String(previous.final_payment_amount ?? "");
+      if (finalAmountChanged && ["submitted", "verified"].includes(String(previous.final_payment_status))) {
+        return NextResponse.json({ success: false, message: "Final payment amount cannot be changed after proof submission or verification." }, { status: 409 });
+      }
+      if (finalAmountChanged) {
+        updatePayload.final_payment_status =
+          Number(effectiveFinalAmount) > 0 && effectiveDpStatus === "verified" ? "pending" : "not_required";
+      }
+      const effectiveFinalStatus = String(updatePayload.final_payment_status ?? previous.final_payment_status);
+      const effectiveHandoverStatus = String(updatePayload.handover_status ?? previous.handover_status);
+      const effectiveHandoverAt = updatePayload.handover_scheduled_at === undefined
+        ? previous.handover_scheduled_at
+        : updatePayload.handover_scheduled_at;
+      const effectiveHandoverLocation = updatePayload.handover_location === undefined
+        ? previous.handover_location
+        : updatePayload.handover_location;
+
+      if (effectiveHandoverStatus === "scheduled" || effectiveHandoverStatus === "completed") {
+        if (effectiveFinalStatus !== "verified") return NextResponse.json({ success: false, message: "The final payment must be verified before handover can be scheduled or completed." }, { status: 409 });
+        if (!effectiveHandoverAt || !effectiveHandoverLocation) return NextResponse.json({ success: false, message: "Set the handover date, time, and location first." }, { status: 400 });
+      }
+      if (effectiveHandoverStatus === "completed") {
+        if (previous.handover_status !== "scheduled" && updatePayload.handover_status !== "scheduled") return NextResponse.json({ success: false, message: "Only a scheduled handover can be marked as completed." }, { status: 409 });
+        updatePayload.handover_completed_at = new Date().toISOString();
+      } else if (updatePayload.handover_status !== undefined) {
+        updatePayload.handover_completed_at = null;
+      }
+    }
+
     const { data, error } = await supabase.from(table).update(updatePayload).eq("id", id).select("id").maybeSingle();
 
     if (error) {
