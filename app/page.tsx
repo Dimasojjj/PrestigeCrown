@@ -359,44 +359,6 @@ export default function Home() {
       </section>
 
 
-      {/* COLLECTOR'S DOSSIER / ABOUT */}
-      <section
-        id="about"
-        className="relative overflow-hidden bg-[#E8E3D7] px-5 py-16 text-[#202723] sm:px-8 sm:py-24 md:px-12 md:py-32 lg:px-20"
-      >
-        <div className="pointer-events-none absolute right-[-5rem] top-[-7rem] select-none font-serif text-[18rem] leading-none text-[#263B32]/[0.045] sm:text-[26rem]">C</div>
-        <div className="relative mx-auto grid max-w-[1400px] gap-10 md:grid-cols-[0.62fr_1.38fr] md:gap-16">
-          <div className="flex flex-col justify-between gap-8">
-            <div>
-              <SectionLabel>THE COLLECTOR'S DOSSIER</SectionLabel>
-              <p className="mt-6 max-w-[220px] text-[10px] font-semibold leading-5 tracking-[0.2em] text-[#68716B]">
-                PRESTIGE CROWN / EST. FOR THE DISCERNING
-              </p>
-            </div>
-            <div className="hidden border-t border-[#202723]/20 pt-4 md:block">
-              <p className="text-[9px] tracking-[0.2em] text-[#68716B]">OUR POINT OF VIEW</p>
-              <p className="mt-2 font-serif text-2xl italic text-[#263B32]">Considered. Collected. Driven.</p>
-            </div>
-          </div>
-          <div>
-            <p className="mb-5 text-[10px] font-semibold tracking-[0.22em] text-[#A64F3D]">A MORE CONSIDERED AUTOMOTIVE WORLD</p>
-            <h2 className="max-w-5xl text-[2.5rem] font-medium leading-[0.98] tracking-[-0.065em] sm:text-5xl md:text-7xl lg:text-[5.6rem]">
-              Bukan sekadar
-              <br />
-              <span className="font-light italic text-[#A64F3D]">memilih kendaraan.</span>
-            </h2>
-            <div className="mt-8 grid gap-7 border-t border-[#202723]/20 pt-6 sm:mt-10 sm:grid-cols-[1fr_auto] sm:items-end">
-              <p className="max-w-xl text-sm leading-7 text-[#58615B] sm:text-base sm:leading-8">
-                Prestige Crown menghadirkan ruang kurasi otomotif untuk menemukan kendaraan dengan karakter, informasi yang transparan, dan pengalaman pendampingan yang lebih terarah. Setiap pilihan layak dikenal lebih dekat sebelum menjadi bagian dari perjalanan Anda.
-              </p>
-              <Link href="/about" className="pc-text-link whitespace-nowrap">
-                KENALI PRESTIGE CROWN <ArrowIcon diagonal />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CURATED COLLECTION */}
       <section
         id="collection"
@@ -411,7 +373,7 @@ export default function Home() {
             className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end"
           >
             <div>
-              <SectionLabel><ScrambleText text="KOLEKSI PILIHAN" disabled={Boolean(reduceMotion)} /></SectionLabel>
+              <SectionLabel><ScrambleText text="SELECTED COLLECTION / 3D EXPERIENCE" disabled={Boolean(reduceMotion)} /></SectionLabel>
               <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
                 <span>Kendaraan dengan</span>
                 <span className="font-light italic text-[#A64F3D]">karakter.</span>
@@ -464,7 +426,7 @@ export default function Home() {
 
               <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2 sm:left-8 sm:top-8">
                 <span className="text-[8px] tracking-[0.16em] text-white sm:text-[9px]">
-                  PILIHAN PRESTIGE / {String(activeCar + 1).padStart(2, "0")}
+                  SELECTED COLLECTION / {String(activeCar + 1).padStart(2, "0")}
                 </span>
                 <span className="border border-white/35 bg-black/35 px-2.5 py-1.5 text-[8px] font-semibold tracking-[0.12em] text-white backdrop-blur-sm">
                   {activeVehicle.model3dUrl ? "TAMPILAN 3D" : "GALERI FOTO 2D"}
@@ -613,6 +575,44 @@ export default function Home() {
             <Link href="/shop" className="pc-text-link">
               LIHAT SEMUA KOLEKSI <ArrowIcon diagonal />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* COLLECTOR'S DOSSIER / ABOUT */}
+      <section
+        id="about"
+        className="relative overflow-hidden bg-[#E8E3D7] px-5 py-16 text-[#202723] sm:px-8 sm:py-24 md:px-12 md:py-32 lg:px-20"
+      >
+        <div className="pointer-events-none absolute right-[-5rem] top-[-7rem] select-none font-serif text-[18rem] leading-none text-[#263B32]/[0.045] sm:text-[26rem]">C</div>
+        <div className="relative mx-auto grid max-w-[1400px] gap-10 md:grid-cols-[0.62fr_1.38fr] md:gap-16">
+          <div className="flex flex-col justify-between gap-8">
+            <div>
+              <SectionLabel>THE COLLECTOR'S DOSSIER</SectionLabel>
+              <p className="mt-6 max-w-[220px] text-[10px] font-semibold leading-5 tracking-[0.2em] text-[#68716B]">
+                PRESTIGE CROWN / EST. FOR THE DISCERNING
+              </p>
+            </div>
+            <div className="hidden border-t border-[#202723]/20 pt-4 md:block">
+              <p className="text-[9px] tracking-[0.2em] text-[#68716B]">OUR POINT OF VIEW</p>
+              <p className="mt-2 font-serif text-2xl italic text-[#263B32]">Considered. Collected. Driven.</p>
+            </div>
+          </div>
+          <div>
+            <p className="mb-5 text-[10px] font-semibold tracking-[0.22em] text-[#A64F3D]">A MORE CONSIDERED AUTOMOTIVE WORLD</p>
+            <h2 className="max-w-5xl text-[2.5rem] font-medium leading-[0.98] tracking-[-0.065em] sm:text-5xl md:text-7xl lg:text-[5.6rem]">
+              Bukan sekadar
+              <br />
+              <span className="font-light italic text-[#A64F3D]">memilih kendaraan.</span>
+            </h2>
+            <div className="mt-8 grid gap-7 border-t border-[#202723]/20 pt-6 sm:mt-10 sm:grid-cols-[1fr_auto] sm:items-end">
+              <p className="max-w-xl text-sm leading-7 text-[#58615B] sm:text-base sm:leading-8">
+                Prestige Crown menghadirkan ruang kurasi otomotif untuk menemukan kendaraan dengan karakter, informasi yang transparan, dan pengalaman pendampingan yang lebih terarah. Setiap pilihan layak dikenal lebih dekat sebelum menjadi bagian dari perjalanan Anda.
+              </p>
+              <Link href="/about" className="pc-text-link whitespace-nowrap">
+                KENALI PRESTIGE CROWN <ArrowIcon diagonal />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
