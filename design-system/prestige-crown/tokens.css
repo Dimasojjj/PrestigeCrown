@@ -19,7 +19,7 @@
   /* Semantic status */
   --pc-color-success: #557a62;
   --pc-color-warning: #98713a;
-  --pc-color-danger: #D7B76A;
+  --pc-color-danger: #A64F3D;
 
   /* New semantic surfaces */
   --pc-bg-dark: var(--pc-color-archive-ink);
