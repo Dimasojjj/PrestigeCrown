@@ -181,6 +181,9 @@ const { id, category, status, workflow } = body;
       }
       const effectiveFinalStatus = String(updatePayload.final_payment_status ?? previous.final_payment_status);
       const effectiveHandoverStatus = String(updatePayload.handover_status ?? previous.handover_status);
+      if (previous.enquiry_type === "purchase_intention" && status === "completed" && effectiveHandoverStatus !== "completed") {
+        return NextResponse.json({ success: false, message: "Complete the verified vehicle handover before closing this purchase request." }, { status: 409 });
+      }
       const effectiveHandoverAt = updatePayload.handover_scheduled_at === undefined
         ? previous.handover_scheduled_at
         : updatePayload.handover_scheduled_at;
