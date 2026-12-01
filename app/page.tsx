@@ -325,12 +325,12 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between sm:bottom-8 sm:left-8 sm:right-8">
+              <div className="absolute left-5 right-5 top-20 flex items-start justify-between sm:left-8 sm:right-8 sm:top-24">
                 <div>
                   <p className="text-[9px] tracking-[0.25em] text-[#C5A66A]">
                     {activeVehicle.brand}
                   </p>
-                  <h3 className="mt-2 text-2xl font-medium tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
+                  <h3 className="mt-2 text-2xl font-medium tracking-[-0.04em] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,.45)] sm:text-4xl md:text-5xl">
                     {activeVehicle.name}
                   </h3>
                 </div>
