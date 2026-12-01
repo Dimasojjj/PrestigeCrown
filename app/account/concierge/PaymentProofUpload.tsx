@@ -10,7 +10,7 @@ const supabase = createClient(
 
 type PaymentProofUploadProps = {
   enquiryId: string;
-  paymentType: "inspection_fee" | "down_payment";
+  paymentType: "inspection_fee" | "down_payment" | "final_payment";
   amount: number | null | undefined;
   status: string | undefined;
   approved: boolean;
