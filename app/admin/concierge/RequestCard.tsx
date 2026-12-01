@@ -34,6 +34,13 @@
     inspectionPaymentStatus?: string;
     dpAmount?: number | null;
     dpPaymentStatus?: string;
+    finalPaymentAmount?: number | null;
+    finalPaymentStatus?: string;
+    finalPaymentDueAt?: string | null;
+    handoverScheduledAt?: string | null;
+    handoverLocation?: string | null;
+    handoverStatus?: string;
+    handoverNote?: string | null;
     adminNote?: string | null;
   };
 
@@ -98,6 +105,13 @@
     inspectionPaymentStatus: initialInspectionPaymentStatus,
     dpAmount,
     dpPaymentStatus: initialDpPaymentStatus,
+    finalPaymentAmount,
+    finalPaymentStatus: initialFinalPaymentStatus,
+    finalPaymentDueAt,
+    handoverScheduledAt,
+    handoverLocation,
+    handoverStatus: initialHandoverStatus,
+    handoverNote: initialHandoverNote,
     adminNote: initialAdminNote,
   }: RequestCardProps) {
     const [status, setStatus] = useState(initialStatus || "pending");
@@ -107,6 +121,13 @@
     const [inspectionPayment, setInspectionPayment] = useState(initialInspectionPaymentStatus || "not_required");
     const [dpValue, setDpValue] = useState(dpAmount == null ? "" : String(dpAmount));
     const [dpPayment, setDpPayment] = useState(initialDpPaymentStatus || "not_required");
+    const [finalPaymentValue, setFinalPaymentValue] = useState(finalPaymentAmount == null ? "" : String(finalPaymentAmount));
+    const [finalPayment, setFinalPayment] = useState(initialFinalPaymentStatus || "not_required");
+    const [finalPaymentDue, setFinalPaymentDue] = useState(finalPaymentDueAt?.slice(0, 16) || "");
+    const [handoverAppointment, setHandoverAppointment] = useState(handoverScheduledAt?.slice(0, 16) || "");
+    const [handoverPlace, setHandoverPlace] = useState(handoverLocation || "");
+    const [handover, setHandover] = useState(initialHandoverStatus || "not_scheduled");
+    const [handoverNote, setHandoverNote] = useState(initialHandoverNote || "");
     const [adminNote, setAdminNote] = useState(initialAdminNote || "");
     const [savingWorkflow, setSavingWorkflow] = useState(false);
     const displayStatusLabels: Record<string, string> =
@@ -310,6 +331,12 @@ useEffect(() => {
               inspection_payment_status: inspectionPayment,
               dp_amount: dpValue === "" ? null : Number(dpValue),
               dp_payment_status: dpPayment,
+              final_payment_amount: finalPaymentValue === "" ? null : Number(finalPaymentValue),
+              final_payment_due_at: finalPaymentDue ? new Date(finalPaymentDue).toISOString() : null,
+              handover_scheduled_at: handoverAppointment ? new Date(handoverAppointment).toISOString() : null,
+              handover_location: handoverPlace,
+              handover_status: handover,
+              handover_note: handoverNote,
               admin_note: adminNote,
             },
           }),
@@ -449,6 +476,19 @@ useEffect(() => {
                 <p className="text-xs text-white/45">Down payment status</p>
                 <p className="mt-2 text-sm text-white">{dpPayment.replaceAll("_", " ")}</p>
               </div>}
+              {enquiryType === "purchase_intention" && <>
+                <label className="text-xs text-white/55">Final payment (IDR)
+                  <input type="number" min="0" step="1" value={finalPaymentValue} onChange={(event) => setFinalPaymentValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set final payment amount" />
+                </label>
+                <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
+                  <p className="text-xs text-white/45">Final payment status</p>
+                  <p className="mt-2 text-sm text-white">{finalPayment.replaceAll("_", " ")}</p>
+                  {dpPayment !== "verified" && <p className="mt-1 text-[10px] text-amber-200/70">Available after down payment verification.</p>}
+                </div>
+                <label className="text-xs text-white/55">Final payment due date
+                  <input type="datetime-local" value={finalPaymentDue} onChange={(event) => setFinalPaymentDue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" />
+                </label>
+              </>}
               <label className="text-xs text-white/55 sm:col-span-2">Internal note / requirements
                 <textarea rows={3} maxLength={2000} value={adminNote} onChange={(event) => setAdminNote(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Add requirements or customer follow-up notes..." />
               </label>
@@ -456,11 +496,31 @@ useEffect(() => {
             {enquiryType !== "test_drive" && (
               <div className="mt-4 grid gap-3 lg:grid-cols-2">
                 <PaymentProofReview enquiryId={id} paymentType="inspection_fee" onReviewed={setInspectionPayment} />
-                {enquiryType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" onReviewed={setDpPayment} />}
+                {enquiryType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" onReviewed={(next) => { setDpPayment(next); if (next === "verified" && Number(finalPaymentValue) > 0) setFinalPayment("pending"); }} />}
+                {enquiryType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="final_payment" onReviewed={setFinalPayment} />}
               </div>
             )}
+            {enquiryType === "purchase_intention" && <div className="mt-4 rounded-lg border border-white/10 bg-[#202527] p-4">
+              <p className="text-[10px] tracking-[0.16em] text-[#C5A66A]">VEHICLE HANDOVER</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <label className="text-xs text-white/55">Handover status
+                  <select value={handover} onChange={(event) => setHandover(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white">
+                    <option value="not_scheduled">Not scheduled</option><option value="scheduled">Scheduled</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+                  </select>
+                </label>
+                <label className="text-xs text-white/55">Handover date & time
+                  <input type="datetime-local" value={handoverAppointment} onChange={(event) => setHandoverAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white" />
+                </label>
+                <label className="text-xs text-white/55 sm:col-span-2">Handover location
+                  <input type="text" maxLength={250} value={handoverPlace} onChange={(event) => setHandoverPlace(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white" placeholder="Set handover location" />
+                </label>
+                <label className="text-xs text-white/55 sm:col-span-2">Customer instructions
+                  <textarea rows={2} maxLength={1000} value={handoverNote} onChange={(event) => setHandoverNote(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white" placeholder="Add handover instructions..." />
+                </label>
+              </div>
+            </div>}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[10px] leading-5 text-white/35">Inspection fees and down payments are tracked separately. Payment status changes only after proof review.</p>
+              <p className="text-[10px] leading-5 text-white/35">Inspection fees, down payments, and final payments are tracked separately. Payment status changes only after proof review.</p>
               <button type="button" onClick={saveWorkflow} disabled={savingWorkflow} className="rounded-lg bg-[#C5A66A] px-5 py-2.5 text-xs font-semibold text-[#101416] transition hover:bg-[#D8C49A] disabled:opacity-50">{savingWorkflow ? "Saving..." : "Save Workflow"}</button>
             </div>
           </section>
