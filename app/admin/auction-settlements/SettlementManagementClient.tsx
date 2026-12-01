@@ -152,7 +152,7 @@ export default function SettlementManagementClient() {
             {settlements.length}
           </p>
           <p className="mt-2 text-xs text-[#898477]">
-            Jumlah catatan hasil lelang tersimpan.
+            Total stored auction result records.
           </p>
         </div>
 
@@ -164,7 +164,7 @@ export default function SettlementManagementClient() {
             {filtered.length}
           </p>
           <p className="mt-2 text-xs text-[#898477]">
-            Jumlah catatan sesuai pencarian.
+            Records matching the current search.
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export default function SettlementManagementClient() {
             READ ONLY
           </p>
           <p className="mt-2 text-xs text-[#898477]">
-            Halaman ini tidak memproses transaksi.
+            This page does not process transactions.
           </p>
         </div>
       </section>
@@ -191,8 +191,7 @@ export default function SettlementManagementClient() {
               Auction History
             </h2>
             <p className="mt-2 max-w-2xl text-xs leading-6 text-[#858176]">
-              Halaman ini menyajikan catatan hasil penawaran terdahulu.
-              Tidak ada penagihan atau transaksi finansial yang diproses di sini.
+              This page presents historical auction bid records. Billing and financial transactions are handled separately.
             </p>
           </div>
 
@@ -248,8 +247,8 @@ export default function SettlementManagementClient() {
             </p>
             <p className="mt-2 text-xs text-[#898477]">
               {search
-                ? "Coba gunakan kata kunci pencarian yang berbeda."
-                : "Belum ada catatan hasil lelang yang tersedia."}
+                ? "Try a different search term."
+                : "No auction result records are available yet."}
             </p>
           </div>
         ) : (
@@ -277,7 +276,7 @@ export default function SettlementManagementClient() {
                       <p className="mt-1 text-xs text-[#898477]">
                         {[vehicle?.brand, vehicle?.year]
                           .filter(Boolean)
-                          .join(" · ") || "Informasi kendaraan tidak tersedia"}
+                          .join(" · ") || "Vehicle information unavailable"}
                       </p>
                     </div>
 
@@ -328,9 +327,7 @@ export default function SettlementManagementClient() {
         )}
 
         <p className="text-[10px] leading-6 text-[#969186]">
-          Riwayat ini merupakan catatan administrasi penawaran. Nilai
-          penawaran bukan tagihan; penyelesaian transaksi tetap mengikuti
-          konfirmasi dan dokumen resmi penyelenggara.
+          This history is an administrative record of bids. A bid amount is not an invoice; any transaction settlement remains subject to the organiser’s confirmation and official documentation.
         </p>
       </section>
     </div>
