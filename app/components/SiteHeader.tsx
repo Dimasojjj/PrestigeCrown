@@ -321,7 +321,7 @@ export default function SiteHeader() {
         <div className="mx-auto flex h-[68px] sm:h-[72px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
           <BrandLogo />
 
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-5 2xl:flex">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-4 xl:flex">
             <Link href="/" className="pc-nav-link">
               HOME
             </Link>
