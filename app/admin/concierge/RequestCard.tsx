@@ -54,10 +54,10 @@
 
   const statusLabels: Record<string, string> = {
     pending: "Pending",
-    processing: "Diproses",
-    replied: "Dibalas",
+    processing: "In progress",
+    replied: "Replied",
     completed: "Completed",
-    cancelled: "Dibatalkan",
+    cancelled: "Cancelled",
   };
 
   const statusStyles: Record<string, string> = {
@@ -137,7 +137,7 @@
             processing: "Approved",
             replied: "Schedule updated",
             completed: "Completed",
-            cancelled: "Dibatalkan",
+            cancelled: "Cancelled",
           }
         : statusLabels;
     const [expanded, setExpanded] = useState(false);
