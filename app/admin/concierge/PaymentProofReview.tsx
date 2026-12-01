@@ -17,7 +17,7 @@ type Proof = {
 type Props = {
   enquiryId: string;
   paymentType: "inspection_fee" | "down_payment";
-  onReviewed?: () => void;
+  onReviewed?: (status: "verified" | "rejected") => void;
 };
 
 export default function PaymentProofReview({ enquiryId, paymentType, onReviewed }: Props) {
@@ -61,7 +61,7 @@ export default function PaymentProofReview({ enquiryId, paymentType, onReviewed 
       setProofs((current) => current.map((item) => item.id === proofId ? { ...item, status, review_note: note.trim() || null } : item));
       setNote("");
       setSuccess(result.message || "Proof status updated.");
-      onReviewed?.();
+      onReviewed?.(status);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to update proof status.");
     } finally {
