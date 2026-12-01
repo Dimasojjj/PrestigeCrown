@@ -261,7 +261,7 @@ a {
 
 .pc-text-link:hover {
   gap: 18px;
-  color: #8a6c35;
+  color: var(--pc-color-brass);
 }
 
 /* CAROUSEL */
@@ -651,3 +651,69 @@ time,
   }
 }
 
+
+
+/* SHOWROOM INTERACTION — layered depth without a heavy WebGL scene. */
+.pc-showroom-3d-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  box-shadow: 0 18px 44px rgb(16 20 22 / 10%);
+}
+
+.pc-showroom-3d-stage::after {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  inset: 12px;
+  border: 1px solid rgb(252 250 245 / 0%);
+  content: "";
+  transition: border-color 320ms ease, inset 320ms ease;
+}
+
+.pc-showroom-3d-stage:hover::after {
+  inset: 9px;
+  border-color: rgb(252 250 245 / 24%);
+}
+
+.pc-showroom-3d-stage > div[style*="background-image"] {
+  transform: translateZ(16px);
+  transition: transform 650ms cubic-bezier(.2,.8,.2,1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pc-showroom-3d-stage:hover > div[style*="background-image"] {
+    transform: translateZ(28px) scale(1.025);
+  }
+
+  .pc-showroom-3d-stage:hover {
+    box-shadow: 0 30px 64px rgb(16 20 22 / 18%);
+  }
+
+  .pc-card-interactive:hover {
+    border-color: rgb(139 110 63 / 55%);
+  }
+}
+
+#selected-vehicle-quick-view {
+  transform-origin: top center;
+}
+
+#selected-vehicle-quick-view > div {
+  min-width: 0;
+  transition: background-color 220ms ease;
+}
+
+#selected-vehicle-quick-view > div:hover {
+  background: #F3F0E8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-showroom-3d-stage,
+  .pc-showroom-3d-stage::after,
+  .pc-showroom-3d-stage > div[style*="background-image"] {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
