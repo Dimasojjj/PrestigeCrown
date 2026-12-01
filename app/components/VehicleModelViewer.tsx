@@ -320,7 +320,7 @@ export default function VehicleModelViewer({
               </div>
             )}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Sudut pandang model">
+              <div className="pc-model-camera-presets flex flex-wrap gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Preset sudut pandang model">
                 {cameraViews.map((view) => (
                   <button key={view.label} type="button" onClick={() => setView(view.orbit, view.label)} aria-label={"Sudut kamera " + view.label.toLowerCase()} aria-pressed={activeCameraView === view.label} className={`pc-model-view-preset min-h-11 px-3 text-[9px] font-semibold tracking-[.08em] transition ${activeCameraView === view.label ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>
                     {view.label}
