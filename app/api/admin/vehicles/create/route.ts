@@ -74,7 +74,6 @@ export async function POST(request: Request) {
     const wheelDesign = typeof body.wheelDesign === "string" ? body.wheelDesign.trim() : "";
     const interiorTrim = typeof body.interiorTrim === "string" ? body.interiorTrim.trim() : "";
     const modelFileName = typeof body.modelFileName === "string" ? body.modelFileName : null;
-    const isSelected = body.isSelected === true;
     const imagePaths = Array.isArray(body.imagePaths) ? body.imagePaths : [];
     const modelPath = body.modelPath ?? null;
 
@@ -150,7 +149,7 @@ export async function POST(request: Request) {
         model_3d_file_name: uploadedModelPath ? modelFileName : null,
         description: description || null,
         status,
-        is_selected: isSelected,
+        is_selected: false,
         image: imageUrls[0],
         image_2: imageUrls[1],
         image_3: imageUrls[2],
