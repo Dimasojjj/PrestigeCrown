@@ -45,10 +45,10 @@ const historyStatuses = ["completed", "cancelled"];
 
 const statusLabels: Record<string, string> = {
   pending: "Pending",
-  processing: "Diproses",
-  replied: "Dibalas",
+  processing: "In progress",
+  replied: "Replied",
   completed: "Completed",
-  cancelled: "Dibatalkan",
+  cancelled: "Cancelled",
 };
 
 export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
