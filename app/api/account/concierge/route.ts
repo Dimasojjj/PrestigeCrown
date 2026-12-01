@@ -72,6 +72,30 @@ export async function GET() {
     if (enquiryError) throw enquiryError;
     if (conversationError) throw conversationError;
 
+    const enquiryIds = (enquiries || []).map((item) => item.id);
+    const { data: paymentProofs, error: paymentProofError } = enquiryIds.length
+      ? await supabase
+          .from("vehicle_enquiry_payment_proofs")
+          .select("id, enquiry_id, payment_type, original_filename, status, review_note, submitted_at, reviewed_at")
+          .in("enquiry_id", enquiryIds)
+          .order("submitted_at", { ascending: false })
+      : { data: [], error: null };
+    if (paymentProofError) throw paymentProofError;
+
+    const latestProofByPayment = new Map<string, (typeof paymentProofs)[number]>();
+    for (const proof of paymentProofs || []) {
+      const key = `${proof.enquiry_id}:${proof.payment_type}`;
+      if (!latestProofByPayment.has(key)) latestProofByPayment.set(key, proof);
+    }
+
+    const enquiriesWithProofStatus = (enquiries || []).map((item) => ({
+      ...item,
+      inspection_payment_review_note:
+        latestProofByPayment.get(`${item.id}:inspection_fee`)?.review_note ?? null,
+      dp_payment_review_note:
+        latestProofByPayment.get(`${item.id}:down_payment`)?.review_note ?? null,
+    }));
+
     const conversationIds = (conversations || []).map(
       (conversation) => conversation.id
     );
@@ -103,7 +127,7 @@ export async function GET() {
       success: true,
       data: {
         configurations: configurations || [],
-        enquiries: enquiries || [],
+        enquiries: enquiriesWithProofStatus,
         conversations: conversationsWithMessages,
         messages,
       },
