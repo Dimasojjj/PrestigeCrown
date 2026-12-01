@@ -12,7 +12,7 @@ const allowedStatuses = [
   "coming_soon",
 ] as const;
 
-const allowedConditions = ["Pre-Owned"] as const;
+const allowedConditions = ["New", "Pre-Owned"] as const;
 
 const allowedImageTypes = [
   "image/jpeg",
