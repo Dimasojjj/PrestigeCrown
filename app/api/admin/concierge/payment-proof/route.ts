@@ -130,14 +130,29 @@ export async function PATCH(request: Request) {
       throw updateEnquiryError;
     }
 
-    const { error: historyError } = await supabase.from("vehicle_enquiry_status_history").insert({
+    const historyRows = [{
       enquiry_id: enquiry.id,
       changed_by: user.id,
       field_name: statusColumn,
       old_value: previousStatus,
       new_value: nextStatus,
       note: reviewNote || (nextStatus === "verified" ? "Payment proof verified by admin." : "Payment proof rejected by admin."),
-    });
+    }];
+    if (
+      proof.payment_type === "down_payment" &&
+      nextStatus === "verified" &&
+      enquiryUpdate.final_payment_status === "pending"
+    ) {
+      historyRows.push({
+        enquiry_id: enquiry.id,
+        changed_by: user.id,
+        field_name: "final_payment_status",
+        old_value: enquiry.final_payment_status,
+        new_value: "pending",
+        note: "Final payment is now available after down payment verification.",
+      });
+    }
+    const { error: historyError } = await supabase.from("vehicle_enquiry_status_history").insert(historyRows);
     if (historyError) console.error("Concierge proof history insert error:", historyError);
 
     return NextResponse.json({ success: true, message: nextStatus === "verified" ? "Payment proof verified." : "Payment proof rejected." });
