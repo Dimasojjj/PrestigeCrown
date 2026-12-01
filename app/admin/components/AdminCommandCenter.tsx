@@ -39,6 +39,13 @@ type ConciergeStats = {
   pending: number;
   openConversations: number;
   customers: number;
+  recentRequests: {
+    id: string;
+    category: "Configuration" | "Enquiry";
+    vehicleName: string | null;
+    status: string;
+    createdAt: string;
+  }[];
 };
 
 type OperationsStats = {
@@ -374,6 +381,32 @@ export default function AdminCommandCenter({
                     <div className="bg-[#F3F0E8] p-4"><p className="text-xs text-[#626B70]">Configurations</p><p className="mt-2 text-2xl font-semibold tabular-nums">{concierge.connected ? concierge.configurations : "—"}</p></div>
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t border-[#E1DED5] pt-4"><span className="text-xs text-[#626B70]">Open conversations</span><strong className="tabular-nums">{concierge.connected ? concierge.openConversations : "—"}</strong></div>
+                  <div className="mt-5 border-t border-[#E1DED5] pt-4">
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <p className="text-xs font-semibold text-[#202527]">Recent requests</p>
+                      <span className="text-[10px] text-[#626B70]">Latest activity</span>
+                    </div>
+                    {concierge.connected && concierge.recentRequests.length > 0 ? (
+                      <div className="space-y-3">
+                        {concierge.recentRequests.slice(0, 3).map((request) => (
+                          <div key={request.id} className="flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="text-[10px] font-medium text-[#202527]">{request.category}</p>
+                              <p className="mt-0.5 truncate text-xs text-[#626B70]">{request.vehicleName || "General enquiry"}</p>
+                            </div>
+                            <div className="shrink-0 text-right">
+                              <p className="text-[10px] capitalize text-[#4D575B]">{request.status.replace(/_/g, " ")}</p>
+                              <time dateTime={request.createdAt} className="mt-0.5 block text-[10px] text-[#8A9295]">
+                                {new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short" }).format(new Date(request.createdAt))}
+                              </time>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-[#626B70]">{concierge.connected ? "Belum ada permintaan baru." : "Data permintaan belum tersedia."}</p>
+                    )}
+                  </div>
                   <Link href="/admin/concierge" className="mt-4 inline-flex min-h-11 w-full items-center justify-between border border-[#D9D5CA] px-4 text-xs font-semibold transition-colors hover:border-[#C5A66A] hover:bg-[#F3F0E8]">Open Concierge <Icon name="arrow" size={16} /></Link>
                 </section>
 
