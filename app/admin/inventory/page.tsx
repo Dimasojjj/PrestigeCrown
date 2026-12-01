@@ -62,9 +62,9 @@ function getStatusLabel(status: string) {
 
 function AdminSidebar() {
   return (
-    <aside className="flex flex-col bg-[#171C19] text-white lg:sticky lg:top-0 lg:h-screen">
+    <aside className="flex flex-col bg-[#101416] text-white lg:sticky lg:top-0 lg:h-screen">
       <div className="border-b border-white/10 px-6 py-7">
-        <p className="text-[9px] font-semibold tracking-[.28em] text-[#D18A75]">
+        <p className="text-[9px] font-semibold tracking-[.28em] text-[#C5A66A]">
           PRESTIGE CROWN
         </p>
         <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
@@ -80,8 +80,8 @@ function AdminSidebar() {
             aria-current={item.active ? "page" : undefined}
             className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
               item.active
-                ? "bg-[#D18A75] text-[#171C19]"
-                : "text-white/60 hover:bg-white/5 hover:text-[#D18A75]"
+                ? "bg-[#C5A66A] text-[#101416]"
+                : "text-white/60 hover:bg-white/5 hover:text-[#C5A66A]"
             }`}
           >
             <span className="text-base">{item.mark}</span>
@@ -95,12 +95,12 @@ function AdminSidebar() {
           STORE STATUS
         </p>
         <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#A9AEA8]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#A8B0B2]" />
           Preview environment
         </p>
         <Link
           href="/"
-          className="mt-6 block text-[9px] tracking-[.15em] text-[#D18A75] transition hover:text-white"
+          className="mt-6 block text-[9px] tracking-[.15em] text-[#C5A66A] transition hover:text-white"
         >
           ← BACK TO WEBSITE
         </Link>
@@ -180,13 +180,13 @@ async function AdminInventoryContent({
     vehicleList.filter((vehicle) => vehicle.status === status).length;
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#E8E3D7] text-[#171C19] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#E7E3D9] text-[#101416] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
       <AdminSidebar />
 
       <section className="min-w-0">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9C5BA] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
           <div>
-            <p className="text-[9px] tracking-[.2em] text-[#A98D5C]">
+            <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">
               PRESTIGE CROWN / MANAGEMENT
             </p>
             <h1 className="mt-2 text-xl font-light tracking-[-.03em]">
@@ -196,7 +196,7 @@ async function AdminInventoryContent({
 
           <Link
             href="/admin/inventory/new"
-            className="bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#A98D5C]"
+            className="bg-[#101416] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#C5A66A]"
           >
             + ADD VEHICLE
           </Link>
@@ -207,12 +207,12 @@ async function AdminInventoryContent({
             <div>
               <Link
                 href="/admin"
-                className="text-[9px] font-semibold tracking-[.14em] text-[#A98D5C] transition hover:text-[#171C19]"
+                className="text-[9px] font-semibold tracking-[.14em] text-[#C5A66A] transition hover:text-[#101416]"
               >
                 ← BACK TO OVERVIEW
               </Link>
 
-              <p className="mt-4 text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">
+              <p className="mt-4 text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">
                 YOUR VEHICLE COLLECTION
               </p>
 
@@ -220,13 +220,13 @@ async function AdminInventoryContent({
                 Inventory
               </h2>
 
-              <p className="mt-3 text-xs text-[#747A73]">
+              <p className="mt-3 text-xs text-[#626B70]">
                 Manage and monitor your entire vehicle collection.
               </p>
             </div>
 
             <div className="border border-[#C9C5BA] bg-white px-5 py-4">
-              <p className="text-[8px] tracking-[.16em] text-[#747A73]">
+              <p className="text-[8px] tracking-[.16em] text-[#626B70]">
                 TOTAL VEHICLES
               </p>
               <p className="mt-1 text-3xl font-light tabular-nums">
@@ -242,13 +242,13 @@ async function AdminInventoryContent({
                 <Link
                   key={item.value}
                   href={`/admin/inventory?status=${item.value}`}
-                  className={`border p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#A98D5C] ${
+                  className={`border p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#C5A66A] ${
                     activeStatus === item.value
-                      ? "border-[#A98D5C] bg-[#F5F2E9]"
+                      ? "border-[#C5A66A] bg-[#F5F2E9]"
                       : "border-[#C9C5BA] bg-white"
                   }`}
                 >
-                  <p className="text-[8px] font-semibold tracking-[.12em] text-[#747A73]">
+                  <p className="text-[8px] font-semibold tracking-[.12em] text-[#626B70]">
                     {item.label.toUpperCase()}
                   </p>
                   <p className="mt-2 text-2xl font-light tabular-nums">
@@ -273,8 +273,8 @@ async function AdminInventoryContent({
                   aria-current={isActive ? "page" : undefined}
                   className={`shrink-0 border px-4 py-3 text-[8px] font-semibold tracking-[.12em] transition duration-300 ${
                     isActive
-                      ? "border-[#171C19] bg-[#171C19] text-white"
-                      : "border-[#C9C5BA] bg-white text-[#747A73] hover:border-[#A98D5C] hover:text-[#171C19]"
+                      ? "border-[#101416] bg-[#101416] text-white"
+                      : "border-[#C9C5BA] bg-white text-[#626B70] hover:border-[#C5A66A] hover:text-[#101416]"
                   }`}
                 >
                   {item.label.toUpperCase()}
@@ -296,7 +296,7 @@ async function AdminInventoryContent({
                     ? "ALL VEHICLES"
                     : getStatusLabel(activeStatus).toUpperCase()}
                 </p>
-                <p className="mt-1 text-[10px] text-[#747A73]">
+                <p className="mt-1 text-[10px] text-[#626B70]">
                   {filteredVehicles.length} vehicle(s) found
                 </p>
               </div>
@@ -307,29 +307,29 @@ async function AdminInventoryContent({
                 <p className="text-sm font-semibold text-red-700">
                   Gagal mengambil data Inventory.
                 </p>
-                <p className="mt-2 text-xs text-[#747A73]">
+                <p className="mt-2 text-xs text-[#626B70]">
                   {inventoryError.message}
                 </p>
               </div>
             ) : filteredVehicles.length === 0 ? (
               <div className="px-6 py-16 text-center">
-                <p className="text-3xl text-[#A98D5C]">◇</p>
+                <p className="text-3xl text-[#C5A66A]">◇</p>
                 <p className="mt-4 text-sm font-medium">
                   No vehicles found
                 </p>
-                <p className="mt-2 text-xs text-[#747A73]">
+                <p className="mt-2 text-xs text-[#626B70]">
                   Belum ada kendaraan pada kategori ini.
                 </p>
                 <Link
                   href="/admin/inventory/new"
-                  className="mt-5 inline-block bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#A98D5C]"
+                  className="mt-5 inline-block bg-[#101416] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#C5A66A]"
                 >
                   + ADD VEHICLE
                 </Link>
               </div>
             ) : (
               <>
-                <div className="hidden grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] gap-3 border-b border-[#C9C5BA] bg-[#F5F2E9] px-5 py-4 text-[8px] font-semibold tracking-[.14em] text-[#747A73] xl:grid">
+                <div className="hidden grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] gap-3 border-b border-[#C9C5BA] bg-[#F5F2E9] px-5 py-4 text-[8px] font-semibold tracking-[.14em] text-[#626B70] xl:grid">
                   <span>VEHICLE</span>
                   <span>BRAND</span>
                   <span>YEAR</span>
@@ -342,7 +342,7 @@ async function AdminInventoryContent({
                 {filteredVehicles.map((car) => (
                   <div
                     key={car.id}
-                    className="grid gap-4 border-b border-[#E8E3D7] px-4 py-5 transition-colors duration-300 last:border-0 hover:bg-[#F5F2E9] xl:grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] xl:items-center xl:gap-3 xl:px-5"
+                    className="grid gap-4 border-b border-[#E7E3D9] px-4 py-5 transition-colors duration-300 last:border-0 hover:bg-[#F5F2E9] xl:grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] xl:items-center xl:gap-3 xl:px-5"
                   >
                     <div className="flex min-w-0 items-center gap-4">
                       <div className="h-16 w-24 shrink-0 overflow-hidden bg-[#F5F2E9]">
@@ -354,7 +354,7 @@ async function AdminInventoryContent({
                             className="h-full w-full object-cover transition duration-500 hover:scale-105"
                           />
                         ) : (
-                          <div className="flex h-full items-center justify-center text-[8px] tracking-wider text-[#999]">
+                          <div className="flex h-full items-center justify-center text-[8px] tracking-wider text-[#626B70]">
                             NO IMAGE
                           </div>
                         )}
@@ -364,38 +364,38 @@ async function AdminInventoryContent({
                         <p className="truncate text-xs font-semibold tracking-[.04em]">
                           {car.name}
                         </p>
-                        <p className="mt-1 text-[9px] text-[#747A73]">
+                        <p className="mt-1 text-[9px] text-[#626B70]">
                           {car.category || "Uncategorized"}
                         </p>
-                        <p className="mt-1 truncate text-[8px] text-[#aaa]">
+                        <p className="mt-1 truncate text-[8px] text-[#A8B0B2]">
                           {car.slug}
                         </p>
                       </div>
                     </div>
 
-                    <p className="text-[10px] text-[#747A73]">
-                      <span className="mr-2 text-[8px] text-[#A9AEA8] xl:hidden">
+                    <p className="text-[10px] text-[#626B70]">
+                      <span className="mr-2 text-[8px] text-[#A8B0B2] xl:hidden">
                         BRAND
                       </span>
                       {car.brand}
                     </p>
 
-                    <p className="text-[10px] text-[#747A73]">
-                      <span className="mr-2 text-[8px] text-[#A9AEA8] xl:hidden">
+                    <p className="text-[10px] text-[#626B70]">
+                      <span className="mr-2 text-[8px] text-[#A8B0B2] xl:hidden">
                         YEAR
                       </span>
                       {car.year}
                     </p>
 
-                    <p className="text-[10px] text-[#747A73]">
-                      <span className="mr-2 text-[8px] text-[#A9AEA8] xl:hidden">
+                    <p className="text-[10px] text-[#626B70]">
+                      <span className="mr-2 text-[8px] text-[#A8B0B2] xl:hidden">
                         CONDITION
                       </span>
                       {car.condition}
                     </p>
 
                     <p>
-                      <span className="mr-2 text-[8px] text-[#A9AEA8] xl:hidden">
+                      <span className="mr-2 text-[8px] text-[#A8B0B2] xl:hidden">
                         STATUS
                       </span>
                       <span
@@ -404,26 +404,26 @@ async function AdminInventoryContent({
                         {getStatusLabel(car.status)}
                       </span>
                       {car.is_selected && (
-                        <span className="ml-2 inline-flex border border-[#A98D5C]/50 bg-[#F5F2E9] px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#A98D5C]">
+                        <span className="ml-2 inline-flex border border-[#C5A66A]/50 bg-[#F5F2E9] px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#C5A66A]">
                           SELECTED
                         </span>
                       )}
                       {car.model_3d_url && (
-                        <span className="ml-2 inline-flex border border-[#D18A75]/50 bg-[#D18A75]/10 px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#A98D5C]">
+                        <span className="ml-2 inline-flex border border-[#C5A66A]/50 bg-[#C5A66A]/10 px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#C5A66A]">
                           3D MODEL
                         </span>
                       )}
                     </p>
 
                     <p className="text-left text-[10px] text-[#424A45] xl:text-right">
-                      <span className="mr-2 text-[8px] text-[#A9AEA8] xl:hidden">
+                      <span className="mr-2 text-[8px] text-[#A8B0B2] xl:hidden">
                         PRICE
                       </span>
                       {formatPrice(car.price)}
                     </p>
 
-                    <div className="border-t border-[#E8E3D7] pt-3 xl:border-0 xl:pt-0">
-                      <p className="mb-2 text-[8px] font-semibold tracking-[.13em] text-[#747A73] xl:hidden">
+                    <div className="border-t border-[#E7E3D9] pt-3 xl:border-0 xl:pt-0">
+                      <p className="mb-2 text-[8px] font-semibold tracking-[.13em] text-[#626B70] xl:hidden">
                         VEHICLE ACTIONS
                       </p>
                       <VehicleActions
@@ -437,11 +437,11 @@ async function AdminInventoryContent({
             )}
           </div>
 
-          <div className="mt-5 border-l-2 border-[#A98D5C] bg-[#F5F2E9] px-4 py-3">
-            <p className="text-[9px] font-bold tracking-[.13em] text-[#A98D5C]">
+          <div className="mt-5 border-l-2 border-[#C5A66A] bg-[#F5F2E9] px-4 py-3">
+            <p className="text-[9px] font-bold tracking-[.13em] text-[#C5A66A]">
               LIVE DATABASE
             </p>
-            <p className="mt-1 text-xs leading-5 text-[#747A73]">
+            <p className="mt-1 text-xs leading-5 text-[#626B70]">
               Inventory mengambil data langsung dari tabel vehicles di
               Supabase. Kendaraan yang berhasil disimpan melalui Add Vehicle
               akan muncul di halaman ini.
@@ -456,7 +456,7 @@ async function AdminInventoryContent({
 function InventoryLoading() {
   return (
     <main className="min-h-screen bg-[#F5F2E9] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="hidden bg-[#171C19] lg:block">
+      <aside className="hidden bg-[#101416] lg:block">
         <div className="border-b border-white/10 px-6 py-7">
           <div className="h-3 w-32 animate-pulse rounded bg-white/10" />
           <div className="mt-3 h-2 w-24 animate-pulse rounded bg-white/10" />
