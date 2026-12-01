@@ -551,7 +551,7 @@ export default function Home() {
               { number: "02", title: "Explore", description: "Kenali karakter kendaraan melalui galeri dan pengalaman 3D pilihan." },
               { number: "03", title: "Connect", description: "Diskusikan pertanyaan dan jadwalkan langkah berikutnya bersama Concierge." },
             ].map((item) => (
-              <article key={item.number} className="group min-h-[210px] bg-[#101416] p-6 transition-colors duration-300 hover:bg-[#171D20] sm:p-8 lg:min-h-[250px] lg:p-10">
+              <article key={item.number} className="pc-home-journey-card group min-h-[210px] bg-[#101416] p-6 transition-colors duration-300 hover:bg-[#171D20] sm:p-8 lg:min-h-[250px] lg:p-10">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] tracking-[.2em] text-[#D8C49A]">{item.number} / JOURNEY</span>
                   <span className="text-white/25 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#D8C49A]">↗</span>
@@ -590,13 +590,13 @@ export default function Home() {
               { number: "03", title: "About Us", description: "Cerita, prinsip, dan identitas showroom.", href: "/about" },
               { number: "04", title: "Auction", description: "Lihat agenda dan informasi lelang.", href: "/auctions" },
             ].map((item) => (
-              <Link key={item.number} href={item.href} className="group flex min-h-[170px] flex-col justify-between border border-[#D9D5CA] bg-white p-5 transition-colors duration-300 hover:border-[#C5A66A] sm:p-6">
+              <Link key={item.number} href={item.href} className="pc-route-card group flex min-h-[170px] flex-col justify-between border border-[#D9D5CA] bg-white p-5 transition-colors duration-300 hover:border-[#C5A66A] sm:p-6">
                 <div className="flex items-center justify-between">
                   <span className="text-[9px] tracking-[.2em] text-[#C5A66A]">{item.number} / PRESTIGE CROWN</span>
                   <ArrowIcon diagonal />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-light tracking-[-.04em] text-[#202527] transition-colors group-hover:text-[#8C6D35]">{item.title}</h3>
+                  <h3 className="pc-route-card__title text-2xl font-light tracking-[-.04em] text-[#202527] transition-colors group-hover:text-[#8C6D35]">{item.title}</h3>
                   <p className="mt-2 text-xs leading-5 text-[#626B70]">{item.description}</p>
                 </div>
               </Link>
