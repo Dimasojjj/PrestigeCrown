@@ -60,12 +60,12 @@ const statusOptions: {
   {
     value: "draft",
     label: "Draft",
-    description: "Belum siap ditampilkan di Shop.",
+    description: "Not ready to appear in Shop.",
   },
   {
     value: "published",
     label: "Published",
-    description: "Kendaraan tersedia dan ditampilkan di Shop.",
+    description: "Vehicle is available and visible in Shop.",
   },
   {
     value: "unpublished",
@@ -75,7 +75,7 @@ const statusOptions: {
   {
     value: "coming_soon",
     label: "Coming Soon",
-    description: "Akan segera tersedia.",
+    description: "Coming soon.",
   },
   {
     value: "reserved",
@@ -85,7 +85,7 @@ const statusOptions: {
   {
     value: "sold",
     label: "Sold",
-    description: "Kendaraan sudah terjual.",
+    description: "Vehicle has been sold.",
   },
 ];
 
@@ -169,7 +169,7 @@ function UploadSlot({
           >
             {index === 0
               ? "FOTO UTAMA — SHOP COVER"
-              : "FOTO GALERI KENDARAAN"}
+              : "VEHICLE GALLERY"}
           </p>
         </div>
 
@@ -202,7 +202,7 @@ function UploadSlot({
               +
             </span>
             <span className="mt-4 text-[9px] font-semibold tracking-[.16em] text-[#4D575B]">
-              UNGGAH GAMBAR {index + 1}
+              UPLOAD IMAGE {index + 1}
             </span>
             <span className="mt-2 text-[10px] text-[#626B70]">
               JPG, PNG atau WEBP · Maks. 5 MB
@@ -225,7 +225,7 @@ function UploadSlot({
             ? slot.file.name
             : slot.original
               ? "Foto tersimpan"
-              : "Belum ada gambar"}
+              : "No image selected"}
         </p>
 
         {slot.file && (
@@ -333,7 +333,7 @@ function EditVehicleAdminContent() {
           throw new Error(
             result.message ||
               result.error ||
-              "Gagal mengambil data kendaraan."
+              "Unable to retrieve vehicle details."
           );
         }
 
@@ -377,7 +377,7 @@ function EditVehicleAdminContent() {
             message:
               error instanceof Error
                 ? error.message
-                : "Gagal mengambil kendaraan.",
+                : "Unable to retrieve vehicle details.",
           });
         }
       } finally {
@@ -445,7 +445,7 @@ function EditVehicleAdminContent() {
       setFeedback({
         type: "error",
         message:
-          "Lengkapi nama, brand, kategori, tahun, dan harga kendaraan.",
+          "Complete the vehicle name, brand, category, year, and price.",
       });
       return;
     }
@@ -454,7 +454,7 @@ function EditVehicleAdminContent() {
       setFeedback({
         type: "error",
         message:
-          "Foto utama wajib tersedia untuk status selain Draft.",
+          "A primary image is required for any status other than Draft.",
       });
       return;
     }
@@ -469,7 +469,7 @@ function EditVehicleAdminContent() {
     ) {
       setFeedback({
         type: "error",
-        message: "Tahun kendaraan tidak valid.",
+        message: "The vehicle year is invalid.",
       });
       return;
     }
@@ -477,7 +477,7 @@ function EditVehicleAdminContent() {
     if (!Number.isSafeInteger(numericPrice) || numericPrice < 0) {
       setFeedback({
         type: "error",
-        message: "Harga kendaraan tidak valid.",
+        message: "The vehicle price is invalid.",
       });
       return;
     }
@@ -536,13 +536,13 @@ function EditVehicleAdminContent() {
         throw new Error(
           result.message ||
             result.error ||
-            "Gagal memperbarui kendaraan."
+            "Unable to update the vehicle."
         );
       }
 
       setFeedback({
         type: "success",
-        message: "Kendaraan berhasil diperbarui. Mengalihkan...",
+        message: "Vehicle updated successfully. Redirecting...",
       });
 
       router.push(`/admin/inventory/${vehicle.id}`);
@@ -553,7 +553,7 @@ function EditVehicleAdminContent() {
         message:
           error instanceof Error
             ? error.message
-            : "Terjadi kesalahan saat memperbarui kendaraan.",
+            : "Something went wrong while updating the vehicle.",
       });
     } finally {
       setIsSaving(false);
@@ -574,7 +574,7 @@ function EditVehicleAdminContent() {
         activeHref="/admin/inventory"
         title="Edit Vehicle"
         eyebrow="INVENTORY MANAGEMENT"
-        description="Memuat informasi kendaraan..."
+        description="Loading vehicle information..."
       >
         <div className="mx-auto max-w-[1400px] animate-pulse">
           <div className="h-5 w-48 bg-[#D9D5CA]" />
@@ -594,12 +594,12 @@ function EditVehicleAdminContent() {
         activeHref="/admin/inventory"
         title="Vehicle Not Found"
         eyebrow="INVENTORY MANAGEMENT"
-        description="Kendaraan yang diminta tidak tersedia."
+        description="The requested vehicle is unavailable."
       >
         <div className="flex min-h-[320px] flex-col items-center justify-center border border-[#D9D5CA] bg-white px-5 text-center">
           <p className="text-lg font-medium">Vehicle not found</p>
           <p className="mt-2 text-sm text-[#626B70]">
-            {feedback?.message || "Data kendaraan tidak tersedia."}
+            {feedback?.message || "Vehicle data is unavailable."}
           </p>
           <Link
             href="/admin/inventory"
@@ -816,7 +816,7 @@ function EditVehicleAdminContent() {
                 <FormField label="OPTIONAL 3D VEHICLE MODEL (.GLB)">
                   <div className="border border-dashed border-[#A8B0B2] bg-[#F3F0E8] p-4">
                     <p className="mb-3 text-[10px] text-[#626B70]">
-                      {modelFile?.name || vehicle?.model_3d_file_name || (vehicle?.model_3d_url ? "3D model already assigned" : "Belum ada model 3D.")}
+                      {modelFile?.name || vehicle?.model_3d_file_name || (vehicle?.model_3d_url ? "3D model already assigned" : "No 3D model selected.")}
                     </p>
                     <input
                       type="file"
@@ -825,12 +825,12 @@ function EditVehicleAdminContent() {
                       onChange={(event) => {
                         const file = event.target.files?.[0] ?? null;
                         if (file && !file.name.toLowerCase().endsWith(".glb")) {
-                          setFeedback({ type: "error", message: "Gunakan model kendaraan berformat GLB." });
+                          setFeedback({ type: "error", message: "Use a vehicle model in GLB format." });
                           event.target.value = "";
                           return;
                         }
                         if (file && file.size > 25 * 1024 * 1024) {
-                          setFeedback({ type: "error", message: "Ukuran model 3D maksimal 25 MB." });
+                          setFeedback({ type: "error", message: "The maximum 3D model file size is 25 MB." });
                           event.target.value = "";
                           return;
                         }
@@ -840,7 +840,7 @@ function EditVehicleAdminContent() {
                       }}
                       className="block w-full text-xs"
                     />
-                    <p className="mt-2 text-[9px] text-[#626B70]">Pilih file baru untuk mengganti model yang terpasang · GLB · Maks. 25 MB</p>
+                    <p className="mt-2 text-[9px] text-[#626B70]">Choose a new file to replace the assigned model · GLB · Max. 25 MB</p>
                   </div>
                 </FormField>
               </div>
@@ -937,7 +937,7 @@ function EditVehicleAdminContent() {
 
               <div className="mt-4 border border-[#D9D5CA] bg-[#F3F0E8] p-4">
                 <p className="text-[9px] font-bold tracking-[.13em] text-[#C5A66A]">
-                  STATUS TERPILIH
+                  SELECTED STATUS
                 </p>
                 <p className="mt-2 text-sm font-medium">
                   {selectedStatus?.label}
@@ -1023,7 +1023,7 @@ function EditVehicleAdminContent() {
               </p>
               <p className="mt-2 text-xs leading-5 text-[#626B70]">
                 Perubahan hanya diterapkan setelah tombol Save Changes
-                ditekan dan server berhasil menyimpannya.
+                is submitted and the server confirms it has been saved.
               </p>
             </div>
           </aside>
@@ -1049,7 +1049,7 @@ function EditVehicleAdminContent() {
                 SAVE CHANGES
               </p>
               <p className="mt-2 text-xs leading-5 text-[#626B70]">
-                Periksa kembali data sebelum menyimpan perubahan kendaraan.
+                Review the details before saving your vehicle changes.
               </p>
             </div>
 
