@@ -40,17 +40,12 @@ type Car = {
   image: string;
   gallery: string[];
   status: VehicleStatus;
+  isSelected: boolean;
 };
 
 type RequestType = "configuration" | "enquiry";
 
 
-const featuredSlugs = [
-  "911-carrera-gts",
-  "mercedes-amg-g63",
-  "ferrari-roma",
-  "lamborghini-huracan-evo",
-];
 
 const WISHLIST_KEY = "prestige-crown-wishlist";
 const COMPARE_KEY = "prestige-crown-compare";
@@ -231,6 +226,7 @@ function mapApiVehicle(
     image: mainImage,
     gallery,
     status: vehicle.status as VehicleStatus,
+    isSelected: vehicle.is_selected === true,
   };
 }
 
@@ -621,13 +617,7 @@ export default function ShopPage() {
 
       default:
         result.sort((a, b) => {
-          const aIndex = featuredSlugs.indexOf(a.slug);
-          const bIndex = featuredSlugs.indexOf(b.slug);
-
-          return (
-            (aIndex === -1 ? 999 : aIndex) -
-            (bIndex === -1 ? 999 : bIndex)
-          );
+          return Number(b.isSelected) - Number(a.isSelected);
         });
     }
 
@@ -1181,8 +1171,7 @@ export default function ShopPage() {
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-14">
             {filteredCars.map((car, index) => {
-              const featured =
-                featuredSlugs.includes(car.slug);
+              const featured = car.isSelected;
 
               const layoutVariant = index % 4;
               const editorialFeature =
@@ -1259,7 +1248,7 @@ export default function ShopPage() {
                       </span>
                       {featured && (
                         <span className="bg-[#C5A66A] px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-[#101416]">
-                          PILIHAN EDITOR
+                          SELECTED COLLECTION
                         </span>
                       )}
                     </div>
