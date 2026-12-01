@@ -1215,7 +1215,7 @@ export default function ShopPage() {
                     delay: reduceMotion ? 0 : (index % 3) * 0.06,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`pc-vehicle-card group min-w-0 ${layoutClass}`}
+                  className={`pc-vehicle-card group min-w-0 ${featured ? "pc-vehicle-card--selected" : ""} ${layoutClass}`}
                 >
                   <button
                     type="button"
@@ -1283,6 +1283,9 @@ export default function ShopPage() {
                           : "text-[#626B70] hover:text-[#202527]"
                       }`}
                     >
+                      aria-label={favorites.includes(car.slug) ? `Hapus ${car.name} dari wishlist` : `Simpan ${car.name} ke wishlist`}
+                      title={favorites.includes(car.slug) ? "Hapus dari wishlist" : "Simpan ke wishlist"}
+                    >
                       {favorites.includes(car.slug)
                         ? "♥ TERSIMPAN"
                         : "♡ SIMPAN UNIT"}
@@ -1298,6 +1301,9 @@ export default function ShopPage() {
                           : "text-[#626B70] hover:text-[#202527]"
                       }`}
                     >
+                      aria-label={compareCars.includes(car.slug) ? `Hapus ${car.name} dari perbandingan` : `Tambahkan ${car.name} ke perbandingan`}
+                      title={compareCars.includes(car.slug) ? "Hapus dari perbandingan" : compareCars.length >= 3 ? "Maksimal tiga kendaraan dapat dibandingkan" : "Tambahkan ke perbandingan"}
+                    >
                       {compareCars.includes(car.slug)
                         ? "✓ DIPILIH"
                         : "+ BANDINGKAN"}
@@ -1309,6 +1315,12 @@ export default function ShopPage() {
                       <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
                         {car.brand}
                       </p>
+                      {featured && (
+                        <p className="mt-2 inline-flex items-center gap-2 text-[8px] font-semibold tracking-[.16em] text-[#8C6D35]">
+                          <span aria-hidden="true" className="h-px w-5 bg-[#C5A66A]" />
+                          PILIHAN KURATOR
+                        </p>
+                      )}
 
                       <h3
                         className={`mt-2 font-medium leading-[1.08] tracking-[-.045em] ${
