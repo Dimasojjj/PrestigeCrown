@@ -1954,3 +1954,92 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 13 — SHOWROOM IMMERSION LIGHTING */
+.pc-model-studio {
+  --pc-pointer-x: 50%;
+  --pc-pointer-y: 45%;
+  contain: paint;
+}
+.pc-model-studio__architecture::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    280px circle at var(--pc-pointer-x) var(--pc-pointer-y),
+    rgb(197 166 106 / 13%),
+    transparent 72%
+  );
+  content: "";
+  opacity: .9;
+  transition: opacity 320ms ease;
+}
+.pc-model-studio__light {
+  animation: pc-studio-light-drift 13s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+.pc-model-studio__floor {
+  animation: pc-studio-floor-glow 9s ease-in-out infinite alternate;
+}
+.pc-model-studio__plinth {
+  animation: pc-studio-plinth-breathe 7s ease-in-out infinite;
+}
+.pc-model-studio__viewer {
+  outline: none;
+}
+.pc-model-studio:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  background: #101416;
+}
+@keyframes pc-studio-light-drift {
+  0% {
+    opacity: .62;
+    transform: translate3d(-54%, 0, 0) scale(.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-46%, 5%, 0) scale(1.08);
+  }
+}
+@keyframes pc-studio-floor-glow {
+  0% { border-color: rgb(197 166 106 / 15%); }
+  100% { border-color: rgb(197 166 106 / 35%); }
+}
+@keyframes pc-studio-plinth-breathe {
+  0%, 100% {
+    opacity: .68;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 30%);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 24px 72px rgb(0 0 0 / 44%), 0 0 34px rgb(197 166 106 / 10%);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .pc-model-studio__architecture::before {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .pc-model-studio__light {
+    animation-duration: 18s;
+  }
+  .pc-model-studio__plinth {
+    width: min(74%, 560px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-model-studio__light,
+  .pc-model-studio__floor,
+  .pc-model-studio__plinth {
+    animation: none;
+    will-change: auto;
+  }
+  .pc-model-studio__architecture::before {
+    transition: none;
+  }
+}
