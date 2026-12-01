@@ -151,6 +151,7 @@ export default function Home() {
   const [cars, setCars] = useState<HomeVehicle[]>([]);
   const [vehiclesLoading, setVehiclesLoading] = useState(true);
   const [activeCar, setActiveCar] = useState(0);
+  const [displayMode, setDisplayMode] = useState<"3d" | "photo">("3d");
   const heroRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
 
@@ -283,10 +284,7 @@ export default function Home() {
       >
         <div className="mx-auto max-w-[1400px]">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: reduceMotion ? 0.01 : 0.62, ease: [0.22, 1, 0.36, 1] }}
+            initial={false}
             className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end"
           >
             <div>
@@ -305,15 +303,12 @@ export default function Home() {
           {activeVehicle ? (
           <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={reduceMotion ? undefined : { y: -3 }}
-              transition={{ duration: reduceMotion ? 0.01 : 0.62, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={reduceMotion ? undefined : { y: -2 }}
+              transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
               className="pc-card-interactive relative min-h-[300px] overflow-hidden bg-[#E7E3D9] sm:min-h-[400px] md:min-h-[560px]"
             >
               <AnimatePresence mode="wait" initial={false}>
-                {activeVehicle.model3dUrl ? (
+                {activeVehicle.model3dUrl && displayMode === "3d" ? (
                   <motion.div
                     key={`${activeVehicle.name}-3d`}
                     initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.02 }}
@@ -341,13 +336,30 @@ export default function Home() {
                 )}
               </AnimatePresence>
 
-              <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2 sm:left-8 sm:top-8">
-                <span className="text-[8px] tracking-[0.16em] text-white sm:text-[9px]">
-                  SELECTED COLLECTION / {String(activeCar + 1).padStart(2, "0")}
+              <div className="absolute left-4 right-4 top-4 flex flex-wrap items-center justify-between gap-3 sm:left-8 sm:right-8 sm:top-8">
+                <span className="text-[8px] font-medium tracking-[0.12em] text-white sm:text-[9px]">
+                  SELECTED COLLECTION · {String(activeCar + 1).padStart(2, "0")}
                 </span>
-                <span className="border border-white/35 bg-black/35 px-2.5 py-1.5 text-[8px] font-semibold tracking-[0.12em] text-white backdrop-blur-sm">
-                  {activeVehicle.model3dUrl ? "TAMPILAN 3D" : "GALERI FOTO 2D"}
-                </span>
+                <div className="flex items-center gap-1 border border-white/25 bg-[#101416]/70 p-1 backdrop-blur-sm" role="group" aria-label="Pilih tampilan kendaraan">
+                  <button
+                    type="button"
+                    onClick={() => setDisplayMode("3d")}
+                    disabled={!activeVehicle.model3dUrl}
+                    aria-pressed={displayMode === "3d" && Boolean(activeVehicle.model3dUrl)}
+                    title={activeVehicle.model3dUrl ? "Tampilkan model 3D" : "Model 3D belum tersedia"}
+                    className={`min-h-10 px-3 text-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${displayMode === "3d" && activeVehicle.model3dUrl ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}
+                  >
+                    3D
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDisplayMode("photo")}
+                    aria-pressed={displayMode === "photo" || !activeVehicle.model3dUrl}
+                    className={`min-h-10 px-3 text-[10px] font-semibold transition-colors ${displayMode === "photo" || !activeVehicle.model3dUrl ? "bg-[#FCFAF5] text-[#101416]" : "text-white hover:bg-white/10"}`}
+                  >
+                    Foto
+                  </button>
+                </div>
               </div>
 
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between sm:bottom-8 sm:left-8 sm:right-8">
@@ -481,6 +493,29 @@ export default function Home() {
               <h3 className="mt-4 text-2xl font-light">Koleksi pilihan sedang disiapkan.</h3>
               <p className="mt-3 text-sm text-[#626B70]">Visit the shop to explore the current inventory.</p>
               <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">JELAJAHI KOLEKSI <ArrowIcon diagonal /></Link>
+            </div>
+          )}
+
+          {cars.length > 1 && (
+            <div className="mt-6 flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Pilih kendaraan dalam Selected Collection">
+              {cars.map((car, index) => (
+                <button
+                  key={car.slug}
+                  type="button"
+                  onClick={() => setActiveCar(index)}
+                  aria-pressed={activeCar === index}
+                  aria-label={`Pilih ${car.brand} ${car.name}`}
+                  className={`group flex min-w-[170px] max-w-[190px] flex-1 items-center gap-3 border p-2 text-left transition-colors sm:min-w-[190px] ${activeCar === index ? "border-[#C5A66A] bg-[#F3F0E8]" : "border-[#D9D5CA] bg-white hover:border-[#A8B0B2]"}`}
+                >
+                  <span className="h-14 w-20 shrink-0 overflow-hidden bg-[#E7E3D9]">
+                    <img src={car.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[10px] text-[#626B70]">{car.brand}</span>
+                    <span className="mt-1 block truncate text-xs font-semibold text-[#202527]">{car.name}</span>
+                  </span>
+                </button>
+              ))}
             </div>
           )}
 
