@@ -4,6 +4,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
+import {
+  COMPARE_STORAGE_KEY,
+  MAX_COMPARE_VEHICLES,
+  VEHICLES_UPDATED_EVENT,
+  normalizeCompareSlugs,
+} from "@/lib/vehicle-compare";
 type Vehicle = {
   slug: string;
   name: string;
@@ -31,9 +37,7 @@ function formatPrice(price: number) {
   }).format(price);
 }
 
-const COMPARE_KEY = "prestige-crown-compare";
-const VEHICLES_UPDATED_EVENT = "prestige-crown-vehicles-updated";
-const MAX_COMPARE = 3;
+const MAX_COMPARE = MAX_COMPARE_VEHICLES;
 
 type Spec = {
   label: string;
@@ -42,7 +46,7 @@ type Spec = {
 
 const specs: Spec[] = [
   { label: "BRAND", getValue: (car) => car.brand },
-  { label: "MODEL YEAR", getValue: (car) => String(car.year) },
+  { label: "MODEL YEAR", getValue: (car) => car.year > 0 ? String(car.year) : "Not recorded" },
   { label: "CATEGORY", getValue: (car) => car.category },
   { label: "CONDITION", getValue: (car) => car.condition },
   { label: "ENGINE POWER", getValue: (car) => car.power },
@@ -59,19 +63,32 @@ function readCompareList(): string[] {
     const stored = localStorage.getItem(COMPARE_KEY);
     const parsed = stored ? JSON.parse(stored) : [];
 
-    if (!Array.isArray(parsed)) return [];
-
-    return parsed
-      .filter((item): item is string => typeof item === "string")
-      .slice(0, MAX_COMPARE);
+    return normalizeCompareSlugs(parsed);
   } catch {
     return [];
   }
 }
 
 function saveCompareList(slugs: string[]) {
-  localStorage.setItem(COMPARE_KEY, JSON.stringify(slugs));
-  window.dispatchEvent(new Event(VEHICLES_UPDATED_EVENT));
+  try {
+    localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(normalizeCompareSlugs(slugs)));
+    window.dispatchEvent(new Event(VEHICLES_UPDATED_EVENT));
+  } catch {
+    // Keep the comparison UI usable when browser storage is unavailable.
+  }
+}
+
+function parseNumericMetric(value: string): number | null {
+  const match = value.match(/-?\\d[\\d.,]*/);
+  if (!match) return null;
+
+  const normalized = match[0]
+    .replace(/\\.(?=\\d{3}(?:\\D|$))/g, "")
+    .replace(/,(?=\\d{3}(?:\\D|$))/g, "")
+    .replace(",", ".");
+  const parsed = Number(normalized);
+
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -98,6 +115,8 @@ export default function ComparePage() {
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [vehiclesLoading, setVehiclesLoading] = useState(true);
+  const [vehiclesError, setVehiclesError] = useState("");
+  const [retryToken, setRetryToken] = useState(0);
   const [search, setSearch] = useState("");
   const [showSelector, setShowSelector] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -126,44 +145,64 @@ export default function ComparePage() {
     let active = true;
 
     async function loadVehicles() {
+      setVehiclesLoading(true);
+      setVehiclesError("");
 
       try {
         const response = await fetch("/api/vehicles", { cache: "no-store" });
         const result = await response.json();
 
         if (!response.ok || !result.success || !Array.isArray(result.data)) {
-          throw new Error("Unable to load comparison vehicles.");
+          throw new Error(result.message || "Unable to load comparison vehicles.");
         }
 
-        const mapped: Vehicle[] = result.data.map((item: Record<string, unknown>) => {
-          const price = Number(item.price || 0);
-          return {
-            slug: String(item.slug || ""),
-            name: String(item.name || ""),
-            brand: String(item.brand || ""),
-            category: String(item.category || ""),
-            year: Number(item.year || 0),
-            condition: "Pre-Owned",
-            power: String(item.power || "Not specified"),
-            transmission: String(item.transmission || "Not specified"),
-            mileage: String(item.mileage || "Not specified"),
-            price,
-            priceLabel: price > 0 ? formatPrice(price) : "Price on request",
-            image: String(item.image || ""),
-            status: String(item.status || "unavailable"),
-            exterior_color: String(item.exterior_color || "Not recorded"),
-            wheel_design: String(item.wheel_design || "Not recorded"),
-            interior_trim: String(item.interior_trim || "Not recorded"),
-          };
-        }).filter((item: Vehicle) => Boolean(item.slug));
+        const mapped: Vehicle[] = result.data
+          .map((item: Record<string, unknown>) => {
+            const rawPrice = Number(item.price ?? 0);
+            const price = Number.isFinite(rawPrice) && rawPrice > 0 ? rawPrice : 0;
+
+            return {
+              slug: String(item.slug || ""),
+              name: String(item.name || ""),
+              brand: String(item.brand || "Not recorded"),
+              category: String(item.category || "Not recorded"),
+              year: Number(item.year || 0),
+              condition: String(item.condition || "Not recorded"),
+              power: String(item.power || "Not recorded"),
+              transmission: String(item.transmission || "Not recorded"),
+              mileage: String(item.mileage || "Not recorded"),
+              price,
+              priceLabel: price > 0 ? formatPrice(price) : "Price on request",
+              image: String(item.image || ""),
+              status: String(item.status || "unavailable"),
+              exterior_color: String(item.exterior_color || "Not recorded"),
+              wheel_design: String(item.wheel_design || "Not recorded"),
+              interior_trim: String(item.interior_trim || "Not recorded"),
+            };
+          })
+          .filter((item: Vehicle) => Boolean(item.slug));
 
         if (active) {
           setVehicles(mapped);
+
+          const storedSlugs = readCompareList();
           const validSlugs = new Set(mapped.map((item) => item.slug));
-          setCompareSlugs((current) => current.filter((slug) => validSlugs.has(slug)));
+          const validCompareSlugs = storedSlugs.filter((slug) => validSlugs.has(slug));
+
+          setCompareSlugs(validCompareSlugs);
+          if (validCompareSlugs.length !== storedSlugs.length) {
+            saveCompareList(validCompareSlugs);
+          }
         }
-      } catch {
-        if (active) setVehicles([]);
+      } catch (error) {
+        if (active) {
+          setVehicles([]);
+          setVehiclesError(
+            error instanceof Error
+              ? error.message
+              : "Unable to load comparison vehicles."
+          );
+        }
       } finally {
         if (active) setVehiclesLoading(false);
       }
@@ -173,7 +212,7 @@ export default function ComparePage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [retryToken]);
 
   const selectedCars = useMemo(
     () => compareSlugs
@@ -219,19 +258,29 @@ export default function ComparePage() {
     setShowSelector(false);
   };
 
-  const lowestPrice = selectedCars.length
-    ? Math.min(...selectedCars.map((car) => car.price))
-    : 0;
+  const pricedCars = selectedCars.filter((car) => car.price > 0);
+  const powerValues = selectedCars
+    .map((car) => parseNumericMetric(car.power))
+    .filter((value): value is number => value !== null);
+  const mileageValues = selectedCars
+    .map((car) => parseNumericMetric(car.mileage))
+    .filter((value): value is number => value !== null);
+  const yearValues = selectedCars
+    .map((car) => car.year)
+    .filter((year) => Number.isFinite(year) && year > 0);
 
-  const highestPower = selectedCars.length
-    ? Math.max(
-        ...selectedCars.map((car) => Number.parseInt(car.power, 10) || 0)
-      )
-    : 0;
-
-  const newestYear = selectedCars.length
-    ? Math.max(...selectedCars.map((car) => car.year))
-    : 0;
+  const lowestPrice = pricedCars.length
+    ? Math.min(...pricedCars.map((car) => car.price))
+    : null;
+  const highestPrice = pricedCars.length
+    ? Math.max(...pricedCars.map((car) => car.price))
+    : null;
+  const highestPower = powerValues.length ? Math.max(...powerValues) : null;
+  const lowestMileage = mileageValues.length ? Math.min(...mileageValues) : null;
+  const newestYear = yearValues.length ? Math.max(...yearValues) : null;
+  const priceSpread = lowestPrice !== null && highestPrice !== null
+    ? highestPrice - lowestPrice
+    : null;
 
   const getDifference = (spec: Spec) => {
     const values = selectedCars.map((car) => spec.getValue(car));
@@ -242,19 +291,24 @@ export default function ComparePage() {
     car: (typeof vehicles)[number],
     spec: Spec
   ) => {
-    if (spec.label === "PRICE" && car.price === lowestPrice) {
+    if (spec.label === "PRICE" && lowestPrice !== null && car.price > 0 && car.price === lowestPrice) {
       return "lowest";
     }
 
     if (
       spec.label === "ENGINE POWER" &&
-      Number.parseInt(car.power, 10) === highestPower
+      highestPower !== null &&
+      parseNumericMetric(car.power) === highestPower
     ) {
       return "highest";
     }
 
-    if (spec.label === "MODEL YEAR" && car.year === newestYear) {
+    if (spec.label === "MODEL YEAR" && newestYear !== null && car.year === newestYear) {
       return "newest";
+    }
+
+    if (spec.label === "MILEAGE" && lowestMileage !== null && parseNumericMetric(car.mileage) === lowestMileage) {
+      return "lowest-mileage";
     }
 
     return "";
@@ -271,6 +325,41 @@ export default function ComparePage() {
             <div className="pc-skeleton pc-skeleton--light h-64" />
             <div className="pc-skeleton pc-skeleton--light h-64" />
             <div className="pc-skeleton pc-skeleton--light h-64" />
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  if (vehiclesError) {
+    return (
+      <main className="min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#202527]">
+        <SiteHeader />
+        <section className="mx-auto flex min-h-[70vh] max-w-[1100px] flex-col justify-center px-5 pb-16 pt-32 sm:px-8 md:px-12">
+          <SectionLabel>COLLECTION DATA</SectionLabel>
+          <h1 className="mt-5 max-w-3xl font-serif text-4xl leading-tight tracking-tight md:text-6xl">
+            Comparison could not be loaded.
+          </h1>
+          <p className="mt-5 max-w-xl text-sm leading-7 text-[#626B70]">
+            Vehicle information is temporarily unavailable. Please try again.
+          </p>
+          <p className="mt-3 max-w-xl break-words text-xs text-[#626B70]">
+            {vehiclesError}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => setRetryToken((current) => current + 1)}
+              className="min-h-11 bg-[#202527] px-6 text-xs font-semibold tracking-[.12em] text-white transition hover:bg-[#3B4549] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A66A]"
+            >
+              TRY AGAIN
+            </button>
+            <Link
+              href="/shop"
+              className="flex min-h-11 items-center border border-[#A8B0B2] px-6 text-xs font-semibold tracking-[.12em] transition hover:border-[#202527] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A66A]"
+            >
+              BACK TO COLLECTION
+            </Link>
           </div>
         </section>
       </main>
@@ -566,46 +655,59 @@ export default function ComparePage() {
                   The highlights.
                 </h2>
 
-                <div className="mt-7 grid gap-3 md:grid-cols-3">
+                <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[8px] font-semibold tracking-[.16em] text-[#858680]">
-                      LOWEST LISTED PRICE
-                    </p>
-                    <p className="mt-4 text-xl font-light">
-                      {selectedCars.find((car) => car.price === lowestPrice)?.name}
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-[#a18a5c]">
-                      {formatPrice(lowestPrice)}
-                    </p>
+                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">LOWEST LISTED PRICE</p>
+                    <p className="mt-4 text-lg font-medium">{lowestPrice !== null ? selectedCars.find((car) => car.price === lowestPrice)?.name : "Not recorded"}</p>
+                    <p className="mt-2 text-sm text-[#8C6D35]">{lowestPrice !== null ? formatPrice(lowestPrice) : "No verified price"}</p>
                   </div>
 
                   <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[8px] font-semibold tracking-[.16em] text-[#858680]">
-                      HIGHEST ENGINE POWER
-                    </p>
-                    <p className="mt-4 text-xl font-light">
-                      {
-                        selectedCars.find(
-                          (car) =>
-                            Number.parseInt(car.power, 10) === highestPower
-                        )?.name
-                      }
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-[#a18a5c]">
-                      {highestPower} PS
-                    </p>
+                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">HIGHEST RECORDED POWER</p>
+                    <p className="mt-4 text-lg font-medium">{highestPower !== null ? selectedCars.find((car) => parseNumericMetric(car.power) === highestPower)?.name : "Not recorded"}</p>
+                    <p className="mt-2 text-sm text-[#8C6D35]">{highestPower !== null ? String(highestPower) + " PS" : "No verified power value"}</p>
                   </div>
 
                   <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[8px] font-semibold tracking-[.16em] text-[#858680]">
-                      LATEST MODEL YEAR
-                    </p>
-                    <p className="mt-4 text-xl font-light">
-                      {selectedCars.find((car) => car.year === newestYear)?.name}
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-[#a18a5c]">
-                      {newestYear}
-                    </p>
+                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">LOWEST RECORDED MILEAGE</p>
+                    <p className="mt-4 text-lg font-medium">{lowestMileage !== null ? selectedCars.find((car) => parseNumericMetric(car.mileage) === lowestMileage)?.name : "Not recorded"}</p>
+                    <p className="mt-2 text-sm text-[#8C6D35]">{lowestMileage !== null ? new Intl.NumberFormat("id-ID").format(lowestMileage) + " km" : "No numeric mileage recorded"}</p>
+                  </div>
+
+                  <div className="border border-[#e5e4de] bg-white p-6">
+                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">LATEST MODEL YEAR</p>
+                    <p className="mt-4 text-lg font-medium">{newestYear !== null ? selectedCars.find((car) => car.year === newestYear)?.name : "Not recorded"}</p>
+                    <p className="mt-2 text-sm text-[#8C6D35]">{newestYear ?? "No verified year"}</p>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid gap-3 md:grid-cols-[.8fr_1.2fr]">
+                  <div className="border border-[#e5e4de] bg-[#F3F0E8] p-5">
+                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">PRICE DIFFERENCE</p>
+                    <p className="mt-3 text-2xl font-medium">{priceSpread !== null ? formatCompactPrice(priceSpread) : "Not recorded"}</p>
+                    <p className="mt-2 text-xs leading-6 text-[#626B70]">Difference between the highest and lowest listed prices.</p>
+                  </div>
+                  <div className="border border-[#e5e4de] bg-white p-5">
+                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">VEHICLE ADVANTAGES</p>
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      {selectedCars.map((car) => {
+                        const advantages = [
+                          lowestPrice !== null && car.price > 0 && car.price === lowestPrice ? "Lowest listed price" : null,
+                          highestPower !== null && parseNumericMetric(car.power) === highestPower ? "Highest recorded power" : null,
+                          lowestMileage !== null && parseNumericMetric(car.mileage) === lowestMileage ? "Lowest recorded mileage" : null,
+                          newestYear !== null && car.year === newestYear ? "Latest model year" : null,
+                        ].filter((item): item is string => Boolean(item));
+
+                        return (
+                          <div key={car.slug} className="border-l border-[#C5A66A] pl-3">
+                            <p className="text-xs font-semibold">{car.name}</p>
+                            <p className="mt-2 text-xs leading-5 text-[#626B70]">
+                              {advantages.length ? advantages.join(" · ") : "No standout metric in the recorded specifications."}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               </section>
@@ -692,7 +794,9 @@ export default function ComparePage() {
                                       ? "LOWEST PRICE"
                                       : highlight === "highest"
                                         ? "HIGHEST POWER"
-                                        : "LATEST YEAR"}
+                                        : highlight === "lowest-mileage"
+                                          ? "LOWEST MILEAGE"
+                                          : "LATEST YEAR"}
                                   </span>
                                 )}
                               </td>
@@ -701,14 +805,24 @@ export default function ComparePage() {
                         </tr>
                       );
                     })}
+                    <tr className="border-t border-[#D9D5CA] bg-[#F3F0E8]">
+                      <td className="px-5 py-5 text-[9px] font-semibold tracking-[.12em] text-[#626B70]">PRICE DIFFERENCE</td>
+                      {selectedCars.map((car) => (
+                        <td key={car.slug} className="border-l border-[#D9D5CA] px-5 py-5 text-xs font-medium text-[#202527]">
+                          {lowestPrice !== null && car.price > 0
+                            ? car.price === lowestPrice
+                              ? "Lowest listed price"
+                              : "+" + formatPrice(car.price - lowestPrice)
+                            : "Not recorded"}
+                        </td>
+                      ))}
+                    </tr>
                   </tbody>
                 </table>
               </div>
 
               <p className="mt-4 text-[9px] leading-6 text-[#999991]">
-                Comparison insights are based on the vehicle information
-                currently available in our collection. Actual specifications,
-                prices, and availability should be confirmed with our team.
+                Comparison insights use the vehicle information currently recorded in the collection. Engine capacity, torque, and dimensions are omitted because they are not currently exposed by the vehicle record used on this page. Confirm specifications and availability with the showroom team.
               </p>
             </section>
 
