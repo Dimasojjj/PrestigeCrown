@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
 import SiteHeader from "../components/SiteHeader";
 
 const principles = [
@@ -40,45 +43,74 @@ const identity = [
   },
 ];
 
+const reveal = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 },
+};
+
 export default function AboutPage() {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <main className="min-h-screen bg-[#F3F0E8] text-[#202527]">
+    <main className="pc-about-page min-h-screen bg-[#F3F0E8] text-[#202527]">
       <SiteHeader />
 
-      <section className="relative overflow-hidden bg-[#101416] px-5 pb-16 pt-32 text-[#F3F0E8] sm:px-8 sm:pb-24 sm:pt-36 lg:px-20 lg:pb-28">
-        <div className="pointer-events-none absolute -right-20 -top-24 select-none font-serif text-[22rem] leading-none text-white/[.035] sm:text-[32rem]">C</div>
+      <section className="pc-about-opening relative isolate overflow-hidden bg-[#101416] px-5 pb-16 pt-32 text-[#F3F0E8] sm:px-8 sm:pb-24 sm:pt-36 lg:px-20 lg:pb-28">
+        <div className="pc-about-opening__monogram" aria-hidden="true">C</div>
+        <div className="pc-about-opening__rule" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
-          <div>
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 28, clipPath: "inset(0 0 16% 0)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
             <p className="text-[9px] font-semibold tracking-[.24em] text-[#D8C49A]">PRESTIGE CROWN / ABOUT US</p>
-            <h1 className="mt-6 max-w-5xl text-[clamp(3rem,8vw,7.6rem)] font-light leading-[.88] tracking-[-.07em]">
+            <h1 className="pc-about-display mt-6 max-w-5xl text-[clamp(3rem,8vw,7.6rem)] font-light leading-[.88] tracking-[-.07em]">
               A world shaped by <span className="font-serif italic text-[#D8C49A]">automotive character.</span>
             </h1>
-          </div>
-          <div className="max-w-lg lg:justify-self-end">
+          </motion.div>
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, x: 22 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.16 }}
+            className="max-w-lg lg:justify-self-end"
+          >
             <p className="text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
               Prestige Crown is a considered automotive showroom built around the appreciation of distinctive vehicles, clear information, and a more personal way to explore a collection.
             </p>
             <p className="mt-7 border-t border-white/20 pt-4 text-[9px] font-semibold tracking-[.2em] text-white/45">
               OUR STORY / OUR POINT OF VIEW
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       <section className="px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-28">
         <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[.55fr_1.45fr] lg:gap-20">
-          <div>
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
+          >
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">01 / WHO WE ARE</p>
             <p className="mt-5 max-w-xs font-serif text-3xl italic leading-tight text-[#101416]">A showroom with a collector's point of view.</p>
-          </div>
-          <div>
-            <h2 className="max-w-5xl text-3xl font-light leading-[1.08] tracking-[-.05em] sm:text-4xl lg:text-6xl">
+          </motion.div>
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: reduceMotion ? 0.01 : 0.7, delay: reduceMotion ? 0 : 0.08 }}
+          >
+            <h2 className="pc-about-display max-w-5xl text-3xl font-light leading-[1.08] tracking-[-.05em] sm:text-4xl lg:text-6xl">
               We believe the right vehicle is more than a specification sheet. It is a combination of design, engineering, condition, and the feeling it creates.
             </h2>
             <p className="mt-8 max-w-3xl text-sm leading-7 text-[#626B70] sm:text-base sm:leading-8">
               That belief shapes how Prestige Crown presents its collection. We bring the important details forward, make room for a closer look, and give every enquiry a clear path to a real conversation. We do not claim a vehicle is perfect; we aim to present the information available so each visitor can ask better questions.
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -87,57 +119,93 @@ export default function AboutPage() {
           <div className="flex flex-col justify-between gap-5 border-b border-[#202527]/20 pb-7 sm:flex-row sm:items-end">
             <div>
               <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">02 / OUR PRINCIPLES</p>
-              <h2 className="mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">What defines the way we work.</h2>
+              <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">What defines the way we work.</h2>
             </div>
             <p className="max-w-sm text-xs leading-6 text-[#626B70]">A consistent standard across the collection, the information, and the people who help you explore it.</p>
           </div>
-          <div className="grid gap-8 pt-8 md:grid-cols-3 md:gap-10">
+          <motion.div
+            className="pc-about-principles grid gap-8 pt-8 md:grid-cols-3 md:gap-10"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={{ visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.12 } } }}
+          >
             {principles.map((item) => (
-              <article key={item.number} className="border-t border-[#202527]/20 pt-5">
+              <motion.article
+                key={item.number}
+                variants={reveal}
+                transition={{ duration: reduceMotion ? 0.01 : 0.55, ease: [0.16, 1, 0.3, 1] }}
+                className="pc-about-principle border-t border-[#202527]/20 pt-5"
+              >
                 <p className="text-[10px] font-semibold tracking-[.18em] text-[#C5A66A]">{item.number}</p>
                 <h3 className="mt-5 text-2xl font-light tracking-[-.04em]">{item.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-[#626B70]">{item.description}</p>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      <section className="bg-[#101416] px-5 py-16 text-[#F3F0E8] sm:px-8 sm:py-24 lg:px-20 lg:py-28">
+      <section className="pc-about-identity overflow-hidden bg-[#101416] px-5 py-16 text-[#F3F0E8] sm:px-8 sm:py-24 lg:px-20 lg:py-28">
         <div className="mx-auto max-w-[1400px]">
-          <div className="max-w-3xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={reveal}
+            transition={{ duration: reduceMotion ? 0.01 : 0.6 }}
+            className="max-w-3xl"
+          >
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#D8C49A]">03 / BRAND IDENTITY</p>
-            <h2 className="mt-4 text-3xl font-light tracking-[-.05em] sm:text-5xl">The meaning behind the Crown.</h2>
-          </div>
-          <div className="mt-10 grid gap-0 border-y border-white/20 md:grid-cols-3 md:divide-x md:divide-white/20">
+            <h2 className="pc-about-display mt-4 text-3xl font-light tracking-[-.05em] sm:text-5xl">The meaning behind the Crown.</h2>
+          </motion.div>
+          <motion.div
+            className="mt-10 grid gap-0 border-y border-white/20 md:grid-cols-3 md:divide-x md:divide-white/20"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={{ visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.12 } } }}
+          >
             {identity.map((item) => (
-              <article key={item.code} className="py-7 md:px-7 md:first:pl-0 md:last:pr-0">
+              <motion.article
+                key={item.code}
+                variants={reveal}
+                transition={{ duration: reduceMotion ? 0.01 : 0.55 }}
+                className="pc-about-identity-card py-7 md:px-7 md:first:pl-0 md:last:pr-0"
+              >
                 <p className="text-[9px] font-semibold tracking-[.2em] text-[#D8C49A]">{item.code}</p>
                 <h3 className="mt-5 text-2xl font-light">{item.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-white/60">{item.text}</p>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-20">
-        <div className="mx-auto flex max-w-[1400px] flex-col justify-between gap-7 border-b border-[#202527]/20 pb-8 sm:flex-row sm:items-end">
+        <motion.div
+          className="mx-auto flex max-w-[1400px] flex-col justify-between gap-7 border-b border-[#202527]/20 pb-8 sm:flex-row sm:items-end"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={reveal}
+          transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
+        >
           <div>
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">CONTINUE EXPLORING</p>
-            <h2 className="mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">Discover the collection. Experience the difference.</h2>
+            <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">Discover the collection. Experience the difference.</h2>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/shop" className="inline-flex min-h-12 items-center justify-center bg-[#101416] px-6 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C5A66A]">EXPLORE COLLECTION ↗</Link>
-            <Link href="/services" className="inline-flex min-h-12 items-center justify-center border border-[#202527]/25 px-6 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">THE EXPERIENCE ↗</Link>
+            <Link href="/shop" className="pc-about-cta pc-about-cta--primary">EXPLORE COLLECTION <span aria-hidden="true">↗</span></Link>
+            <Link href="/services" className="pc-about-cta pc-about-cta--secondary">THE EXPERIENCE <span aria-hidden="true">↗</span></Link>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       <footer className="bg-[#101416] px-5 py-8 text-white/45 sm:px-8 lg:px-20">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-3 text-[9px] tracking-[.14em] sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 PRESTIGE CROWN</span>
-          <span>THE COLLECTOR'S WORLD</span>
+          <span>DRIVE YOUR PRESTIGE</span>
         </div>
       </footer>
     </main>
