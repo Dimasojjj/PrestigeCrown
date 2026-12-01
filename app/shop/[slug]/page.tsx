@@ -38,6 +38,31 @@ type VehicleDetail = {
 const WISHLIST_KEY = "prestige-crown-wishlist";
 const COMPARE_KEY = "prestige-crown-compare";
 const UPDATE_EVENT = "prestige-crown-vehicles-updated";
+const paintOptions = [
+  { value: "Carrara White", hex: "#E7E4DA" },
+  { value: "Jet Black", hex: "#171C19" },
+  { value: "Guards Red", hex: "#A62E28" },
+  { value: "Racing Blue", hex: "#214E8A" },
+  { value: "Crown Gold", hex: "#A98745" },
+];
+
+const wheelOptions = [
+  { value: "Classic", hex: "#A9AEA8" },
+  { value: "Sport", hex: "#555B58" },
+  { value: "Performance", hex: "#202723" },
+];
+
+const interiorOptions = [
+  { value: "Black Leather", hex: "#272A28" },
+  { value: "Tan Leather", hex: "#A87545" },
+  { value: "Bordeaux", hex: "#652D3A" },
+];
+
+function matchChoice(value: string, choices: { value: string }[], fallback: string) {
+  const normalized = value.toLowerCase();
+  return choices.find((choice) => normalized.includes(choice.value.toLowerCase()))?.value || fallback;
+}
+
 
 function readStoredList(key: string): string[] {
   try {
@@ -184,6 +209,7 @@ function VehicleDetailContent() {
 
   const [activeImage, setActiveImage] = useState(0);
   const [show3d, setShow3d] = useState(false);
+  const [configuration, setConfiguration] = useState({ paint: "Carrara White", wheel: "Classic", interior: "Black Leather" });
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
   const [storageReady, setStorageReady] = useState(false);
@@ -229,6 +255,11 @@ function VehicleDetailContent() {
         const price = Number(vehicle.price || 0);
 
         if (active) {
+          setConfiguration({
+            paint: matchChoice(String(vehicle.exterior_color || ""), paintOptions, "Carrara White"),
+            wheel: matchChoice(String(vehicle.wheel_design || ""), wheelOptions, "Classic"),
+            interior: matchChoice(String(vehicle.interior_trim || ""), interiorOptions, "Black Leather"),
+          });
           setCar({
             slug: String(vehicle.slug),
             name: String(vehicle.name || ""),
@@ -401,11 +432,13 @@ function VehicleDetailContent() {
     name: car.name,
   };
 
-  const selectedConfiguration = {
-    paint: car.exterior_color,
-    wheel: car.wheel_design,
-    interior: car.interior_trim,
-  };
+  const selectedConfiguration = car.condition === "New"
+    ? configuration
+    : {
+        paint: car.exterior_color,
+        wheel: car.wheel_design,
+        interior: car.interior_trim,
+      };
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-[#171C19]">
@@ -495,7 +528,7 @@ function VehicleDetailContent() {
               <VehicleConcierge
                 vehicle={conciergeVehicle}
                 configuration={selectedConfiguration}
-                mode="enquiry"
+                mode={car.condition === "New" ? "both" : "enquiry"}
               />
             </div>
           </div>
@@ -602,6 +635,7 @@ function VehicleDetailContent() {
                       modelUrl={car.model_3d_url}
                       imageUrl={gallery[0] || car.image}
                       alt={`${car.brand} ${car.name} interactive 3D model`}
+                      configuration={car.condition === "New" ? configuration : undefined}
                     />
                   </motion.div>
                 ) : (
@@ -684,6 +718,89 @@ function VehicleDetailContent() {
           </p>
         </motion.div>
       </section>
+
+      {car.condition === "New" && (
+        <section id="configure" className="border-y border-[#C9C5BA] bg-[#F5F2E9] px-5 py-12 sm:px-8 sm:py-16 lg:px-14">
+          <div className="mx-auto grid max-w-[1500px] gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+            <div>
+              <SectionLabel>CONFIGURATION STUDIO / NEW VEHICLES</SectionLabel>
+              <h2 className="mt-4 max-w-lg text-3xl font-light tracking-[-.05em] sm:text-4xl">Make the specification your own.</h2>
+              <p className="mt-4 max-w-lg text-xs leading-6 text-[#68716B] sm:text-sm sm:leading-7">
+                Explore available colour and trim preferences. Your selections are sent to Concierge as a request, not as a confirmed factory order.
+              </p>
+              <div className="mt-8 border-l-2 border-[#A64F3D] bg-white px-4 py-4 text-[10px] leading-6 text-[#68716B]">
+                Live colour previews require the uploaded GLB to contain clearly named materials: Body/Paint/Exterior, Wheel/Rim, and Interior/Seat/Dashboard/Trim. Wheel selection changes the finish preview, not the wheel geometry.
+              </div>
+            </div>
+
+            <div className="space-y-8">
+              <div>
+                <div className="mb-4 flex items-center justify-between gap-4">
+                  <h3 className="text-[10px] font-semibold tracking-[.17em]">01 / EXTERIOR PAINT</h3>
+                  <span className="text-[10px] text-[#68716B]">{configuration.paint}</span>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {paintOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => setConfiguration((current) => ({ ...current, paint: option.value }))}
+                      aria-label={option.value}
+                      aria-pressed={configuration.paint === option.value}
+                      className={`flex min-h-16 min-w-16 flex-col items-center justify-center gap-2 border bg-white p-2 transition ${configuration.paint === option.value ? "border-[#A64F3D] ring-1 ring-[#A64F3D]" : "border-[#C9C5BA] hover:border-[#A64F3D]"}`}
+                    >
+                      <span className="h-6 w-6 rounded-full border border-black/10" style={{ backgroundColor: option.hex }} />
+                      <span className="text-[7px] font-semibold tracking-[.08em]">{option.value}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-4 flex items-center justify-between gap-4">
+                  <h3 className="text-[10px] font-semibold tracking-[.17em]">02 / WHEEL FINISH</h3>
+                  <span className="text-[10px] text-[#68716B]">{configuration.wheel}</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {wheelOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => setConfiguration((current) => ({ ...current, wheel: option.value }))}
+                      aria-pressed={configuration.wheel === option.value}
+                      className={`flex min-h-11 items-center gap-3 border px-4 text-[9px] font-semibold tracking-[.12em] transition ${configuration.wheel === option.value ? "border-[#A64F3D] bg-[#171C19] text-white" : "border-[#C9C5BA] bg-white text-[#424A45] hover:border-[#A64F3D]"}`}
+                    >
+                      <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: option.hex }} />
+                      {option.value}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-4 flex items-center justify-between gap-4">
+                  <h3 className="text-[10px] font-semibold tracking-[.17em]">03 / INTERIOR TRIM</h3>
+                  <span className="text-[10px] text-[#68716B]">{configuration.interior}</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {interiorOptions.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      onClick={() => setConfiguration((current) => ({ ...current, interior: option.value }))}
+                      aria-pressed={configuration.interior === option.value}
+                      className={`flex min-h-11 items-center gap-3 border px-4 text-[9px] font-semibold tracking-[.12em] transition ${configuration.interior === option.value ? "border-[#A64F3D] bg-[#171C19] text-white" : "border-[#C9C5BA] bg-white text-[#424A45] hover:border-[#A64F3D]"}`}
+                    >
+                      <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: option.hex }} />
+                      {option.value}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* VEHICLE OVERVIEW */}
       <section className="border-y border-[#C9C5BA] bg-[#E8E3D7] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
