@@ -535,7 +535,7 @@ export default function Home() {
           )}
 
           {cars.length > 1 && (
-            <div className="pc-collection-navigation mt-7" aria-label="Navigasi Selected Collection">
+            <div className="pc-collection-navigation mt-7" aria-label="Selected Collection navigation">
               <div className="mb-3 flex items-center justify-between gap-4">
                 <span className="text-[9px] font-semibold tracking-[.18em] text-[#626B70]">COLLECTION INDEX</span>
                 <span className="tabular-nums text-[10px] font-semibold tracking-[.16em] text-[#202527]" aria-live="polite">
@@ -857,7 +857,7 @@ export default function Home() {
             </div>
 
             <div>
-              <p className="pc-footer-heading">KONTAK</p>
+              <p className="pc-footer-heading">CONTACT</p>
               <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
                 <a href="#contact" className="pc-footer-link">Contact</a>
                 <a href="mailto:hello@prestigecrown.com" className="pc-footer-link">
@@ -868,7 +868,7 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col justify-between gap-4 pt-7 text-[9px] tracking-[0.15em] text-white/35 md:flex-row">
-            <p>© 2026 PRESTIGE CROWN. HAK CIPTA DILINDUNGI.</p>
+            <p>© 2026 PRESTIGE CROWN. ALL RIGHTS RESERVED.</p>
             <p>A CONSIDERED AUTOMOTIVE COLLECTION.</p>
           </div>
         </div>
