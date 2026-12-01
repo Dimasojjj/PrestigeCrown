@@ -2074,3 +2074,54 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 20 — CINEMATIC COLLECTION NAVIGATION */
+.pc-collection-navigation {
+  min-width: 0;
+}
+.pc-collection-navigation > div:last-child {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(197 166 106 / 55%) transparent;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-inline: contain;
+}
+.pc-collection-thumb {
+  min-height: 78px;
+  scroll-snap-align: start;
+  isolation: isolate;
+}
+.pc-collection-thumb:focus-visible {
+  outline: 2px solid #C5A66A;
+  outline-offset: 3px;
+}
+.pc-collection-thumb__indicator {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #C5A66A;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+}
+.pc-collection-thumb.is-active .pc-collection-thumb__indicator {
+  transform: scaleX(1);
+}
+.pc-collection-thumb:not(.is-active):hover {
+  background: #F8F6F0;
+}
+@media (max-width: 640px) {
+  .pc-collection-navigation {
+    margin-top: 1.25rem;
+  }
+  .pc-collection-thumb {
+    min-width: 174px;
+    max-width: 190px;
+    min-height: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-collection-thumb__indicator {
+    transition: none;
+  }
+}
