@@ -114,6 +114,7 @@ export default function Home() {
   const [displayMode, setDisplayMode] = useState<"3d" | "photo">("3d");
   const [quickViewOpen, setQuickViewOpen] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
+  const storyRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -176,6 +177,13 @@ export default function Home() {
   // The hero photograph simply recedes into the page while scrolling.
   const heroImageY = useTransform(scrollYProgress, [0, 1], ["0%", "7%"]);
   const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
+
+  const { scrollYProgress: storyProgress } = useScroll({
+    target: storyRef,
+    offset: ["start end", "end start"],
+  });
+  const storyImageY = useTransform(storyProgress, [0, 1], ["-5%", "5%"]);
+  const storyImageScale = useTransform(storyProgress, [0, 1], [1.08, 1]);
 
   const nextCar = () => {
     if (cars.length < 2) return;
@@ -526,6 +534,83 @@ export default function Home() {
         </div>
       </section>
 
+
+
+      {/* CINEMATIC VEHICLE STORY — scroll-led editorial sequence */}
+      {activeVehicle && (
+        <section
+          ref={storyRef}
+          className="pc-vehicle-story relative overflow-hidden bg-[#101416] text-white"
+          aria-labelledby="vehicle-story-title"
+        >
+          <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:px-20 lg:py-32">
+            <div className="lg:sticky lg:top-24 lg:h-[min(72vh,680px)] lg:self-start">
+              <div className="relative h-[340px] overflow-hidden border border-white/10 bg-[#171D20] sm:h-[480px] lg:h-full">
+                <motion.div
+                  style={reduceMotion ? undefined : { y: storyImageY, scale: storyImageScale }}
+                  className="absolute inset-0"
+                >
+                  <img
+                    src={activeVehicle.image}
+                    alt={activeVehicle.brand + " " + activeVehicle.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </motion.div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101416]/90 via-transparent to-[#101416]/10" />
+                <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8">
+                  <p className="text-[9px] tracking-[.24em] text-[#D8C49A]">THE SELECTED SUBJECT</p>
+                  <p className="mt-2 font-[family-name:var(--font-cormorant)] text-3xl font-medium sm:text-5xl">{activeVehicle.name}</p>
+                  <p className="mt-1 text-[9px] tracking-[.2em] text-white/60">{activeVehicle.brand} · {activeVehicle.year}</p>
+                </div>
+                <div className="absolute right-5 top-5 border border-white/20 bg-[#101416]/65 px-3 py-2 text-[8px] tracking-[.18em] text-white/80 backdrop-blur-sm">PRESTIGE / 01</div>
+              </div>
+              <div className="mt-4 h-px overflow-hidden bg-white/15">
+                <motion.div className="h-full origin-left bg-[#C5A66A]" style={{ scaleX: reduceMotion ? 1 : storyProgress }} />
+              </div>
+              <p className="mt-3 text-[8px] tracking-[.18em] text-white/35">SCROLL TO EXPLORE THE DETAILS</p>
+            </div>
+
+            <div className="flex flex-col justify-center">
+              <div className="mb-12 lg:mb-20">
+                <p className="pc-section-index !text-[#D8C49A]">A CLOSER LOOK / SELECTED COLLECTION</p>
+                <h2 id="vehicle-story-title" className="pc-editorial-title mt-5 max-w-xl text-4xl leading-[.98] text-white sm:text-6xl">
+                  Lebih dari sekadar <span className="font-light italic text-[#D8C49A]">tampilan.</span>
+                </h2>
+                <p className="mt-5 max-w-md text-sm leading-7 text-white/55">
+                  Kenali kendaraan pilihan melalui detail yang membentuk karakter, bukan hanya kesan pertama.
+                </p>
+              </div>
+
+              <div className="pc-vehicle-story__chapters">
+                {[
+                  { number: "01", title: "Design language", body: "Perhatikan proporsi, garis bodi, dan detail visual yang memberi identitas pada setiap kendaraan." },
+                  { number: "02", title: "Character & capability", body: "Lihat tahun, jarak tempuh, transmisi, dan informasi performa " + activeVehicle.name + " yang tersedia pada katalog." },
+                  { number: "03", title: "Explore your way", body: "Lanjutkan ke galeri dan tampilan 3D jika tersedia, lalu temukan informasi unit secara lebih lengkap." },
+                ].map((chapter) => (
+                  <motion.article
+                    key={chapter.number}
+                    initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.35 }}
+                    transition={{ duration: reduceMotion ? 0.12 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+                    className="pc-vehicle-story__chapter group grid grid-cols-[48px_1fr] gap-4 border-t border-white/15 py-8 sm:grid-cols-[64px_1fr] sm:gap-6 sm:py-10"
+                  >
+                    <span className="pt-1 text-[10px] tracking-[.18em] text-[#D8C49A]">{chapter.number}</span>
+                    <div>
+                      <h3 className="font-[family-name:var(--font-cormorant)] text-3xl font-medium tracking-[-.02em] text-white transition-colors group-hover:text-[#D8C49A] sm:text-4xl">{chapter.title}</h3>
+                      <p className="mt-3 max-w-md text-xs leading-7 text-white/50 sm:text-sm">{chapter.body}</p>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+              <Link href={"/shop/" + activeVehicle.slug} className="pc-gold-button mt-8 w-fit">
+                EXPLORE THIS VEHICLE <ArrowIcon diagonal />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )
 
       {/* THE EXPERIENCE */}
       <section id="experience" className="pc-dark-surface relative overflow-hidden px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-28">
