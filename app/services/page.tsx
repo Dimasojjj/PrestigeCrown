@@ -243,7 +243,7 @@ export default function ServicesPage() {
                 <div className="flex gap-2">
                   <button
                     type="button"
-                    aria-label="Tahap sebelumnya"
+                    aria-label="Previous step"
                     onClick={() => setActiveStep((current) => (current + journey.length - 1) % journey.length)}
                     className="pc-experience-arrow"
                   >
@@ -251,7 +251,7 @@ export default function ServicesPage() {
                   </button>
                   <button
                     type="button"
-                    aria-label="Tahap berikutnya"
+                    aria-label="Next step"
                     onClick={() => setActiveStep((current) => (current + 1) % journey.length)}
                     className="pc-experience-arrow"
                   >
