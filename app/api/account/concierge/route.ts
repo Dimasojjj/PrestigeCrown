@@ -342,6 +342,8 @@ export async function POST(request: Request) {
       wheel,
       interior,
       enquiry_type,
+      driver_eligibility_confirmed,
+      driver_license_confirmed,
       note,
     } = body;
 
@@ -372,6 +374,8 @@ export async function POST(request: Request) {
         "specifications",
         "test_drive",
         "financing",
+        "vehicle_inspection",
+        "purchase_intention",
         "other",
       ].includes(enquiry_type)
     ) {
@@ -380,6 +384,8 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+
+    if (type === "enquiry" && enquiry_type === "test_drive" && (driver_eligibility_confirmed !== true || driver_license_confirmed !== true)) return NextResponse.json({ success: false, message: "Test drives require a legally eligible adult driver with a valid driving licence." }, { status: 400 });
 
     if (
       type === "configuration" &&
@@ -502,6 +508,7 @@ export async function POST(request: Request) {
           enquiry_type,
           message: typeof note === "string" ? note.trim() : "",
           status: "pending",
+          ...(enquiry_type === "test_drive" ? { driver_eligibility_confirmed: true, driver_license_confirmed: true } : {}),
         })
         .select("id")
         .single();
