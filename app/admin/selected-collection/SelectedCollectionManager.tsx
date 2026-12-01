@@ -110,9 +110,9 @@ export default function SelectedCollectionAdminPage() {
 
           {feedback && <div role="status" className={`mt-5 border px-4 py-3 text-xs ${feedback.type === "success" ? "border-[#C5A66A]/50 bg-[#F8F4EA] text-[#69542D]" : "border-red-200 bg-red-50 text-red-700"}`}>{feedback.message}</div>}
 
-          <div className="mt-8 flex items-center justify-between gap-3">
+          <div className="mt-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div><p className="text-[9px] font-semibold tracking-[.18em] text-[#C5A66A]">HOMEPAGE PRESENTATION</p><h2 className="mt-2 text-2xl font-light">Curated order</h2></div>
-            <span className="text-[9px] tracking-[.12em] text-[#626B70]">DRAG-FREE · USE ARROWS TO REORDER</span>
+            <Link href="/#collection" target="_blank" className="text-[9px] font-semibold tracking-[.14em] text-[#8C6D35] hover:text-[#101416]">PREVIEW HOMEPAGE ↗</Link>
           </div>
 
           {loading ? <div className="mt-5 border border-[#D9D5CA] bg-white p-10 text-center text-xs text-[#626B70]">Memuat Selected Collection...</div> :
