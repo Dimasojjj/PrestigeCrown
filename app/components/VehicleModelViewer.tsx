@@ -234,10 +234,19 @@ export default function VehicleModelViewer({
         <span className="pc-model-studio__plinth" />
       </div>
 
-      {showFallback && imageUrl && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#171D20] p-5">
-          <img src={imageUrl} alt={alt} className="h-full w-full object-contain" />
-          <span className="absolute bottom-4 left-4 border border-white/20 bg-[#101416]/90 px-3 py-2 text-[10px] text-white">PHOTO FALLBACK · 3D TIDAK TERSEDIA</span>
+      {showFallback && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 bg-[#171D20] p-5 text-center">
+          {imageUrl ? (
+            <img src={imageUrl} alt={alt} className="h-full min-h-0 w-full object-contain" />
+          ) : (
+            <div className="flex min-h-48 w-full flex-col items-center justify-center border border-white/10 px-5">
+              <span className="text-[10px] font-semibold tracking-[.2em] text-[#D8C49A]">PRESTIGE CROWN</span>
+              <span className="mt-3 text-sm text-white/75">Pratinjau kendaraan belum tersedia.</span>
+            </div>
+          )}
+          <span className="shrink-0 border border-white/20 bg-[#101416]/90 px-3 py-2 text-center text-[10px] tracking-[.1em] text-white">
+            PHOTO FALLBACK · MODEL 3D TIDAK TERSEDIA
+          </span>
         </div>
       )}
 
@@ -305,7 +314,7 @@ export default function VehicleModelViewer({
             <span className="text-white/55">{activeCameraView || "FREE VIEW"}</span>
           </div>
 
-          <div className="absolute inset-x-3 bottom-3 z-10 flex flex-col gap-2 sm:inset-x-5 sm:bottom-5">
+          <div className="pc-model-studio__controls absolute inset-x-3 bottom-3 z-10 flex flex-col gap-2 sm:inset-x-5 sm:bottom-5">
             {(supportedMaterials.paint || supportedMaterials.wheel || supportedMaterials.interior) && (
               <div className="self-start">
                 <button type="button" onClick={() => setMaterialsPanelOpen((open) => !open)} aria-expanded={materialsPanelOpen} className="min-h-10 border border-white/15 bg-[#101416]/85 px-4 text-[9px] font-semibold tracking-[.12em] text-white backdrop-blur-sm transition hover:border-[#C5A66A]">{materialsPanelOpen ? "TUTUP MATERIAL" : "PREVIEW MATERIAL"}</button>
