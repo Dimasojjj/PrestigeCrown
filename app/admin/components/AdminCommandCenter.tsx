@@ -105,9 +105,9 @@ function VehicleRows({ vehicles }: { vehicles: DashboardVehicle[] }) {
   if (vehicles.length === 0) {
     return (
       <div className="px-6 py-12 text-center">
-        <p className="text-sm text-[#626B70]">Belum ada kendaraan di inventaris.</p>
+        <p className="text-sm text-[#626B70]">No vehicles have been added to the inventory yet.</p>
         <Link href="/admin/inventory/new" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#8C6D35] hover:underline">
-          Tambahkan kendaraan pertama <Icon name="arrow" size={16} />
+          Add your first vehicle <Icon name="arrow" size={16} />
         </Link>
       </div>
     );
@@ -166,10 +166,10 @@ export default function AdminCommandCenter({
   const systemConnected = inventory.connected && concierge.connected && operations.connected;
 
   const metrics = [
-    { label: "Total vehicles", value: inventory.connected ? inventory.total : "—", note: `${inventory.newVehicles} baru · ${inventory.preOwned} pre-owned`, icon: "inventory" },
-    { label: "Published in Collection", value: inventory.connected ? inventory.published : "—", note: "Kendaraan yang terlihat publik", icon: "overview" },
-    { label: "Pending requests", value: concierge.connected ? concierge.pending : "—", note: "Perlu ditinjau tim Concierge", icon: "clock" },
-    { label: "Customer accounts", value: concierge.connected ? concierge.customers : "—", note: `${concierge.openConversations} percakapan terbuka`, icon: "support" },
+    { label: "Total vehicles", value: inventory.connected ? inventory.total : "—", note: `${inventory.newVehicles} new · ${inventory.preOwned} pre-owned`, icon: "inventory" },
+    { label: "Published in Collection", value: inventory.connected ? inventory.published : "—", note: "Vehicles visible in the public Collection", icon: "overview" },
+    { label: "Pending requests", value: concierge.connected ? concierge.pending : "—", note: "Awaiting Concierge team review", icon: "clock" },
+    { label: "Customer accounts", value: concierge.connected ? concierge.customers : "—", note: `${concierge.openConversations} open conversations`, icon: "support" },
   ];
 
   return (
@@ -177,7 +177,7 @@ export default function AdminCommandCenter({
       activeHref="/admin"
       title="Command Center"
       eyebrow="SHOWROOM OPERATIONS"
-      description="Pantau koleksi kendaraan, aktivitas pelanggan, dan operasional showroom."
+      description="Monitor the vehicle collection, customer activity, and showroom operations."
     >
         <div className="px-4 pb-12 pt-5 sm:px-7 lg:px-10 lg:pt-8">
 
@@ -188,7 +188,7 @@ export default function AdminCommandCenter({
               <div>
                 <p className="text-xs text-[#C5A66A]">Your showroom, in focus</p>
                 <h2 className="mt-3 max-w-2xl text-3xl font-medium leading-[1.08] tracking-[-.04em] sm:text-4xl lg:text-5xl">Good vehicles deserve<br className="hidden sm:block" /> a considered experience.</h2>
-                <p className="mt-4 max-w-xl text-sm leading-6 text-white/65">Pantau koleksi, respons pelanggan, dan aktivitas showroom dari satu ruang kerja.</p>
+                <p className="mt-4 max-w-xl text-sm leading-6 text-white/65">Monitor the collection, respond to customers, and oversee showroom activity from one workspace.</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link href="/admin/inventory/new" className="inline-flex min-h-12 items-center gap-3 bg-[#C5A66A] px-5 text-xs font-semibold text-[#101416] transition-colors hover:bg-[#D8C49A]">Add vehicle <Icon name="plus" size={16} /></Link>
                   <Link href="/admin/3d-models" className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-medium text-white transition-colors hover:border-[#C5A66A] hover:text-[#D8C49A]">Manage 3D models <Icon name="cube" size={16} /></Link>
@@ -198,7 +198,7 @@ export default function AdminCommandCenter({
                 {inventory.recentVehicles[0]?.image ? (
                   <img
                     src={inventory.recentVehicles[0].image}
-                    alt={`Foto ${inventory.recentVehicles[0].brand} ${inventory.recentVehicles[0].name}`}
+                    alt={`${inventory.recentVehicles[0].brand} ${inventory.recentVehicles[0].name} vehicle`}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
@@ -244,7 +244,7 @@ export default function AdminCommandCenter({
                 </button>
               ))}
             </div>
-            <p className="text-xs text-[#626B70]">Data operasional dari Supabase</p>
+            <p className="text-xs text-[#626B70]">Operational data from Supabase</p>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -265,7 +265,7 @@ export default function AdminCommandCenter({
             <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,.75fr)]">
               <section className="border border-[#D9D5CA] bg-[#FCFAF5]">
                 <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E1DED5] px-5 py-5 sm:px-6">
-                  <div><h3 className="text-lg font-semibold">Latest inventory</h3><p className="mt-1 text-xs text-[#626B70]">Unit yang terakhir ditambahkan ke showroom.</p></div>
+                  <div><h3 className="text-lg font-semibold">Latest inventory</h3><p className="mt-1 text-xs text-[#626B70]">Vehicles most recently added to the showroom.</p></div>
                   <Link href="/admin/inventory" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#8C6D35] hover:underline">All vehicles <Icon name="arrow" size={15} /></Link>
                 </div>
                 <VehicleRows vehicles={inventory.recentVehicles} />
@@ -274,7 +274,7 @@ export default function AdminCommandCenter({
               <div className="space-y-5">
                 <section className="border border-[#D9D5CA] bg-[#FCFAF5] p-5 sm:p-6">
                   <div className="flex items-center justify-between gap-3"><h3 className="text-lg font-semibold">Customer desk</h3><span className="text-[#8C6D35]"><Icon name="message" /></span></div>
-                  <p className="mt-1 text-xs text-[#626B70]">Permintaan yang masuk dari pelanggan.</p>
+                  <p className="mt-1 text-xs text-[#626B70]">Requests received from customers.</p>
                   <div className="mt-5 grid grid-cols-2 gap-3">
                     <div className="bg-[#F3F0E8] p-4"><p className="text-xs text-[#626B70]">Vehicle enquiries</p><p className="mt-2 text-2xl font-semibold tabular-nums">{concierge.connected ? concierge.enquiries : "—"}</p></div>
                     <div className="bg-[#F3F0E8] p-4"><p className="text-xs text-[#626B70]">Configurations</p><p className="mt-2 text-2xl font-semibold tabular-nums">{concierge.connected ? concierge.configurations : "—"}</p></div>
@@ -296,14 +296,14 @@ export default function AdminCommandCenter({
                             <div className="shrink-0 text-right">
                               <p className="text-[10px] capitalize text-[#4D575B]">{request.status.replace(/_/g, " ")}</p>
                               <time dateTime={request.createdAt} className="mt-0.5 block text-[10px] text-[#8A9295]">
-                                {new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short" }).format(new Date(request.createdAt))}
+                                {new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short" }).format(new Date(request.createdAt))}
                               </time>
                             </div>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-[#626B70]">{concierge.connected ? "Belum ada permintaan baru." : "Data permintaan belum tersedia."}</p>
+                      <p className="text-xs text-[#626B70]">{concierge.connected ? "No new requests yet." : "Request data is currently unavailable."}</p>
                     )}
                   </div>
                   <Link href="/admin/concierge" className="mt-4 inline-flex min-h-11 w-full items-center justify-between border border-[#D9D5CA] px-4 text-xs font-semibold transition-colors hover:border-[#C5A66A] hover:bg-[#F3F0E8]">Open Concierge <Icon name="arrow" size={16} /></Link>
@@ -324,7 +324,7 @@ export default function AdminCommandCenter({
             <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)]">
               <section className="border border-[#D9D5CA] bg-[#FCFAF5] p-5 sm:p-6">
                 <h3 className="text-lg font-semibold">Inventory status</h3>
-                <p className="mt-1 text-xs text-[#626B70]">Distribusi status berdasarkan catatan kendaraan.</p>
+                <p className="mt-1 text-xs text-[#626B70]">Status distribution across recorded vehicles.</p>
                 <div className="mt-6 space-y-5" role="img" aria-label={statusItems.map((item) => `${item.label}: ${item.value}`).join(", ")}>
                   {statusItems.map((item) => (
                     <div key={item.label}>
@@ -339,7 +339,7 @@ export default function AdminCommandCenter({
                 </div>
               </section>
               <section className="border border-[#D9D5CA] bg-[#FCFAF5]">
-                <div className="flex items-center justify-between gap-3 border-b border-[#E1DED5] px-5 py-5 sm:px-6"><div><h3 className="text-lg font-semibold">Recently added</h3><p className="mt-1 text-xs text-[#626B70]">Kelola detail dan status unit.</p></div><Link href="/admin/inventory/new" className="inline-flex min-h-10 items-center gap-2 bg-[#171D20] px-3 text-xs font-semibold text-white hover:bg-[#252D30]"><Icon name="plus" size={15} /> Add</Link></div>
+                <div className="flex items-center justify-between gap-3 border-b border-[#E1DED5] px-5 py-5 sm:px-6"><div><h3 className="text-lg font-semibold">Recently added</h3><p className="mt-1 text-xs text-[#626B70]">Manage vehicle details and listing status.</p></div><Link href="/admin/inventory/new" className="inline-flex min-h-10 items-center gap-2 bg-[#171D20] px-3 text-xs font-semibold text-white hover:bg-[#252D30]"><Icon name="plus" size={15} /> Add</Link></div>
                 <VehicleRows vehicles={inventory.recentVehicles} />
               </section>
             </div>
@@ -350,7 +350,7 @@ export default function AdminCommandCenter({
               <section className="border border-[#D9D5CA] bg-[#FCFAF5] p-6">
                 <p className="text-xs text-[#626B70]">Concierge workload</p>
                 <h3 className="mt-2 text-3xl font-semibold tabular-nums">{concierge.connected ? concierge.pending : "—"}</h3>
-                <p className="mt-1 text-sm text-[#626B70]">Permintaan yang menunggu tindak lanjut.</p>
+                <p className="mt-1 text-sm text-[#626B70]">Requests awaiting follow-up.</p>
                 <div className="mt-6 space-y-3 border-t border-[#E1DED5] pt-5 text-sm">
                   <div className="flex justify-between gap-3"><span className="text-[#626B70]">Vehicle enquiries</span><strong>{concierge.connected ? concierge.enquiries : "—"}</strong></div>
                   <div className="flex justify-between gap-3"><span className="text-[#626B70]">Configuration requests</span><strong>{concierge.connected ? concierge.configurations : "—"}</strong></div>
@@ -360,7 +360,7 @@ export default function AdminCommandCenter({
                 <Link href="/admin/concierge" className="mt-6 inline-flex min-h-11 items-center gap-2 bg-[#171D20] px-4 text-xs font-semibold text-white hover:bg-[#252D30]">Open Concierge <Icon name="arrow" size={15} /></Link>
               </section>
               <section className="flex flex-col justify-between border border-[#D9D5CA] bg-[#FCFAF5] p-6">
-                <div><p className="text-xs text-[#626B70]">Customer care</p><h3 className="mt-2 text-2xl font-semibold">Keep every enquiry moving.</h3><p className="mt-3 max-w-md text-sm leading-6 text-[#626B70]">Buka permintaan pelanggan, lanjutkan percakapan, dan perbarui status dari satu area kerja.</p></div>
+                <div><p className="text-xs text-[#626B70]">Customer care</p><h3 className="mt-2 text-2xl font-semibold">Keep every enquiry moving.</h3><p className="mt-3 max-w-md text-sm leading-6 text-[#626B70]">Review customer requests, continue conversations, and update statuses from one workspace.</p></div>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
                   <Link href="/admin/concierge" className="flex min-h-12 items-center justify-between border border-[#D9D5CA] px-4 text-xs font-semibold hover:border-[#C5A66A]">Concierge <Icon name="arrow" size={15} /></Link>
                   <Link href="/admin/customer-support" className="flex min-h-12 items-center justify-between border border-[#D9D5CA] px-4 text-xs font-semibold hover:border-[#C5A66A]">Customer support <Icon name="arrow" size={15} /></Link>
