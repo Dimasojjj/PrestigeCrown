@@ -115,8 +115,7 @@ async function getInventoryStats() {
     ] = await Promise.all([
       supabase
         .from("vehicles")
-        .select("*", { count: "exact", head: true })
-        .eq("condition", "Pre-Owned"),
+        .select("*", { count: "exact", head: true }),
 
       supabase
         .from("vehicles")
@@ -126,7 +125,6 @@ async function getInventoryStats() {
       supabase
         .from("vehicles")
         .select("*", { count: "exact", head: true })
-        .eq("condition", "Pre-Owned")
         .eq("status", "published"),
 
       supabase
@@ -134,7 +132,6 @@ async function getInventoryStats() {
         .select(
           "id, slug, name, brand, year, condition, price, image, status"
         )
-        .eq("condition", "Pre-Owned")
         .order("created_at", { ascending: false })
         .limit(5),
     ]);
@@ -190,7 +187,6 @@ async function getOperationsStats() {
         supabase
           .from("vehicles")
           .select("price")
-          .eq("condition", "Pre-Owned")
           .neq("status", "sold"),
         supabase
           .from("auctions")
@@ -207,7 +203,6 @@ async function getOperationsStats() {
         supabase
           .from("vehicles")
           .select("*", { count: "exact", head: true })
-          .eq("condition", "Pre-Owned")
           .eq("status", "sold"),
       ]);
 
@@ -294,14 +289,14 @@ async function AdminDashboardContent() {
       value: inventory.connected
         ? String(inventory.total).padStart(2, "0")
         : "—",
-      note: "Unit mobil bekas dalam inventaris",
+      note: "Seluruh unit baru dan pre-owned dalam inventaris",
     },
     {
       label: "DITAYANGKAN",
       value: inventory.connected
         ? String(inventory.published).padStart(2, "0")
         : "—",
-      note: "Terlihat pada halaman Shop",
+      note: "Unit yang dipublikasikan di Collection",
     },
     {
       label: "PERMINTAAN KONFIGURASI",
@@ -327,7 +322,7 @@ async function AdminDashboardContent() {
     {
       label: "NILAI INVENTARIS",
       value: operations.connected ? formatPrice(operations.inventoryValue) : "—",
-      note: "Akumulasi harga seluruh unit terdata",
+      note: "Akumulasi harga unit yang belum berstatus sold",
     },
     {
       label: "LELANG BERLANGSUNG",
