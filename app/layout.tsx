@@ -19,11 +19,11 @@ const interfaceFont = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default: "PRESTIGE CROWN | Koleksi Mobil Pilihan",
+    default: "PRESTIGE CROWN | Curated Vehicle Collection",
     template: "%s | PRESTIGE CROWN",
   },
   description:
-    "Jelajahi koleksi mobil pilihan, detail kendaraan, layanan showroom, dan informasi lelang PRESTIGE CROWN.",
+    "Explore the curated vehicle collection, vehicle details, showroom services, and auction information at PRESTIGE CROWN.",
   applicationName: "PRESTIGE CROWN",
   other: {
     "page-type": "product",
