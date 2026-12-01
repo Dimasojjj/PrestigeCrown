@@ -86,16 +86,16 @@ function BrandLogo({ dark = false }: { dark?: boolean }) {
     <a
       href="#home"
       aria-label="Prestige Crown Home"
-      className={`flex items-center gap-3 ${dark ? "text-[#151719]" : "text-white"}`}
+      className={`flex items-center gap-3 ${dark ? "text-[#202723]" : "text-white"}`}
     >
-      <span className="flex h-10 w-10 items-center justify-center border border-[#C8A96E] text-[#C8A96E]">
+      <span className="flex h-10 w-10 items-center justify-center border border-[#A64F3D] text-[#A64F3D]">
         <CrownMark />
       </span>
       <span className="leading-none">
         <span className="block text-[14px] font-semibold tracking-[0.22em]">
           PRESTIGE
         </span>
-        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#C8A96E]">
+        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#A64F3D]">
           CROWN
         </span>
       </span>
@@ -113,10 +113,10 @@ function SectionLabel({
   return (
     <div
       className={`flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] ${
-        light ? "text-[#C8A96E]" : "text-[#9B804C]"
+        light ? "text-[#D18A75]" : "text-[#A64F3D]"
       }`}
     >
-      <span className="h-px w-8 bg-[#C8A96E]" />
+      <span className="h-px w-8 bg-[#A64F3D]" />
       {children}
     </div>
   );
