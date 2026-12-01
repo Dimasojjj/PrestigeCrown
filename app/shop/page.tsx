@@ -927,6 +927,7 @@ export default function ShopPage() {
               key={category}
               type="button"
               onClick={() => setActiveCategory(category)}
+              aria-pressed={activeCategory === category}
               className={`relative shrink-0 pb-1 text-[9px] font-semibold tracking-[.16em] transition ${
                 activeCategory === category
                   ? "text-[#C5A66A]"
@@ -968,6 +969,8 @@ export default function ShopPage() {
             </svg>
 
             <input
+              type="search"
+              aria-label="Cari kendaraan berdasarkan merek atau model"
               value={search}
               onChange={(event) =>
                 setSearch(event.target.value)
@@ -989,6 +992,7 @@ export default function ShopPage() {
           </div>
 
           <select
+            aria-label="Filter berdasarkan merek"
             value={activeBrand}
             onChange={(event) =>
               setActiveBrand(event.target.value)
@@ -1004,6 +1008,7 @@ export default function ShopPage() {
           </select>
 
           <select
+            aria-label="Urutkan koleksi kendaraan"
             value={sortOrder}
             onChange={(event) =>
               setSortOrder(event.target.value)
@@ -1033,6 +1038,7 @@ export default function ShopPage() {
           <label className="block">
             <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">TAHUN</span>
             <select
+              aria-label="Filter berdasarkan tahun"
               value={activeYear}
               onChange={(event) => setActiveYear(event.target.value)}
               className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
@@ -1044,6 +1050,7 @@ export default function ShopPage() {
           <label className="block">
             <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">KATEGORI PENJUALAN</span>
             <select
+              aria-label="Filter kategori penjualan"
               value={saleType}
               onChange={(event) => setSaleType(event.target.value)}
               className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
@@ -1084,7 +1091,7 @@ export default function ShopPage() {
         {/* ACTIVE FILTERS */}
         <div className="flex flex-wrap items-center justify-between gap-3 py-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[8px] tracking-[.16em] text-[#626B70]">
+            <span role="status" aria-live="polite" aria-atomic="true" className="text-[8px] tracking-[.16em] text-[#626B70]">
               MENAMPILKAN {filteredCars.length} UNIT
             </span>
 
@@ -1188,6 +1195,7 @@ export default function ShopPage() {
               return (
                 <motion.article
                   key={car.slug}
+                  layout="position"
                   initial={
                     reduceMotion
                       ? false
