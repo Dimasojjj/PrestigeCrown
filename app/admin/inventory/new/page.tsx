@@ -299,7 +299,7 @@ export default function NewVehicleAdminPage() {
   const [year, setYear] = useState("");
   const [price, setPrice] = useState("");
   const [power, setPower] = useState("");
-  const condition = "Pre-Owned" as const;
+  const [condition, setCondition] = useState<"New" | "Pre-Owned">("Pre-Owned");
   const [mileage, setMileage] = useState("");
   const [transmission, setTransmission] = useState("");
   const [exteriorColor, setExteriorColor] = useState("");
@@ -602,6 +602,18 @@ export default function NewVehicleAdminPage() {
                       <option value="Hatchback">Hatchback</option>
                       <option value="Luxury">Luxury</option>
                       <option value="Other">Other</option>
+                    </select>
+                  </FormField>
+
+                  <FormField label="VEHICLE CONDITION" required>
+                    <select
+                      value={condition}
+                      onChange={(event) => setCondition(event.target.value as "New" | "Pre-Owned")}
+                      className={inputClass}
+                      disabled={isSaving}
+                    >
+                      <option value="New">New</option>
+                      <option value="Pre-Owned">Pre-Owned</option>
                     </select>
                   </FormField>
 
