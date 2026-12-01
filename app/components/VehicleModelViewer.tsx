@@ -176,7 +176,20 @@ export default function VehicleModelViewer({
   const showFallback = scriptFailed || modelFailed;
 
   return (
-    <div ref={studioRef} className="pc-model-studio relative h-full min-h-[280px] w-full overflow-hidden">
+    <div
+      ref={studioRef}
+      className="pc-model-studio relative h-full min-h-[280px] w-full overflow-hidden"
+      onPointerMove={(event) => {
+        if (event.pointerType !== "mouse" || !studioRef.current) return;
+        const bounds = studioRef.current.getBoundingClientRect();
+        studioRef.current.style.setProperty("--pc-pointer-x", `${event.clientX - bounds.left}px`);
+        studioRef.current.style.setProperty("--pc-pointer-y", `${event.clientY - bounds.top}px`);
+      }}
+      onPointerLeave={() => {
+        studioRef.current?.style.setProperty("--pc-pointer-x", "50%");
+        studioRef.current?.style.setProperty("--pc-pointer-y", "45%");
+      }}
+    >
       <Script
         src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"
         type="module"
@@ -201,6 +214,7 @@ export default function VehicleModelViewer({
       {scriptReady && !scriptFailed
         ? createElement("model-viewer", {
             ref: modelViewerRef,
+            className: "pc-model-studio__viewer",
             src: modelUrl,
             alt,
             "camera-controls": "true",
