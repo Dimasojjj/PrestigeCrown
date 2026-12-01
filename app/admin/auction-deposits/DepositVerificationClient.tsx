@@ -106,7 +106,7 @@ export default function DepositVerificationClient() {
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || "Unable to update the deposit.");
-      setNotice(result.message || "Status deposit diperbarui.");
+      setNotice(result.message || "Deposit status updated.");
       await loadDeposits(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
