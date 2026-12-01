@@ -23,7 +23,6 @@ type HeaderNotification = {
 
 const menuItems = [
   {
-    number: "01",
     title: "Koleksi",
     subtitle: "Jelajahi seluruh unit kendaraan",
     href: "/shop",
@@ -31,7 +30,6 @@ const menuItems = [
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "02",
     title: "Experience",
     subtitle: "Pendampingan dan pengalaman bersama showroom",
     href: "/services",
@@ -39,7 +37,6 @@ const menuItems = [
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "03",
     title: "Lelang",
     subtitle: "Agenda dan informasi lelang",
     href: "/auctions",
@@ -47,7 +44,6 @@ const menuItems = [
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "04",
     title: "Tentang Kami",
     subtitle: "Kenali Prestige Crown",
     href: "/about",
