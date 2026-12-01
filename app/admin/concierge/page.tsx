@@ -232,7 +232,7 @@ async function ConciergeInboxContent() {
 
       <section className="min-w-0">
         <header className="border-b border-[#C9C5BA] bg-white/90 px-5 py-5 md:px-10">
-          <p className="text-[9px] tracking-[.2em] text-[#A64F3D]">
+          <p className="text-[9px] tracking-[.2em] text-[#A98D5C]">
             PRESTIGE CROWN / CUSTOMER RELATIONS
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -247,13 +247,13 @@ async function ConciergeInboxContent() {
 
         <div className="mx-auto max-w-6xl px-5 py-7 md:px-10 md:py-10">
           <div className="mb-8">
-            <p className="mb-2 text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
+            <p className="mb-2 text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">
               CUSTOMER EXPERIENCE
             </p>
             <h2 className="text-3xl font-light tracking-[-.04em]">
               Manage vehicle requests.
             </h2>
-            <p className="mt-3 max-w-2xl text-xs leading-6 text-[#68716B]">
+            <p className="mt-3 max-w-2xl text-xs leading-6 text-[#747A73]">
               Kelola permintaan konfigurasi kendaraan dan vehicle enquiries dalam inbox khusus.
             </p>
           </div>
