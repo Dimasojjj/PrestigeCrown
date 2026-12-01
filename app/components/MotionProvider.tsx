@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
@@ -27,7 +27,9 @@ function RouteTransition({ children }: { children: ReactNode }) {
 export default function MotionProvider({ children }: { children: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <RouteTransition>{children}</RouteTransition>
+      <Suspense fallback={<>{children}</>}>
+        <RouteTransition>{children}</RouteTransition>
+      </Suspense>
     </MotionConfig>
   );
 }
