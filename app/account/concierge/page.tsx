@@ -10,6 +10,7 @@ import {
 } from "react";
 import Link from "next/link";
 import SupportContactForm from "./SupportContactForm";
+import PaymentProofUpload from "./PaymentProofUpload";
 
 type RequestItem = {
   id: string;
@@ -29,6 +30,8 @@ type RequestItem = {
   inspection_payment_status?: string;
   dp_amount?: number | null;
   dp_payment_status?: string;
+  inspection_payment_review_note?: string | null;
+  dp_payment_review_note?: string | null;
   admin_note?: string | null;
 };
 
@@ -589,11 +592,17 @@ const loadData = useCallback(async (silent = false) => {
                               <div className="grid gap-2 sm:grid-cols-2">
                                 <div className="rounded-lg bg-white/[0.04] p-3">
                                   <p className="text-[9px] text-white/35">INSPECTION FEE</p>
+                                  <div className="rounded-lg bg-white/[0.04] p-3">
+                                  <p className="text-[9px] text-white/35">INSPECTION FEE</p>
                                   <p className="mt-1 text-xs text-white/75">{item.inspection_fee_amount == null ? "To be confirmed" : "IDR " + item.inspection_fee_amount.toLocaleString("id-ID")} · {(item.inspection_payment_status || "not_required").replaceAll("_", " ")}</p>
+                                  {item.inspection_payment_review_note && <p className="mt-2 text-[10px] text-amber-200/80">{item.inspection_payment_review_note}</p>}
+                                  <PaymentProofUpload enquiryId={item.id} paymentType="inspection_fee" amount={item.inspection_fee_amount} status={item.inspection_payment_status} onUploaded={() => loadData(true)} />
                                 </div>
                                 {item.enquiry_type === "purchase_intention" && <div className="rounded-lg bg-white/[0.04] p-3">
                                   <p className="text-[9px] text-white/35">DOWN PAYMENT</p>
                                   <p className="mt-1 text-xs text-white/75">{item.dp_amount == null ? "To be confirmed" : "IDR " + item.dp_amount.toLocaleString("id-ID")} · {(item.dp_payment_status || "not_required").replaceAll("_", " ")}</p>
+                                  {item.dp_payment_review_note && <p className="mt-2 text-[10px] text-amber-200/80">{item.dp_payment_review_note}</p>}
+                                  <PaymentProofUpload enquiryId={item.id} paymentType="down_payment" amount={item.dp_amount} status={item.dp_payment_status} onUploaded={() => loadData(true)} />
                                 </div>}
                               </div>
                             )}
