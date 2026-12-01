@@ -2315,3 +2315,31 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 27 — VEHICLE DETAIL WAYFINDING */
+.pc-horizontal-rail--thumbs button[aria-current="true"] {
+  outline: 1px solid #C5A66A;
+  outline-offset: 2px;
+  opacity: 1;
+}
+.pc-horizontal-rail--thumbs button:focus-visible,
+.pc-gallery-progress-segment:focus-visible {
+  outline: 2px solid #A17D43;
+  outline-offset: 3px;
+}
+.pc-detail-index-link {
+  scroll-margin-top: 7rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-horizontal-rail--thumbs button:not([aria-current="true"]):hover {
+    opacity: .9;
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-horizontal-rail--thumbs button {
+    transition: none;
+    transform: none;
+  }
+}
