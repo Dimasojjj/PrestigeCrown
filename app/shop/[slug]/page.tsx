@@ -671,7 +671,7 @@ function VehicleDetailContent() {
               </div>
             )}
             <div
-              className="group relative overflow-hidden bg-[#F3F0E8]"
+              className="group relative touch-pan-y overflow-hidden bg-[#F3F0E8]"
               onPointerDown={handleGalleryPointerDown}
               onPointerUp={handleGalleryPointerUp}
               onPointerCancel={() => { gallerySwipeStart.current = null; }}
