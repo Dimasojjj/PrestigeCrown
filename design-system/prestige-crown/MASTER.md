@@ -5,21 +5,21 @@ This is the implementation companion to root DESIGN.md. Product truth and data c
 ## Design world
 **THE COLLECTOR'S WORLD** — a collector's dossier shaped by motorsport engineering, industrial atelier materials, and luxury automotive editorial.
 
-The primary design grammar is archival but contemporary: racing-green fields, limestone paper, technical indexing, confident photography, and carefully paced motion. It must not collapse into a generic black-and-gold template.
+The primary design grammar is archival but contemporary: deep forest-green fields, warm limestone paper, restrained brushed-brass accents, technical indexing, confident photography, and carefully paced motion. It must not collapse into a generic black-and-gold template.
 
 ## Palette tokens
 
 | Token | Value | Purpose |
 |---|---|---|
-| Archive Ink | #171C19 | Deep anchor surface |
-| Racing Green | #263B32 | Primary brand field |
-| Workshop Slate | #424A45 | Secondary dark surface |
-| Limestone | #E8E3D7 | Main light canvas |
-| Archive Paper | #F5F2E9 | Raised light surface |
-| Oxide | #A64F3D | Selective brand accent |
-| Brushed Alloy | #A9AEA8 | Technical neutral |
-| Carbon Text | #202723 | Main text on light |
-| Muted Graphite | #68716B | Secondary text on light |
+| Archive Ink | #18211D | Deep anchor surface |
+| Racing Green | #26372F | Primary brand field |
+| Workshop Slate | #39463F | Secondary dark surface |
+| Limestone | #F0EEE7 | Main light canvas |
+| Archive Paper | #FAF9F5 | Raised light surface |
+| Oxide | #A98D5C | Selective brand accent |
+| Brushed Alloy | #B8BDB6 | Technical neutral |
+| Carbon Text | #252D28 | Main text on light |
+| Muted Graphite | #747A73 | Secondary text on light |
 
 Semantic status colors must pair with readable labels/icons; never rely on color alone.
 
