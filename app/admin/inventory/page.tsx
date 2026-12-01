@@ -115,7 +115,7 @@ async function AdminInventoryContent({
       activeHref="/admin/inventory"
       eyebrow="WORKSPACE"
       title="Vehicle Inventory"
-      description="Kelola kendaraan pre-owned, pantau status publikasi, dan perbarui koleksi showroom."
+      description="Manage pre-owned vehicles, monitor publication status, and maintain the showroom collection."
     >
       <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#D9D5CA] pb-7 sm:flex-row sm:items-end">
         <div>
@@ -126,7 +126,7 @@ async function AdminInventoryContent({
             Inventory Overview
           </h2>
           <p className="mt-3 max-w-xl text-xs leading-6 text-[#73766F]">
-            Seluruh kendaraan pre-owned yang dikelola melalui ruang administrasi Prestige Crown.
+            All pre-owned vehicles managed through the Prestige Crown administration workspace.
           </p>
         </div>
 
@@ -238,7 +238,7 @@ async function AdminInventoryContent({
             </div>
             <h3 className="mt-5 text-base font-medium">No vehicles found</h3>
             <p className="mx-auto mt-2 max-w-sm text-xs leading-6 text-[#73766F]">
-              Belum ada kendaraan pada kategori ini. Tambahkan kendaraan atau pilih kategori lainnya.
+              No vehicles in this category yet. Add a vehicle or choose another category.
             </p>
             <Link
               href="/admin/inventory/new"
