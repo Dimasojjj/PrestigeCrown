@@ -460,7 +460,7 @@ export default function ShopPage() {
           .map((auction: { vehicle?: { slug?: string } }) => auction.vehicle?.slug)
           .filter((slug: unknown): slug is string => typeof slug === "string" && slug.length > 0);
 
-        setAuctionSlugs([...new Set(slugs)]);
+        setAuctionSlugs(Array.from(new Set<string>(slugs)));
       } catch {
         if (active) setAuctionSlugs([]);
       }
