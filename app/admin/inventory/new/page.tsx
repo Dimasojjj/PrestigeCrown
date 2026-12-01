@@ -152,7 +152,7 @@ function UploadSlot({
             }`}
           >
             {isPrimary
-              ? "FOTO UTAMA — SHOP COVER"
+              ? "PRIMARY IMAGE — SHOP COVER"
               : "VEHICLE GALLERY"}
           </p>
         </div>
