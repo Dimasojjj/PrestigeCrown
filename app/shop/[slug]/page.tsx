@@ -674,6 +674,8 @@ function VehicleDetailContent() {
                 <button
                   type="button"
                   onClick={() => setShow3d(true)}
+                  aria-controls="vehicle-visual-stage"
+                  aria-describedby="vehicle-view-mode-help"
                   aria-pressed={show3d}
                   className={`pc-visual-mode-switch__button min-h-11 border px-4 text-[10px] font-semibold tracking-[.08em] transition ${show3d ? "is-active border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
                 >
@@ -682,14 +684,25 @@ function VehicleDetailContent() {
                 <button
                   type="button"
                   onClick={() => { setShow3d(false); setActiveImage(0); }}
+                  aria-controls="vehicle-visual-stage"
+                  aria-describedby="vehicle-view-mode-help"
                   aria-pressed={!show3d}
                   className={`pc-visual-mode-switch__button min-h-11 border px-4 text-[10px] font-semibold tracking-[.08em] transition ${!show3d ? "is-active border-[#101416] bg-[#101416] text-white" : "border-[#D9D5CA] text-[#4D575B]"}`}
                 >
                   PHOTO GALLERY
                 </button>
+                <span id="vehicle-view-mode-help" className="sr-only">
+                  {show3d
+                    ? "Mode model 3D aktif. Gunakan kontrol kamera atau pilih Photo Gallery untuk kembali ke foto."
+                    : "Mode galeri foto aktif. Pilih Interactive 3D untuk memuat model kendaraan jika tersedia."}
+                </span>
+                <span className="sr-only" aria-live="polite" aria-atomic="true">
+                  {show3d ? "Mode Interactive 3D dipilih." : "Mode Photo Gallery dipilih."}
+                </span>
               </div>
             )}
             <div
+              id="vehicle-visual-stage"
               className="group relative touch-pan-y overflow-hidden bg-[#F3F0E8]"
               onPointerDown={handleGalleryPointerDown}
               onPointerUp={handleGalleryPointerUp}
