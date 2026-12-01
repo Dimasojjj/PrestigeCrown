@@ -9,7 +9,10 @@ function json(body: Record<string, unknown>, status = 200) {
   });
 }
 
-async function verifyAdmin() {
+async function verifyAdmin(request: Request) {
+  // Reading the incoming request marks this GET handler as request-time work.
+  if (!request.headers.get("cookie")) return false;
+
   const auth = await createSupabaseAuthServer();
   const { data: { user }, error } = await auth.auth.getUser();
   if (error || !user?.email) return false;
@@ -22,9 +25,9 @@ async function verifyAdmin() {
   return allowed.includes(user.email.toLowerCase());
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    if (!(await verifyAdmin())) {
+    if (!(await verifyAdmin(request))) {
       return json({ success: false, message: "Akses ditolak." }, 403);
     }
 
