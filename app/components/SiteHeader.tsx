@@ -6,10 +6,14 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createSupabaseAuthBrowser } from "@/lib/supabase/auth-browser";
+import {
+  COMPARE_STORAGE_KEY,
+  MAX_COMPARE_VEHICLES,
+  VEHICLES_UPDATED_EVENT,
+  normalizeCompareSlugs,
+} from "@/lib/vehicle-compare";
 
 const WISHLIST_KEY = "prestige-crown-wishlist";
-const COMPARE_KEY = "prestige-crown-compare";
-const UPDATE_EVENT = "prestige-crown-vehicles-updated";
 
 type HeaderNotification = {
   key: string;
@@ -62,6 +66,7 @@ function readCount(key: string) {
     if (!value) return 0;
 
     const parsed = JSON.parse(value);
+    if (key === COMPARE_STORAGE_KEY) return normalizeCompareSlugs(parsed).length;
     return Array.isArray(parsed) ? parsed.length : 0;
   } catch {
     return 0;
@@ -213,11 +218,11 @@ export default function SiteHeader() {
     updateCounts();
 
     window.addEventListener("storage", updateCounts);
-    window.addEventListener(UPDATE_EVENT, updateCounts);
+    window.addEventListener(VEHICLES_UPDATED_EVENT, updateCounts);
 
     return () => {
       window.removeEventListener("storage", updateCounts);
-      window.removeEventListener(UPDATE_EVENT, updateCounts);
+      window.removeEventListener(VEHICLES_UPDATED_EVENT, updateCounts);
     };
   }, []);
 
@@ -342,6 +347,7 @@ export default function SiteHeader() {
           <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex">
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
             <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
+            <Link href="/compare" aria-current={pathname === "/compare" ? "page" : undefined} className="pc-nav-link whitespace-nowrap">Compare{compareCount > 0 ? <span className="ml-1.5 text-[10px] text-[#C5A66A]">{compareCount}/{MAX_COMPARE_VEHICLES}</span> : null}</Link>
             <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="pc-nav-link">Experience</Link>
             <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className="pc-nav-link">About</Link>
             <Link href="/auctions" aria-current={pathname.startsWith("/auctions") ? "page" : undefined} className="pc-nav-link">Auction</Link>
