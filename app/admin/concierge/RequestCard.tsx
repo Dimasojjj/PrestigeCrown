@@ -434,22 +434,22 @@ useEffect(() => {
               <label className="text-xs text-white/55">Appointment date & time
                 <input type="datetime-local" value={appointment} onChange={(event) => setAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" />
               </label>
-              <label className="text-xs text-white/55">Inspection fee (IDR)
+              {enquiryType !== "test_drive" && <label className="text-xs text-white/55">Inspection fee (IDR)
                 <input type="number" min="0" step="1" value={inspectionFee} onChange={(event) => setInspectionFee(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set inspection fee" />
-              </label>
-              <label className="text-xs text-white/55">Inspection payment
+              </label>}
+              {enquiryType !== "test_drive" && <label className="text-xs text-white/55">Inspection payment
                 <select value={inspectionPayment} onChange={(event) => setInspectionPayment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white">
                   <option value="not_required">Not required</option><option value="pending">Awaiting payment</option><option value="submitted">Submitted</option><option value="verified">Verified</option><option value="rejected">Rejected</option>
                 </select>
-              </label>
-              <label className="text-xs text-white/55">Down payment (IDR)
+              </label>}
+              {enquiryType === "purchase_intention" && <label className="text-xs text-white/55">Down payment (IDR)
                 <input type="number" min="0" step="1" value={dpValue} onChange={(event) => setDpValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set DP amount" />
-              </label>
-              <label className="text-xs text-white/55">DP verification
+              </label>}
+              {enquiryType === "purchase_intention" && <label className="text-xs text-white/55">DP verification
                 <select value={dpPayment} onChange={(event) => setDpPayment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white">
                   <option value="not_required">Not required</option><option value="pending">Awaiting payment</option><option value="submitted">Submitted</option><option value="verified">Verified</option><option value="rejected">Rejected</option>
                 </select>
-              </label>
+              </label>}
               <label className="text-xs text-white/55 sm:col-span-2">Internal note / requirements
                 <textarea rows={3} maxLength={2000} value={adminNote} onChange={(event) => setAdminNote(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Add requirements or customer follow-up notes..." />
               </label>
