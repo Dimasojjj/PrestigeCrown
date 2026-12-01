@@ -21,9 +21,9 @@ const nav = [
 
 function AdminSidebar() {
   return (
-    <aside className="flex min-w-0 flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
+    <aside className="flex min-w-0 flex-col bg-[#171C19] text-white lg:sticky lg:top-0 lg:h-screen">
       <div className="border-b border-white/10 px-6 py-7">
-        <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
+        <p className="text-[9px] font-semibold tracking-[.28em] text-[#D18A75]">
           PRESTIGE CROWN
         </p>
         <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
@@ -39,8 +39,8 @@ function AdminSidebar() {
             aria-current={item.active ? "page" : undefined}
             className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
               item.active
-                ? "bg-[#d7b76a] text-[#17191b]"
-                : "text-white/60 hover:bg-white/5 hover:text-[#d7b76a]"
+                ? "bg-[#D18A75] text-[#171C19]"
+                : "text-white/60 hover:bg-white/5 hover:text-[#D18A75]"
             }`}
           >
             <span className="text-base">{item.mark}</span>
@@ -54,13 +54,13 @@ function AdminSidebar() {
           STORE STATUS
         </p>
         <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#9eae83]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#A9AEA8]" />
           Preview environment
         </p>
 
         <Link
           href="/"
-          className="mt-6 block text-[9px] tracking-[.15em] text-[#d7b76a] transition hover:text-white"
+          className="mt-6 block text-[9px] tracking-[.15em] text-[#D18A75] transition hover:text-white"
         >
           ← BACK TO WEBSITE
         </Link>
@@ -227,12 +227,12 @@ async function ConciergeInboxContent() {
   );
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#1b1d1d] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#171C19] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
       <AdminSidebar />
 
       <section className="min-w-0">
-        <header className="border-b border-[#deddd7] bg-white/90 px-5 py-5 md:px-10">
-          <p className="text-[9px] tracking-[.2em] text-[#9b8252]">
+        <header className="border-b border-[#C9C5BA] bg-white/90 px-5 py-5 md:px-10">
+          <p className="text-[9px] tracking-[.2em] text-[#A64F3D]">
             PRESTIGE CROWN / CUSTOMER RELATIONS
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -247,13 +247,13 @@ async function ConciergeInboxContent() {
 
         <div className="mx-auto max-w-6xl px-5 py-7 md:px-10 md:py-10">
           <div className="mb-8">
-            <p className="mb-2 text-[9px] font-semibold tracking-[.22em] text-[#9b8252]">
+            <p className="mb-2 text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
               CUSTOMER EXPERIENCE
             </p>
             <h2 className="text-3xl font-light tracking-[-.04em]">
               Manage vehicle requests.
             </h2>
-            <p className="mt-3 max-w-2xl text-xs leading-6 text-[#777873]">
+            <p className="mt-3 max-w-2xl text-xs leading-6 text-[#68716B]">
               Kelola permintaan konfigurasi kendaraan dan vehicle enquiries dalam inbox khusus.
             </p>
           </div>
@@ -303,8 +303,8 @@ async function ConciergeInboxContent() {
 
 function ConciergeLoading() {
   return (
-    <main className="min-h-screen bg-[#f4f3ef] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="hidden bg-[#17191b] lg:block">
+    <main className="min-h-screen bg-[#F5F2E9] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+      <aside className="hidden bg-[#171C19] lg:block">
         <div className="border-b border-white/10 px-6 py-7">
           <div className="h-3 w-32 animate-pulse rounded bg-white/10" />
           <div className="mt-3 h-2 w-24 animate-pulse rounded bg-white/10" />
@@ -312,23 +312,23 @@ function ConciergeLoading() {
       </aside>
 
       <section className="min-w-0">
-        <header className="border-b border-[#deddd7] bg-white px-5 py-6 md:px-10">
-          <div className="h-2 w-48 animate-pulse rounded bg-[#e5e3dc]" />
-          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#e5e3dc]" />
+        <header className="border-b border-[#C9C5BA] bg-white px-5 py-6 md:px-10">
+          <div className="h-2 w-48 animate-pulse rounded bg-[#C9C5BA]" />
+          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#C9C5BA]" />
         </header>
 
         <div className="mx-auto max-w-6xl space-y-8 px-5 py-10 md:px-10">
           <div>
-            <div className="h-2 w-36 animate-pulse rounded bg-[#dfdcd3]" />
-            <div className="mt-4 h-9 w-72 max-w-full animate-pulse rounded bg-[#dfdcd3]" />
-            <div className="mt-4 h-3 w-full max-w-md animate-pulse rounded bg-[#e5e3dc]" />
+            <div className="h-2 w-36 animate-pulse rounded bg-[#C9C5BA]" />
+            <div className="mt-4 h-9 w-72 max-w-full animate-pulse rounded bg-[#C9C5BA]" />
+            <div className="mt-4 h-3 w-full max-w-md animate-pulse rounded bg-[#C9C5BA]" />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             {[1, 2].map((item) => (
               <div
                 key={item}
-                className="h-28 animate-pulse rounded-xl border border-[#e5e2da] bg-white"
+                className="h-28 animate-pulse rounded-xl border border-[#C9C5BA] bg-white"
               />
             ))}
           </div>
@@ -337,7 +337,7 @@ function ConciergeLoading() {
             {[1, 2, 3, 4].map((item) => (
               <div
                 key={item}
-                className="h-24 animate-pulse rounded-xl border border-[#e5e2da] bg-white"
+                className="h-24 animate-pulse rounded-xl border border-[#C9C5BA] bg-white"
               />
             ))}
           </div>
