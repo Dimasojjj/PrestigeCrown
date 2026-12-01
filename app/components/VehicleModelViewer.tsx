@@ -26,6 +26,9 @@ type ModelViewerMaterial = {
 type CameraOrbit = { theta: number; phi: number; radius: number };
 type ModelViewerElement = HTMLElement & {
   model?: { materials?: ModelViewerMaterial[] };
+  canActivateAR?: boolean;
+  activateAR?: () => Promise<void>;
+  autoRotate?: boolean;
   availableAnimations?: string[];
   animationName?: string;
   paused?: boolean;
@@ -78,6 +81,10 @@ export default function VehicleModelViewer({
   const [animationPlaying, setAnimationPlaying] = useState(false);
   const [supportedMaterials, setSupportedMaterials] = useState({ paint: false, wheel: false, interior: false });
   const [materialsPanelOpen, setMaterialsPanelOpen] = useState(false);
+  const [supportsAR, setSupportsAR] = useState(false);
+  const [autoRotate, setAutoRotate] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const studioRef = useRef<HTMLDivElement | null>(null);
   const [selectedPaint, setSelectedPaint] = useState("carrara white");
   const [selectedWheel, setSelectedWheel] = useState("classic");
   const [selectedInterior, setSelectedInterior] = useState("black leather");
@@ -92,7 +99,15 @@ export default function VehicleModelViewer({
     setAnimationPlaying(false);
     setSupportedMaterials({ paint: false, wheel: false, interior: false });
     setMaterialsPanelOpen(false);
+    setSupportsAR(false);
+    setAutoRotate(false);
   }, [modelUrl]);
+
+  useEffect(() => {
+    const syncFullscreen = () => setIsFullscreen(document.fullscreenElement === studioRef.current);
+    document.addEventListener("fullscreenchange", syncFullscreen);
+    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+  }, []);
 
   useEffect(() => {
     if (!modelLoaded) return;
@@ -137,6 +152,7 @@ export default function VehicleModelViewer({
     const materials = modelViewerRef.current?.model?.materials || [];
     const materialNames = materials.map((material) => material.name?.toLowerCase() || "").join(" ");
     setSupportedMaterials({ paint: /body|paint|exterior|carros/.test(materialNames), wheel: /wheel|rim/.test(materialNames), interior: /interior|seat|dashboard|trim/.test(materialNames) });
+    setSupportsAR(Boolean(modelViewerRef.current?.canActivateAR));
     const animations = modelViewerRef.current?.availableAnimations || [];
     setAvailableAnimations(animations);
     if (animations.length) {
@@ -157,7 +173,7 @@ export default function VehicleModelViewer({
   const showFallback = scriptFailed || modelFailed;
 
   return (
-    <div className="pc-model-studio relative h-full min-h-[280px] w-full overflow-hidden">
+    <div ref={studioRef} className="pc-model-studio relative h-full min-h-[280px] w-full overflow-hidden">
       <Script
         src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"
         type="module"
@@ -185,6 +201,9 @@ export default function VehicleModelViewer({
             src: modelUrl,
             alt,
             "camera-controls": "true",
+            ar: true,
+            "ar-modes": "webxr scene-viewer",
+            "auto-rotate": autoRotate,
             "interaction-prompt": "none",
             "shadow-intensity": "1",
             "shadow-softness": "0.85",
@@ -254,6 +273,12 @@ export default function VehicleModelViewer({
                 <button type="button" onClick={() => changeZoom(-1)} aria-label="Perkecil model" className="h-10 w-10 text-lg text-white transition hover:bg-white/10">−</button>
                 <button type="button" onClick={() => changeZoom(1)} aria-label="Perbesar model" className="h-10 w-10 text-lg text-white transition hover:bg-white/10">+</button>
               </div>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Kontrol tambahan model">
+              <button type="button" onClick={() => setView("45deg 75deg 105%")} className="pc-model-control">RESET VIEW</button>
+              <button type="button" onClick={() => { const next = !autoRotate; setAutoRotate(next); if (modelViewerRef.current) modelViewerRef.current.autoRotate = next; }} aria-pressed={autoRotate} className={`pc-model-control ${autoRotate ? "pc-model-control--active" : ""}`}>{autoRotate ? "JEDA ROTASI" : "ROTASI OTOMATIS"}</button>
+              <button type="button" onClick={() => { const root = studioRef.current; if (!root) return; if (document.fullscreenElement === root) void document.exitFullscreen(); else if (root.requestFullscreen) void root.requestFullscreen(); }} className="pc-model-control">{isFullscreen ? "KELUAR LAYAR PENUH" : "LAYAR PENUH"}</button>
+              {supportsAR && <button type="button" onClick={() => { void modelViewerRef.current?.activateAR?.(); }} className="pc-model-control pc-model-control--active">LIHAT DI RUANG ANDA · AR</button>}
             </div>
             {availableAnimations.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 border border-white/15 bg-[#101416]/85 p-2 backdrop-blur-sm">
