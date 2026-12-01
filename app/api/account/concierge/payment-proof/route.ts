@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     if (
       typeof enquiryId !== "string" ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(enquiryId) ||
-      (paymentType !== "inspection_fee" && paymentType !== "down_payment") ||
+      !["inspection_fee", "down_payment", "final_payment"].includes(String(paymentType)) ||
       !fileName.trim() ||
       !extension ||
       !Number.isSafeInteger(fileSize) ||
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
 
     const { data: enquiry, error: enquiryError } = await supabase
       .from("vehicle_enquiries")
-      .select("id, enquiry_type, approval_status, inspection_fee_amount, inspection_payment_status, dp_amount, dp_payment_status")
+      .select("id, enquiry_type, approval_status, inspection_fee_amount, inspection_payment_status, dp_amount, dp_payment_status, final_payment_amount, final_payment_status")
       .eq("id", enquiryId)
       .eq("customer_id", customer.id)
       .maybeSingle();
@@ -60,12 +60,25 @@ export async function POST(request: Request) {
     if (!enquiry) return NextResponse.json({ success: false, message: "Request not found." }, { status: 404 });
 
     const isInspection = paymentType === "inspection_fee";
+    const isDownPayment = paymentType === "down_payment";
+    const isFinalPayment = paymentType === "final_payment";
     const validRequestType = isInspection
       ? ["vehicle_inspection", "purchase_intention"].includes(enquiry.enquiry_type)
       : enquiry.enquiry_type === "purchase_intention";
-    const amount = isInspection ? enquiry.inspection_fee_amount : enquiry.dp_amount;
-    const currentStatus = isInspection ? enquiry.inspection_payment_status : enquiry.dp_payment_status;
+    const amount = isInspection
+      ? enquiry.inspection_fee_amount
+      : isDownPayment
+        ? enquiry.dp_amount
+        : enquiry.final_payment_amount;
+    const currentStatus = isInspection
+      ? enquiry.inspection_payment_status
+      : isDownPayment
+        ? enquiry.dp_payment_status
+        : enquiry.final_payment_status;
 
+    if (isFinalPayment && enquiry.dp_payment_status !== "verified") {
+      return NextResponse.json({ success: false, message: "Final payment can only be submitted after the down payment is verified." }, { status: 409 });
+    }
     if (!validRequestType || enquiry.approval_status !== "approved" || !Number.isSafeInteger(Number(amount)) || Number(amount) <= 0) {
       return NextResponse.json({ success: false, message: "This payment request is not ready for proof submission." }, { status: 409 });
     }
