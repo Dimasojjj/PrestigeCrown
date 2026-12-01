@@ -2043,3 +2043,34 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 18 — SHOWROOM CAMERA PRESET LAYER */
+.pc-model-camera-presets {
+  max-width: 100%;
+  align-items: stretch;
+}
+.pc-model-camera-presets .pc-model-view-preset {
+  min-width: 76px;
+  padding-inline: 11px;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .pc-model-camera-presets {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pc-model-camera-presets .pc-model-view-preset {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 6px;
+    font-size: 8px;
+    letter-spacing: .04em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-model-camera-presets .pc-model-view-preset {
+    transition: none;
+  }
+}
