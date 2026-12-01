@@ -136,7 +136,7 @@ export default function AboutPage() {
 
       <footer className="bg-[#171C19] px-5 py-8 text-white/45 sm:px-8 lg:px-20">
         <div className="mx-auto flex max-w-[1400px] flex-col gap-3 text-[9px] tracking-[.14em] sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} PRESTIGE CROWN</span>
+          <span>© 2026 PRESTIGE CROWN</span>
           <span>THE COLLECTOR'S WORLD</span>
         </div>
       </footer>
