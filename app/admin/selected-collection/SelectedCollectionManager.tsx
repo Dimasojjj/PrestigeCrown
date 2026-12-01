@@ -66,7 +66,7 @@ export default function SelectedCollectionAdminPage() {
       activeHref="/admin/selected-collection"
       title="Selected Collection"
       eyebrow="INVENTORY CURATION"
-      description="Kurasi kendaraan yang ditampilkan pada halaman utama. Koleksi ini terpisah dari Inventory; menghapus kendaraan dari koleksi tidak menghapus data kendaraan."
+      description="Curate the vehicles featured on the homepage. This collection is separate from Inventory; removing a vehicle here does not delete its vehicle record."
     >
         <div className="mx-auto max-w-[1400px]">
 
@@ -80,7 +80,7 @@ export default function SelectedCollectionAdminPage() {
               <button type="button" disabled={!canAdd || saving} onClick={() => void request("POST", { vehicleId })}
                 className="min-h-12 bg-[#101416] px-6 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C5A66A] hover:text-[#101416] disabled:cursor-not-allowed disabled:opacity-40">ADD VEHICLE +</button>
             </div>
-            <p className="mt-3 text-[10px] leading-5 text-[#858B8C]">Hanya kendaraan Published yang dapat ditambahkan. Kendaraan tetap muncul di Shop meskipun tidak dipilih di sini.</p>
+            <p className="mt-3 text-[10px] leading-5 text-[#858B8C]">Only published vehicles can be added. Vehicles remain visible in Shop even when they are not selected here.</p>
           </div>
 
           {feedback && <div role="status" className={`mt-5 border px-4 py-3 text-xs ${feedback.type === "success" ? "border-[#C5A66A]/50 bg-[#F8F4EA] text-[#69542D]" : "border-red-200 bg-red-50 text-red-700"}`}>{feedback.message}</div>}
