@@ -212,7 +212,7 @@ export default function SiteHeader() {
   useEffect(() => {
     const updateCounts = () => {
       setWishlistCount(readCount(WISHLIST_KEY));
-      setCompareCount(readCount(COMPARE_KEY));
+      setCompareCount(readCount(COMPARE_STORAGE_KEY));
     };
 
     updateCounts();
