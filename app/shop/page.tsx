@@ -219,15 +219,15 @@ function mapApiVehicle(
     condition: String(vehicle.condition || "").toLowerCase() === "new" ? "NEW" : "PRE-OWNED",
     price: formatVehiclePrice(price),
     power: String(vehicle.power || "Not available"),
-    engine: "Belum tersedia",
+    engine: "Not available",
     transmission: String(
-      vehicle.transmission || "Belum tersedia"
+      vehicle.transmission || "Not available"
     ),
-    drivetrain: "Belum tersedia",
-    mileage: String(vehicle.mileage || "Belum tersedia"),
+    drivetrain: "Not available",
+    mileage: String(vehicle.mileage || "Not available"),
     exteriorColor: String(vehicle.exterior_color || "Not recorded"),
-    wheelDesign: String(vehicle.wheel_design || "Belum dicatat"),
-    interiorTrim: String(vehicle.interior_trim || "Belum dicatat"),
+    wheelDesign: String(vehicle.wheel_design || "Not recorded"),
+    interiorTrim: String(vehicle.interior_trim || "Not recorded"),
     model3dUrl: String(vehicle.model_3d_url || ""),
     image: mainImage,
     gallery,
@@ -561,7 +561,7 @@ export default function ShopPage() {
 
     const result = cars.filter((car) => {
       const matchesCategory =
-        activeCategory === "SEMUA KENDARAAN" ||
+        activeCategory === "ALL VEHICLES" ||
         car.category === activeCategory;
 
       const matchesBrand =
@@ -677,7 +677,7 @@ export default function ShopPage() {
   }
 
   function resetFilters() {
-    setActiveCategory("SEMUA KENDARAAN");
+    setActiveCategory("ALL VEHICLES");
     setActiveBrand("ALL");
     setActiveYear("ALL");
     setSaleType("ALL");
@@ -755,7 +755,7 @@ export default function ShopPage() {
     }
 
     if (requestType === "enquiry" && enquiryType === "test_drive" && (!preferredDate || !preferredTime)) {
-      setRequestFeedback("Pilih tanggal dan waktu yang diinginkan untuk test drive.");
+      setRequestFeedback("Choose your preferred test drive date and time.");
       return;
     }
 
@@ -998,7 +998,7 @@ export default function ShopPage() {
           </div>
 
           <select
-            aria-label="Filter berdasarkan merek"
+            aria-label="Filter by make"
             value={activeBrand}
             onChange={(event) =>
               setActiveBrand(event.target.value)
@@ -1062,8 +1062,8 @@ export default function ShopPage() {
               className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
             >
               <option value="ALL">ALL CATEGORIES</option>
-              <option value="DIRECT">BELI LANGSUNG</option>
-              <option value="AUCTION">LELANG</option>
+              <option value="DIRECT">DIRECT PURCHASE</option>
+              <option value="AUCTION">AUCTION</option>
             </select>
           </label>
           <label className="block">
@@ -1102,7 +1102,7 @@ export default function ShopPage() {
             </span>
 
             {activeYear !== "ALL" && <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">YEAR: {activeYear}</span>}
-            {saleType !== "ALL" && <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">{saleType === "AUCTION" ? "LELANG" : "BELI LANGSUNG"}</span>}
+            {saleType !== "ALL" && <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">{saleType === "AUCTION" ? "AUCTION" : "DIRECT PURCHASE"}</span>}
             {minimumPrice && <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">MIN: {formatVehiclePrice(Number(minimumPrice))}</span>}
             {maximumPrice && <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">MAX: {formatVehiclePrice(Number(maximumPrice))}</span>}
             {activeBrand !== "ALL" && (
@@ -1125,7 +1125,7 @@ export default function ShopPage() {
             maximumPrice ||
             search ||
             sortOrder !== "FEATURED" ||
-            activeCategory !== "SEMUA KENDARAAN") && (
+            activeCategory !== "ALL VEHICLES") && (
             <button
               type="button"
               onClick={resetFilters}
@@ -1341,7 +1341,7 @@ export default function ShopPage() {
           </div>
         )}
 
-        {/* BANDINGKAN BAR */}
+        {/* COMPARISON BAR */}
         <AnimatePresence>
           {compareCars.length > 0 && (
             <motion.div
@@ -1496,7 +1496,7 @@ export default function ShopPage() {
                     onClick={() => setWishlistOpen(false)}
                     className="mt-7 bg-[#202527] px-7 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#C5A66A]"
                   >
-                    JELAJAHI KOLEKSI
+                    EXPLORE COLLECTION
                   </button>
                 </div>
               ) : (
@@ -1696,7 +1696,7 @@ export default function ShopPage() {
                           type="button"
                           key={`${selectedCar.slug}-gallery-${index}`}
                           onClick={() => setActiveImage(index)}
-                          aria-label={`Lihat foto kendaraan ${index + 1}`}
+                          aria-label={`View vehicle photo ${index + 1}`}
                           aria-pressed={activeImage === index}
                           className={`aspect-[4/3] overflow-hidden border-2 transition ${activeImage === index ? "border-[#C5A66A]" : "border-transparent opacity-65 hover:opacity-100"}`}
                         >
@@ -1820,7 +1820,7 @@ export default function ShopPage() {
                     </a>
                   </div>
 
-                  {/* RECORDED SPESIFIKASI KENDARAAN */}
+                  {/* RECORDED VEHICLE SPECIFICATIONS */}
                   <AnimatePresence>
                     {configureOpen &&
                       selectedCar.status === "published" && (
@@ -2177,9 +2177,9 @@ export default function ShopPage() {
 
                 {requestType === "configuration" && (
                   <div className="mt-3 text-[10px] leading-6 text-[#4D575B]">
-                    <p>Exterior colour: {selectedCar?.exteriorColor || "Belum dicatat"}</p>
-                    <p>Wheel design: {selectedCar?.wheelDesign || "Belum dicatat"}</p>
-                    <p>Interior trim: {selectedCar?.interiorTrim || "Belum dicatat"}</p>
+                    <p>Exterior colour: {selectedCar?.exteriorColor || "Not recorded"}</p>
+                    <p>Wheel design: {selectedCar?.wheelDesign || "Not recorded"}</p>
+                    <p>Interior trim: {selectedCar?.interiorTrim || "Not recorded"}</p>
                   </div>
                 )}
               </div>
@@ -2200,7 +2200,7 @@ export default function ShopPage() {
                     }}
                     className="mt-5 bg-[#202527] px-6 py-3 text-[9px] font-semibold tracking-[.15em] text-white"
                   >
-                    TUTUP
+                    CLOSE
                   </button>
                 </div>
               ) : (
@@ -2325,7 +2325,7 @@ export default function ShopPage() {
                             />
                           </label>
                           <label className="block">
-                            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">WAKTU TEST DRIVE *</span>
+                            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">TEST DRIVE TIME *</span>
                             <input
                               type="time"
                               required
@@ -2393,7 +2393,7 @@ export default function ShopPage() {
           <span>
             © 2026 PRESTIGE CROWN. ALL RIGHTS RESERVED.
           </span>
-          <span>PILIHAN KENDARAAN PRESTIGE CROWN.</span>
+          <span>A CONSIDERED AUTOMOTIVE COLLECTION.</span>
         </div>
       </footer>
 
