@@ -161,14 +161,14 @@ function BrandLogo() {
       aria-label="Prestige Crown Home"
       className="flex items-center gap-3 text-white"
     >
-      <span className="flex h-10 w-10 items-center justify-center border border-[#C5A66A]/70 text-[#D8C49A]">
+      <span className="pc-brand-mark flex h-10 w-10 items-center justify-center border border-[#C5A66A]/70 text-[#D8C49A]">
         <CrownMark />
       </span>
       <span className="leading-none">
-        <span className="block text-[14px] font-semibold tracking-[0.22em]">
+        <span className="pc-brand-wordmark block text-[14px] font-semibold tracking-[0.22em]">
           PRESTIGE
         </span>
-        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#C5A66A]">
+        <span className="pc-brand-submark mt-1.5 block text-[9px] tracking-[0.48em] text-[#C5A66A]">
           CROWN
         </span>
       </span>
@@ -319,11 +319,11 @@ export default function SiteHeader() {
           <BrandLogo />
 
           <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex">
-            <Link href="/" className="pc-nav-link">Home</Link>
-            <Link href="/shop" className="pc-nav-link">Collection</Link>
+            <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
+            <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
             <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="pc-nav-link">Experience</Link>
-            <Link href="/about" className="pc-nav-link">About</Link>
-            <Link href="/auctions" className="pc-nav-link">Auction</Link>
+            <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className="pc-nav-link">About</Link>
+            <Link href="/auctions" aria-current={pathname.startsWith("/auctions") ? "page" : undefined} className="pc-nav-link">Auction</Link>
           </nav>
 
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
