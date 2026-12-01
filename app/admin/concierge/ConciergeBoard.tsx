@@ -19,6 +19,13 @@ type RequestItem = {
   interior?: string;
   enquiryType?: string;
   note?: string;
+  scheduledAt?: string | null;
+  approvalStatus?: string;
+  inspectionFeeAmount?: number | null;
+  inspectionPaymentStatus?: string;
+  dpAmount?: number | null;
+  dpPaymentStatus?: string;
+  adminNote?: string | null;
 };
 
 type Props = {
@@ -222,6 +229,13 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
             interior={item.interior}
             enquiryType={item.enquiryType}
             note={item.note}
+            scheduledAt={item.scheduledAt}
+            approvalStatus={item.approvalStatus}
+            inspectionFeeAmount={item.inspectionFeeAmount}
+            inspectionPaymentStatus={item.inspectionPaymentStatus}
+            dpAmount={item.dpAmount}
+            dpPaymentStatus={item.dpPaymentStatus}
+            adminNote={item.adminNote}
           />
         </div>
       </article>
