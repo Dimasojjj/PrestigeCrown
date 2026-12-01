@@ -120,8 +120,13 @@ const { id, category, status, workflow } = body;
       }
       for (const field of ["inspection_payment_status", "dp_payment_status"] as const) {
         if (input[field] !== undefined) {
-          if (!["not_required", "pending", "submitted", "verified", "rejected"].includes(String(input[field]))) return NextResponse.json({ success: false, message: "Invalid payment status." }, { status: 400 });
-          updatePayload[field] = input[field];
+          const paymentStatus = String(input[field]);
+          if (!["not_required", "pending", "submitted", "verified", "rejected"].includes(paymentStatus)) {
+            return NextResponse.json({ success: false, message: "Invalid payment status." }, { status: 400 });
+          }
+          // Submitted / verified / rejected states are controlled by the proof-review endpoint.
+          if (["submitted", "verified", "rejected"].includes(paymentStatus)) continue;
+          updatePayload[field] = paymentStatus;
         }
       }
       if (input.admin_note !== undefined) {
