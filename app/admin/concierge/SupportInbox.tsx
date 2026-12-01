@@ -93,7 +93,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
   return (
     <section className="mt-12 rounded-2xl border border-white/10 bg-[#191c1f] p-5 sm:p-7">
       <div className="mb-6">
-        <p className="text-[10px] tracking-[.25em] text-[#D7B76A]">DIRECT CUSTOMER SUPPORT</p>
+        <p className="text-[10px] tracking-[.25em] text-[#C5A66A]">DIRECT CUSTOMER SUPPORT</p>
         <h2 className="mt-2 text-xl font-semibold text-white">Support Conversations</h2>
         <p className="mt-2 text-xs text-white/40">Percakapan bantuan dipisahkan dari permintaan kendaraan.</p>
       </div>
@@ -113,7 +113,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
                 setMessages([]);
                 setError("");
               }}
-              className={`rounded-lg px-4 py-3 text-xs transition ${active ? "bg-[#D7B76A] font-semibold text-[#151719]" : "border border-white/10 text-white/60 hover:border-[#D7B76A]/40 hover:text-white"}`}
+              className={`rounded-lg px-4 py-3 text-xs transition ${active ? "bg-[#C5A66A] font-semibold text-[#101416]" : "border border-white/10 text-white/60 hover:border-[#C5A66A]/40 hover:text-white"}`}
             >
               {category.label}<span className="ml-2 opacity-70">{count}</span>
             </button>
@@ -122,8 +122,8 @@ export default function SupportInbox({ conversations }: { conversations: Support
       </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        <input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Search customer or subject..." className="w-full rounded-lg border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#D7B76A]/50" />
-        <select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }} className="w-full rounded-lg border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/50">
+        <input value={search} onChange={(event) => { setSearch(event.target.value); setPage(1); }} placeholder="Search customer or subject..." className="w-full rounded-lg border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#C5A66A]/50" />
+        <select value={statusFilter} onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }} className="w-full rounded-lg border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none focus:border-[#C5A66A]/50">
           <option value="all">All Statuses</option><option value="open">Open</option><option value="waiting">Waiting</option><option value="closed">Closed</option>
         </select>
       </div>
@@ -137,10 +137,10 @@ export default function SupportInbox({ conversations }: { conversations: Support
               key={item.id}
               type="button"
               onClick={() => openConversation(item.id)}
-              className={`w-full rounded-xl border p-4 text-left transition ${selectedId === item.id ? "border-[#D7B76A]/50 bg-[#D7B76A]/10" : "border-white/10 bg-white/[0.02] hover:border-white/20"}`}
+              className={`w-full rounded-xl border p-4 text-left transition ${selectedId === item.id ? "border-[#C5A66A]/50 bg-[#C5A66A]/10" : "border-white/10 bg-white/[0.02] hover:border-white/20"}`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] uppercase tracking-wider text-[#D7B76A]">{item.status}</span>
+                <span className="text-[10px] uppercase tracking-wider text-[#C5A66A]">{item.status}</span>
                 <span className="text-[9px] text-white/30">{new Date(item.createdAt).toLocaleDateString("id-ID")}</span>
               </div>
               <p className="mt-2 text-sm text-white">{item.customerName || "Customer"}</p>
@@ -158,7 +158,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
           )}
         </div>
 
-        <div className="flex min-h-[300px] flex-col rounded-xl border border-white/10 bg-[#151719]">
+        <div className="flex min-h-[300px] flex-col rounded-xl border border-white/10 bg-[#101416]">
           {selected ? (
             <>
               <div className="border-b border-white/10 p-4">
@@ -168,7 +168,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
               <div className="max-h-[360px] flex-1 space-y-3 overflow-y-auto p-4">
                 {loading ? <p className="text-xs text-white/40">Loading messages...</p> : messages.map((item) => (
                   <div key={item.id} className={`flex ${item.sender_type === "admin" ? "justify-end" : "justify-start"}`}>
-                    <div className={`max-w-[85%] rounded-xl px-4 py-3 ${item.sender_type === "admin" ? "bg-[#D7B76A] text-[#151719]" : "border border-white/10 bg-white/[0.04] text-white"}`}>
+                    <div className={`max-w-[85%] rounded-xl px-4 py-3 ${item.sender_type === "admin" ? "bg-[#C5A66A] text-[#101416]" : "border border-white/10 bg-white/[0.04] text-white"}`}>
                       <p className="whitespace-pre-wrap text-sm">{item.message}</p>
                       <p className="mt-2 text-right text-[9px] opacity-50">{new Date(item.created_at).toLocaleString("id-ID")}</p>
                     </div>
@@ -176,8 +176,8 @@ export default function SupportInbox({ conversations }: { conversations: Support
                 ))}
               </div>
               <form onSubmit={sendReply} className="border-t border-white/10 p-4">
-                <textarea value={reply} onChange={(event) => setReply(event.target.value)} rows={3} maxLength={5000} placeholder="Tulis balasan..." className="w-full rounded-lg border border-white/10 bg-[#202326] p-3 text-sm text-white outline-none focus:border-[#D7B76A]/50" />
-                <button type="submit" disabled={!reply.trim() || sending || loading} className="mt-3 rounded-lg bg-[#D7B76A] px-5 py-3 text-xs font-semibold text-[#151719] disabled:opacity-40">{sending ? "SENDING..." : "SEND REPLY"}</button>
+                <textarea value={reply} onChange={(event) => setReply(event.target.value)} rows={3} maxLength={5000} placeholder="Tulis balasan..." className="w-full rounded-lg border border-white/10 bg-[#202527] p-3 text-sm text-white outline-none focus:border-[#C5A66A]/50" />
+                <button type="submit" disabled={!reply.trim() || sending || loading} className="mt-3 rounded-lg bg-[#C5A66A] px-5 py-3 text-xs font-semibold text-[#101416] disabled:opacity-40">{sending ? "SENDING..." : "SEND REPLY"}</button>
               </form>
             </>
           ) : (
