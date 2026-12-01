@@ -40,14 +40,22 @@ const menuItems = [
   },
   {
     number: "03",
-    title: "Lelang",
-    subtitle: "Jadwal, ketentuan, dan penawaran",
-    href: "/auctions",
+    title: "Experience",
+    subtitle: "Pendampingan dan pengalaman bersama showroom",
+    href: "/services",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "04",
+    title: "Lelang",
+    subtitle: "Agenda dan informasi lelang",
+    href: "/auctions",
+    image:
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "05",
     title: "Tentang Kami",
     subtitle: "Kenali Prestige Crown",
     href: "/about",
@@ -322,21 +330,11 @@ export default function SiteHeader() {
           <BrandLogo />
 
           <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex">
-            <Link href="/" className="pc-nav-link">
-              HOME
-            </Link>
-            <Link href="/shop" className="pc-nav-link">
-              COLLECTION
-            </Link>
-            <Link href="/#experience" className="pc-nav-link">
-              EXPERIENCE
-            </Link>
-            <Link href="/about" className="pc-nav-link">
-              ABOUT
-            </Link>
-            <Link href="/auctions" className="pc-nav-link">
-              AUCTION
-            </Link>
+            <Link href="/" className="pc-nav-link">Home</Link>
+            <Link href="/shop" className="pc-nav-link">Collection</Link>
+            <Link href="/#experience" className="pc-nav-link">Experience</Link>
+            <Link href="/about" className="pc-nav-link">About</Link>
+            <Link href="/auctions" className="pc-nav-link">Auction</Link>
           </nav>
 
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
@@ -392,7 +390,7 @@ export default function SiteHeader() {
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
             <div>
               <p className="text-[9px] tracking-[0.25em] text-[#C5A66A]">PRESTIGE CROWN</p>
-              <h3 className="mt-1 text-sm tracking-[0.12em] text-white">PEMBERITAHUAN</h3>
+              <h3 className="mt-1 text-sm tracking-[0.12em] text-white">Pemberitahuan</h3>
             </div>
             <button
               type="button"
@@ -468,7 +466,7 @@ export default function SiteHeader() {
             onClick={() => setAccountMenuOpen(false)}
             className="flex min-h-11 items-center px-3 text-[10px] font-semibold tracking-[0.1em] text-white/85 transition-colors hover:bg-white/[0.05] hover:text-[#C5A66A]"
           >
-            {accountDestination === "/admin" ? "DASHBOARD ADMIN" : "MENU CUSTOMER"}
+            {accountDestination === "/admin" ? "Admin workspace" : "Customer account"}
           </Link>
           <button
             type="button"
@@ -476,7 +474,7 @@ export default function SiteHeader() {
             onClick={() => void handleLogout()}
             className="flex min-h-11 w-full items-center px-3 text-left text-[10px] font-semibold tracking-[0.1em] text-white/55 transition-colors hover:bg-white/[0.05] hover:text-white"
           >
-            KELUAR
+            Sign out
           </button>
         </motion.div>
       )}
@@ -487,7 +485,7 @@ export default function SiteHeader() {
     href="/login"
     className="hidden min-h-11 items-center justify-center border border-[#C5A66A]/70 px-5 text-[9px] font-semibold tracking-[0.16em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416] md:inline-flex"
   >
-    MASUK / DAFTAR
+    Masuk / Daftar
   </Link>
 )}
 
@@ -495,7 +493,7 @@ export default function SiteHeader() {
   href="/contact"
   className="hidden items-center gap-3 border border-[#C5A66A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#C5A66A] hover:text-[#101416] md:inline-flex"
 >
-  HUBUNGI KAMI <ArrowIcon diagonal />
+  Hubungi kami <ArrowIcon diagonal />
 </Link>
             <button
               type="button"
@@ -538,7 +536,7 @@ export default function SiteHeader() {
               <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
                 <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#C5A66A]">
                   <span className="h-px w-8 bg-[#C5A66A]" />
-                  JELAJAHI PRESTIGE CROWN
+                  Jelajahi Prestige Crown
                 </div>
 
                 <div className="mt-9">
@@ -625,14 +623,14 @@ export default function SiteHeader() {
                         onClick={closeMenu}
                         className="inline-flex min-h-11 items-center border border-[#C5A66A]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416]"
                       >
-                        {accountDestination === "/admin" ? "DASHBOARD ADMIN" : "MENU CUSTOMER"}
+                        {accountDestination === "/admin" ? "Admin workspace" : "Customer account"}
                       </Link>
                       <button
                         type="button"
                         onClick={() => { closeMenu(); void handleLogout(); }}
                         className="inline-flex min-h-11 items-center border border-white/15 px-5 text-[9px] font-semibold tracking-[0.14em] text-white/65 transition-colors hover:border-white/40 hover:text-white"
                       >
-                        KELUAR
+                        Sign out
                       </button>
                     </>
                   ) : (
@@ -641,7 +639,7 @@ export default function SiteHeader() {
                       onClick={closeMenu}
                       className="inline-flex min-h-11 items-center border border-[#C5A66A]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416]"
                     >
-                      MASUK / DAFTAR
+                      Masuk / Daftar
                     </Link>
                   )}
                 </div>
