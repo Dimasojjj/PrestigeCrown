@@ -97,7 +97,7 @@ function SectionLabel({
 }) {
   return (
     <div
-      className={`flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] ${
+      className={`flex items-center gap-3 text-[10px] font-medium tracking-[0.1em] ${
         light ? "text-[#D8C49A]" : "text-[#C5A66A]"
       }`}
     >
@@ -105,46 +105,6 @@ function SectionLabel({
       {children}
     </div>
   );
-}
-
-function ScrambleText({
-  text,
-  disabled = false,
-}: {
-  text: string;
-  disabled?: boolean;
-}) {
-  const [display, setDisplay] = useState(text);
-
-  useEffect(() => {
-    if (disabled) return;
-
-    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let frame = 0;
-    const totalFrames = text.length + 8;
-
-    const interval = window.setInterval(() => {
-      frame += 1;
-      const progress = frame / totalFrames;
-      const resolved = Math.floor(progress * text.length);
-
-      setDisplay(
-        text.split("").map((character, index) => {
-          if (character === " " || index < resolved) return character;
-          return alphabet[Math.floor(Math.random() * alphabet.length)];
-        }).join("")
-      );
-
-      if (frame >= totalFrames) {
-        window.clearInterval(interval);
-        setDisplay(text);
-      }
-    }, 28);
-
-    return () => window.clearInterval(interval);
-  }, [text, disabled]);
-
-  return <span aria-label={text}>{disabled ? text : display}</span>;
 }
 
 export default function Home() {
@@ -288,7 +248,7 @@ export default function Home() {
             className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end"
           >
             <div>
-              <SectionLabel><ScrambleText text="SELECTED COLLECTION / 3D EXPERIENCE" disabled={Boolean(reduceMotion)} /></SectionLabel>
+              <SectionLabel>Selected collection · 3D experience</SectionLabel>
               <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
                 <span>Kendaraan dengan</span>
                 <span className="font-light italic text-[#C5A66A]">karakter.</span>
@@ -386,7 +346,7 @@ export default function Home() {
               className="pc-card-interactive flex flex-col justify-between border border-[#D9D5CA] p-5 sm:p-8 md:p-9"
             >
               <div>
-                <SectionLabel>RINGKASAN KENDARAAN</SectionLabel>
+                <SectionLabel>Vehicle overview</SectionLabel>
 
                 <p className="mt-6 text-[9px] tracking-[0.2em] text-[#626B70] sm:mt-10 sm:text-[10px]">
                   {activeVehicle.brand}
