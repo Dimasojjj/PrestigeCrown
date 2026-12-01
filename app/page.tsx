@@ -236,7 +236,7 @@ export default function Home() {
         id="home"
         ref={heroRef}
         aria-label="Showroom kendaraan Prestige Crown"
-        className="relative h-[68svh] min-h-[480px] max-h-[820px] overflow-hidden bg-[#101315] sm:h-[78svh] md:h-[88svh]"
+        className="relative h-[75svh] min-h-[520px] max-h-[950px] overflow-hidden bg-[#101315] sm:h-[85svh] md:h-screen"
       >
         <motion.div
           style={
