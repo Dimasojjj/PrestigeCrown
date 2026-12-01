@@ -1,19 +1,10 @@
 
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { createSupabaseServer } from "../../lib/supabase/server";
 import { createSupabaseAuthServer } from "../../lib/supabase/auth-server";
-import AdminLogoutButton from "./components/AdminLogoutButton";
-import AdminMobileNavigation from "./components/AdminMobileNavigation";
-
-const nav = [
-  { label: "RINGKASAN", href: "/admin", mark: "◫", active: true },
-  { label: "PESAN PELANGGAN", href: "/admin/concierge", mark: "✉" },
-  { label: "INVENTARIS", href: "/admin/inventory", mark: "◇" },
-  { label: "PUSAT LELANG", href: "/admin/auctions", mark: "♛" },
-];
+import AdminCommandCenter from "./components/AdminCommandCenter";
 
 type DashboardVehicle = {
   id: string;
@@ -27,20 +18,6 @@ type DashboardVehicle = {
   status: string;
 };
 
-function formatPrice(price: number | string) {
-  const value = Number(price);
-
-  if (!Number.isFinite(value) || value <= 0) {
-    return "Hubungi kami";
-  }
-
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
 async function getConciergeStats() {
   try {
     const supabase = createSupabaseServer();
@@ -50,6 +27,8 @@ async function getConciergeStats() {
       enquiryResult,
       pendingConfigurationResult,
       pendingEnquiryResult,
+      openConversationResult,
+      customerResult,
     ] = await Promise.all([
       supabase
         .from("configuration_requests")
@@ -68,13 +47,24 @@ async function getConciergeStats() {
         .from("vehicle_enquiries")
         .select("*", { count: "exact", head: true })
         .eq("status", "pending"),
+
+      supabase
+        .from("conversations")
+        .select("*", { count: "exact", head: true })
+        .neq("status", "closed"),
+
+      supabase
+        .from("customers")
+        .select("*", { count: "exact", head: true }),
     ]);
 
     const hasError =
       configurationResult.error ||
       enquiryResult.error ||
       pendingConfigurationResult.error ||
-      pendingEnquiryResult.error;
+      pendingEnquiryResult.error ||
+      openConversationResult.error ||
+      customerResult.error;
 
     if (hasError) {
       return {
@@ -82,6 +72,8 @@ async function getConciergeStats() {
         configurations: 0,
         enquiries: 0,
         pending: 0,
+        openConversations: 0,
+        customers: 0,
       };
     }
 
@@ -92,6 +84,8 @@ async function getConciergeStats() {
       pending:
         (pendingConfigurationResult.count ?? 0) +
         (pendingEnquiryResult.count ?? 0),
+      openConversations: openConversationResult.count ?? 0,
+      customers: customerResult.count ?? 0,
     };
   } catch {
     return {
@@ -99,6 +93,8 @@ async function getConciergeStats() {
       configurations: 0,
       enquiries: 0,
       pending: 0,
+      openConversations: 0,
+      customers: 0,
     };
   }
 }
@@ -110,7 +106,13 @@ async function getInventoryStats() {
     const [
       totalResult,
       preOwnedResult,
+      newVehicleResult,
       publishedResult,
+      draftResult,
+      unpublishedResult,
+      comingSoonResult,
+      reservedResult,
+      soldResult,
       recentResult,
     ] = await Promise.all([
       supabase
@@ -125,7 +127,37 @@ async function getInventoryStats() {
       supabase
         .from("vehicles")
         .select("*", { count: "exact", head: true })
+        .eq("condition", "New"),
+
+      supabase
+        .from("vehicles")
+        .select("*", { count: "exact", head: true })
         .eq("status", "published"),
+
+      supabase
+        .from("vehicles")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "draft"),
+
+      supabase
+        .from("vehicles")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "unpublished"),
+
+      supabase
+        .from("vehicles")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "coming_soon"),
+
+      supabase
+        .from("vehicles")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "reserved"),
+
+      supabase
+        .from("vehicles")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "sold"),
 
       supabase
         .from("vehicles")
@@ -139,7 +171,13 @@ async function getInventoryStats() {
     const hasError =
       totalResult.error ||
       preOwnedResult.error ||
+      newVehicleResult.error ||
       publishedResult.error ||
+      draftResult.error ||
+      unpublishedResult.error ||
+      comingSoonResult.error ||
+      reservedResult.error ||
+      soldResult.error ||
       recentResult.error;
 
     if (hasError) {
@@ -154,7 +192,13 @@ async function getInventoryStats() {
         connected: false,
         total: 0,
         preOwned: 0,
+        newVehicles: 0,
         published: 0,
+        draft: 0,
+        unpublished: 0,
+        comingSoon: 0,
+        reserved: 0,
+        sold: 0,
         recentVehicles: [] as DashboardVehicle[],
       };
     }
@@ -163,7 +207,13 @@ async function getInventoryStats() {
       connected: true,
       total: totalResult.count ?? 0,
       preOwned: preOwnedResult.count ?? 0,
+      newVehicles: newVehicleResult.count ?? 0,
       published: publishedResult.count ?? 0,
+      draft: draftResult.count ?? 0,
+      unpublished: unpublishedResult.count ?? 0,
+      comingSoon: comingSoonResult.count ?? 0,
+      reserved: reservedResult.count ?? 0,
+      sold: soldResult.count ?? 0,
       recentVehicles: (recentResult.data ?? []) as DashboardVehicle[],
     };
   } catch (error) {
@@ -173,7 +223,13 @@ async function getInventoryStats() {
       connected: false,
       total: 0,
       preOwned: 0,
+      newVehicles: 0,
       published: 0,
+      draft: 0,
+      unpublished: 0,
+      comingSoon: 0,
+      reserved: 0,
+      sold: 0,
       recentVehicles: [] as DashboardVehicle[],
     };
   }
@@ -283,465 +339,12 @@ async function AdminDashboardContent() {
     getOperationsStats(),
   ]);
 
-  const stats = [
-    {
-      label: "TOTAL KENDARAAN",
-      value: inventory.connected
-        ? String(inventory.total).padStart(2, "0")
-        : "—",
-      note: "Seluruh unit baru dan pre-owned dalam inventaris",
-    },
-    {
-      label: "DITAYANGKAN",
-      value: inventory.connected
-        ? String(inventory.published).padStart(2, "0")
-        : "—",
-      note: "Unit yang dipublikasikan di Collection",
-    },
-    {
-      label: "PERMINTAAN KONFIGURASI",
-      value: concierge.connected
-        ? String(concierge.configurations).padStart(2, "0")
-        : "—",
-      note: "Permintaan konfigurasi pelanggan",
-    },
-    {
-      label: "PERTANYAAN KENDARAAN",
-      value: concierge.connected
-        ? String(concierge.enquiries).padStart(2, "0")
-        : "—",
-      note: "Pertanyaan pelanggan tentang kendaraan",
-    },
-    {
-      label: "PERMINTAAN TERTUNDA",
-      value: concierge.connected
-        ? String(concierge.pending).padStart(2, "0")
-        : "—",
-      note: "Menunggu tindak lanjut Admin",
-    },
-    {
-      label: "NILAI INVENTARIS",
-      value: operations.connected ? formatPrice(operations.inventoryValue) : "—",
-      note: "Akumulasi harga unit yang belum berstatus sold",
-    },
-    {
-      label: "LELANG BERLANGSUNG",
-      value: operations.connected ? String(operations.liveAuctions).padStart(2, "0") : "—",
-      note: "Sesi dengan status aktif",
-    },
-    {
-      label: "TOTAL CATATAN BID",
-      value: operations.connected ? String(operations.totalBids).padStart(2, "0") : "—",
-      note: "Riwayat penawaran demonstrasi",
-    },
-    {
-      label: "JADWAL TEST DRIVE",
-      value: operations.connected ? String(operations.testDrives).padStart(2, "0") : "—",
-      note: "Permintaan baru yang menunggu tindak lanjut",
-    },
-    {
-      label: "UNIT TERJUAL",
-      value: operations.connected ? String(operations.soldVehicles).padStart(2, "0") : "—",
-      note: "Status unit yang telah terjual",
-    },
-  ];
-
-  const activityBars = [
-    { label: "Unit terjual", value: operations.soldVehicles },
-    { label: "Lelang aktif", value: operations.liveAuctions },
-    { label: "Catatan bid", value: operations.totalBids },
-    { label: "Test drive", value: operations.testDrives },
-  ];
-  const activityMaximum = Math.max(1, ...activityBars.map((item) => item.value));
-
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#E8E3D7] text-[#171C19] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
-      {/* SIDEBAR */}
-      <aside className="flex flex-col bg-[#171C19] text-white lg:sticky lg:top-0 lg:h-screen">
-        <div className="border-b border-white/10 px-5 py-6 lg:px-6 lg:py-8">
-          <p className="text-[9px] font-semibold tracking-[.28em] text-[#D18A75]">
-            PRESTIGE CROWN
-          </p>
-          <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
-            ADMINISTRASI
-          </p>
-        </div>
-
-        <AdminMobileNavigation items={nav} />
-
-        <nav className="hidden gap-1 overflow-x-auto p-3 lg:flex lg:flex-col lg:gap-1 lg:overflow-y-auto lg:p-4">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={item.active ? "page" : undefined}
-              className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
-                item.active
-                  ? "bg-[#D18A75] text-[#171C19]"
-                  : "text-white/60 hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              <span className="text-base">{item.mark}</span>
-              {item.label}
-
-              {item.label === "PESAN PELANGGAN" &&
-                concierge.connected &&
-                concierge.pending > 0 && (
-                  <span className="ml-auto rounded-full bg-[#D18A75] px-2 py-1 text-[8px] text-[#171C19]">
-                    {concierge.pending}
-                  </span>
-                )}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="mt-auto border-t border-white/10 p-5">
-          <p className="text-[8px] tracking-[.18em] text-white/35">
-            STATUS SISTEM
-          </p>
-
-          <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A9AEA8]" />
-            Lingkungan pratinjau
-          </p>
-
-          <Link
-            href="/"
-            className="mt-6 block text-[9px] tracking-[.15em] text-[#D18A75] transition hover:text-white"
-          >
-            ← KEMBALI KE WEBSITE
-          </Link>
-
-          <AdminLogoutButton />
-        </div>
-      </aside>
-
-      {/* MAIN CONTENT */}
-      <section className="min-w-0">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9C5BA] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
-          <div>
-            <p className="text-[9px] tracking-[.2em] text-[#A98D5C]">
-              PRESTIGE CROWN / PUSAT KENDALI
-            </p>
-            <h1 className="mt-2 text-2xl font-light tracking-[-.04em]">
-              Ringkasan
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <span className="hidden text-[9px] tracking-[.12em] text-[#747A73] sm:inline">
-              RUANG KERJA ADMIN
-            </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9C5BA] text-xs">
-              PC
-            </span>
-          </div>
-        </header>
-
-        <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-          {/* INTRO */}
-          <div className="flex flex-col justify-between gap-5 border-b border-[#C9C5BA] pb-7 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">
-                SELAMAT DATANG, ADMIN
-              </p>
-
-              <h2 className="mt-3 text-3xl font-light tracking-[-.045em] md:text-4xl">
-                Showroom Anda, <span className="italic">dalam satu ringkasan.</span>
-              </h2>
-
-              <p className="mt-3 max-w-xl text-xs leading-6 text-[#747A73]">
-                Kelola inventaris kendaraan, pantau permintaan pelanggan, dan tinjau aktivitas lelang serta jadwal test drive.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/admin/inventory/new"
-                className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#A98D5C] hover:shadow-lg"
-              >
-                ＋ TAMBAH KENDARAAN
-              </Link>
-              <Link
-                href="/admin/3d-models"
-                className="pc-button-motion inline-flex w-fit items-center gap-3 border border-[#A9AEA8] bg-white px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-[#171C19] transition duration-300 hover:border-[#A98D5C] hover:bg-[#F5F2E9]"
-              >
-                ◈ PUSTAKA MODEL 3D
-              </Link>
-            </div>
-          </div>
-
-          {/* STATISTICS */}
-          <div className="pc-bento-grid mt-7">
-            {stats.map((item) => (
-              <div
-                key={item.label}
-                className="pc-card-interactive col-span-12 border border-[#C9C5BA] bg-white p-5 sm:col-span-6 xl:col-span-3 md:p-6"
-              >
-                <p className="text-[8px] font-semibold tracking-[.18em] text-[#747A73]">
-                  {item.label}
-                </p>
-
-                <p
-                  className={`mt-5 font-light tabular-nums tracking-[-.05em] ${
-                    item.label === "NILAI INVENTARIS"
-                      ? "break-words text-2xl sm:text-3xl"
-                      : "text-4xl"
-                  }`}
-                >
-                  {item.value}
-                </p>
-
-                <p className="mt-2 text-[10px] text-[#747A73]">
-                  {item.note}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* OPERATION SNAPSHOT */}
-          <section className="mt-8 border border-[#C9C5BA] bg-white p-5 sm:p-7">
-            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#C9C5BA] pb-5">
-              <div>
-                <p className="text-[8px] font-semibold tracking-[.2em] text-[#A98D5C]">RINGKASAN OPERASIONAL</p>
-                <h3 className="mt-2 text-xl font-light">Aktivitas showroom</h3>
-              </div>
-              <p className="text-[9px] text-[#747A73]">Berdasarkan catatan inventaris dan lelang</p>
-            </div>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              {activityBars.map((item) => (
-                <div key={item.label}>
-                  <div className="mb-2 flex items-center justify-between gap-3 text-[10px]">
-                    <span className="text-[#747A73]">{item.label}</span>
-                    <span className="font-semibold tabular-nums text-[#252D28]">{operations.connected ? item.value.toLocaleString("id-ID") : "—"}</span>
-                  </div>
-                  <div className="h-2 overflow-hidden bg-[#E8E3D7]">
-                    <div
-                      className="h-full bg-[#D18A75] transition-[width] duration-500"
-                      style={{ width: operations.connected ? (item.value / activityMaximum) * 100 + "%" : "0%" }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* DASHBOARD CONTENT */}
-          <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,.8fr)]">
-            {/* RECENT VEHICLES */}
-            <div className="border border-[#C9C5BA] bg-white">
-              <div className="flex items-center justify-between gap-3 border-b border-[#C9C5BA] px-5 py-5 md:px-7">
-                <div>
-                  <p className="text-[8px] font-semibold tracking-[.2em] text-[#A98D5C]">
-                    INVENTARIS SHOWROOM
-                  </p>
-                  <h3 className="mt-2 text-lg font-light">
-                    Kendaraan terbaru ditambahkan
-                  </h3>
-                </div>
-
-                <Link
-                  href="/admin/inventory"
-                  className="text-[8px] font-semibold tracking-[.14em] text-[#A98D5C] transition hover:underline"
-                >
-                  LIHAT INVENTARIS ↗
-                </Link>
-              </div>
-
-              <div className="divide-y divide-[#E8E3D7]">
-                {inventory.recentVehicles.length > 0 ? (
-                  inventory.recentVehicles.map((car) => (
-                    <Link
-                      key={car.id}
-                      href={`/admin/inventory/${car.id}`}
-                      className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-[#F5F2E9] md:px-7"
-                    >
-                      <div className="h-14 w-20 shrink-0 overflow-hidden bg-[#F5F2E9]">
-                        {car.image ? (
-                          <img
-                            src={car.image}
-                            alt={car.name}
-                            className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center text-[8px] tracking-widest text-[#999]">
-                            TANPA FOTO
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[8px] tracking-[.16em] text-[#A98D5C]">
-                          {car.brand}
-                        </p>
-                        <p className="mt-1 truncate text-xs font-medium tracking-[.04em]">
-                          {car.name}
-                        </p>
-                        <p className="mt-1 text-[9px] text-[#747A73]">
-                          {car.year} · {car.condition}
-                        </p>
-                      </div>
-
-                      <div className="text-right">
-                        <p className="hidden text-[10px] text-[#424A45] sm:block">
-                          {formatPrice(car.price)}
-                        </p>
-                        <p className="mt-1 text-[8px] tracking-wider text-[#A98D5C]">
-                          {car.status.replace("_", " ").toUpperCase()}
-                        </p>
-                      </div>
-                    </Link>
-                  ))
-                ) : (
-                  <div className="px-5 py-12 text-center md:px-7">
-                    <p className="text-xs text-[#747A73]">
-                      {inventory.connected
-                        ? "Belum ada kendaraan di inventory."
-                        : "Data inventory belum berhasil dimuat."}
-                    </p>
-                    <Link
-                      href="/admin/inventory/new"
-                      className="mt-4 inline-block text-[9px] font-semibold tracking-wider text-[#A98D5C] hover:underline"
-                    >
-                      TAMBAHKAN KENDARAAN PERTAMA →
-                    </Link>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* AKSES CEPAT */}
-            <div className="space-y-4">
-              <div className="border border-[#C9C5BA] bg-[#263B32] p-6 text-white md:p-7">
-                <p className="text-[8px] font-semibold tracking-[.2em] text-[#D18A75]">
-                  AKSES CEPAT
-                </p>
-
-                <h3 className="mt-3 text-2xl font-light">
-                  Kelola inventaris kendaraan.
-                </h3>
-
-                <p className="mt-3 text-xs leading-5 text-white/55">
-                  Akses inventaris, tambahkan kendaraan, atau kelola komunikasi dengan calon pelanggan.
-                </p>
-
-                <div className="mt-7 grid gap-2">
-                  <Link
-                    href="/admin/concierge"
-                    className="flex items-center justify-between border border-[#D18A75]/50 px-4 py-3 text-[9px] tracking-[.14em] text-[#D18A75] transition hover:bg-[#D18A75] hover:text-[#171C19]"
-                  >
-                    <span>BUKA PESAN PELANGGAN</span>
-                    <span>↗</span>
-                  </Link>
-
-                  <Link
-                    href="/admin/inventory"
-                    className="flex items-center justify-between border border-white/20 px-4 py-3 text-[9px] tracking-[.14em] transition hover:border-[#D18A75] hover:text-[#D18A75]"
-                  >
-                    <span>KELOLA INVENTARIS</span>
-                    <span>↗</span>
-                  </Link>
-
-                  <Link
-                    href="/admin/inventory/new"
-                    className="flex items-center justify-between bg-[#D18A75] px-4 py-3 text-[9px] font-semibold tracking-[.14em] text-[#171C19] transition hover:bg-white"
-                  >
-                    <span>TAMBAH KENDARAAN</span>
-                    <span>＋</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* AUCTION SHORTCUTS */}
-              <div className="border border-[#C9C5BA] bg-white p-6">
-                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A98D5C]">
-                  PENGELOLAAN LELANG
-                </p>
-
-                <h3 className="mt-3 text-lg font-light">
-                  Operasional lelang.
-                </h3>
-
-                <div className="mt-5 divide-y divide-[#E8E3D7]">
-                  {[
-                    { label: "Daftar Lelang", description: "Jadwal, kendaraan, status, dan hasil lelang aktif.", href: "/admin/auctions", mark: "♛" },
-                    { label: "Pemantauan Penawaran", description: "Riwayat dan pemantauan penawaran per lelang.", href: "/admin/auctions/bids", mark: "↗" },
-                    { label: "Status Peserta", description: "Pemeriksaan status akses peserta.", href: "/admin/auction-approval", mark: "✓" },
-                    { label: "Catatan Status Deposit", description: "Pemeriksaan catatan pengajuan deposit.", href: "/admin/auction-deposits", mark: "◈" },
-                    { label: "Hasil Lelang", description: "Ringkasan hasil dan status pemenang.", href: "/admin/auction-results", mark: "◎" },
-                    { label: "Catatan Penyelesaian", description: "Catatan tindak lanjut pemenang.", href: "/admin/auction-settlements", mark: "▤" },
-                    { label: "Tindak Lanjut Pascapenjualan", description: "Kelola tahapan peserta, catatan, dan percakapan.", href: "/admin/post-sale", mark: "⇢" },
-                  ].map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="group flex items-center gap-3 py-4 transition hover:pl-2"
-                    >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#C9C5BA] text-base text-[#A98D5C] transition group-hover:border-[#A98D5C] group-hover:bg-[#F5F2E9]">
-                        {item.mark}
-                      </span>
-
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[10px] font-medium">
-                          {item.label}
-                        </span>
-                        <span className="mt-1 block text-[9px] text-[#747A73]">
-                          {item.description}
-                        </span>
-                      </span>
-
-                      <span className="text-xs text-[#A98D5C] transition group-hover:translate-x-1">
-                        →
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* CONCIERGE STATUS */}
-              <div className="border border-[#C9C5BA] bg-white p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-[8px] font-semibold tracking-[.18em] text-[#A98D5C]">
-                    CROWN CONCIERGE STATUS
-                  </p>
-
-                  <span
-                    className={`h-2 w-2 rounded-full ${
-                      concierge.connected ? "bg-[#A9AEA8]" : "bg-[#A98D5C]"
-                    }`}
-                  />
-                </div>
-
-                <p className="mt-3 text-xs leading-6 text-[#747A73]">
-                  {concierge.connected
-                    ? "Supabase terhubung. Data Configuration Requests dan Vehicle Enquiries berhasil dibaca dari database."
-                    : "Data Concierge belum berhasil dimuat. Periksa koneksi Supabase, environment variables, dan struktur tabel."}
-                </p>
-
-                <Link
-                  href="/admin/concierge"
-                  className="mt-4 inline-block text-[9px] font-semibold tracking-[.14em] text-[#A98D5C] hover:underline"
-                >
-                  MANAGE CUSTOMER REQUESTS →
-                </Link>
-              </div>
-
-              {/* SYSTEM NOTE */}
-              <div className="border border-[#C9C5BA] bg-white p-6">
-                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A98D5C]">
-                  SYSTEM NOTE
-                </p>
-                <p className="mt-3 text-xs leading-6 text-[#747A73]">
-                  Dashboard mengambil statistik dan daftar kendaraan langsung
-                  dari Supabase Inventory. Status kendaraan mengikuti data
-                  publikasi yang tersimpan di database.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    <AdminCommandCenter
+      inventory={inventory}
+      concierge={concierge}
+      operations={operations}
+    />
   );
 }
 
