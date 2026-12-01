@@ -196,14 +196,14 @@ function UploadSlot({
   return (
     <div
       className={`overflow-hidden border bg-white transition duration-300 hover:border-[#C5A66A] ${
-        isPrimary ? "border-[#C5A66A]" : "border-[#C9C5BA]"
+        isPrimary ? "border-[#C5A66A]" : "border-[#D9D5CA]"
       }`}
     >
       <div
         className={`flex items-center justify-between gap-3 px-4 py-3 ${
           isPrimary
             ? "bg-[#101416] text-white"
-            : "bg-[#F5F2E9] text-[#252D28]"
+            : "bg-[#F3F0E8] text-[#252D28]"
         }`}
       >
         <div>
@@ -249,7 +249,7 @@ function UploadSlot({
             <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A8B0B2] text-xl text-[#626B70] transition group-hover:border-[#C5A66A] group-hover:text-[#C5A66A]">
               +
             </span>
-            <span className="mt-4 text-[9px] font-semibold tracking-[.16em] text-[#424A45]">
+            <span className="mt-4 text-[9px] font-semibold tracking-[.16em] text-[#4D575B]">
               UNGGAH GAMBAR {index + 1}
             </span>
             <span className="mt-2 text-[10px] text-[#626B70]">
@@ -503,7 +503,7 @@ export default function NewVehicleAdminPage() {
       <AdminSidebar />
 
       <section className="min-w-0">
-        <header className="border-b border-[#C9C5BA] bg-white/90 px-5 py-5 md:px-10">
+        <header className="border-b border-[#D9D5CA] bg-white/90 px-5 py-5 md:px-10">
           <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">
             PRESTIGE CROWN / INVENTORY MANAGEMENT
           </p>
@@ -513,7 +513,7 @@ export default function NewVehicleAdminPage() {
             </h1>
             <Link
               href="/shop"
-              className="border border-[#C9C5BA] px-4 py-3 text-[8px] font-semibold tracking-[.15em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]"
+              className="border border-[#D9D5CA] px-4 py-3 text-[8px] font-semibold tracking-[.15em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]"
             >
               VIEW SHOP ↗
             </Link>
@@ -521,7 +521,7 @@ export default function NewVehicleAdminPage() {
         </header>
 
         <div className="mx-auto max-w-[1400px] px-5 py-7 md:px-10 md:py-10">
-          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#C9C5BA] pb-6 sm:flex-row sm:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#D9D5CA] pb-6 sm:flex-row sm:items-end">
             <div>
               <Link
                 href="/admin/inventory"
@@ -539,15 +539,15 @@ export default function NewVehicleAdminPage() {
               </p>
             </div>
 
-            <span className="w-fit border border-[#C9C5BA] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
+            <span className="w-fit border border-[#D9D5CA] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
               PRODUCT SETUP
             </span>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,.9fr)] lg:gap-12">
             <section className="order-2 space-y-5 lg:order-1">
-              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
-                <div className="mb-6 flex items-center justify-between border-b border-[#C9C5BA] pb-4">
+              <div className="border border-[#D9D5CA] bg-white p-5 md:p-7">
+                <div className="mb-6 flex items-center justify-between border-b border-[#D9D5CA] pb-4">
                   <div>
                     <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
                       01 / VEHICLE DETAILS
@@ -645,8 +645,8 @@ export default function NewVehicleAdminPage() {
                 </div>
               </div>
 
-              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
-                <div className="mb-6 border-b border-[#C9C5BA] pb-4">
+              <div className="border border-[#D9D5CA] bg-white p-5 md:p-7">
+                <div className="mb-6 border-b border-[#D9D5CA] pb-4">
                   <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
                     02 / VEHICLE SPECIFICATIONS
                   </p>
@@ -717,7 +717,7 @@ export default function NewVehicleAdminPage() {
 </FormField>
                   <a href="/admin/3d-models" className="text-[9px] font-semibold tracking-[.12em] text-[#C5A66A] underline underline-offset-4">BROWSE 3D MODEL LIBRARY ↗</a>
                   <FormField label="OPTIONAL 3D VEHICLE MODEL (.GLB)">
-                    <div className="border border-dashed border-[#A8B0B2] bg-[#F5F2E9] p-4">
+                    <div className="border border-dashed border-[#A8B0B2] bg-[#F3F0E8] p-4">
                       <input
                         type="file"
                         accept=".glb,model/gltf-binary,application/octet-stream"
@@ -749,8 +749,8 @@ export default function NewVehicleAdminPage() {
                 </div>
               </div>
 
-              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
-                <div className="mb-5 border-b border-[#C9C5BA] pb-4">
+              <div className="border border-[#D9D5CA] bg-white p-5 md:p-7">
+                <div className="mb-5 border-b border-[#D9D5CA] pb-4">
                   <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
                     03 / VEHICLE DESCRIPTION
                   </p>
@@ -767,7 +767,7 @@ export default function NewVehicleAdminPage() {
                     rows={6}
                     maxLength={5000}
                     disabled={isSaving}
-                    className="w-full resize-y border border-[#C9C5BA] bg-[#F5F2E9] p-4 text-sm leading-6 outline-none transition focus:border-[#C5A66A] disabled:opacity-60"
+                    className="w-full resize-y border border-[#D9D5CA] bg-[#F3F0E8] p-4 text-sm leading-6 outline-none transition focus:border-[#C5A66A] disabled:opacity-60"
                   />
                   <span className="mt-2 block text-right text-[9px] text-[#626B70]">
                     {description.length}/5000 characters
@@ -775,8 +775,8 @@ export default function NewVehicleAdminPage() {
                 </FormField>
               </div>
 
-              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
-                <div className="mb-5 border-b border-[#C9C5BA] pb-4">
+              <div className="border border-[#D9D5CA] bg-white p-5 md:p-7">
+                <div className="mb-5 border-b border-[#D9D5CA] pb-4">
                   <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
                     04 / VEHICLE GALLERY
                   </p>
@@ -801,7 +801,7 @@ export default function NewVehicleAdminPage() {
                   ))}
                 </div>
 
-                <div className="mt-5 border-l-2 border-[#C5A66A] bg-[#F5F2E9] px-4 py-3">
+                <div className="mt-5 border-l-2 border-[#C5A66A] bg-[#F3F0E8] px-4 py-3">
                   <p className="text-[9px] font-bold tracking-[.13em] text-[#C5A66A]">
                     PENTING — FOTO UTAMA
                   </p>
@@ -813,8 +813,8 @@ export default function NewVehicleAdminPage() {
                 </div>
               </div>
 
-              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
-                <div className="mb-6 border-b border-[#C9C5BA] pb-4">
+              <div className="border border-[#D9D5CA] bg-white p-5 md:p-7">
+                <div className="mb-6 border-b border-[#D9D5CA] pb-4">
                   <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
                     05 / INVENTORY MANAGEMENT
                   </p>
@@ -843,7 +843,7 @@ export default function NewVehicleAdminPage() {
                   </select>
                 </FormField>
 
-                <label className="mt-5 flex cursor-pointer items-start gap-3 border border-[#C5A66A]/50 bg-[#F5F2E9] p-4">
+                <label className="mt-5 flex cursor-pointer items-start gap-3 border border-[#C5A66A]/50 bg-[#F3F0E8] p-4">
                   <input type="checkbox" checked={isSelected} onChange={(event) => setIsSelected(event.target.checked)} disabled={isSaving} className="mt-0.5 h-4 w-4 accent-[#C5A66A]" />
                   <span>
                     <span className="block text-[10px] font-semibold tracking-[.12em] text-[#C5A66A]">FEATURE IN SELECTED COLLECTION</span>
@@ -851,7 +851,7 @@ export default function NewVehicleAdminPage() {
                   </span>
                 </label>
 
-                <div className="mt-4 border border-[#C9C5BA] bg-[#F5F2E9] p-4">
+                <div className="mt-4 border border-[#D9D5CA] bg-[#F3F0E8] p-4">
                   <p className="text-[9px] font-bold tracking-[.13em] text-[#C5A66A]">
                     STATUS TERPILIH
                   </p>
@@ -865,7 +865,7 @@ export default function NewVehicleAdminPage() {
               </div>
             </section>
 
-            <aside className="order-1 h-fit border border-[#C9C5BA] bg-white p-5 md:p-7 lg:sticky lg:top-8 lg:order-2">
+            <aside className="order-1 h-fit border border-[#D9D5CA] bg-white p-5 md:p-7 lg:sticky lg:top-8 lg:order-2">
               <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
                 LIVE PREVIEW
               </p>
@@ -902,7 +902,7 @@ export default function NewVehicleAdminPage() {
                 {formattedPrice}
               </p>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#C9C5BA] pt-4">
+              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#D9D5CA] pt-4">
                 <div>
                   <p className="text-[8px] tracking-[.12em] text-[#626B70]">
                     YEAR
@@ -929,7 +929,7 @@ export default function NewVehicleAdminPage() {
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-[#C9C5BA] pt-4">
+              <div className="mt-5 border-t border-[#D9D5CA] pt-4">
                 <p className="text-[8px] tracking-[.14em] text-[#626B70]">
                   INVENTORY STATUS
                 </p>
@@ -938,8 +938,8 @@ export default function NewVehicleAdminPage() {
                 </p>
               </div>
 
-              <div className="mt-6 border border-[#C9C5BA] bg-[#E7E3D9] p-4">
-                <p className="text-[9px] font-semibold tracking-[.13em] text-[#424A45]">
+              <div className="mt-6 border border-[#D9D5CA] bg-[#E7E3D9] p-4">
+                <p className="text-[9px] font-semibold tracking-[.13em] text-[#4D575B]">
                   DATABASE CONNECTION
                 </p>
                 <p className="mt-2 text-xs leading-5 text-[#626B70]">
@@ -951,7 +951,7 @@ export default function NewVehicleAdminPage() {
             </aside>
           </div>
 
-          <div className="mt-8 border border-[#C9C5BA] bg-white p-5 md:p-7">
+          <div className="mt-8 border border-[#D9D5CA] bg-white p-5 md:p-7">
             {feedback && (
               <div
                 role="status"
@@ -980,7 +980,7 @@ export default function NewVehicleAdminPage() {
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="flex min-w-[220px] items-center justify-center gap-3 bg-[#101416] px-8 py-4 text-[9px] font-semibold tracking-[.18em] text-white transition duration-300 hover:bg-[#424A45] disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex min-w-[220px] items-center justify-center gap-3 bg-[#101416] px-8 py-4 text-[9px] font-semibold tracking-[.18em] text-white transition duration-300 hover:bg-[#4D575B] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSaving ? (
                   <>
