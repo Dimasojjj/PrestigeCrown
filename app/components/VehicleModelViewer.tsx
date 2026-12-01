@@ -116,11 +116,11 @@ export default function VehicleModelViewer({
     const viewer = modelViewerRef.current;
     const current = viewer?.getCameraOrbit?.();
     const currentRadius = current?.radius || 1.05;
-    const nextRadius = Math.min(1.8, Math.max(0.7, currentRadius + direction * 0.15));
+    const nextRadius = Math.min(1.8, Math.max(0.7, currentRadius - direction * 0.15));
     const theta = current?.theta ?? (45 * Math.PI) / 180;
     const phi = current?.phi ?? (75 * Math.PI) / 180;
     const degrees = (value: number) => (value * 180) / Math.PI;
-    const orbit = `${degrees(theta)}deg ${degrees(phi)}deg ${Math.round(nextRadius * 100)}%`;
+    const orbit = `${degrees(theta)}deg ${degrees(phi)}deg ${nextRadius.toFixed(2)}m`;
     setView(orbit);
   };
 
