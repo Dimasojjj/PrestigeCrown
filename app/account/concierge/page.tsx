@@ -597,7 +597,6 @@ const loadData = useCallback(async (silent = false) => {
                                 </div>}
                               </div>
                             )}
-                            {item.admin_note && <p className="rounded-lg border border-[#D18A75]/15 bg-[#D18A75]/5 p-3 text-xs leading-5 text-white/65">{item.admin_note}</p>}
                           </div>
                         )}
                         <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
