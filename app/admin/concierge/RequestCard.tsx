@@ -272,12 +272,12 @@ useEffect(() => {
       status === "completed" || status === "cancelled";
 
     return (
-      <article className="overflow-hidden rounded-xl border border-white/[0.06] bg-[#202326] p-5">
+      <article className="overflow-hidden rounded-xl border border-white/[0.06] bg-[#202527] p-5">
         {/* HEADER */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-semibold tracking-[0.18em] text-[#D7B76A]">
+              <span className="text-[10px] font-semibold tracking-[0.18em] text-[#C5A66A]">
                 {isConfiguration ? "CONFIGURATION REQUEST" : "VEHICLE ENQUIRY"}
               </span>
               <span className="text-white/20">/</span>
@@ -309,7 +309,7 @@ useEffect(() => {
           <button
             type="button"
             onClick={() => setExpanded((current) => !current)}
-            className="rounded-lg border border-white/15 px-4 py-2.5 text-sm text-white/75 transition hover:border-[#D7B76A]/60 hover:text-[#D7B76A]"
+            className="rounded-lg border border-white/15 px-4 py-2.5 text-sm text-white/75 transition hover:border-[#C5A66A]/60 hover:text-[#C5A66A]"
           >
             {expanded ? "Hide Details" : "View Details"}
           </button>
@@ -323,7 +323,7 @@ useEffect(() => {
                 openConversation();
               }
             }}
-            className="rounded-lg border border-[#D7B76A]/40 px-4 py-2.5 text-sm text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
+            className="rounded-lg border border-[#C5A66A]/40 px-4 py-2.5 text-sm text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#101416]"
           >
             {chatOpen ? "Close Conversation" : "Open Conversation"}
           </button>
@@ -335,7 +335,7 @@ useEffect(() => {
               value={status}
               disabled={saving}
               onChange={(event) => updateStatus(event.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-white/15 bg-[#151719] px-3 py-2.5 text-sm text-white outline-none focus:border-[#D7B76A] disabled:opacity-50 sm:flex-none"
+              className="min-w-0 flex-1 rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white outline-none focus:border-[#C5A66A] disabled:opacity-50 sm:flex-none"
             >
               {statuses.map((item) => (
                 <option key={item} value={item}>
@@ -364,7 +364,7 @@ useEffect(() => {
         {expanded && (
           <section className="mt-5 space-y-6 border-t border-white/10 pt-5">
             <div>
-              <p className="text-[10px] tracking-[0.2em] text-[#D7B76A]">
+              <p className="text-[10px] tracking-[0.2em] text-[#C5A66A]">
                 CUSTOMER PROFILE
               </p>
               <h4 className="mb-4 mt-1 text-sm font-semibold text-white">
@@ -379,7 +379,7 @@ useEffect(() => {
                 ].map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-lg border border-white/[0.06] bg-[#151719] p-4"
+                    className="rounded-lg border border-white/[0.06] bg-[#101416] p-4"
                   >
                     <p className="text-[10px] text-white/35">{item.label}</p>
                     <p className="mt-2 break-words text-sm text-white">
@@ -391,7 +391,7 @@ useEffect(() => {
             </div>
 
             <div>
-              <p className="text-[10px] tracking-[0.2em] text-[#D7B76A]">
+              <p className="text-[10px] tracking-[0.2em] text-[#C5A66A]">
                 VEHICLE INTEREST
               </p>
               <h4 className="mb-4 mt-1 text-sm font-semibold text-white">
@@ -407,7 +407,7 @@ useEffect(() => {
                   ].map((item) => (
                     <div
                       key={item.label}
-                      className="rounded-lg border border-white/[0.06] bg-[#151719] p-4"
+                      className="rounded-lg border border-white/[0.06] bg-[#101416] p-4"
                     >
                       <p className="text-[10px] text-white/35">{item.label}</p>
                       <p className="mt-2 text-sm text-white">
@@ -417,7 +417,7 @@ useEffect(() => {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-lg border border-white/[0.06] bg-[#151719] p-4">
+                <div className="rounded-lg border border-white/[0.06] bg-[#101416] p-4">
                   <p className="text-[10px] text-white/35">ENQUIRY TYPE</p>
                   <p className="mt-2 text-sm capitalize text-white">
                     {enquiryType === "test_drive" ? "Jadwal test drive" : enquiryType?.replaceAll("_", " ") || "Belum ditentukan"}
@@ -427,10 +427,10 @@ useEffect(() => {
             </div>
 
             <div>
-              <p className="mb-3 text-[10px] tracking-[0.2em] text-[#D7B76A]">
+              <p className="mb-3 text-[10px] tracking-[0.2em] text-[#C5A66A]">
                 CUSTOMER MESSAGE
               </p>
-              <div className="rounded-lg border border-white/[0.06] bg-[#151719] p-4">
+              <div className="rounded-lg border border-white/[0.06] bg-[#101416] p-4">
                 <p className="whitespace-pre-wrap text-sm leading-relaxed text-white/70">
                   {note || "Tidak ada pesan tambahan."}
                 </p>
@@ -453,7 +453,7 @@ useEffect(() => {
           <section className="mt-5 border-t border-white/10 pt-5">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] tracking-[0.2em] text-[#D7B76A]">
+                <p className="text-[10px] tracking-[0.2em] text-[#C5A66A]">
                   CROWN CONCIERGE
                 </p>
                 <h4 className="mt-1 text-lg font-semibold text-white">
@@ -468,7 +468,7 @@ useEffect(() => {
                 type="button"
                 onClick={refreshConversation}
                 disabled={!conversationId || loadingMessages || refreshingMessages}
-                className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/65 transition hover:border-[#D7B76A]/40 hover:text-[#D7B76A] disabled:opacity-40"
+                className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/65 transition hover:border-[#C5A66A]/40 hover:text-[#C5A66A] disabled:opacity-40"
               >
                 {refreshingMessages ? "Refreshing..." : "↻ Refresh Messages"}
               </button>
@@ -486,7 +486,7 @@ useEffect(() => {
               </div>
             ) : (
               <>
-                <div className="max-h-[420px] min-h-[220px] space-y-4 overflow-y-auto rounded-xl border border-white/10 bg-[#151719] p-4">
+                <div className="max-h-[420px] min-h-[220px] space-y-4 overflow-y-auto rounded-xl border border-white/10 bg-[#101416] p-4">
                   {loadingMessages ? (
                     <div className="flex min-h-[180px] items-center justify-center">
                       <p className="text-sm text-white/40">
@@ -513,8 +513,8 @@ useEffect(() => {
                           <div
                             className={`max-w-[90%] rounded-xl px-4 py-3 sm:max-w-[80%] ${
                               isAdmin
-                                ? "bg-[#D7B76A] text-[#151719]"
-                                : "border border-white/10 bg-[#292D31] text-white"
+                                ? "bg-[#C5A66A] text-[#101416]"
+                                : "border border-white/10 bg-[#252D30] text-white"
                             }`}
                           >
                             <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider opacity-60">
@@ -581,13 +581,13 @@ useEffect(() => {
                         rows={3}
                         maxLength={5000}
                         disabled={sending || loadingMessages}
-                        className="min-h-[90px] flex-1 resize-y rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#D7B76A]/60 disabled:opacity-50"
+                        className="min-h-[90px] flex-1 resize-y rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#C5A66A]/60 disabled:opacity-50"
                       />
 
                       <button
                         type="submit"
                         disabled={!reply.trim() || sending || loadingMessages}
-                        className="rounded-xl bg-[#D7B76A] px-6 py-3 text-sm font-semibold text-[#151719] transition hover:bg-[#e5c982] disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-[140px]"
+                        className="rounded-xl bg-[#C5A66A] px-6 py-3 text-sm font-semibold text-[#101416] transition hover:bg-[#D8C49A] disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-[140px]"
                       >
                         {sending ? "Sending..." : "Send Reply"}
                       </button>
