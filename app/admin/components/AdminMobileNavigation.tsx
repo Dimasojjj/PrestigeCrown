@@ -126,7 +126,7 @@ export default function AdminMobileNavigation({
                   href={item.href}
                   aria-current={item.active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`flex min-h-12 items-center gap-4 border-b border-white/10 px-3 text-[10px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A66A] ${item.active ? "bg-[#252D30] text-[#FCFAF5]" : "text-white/65 hover:bg-white/5 hover:text-white"}`}
+                  className={`flex min-h-12 items-center gap-4 border-b border-white/10 px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A66A] ${item.active ? "bg-[#252D30] text-[#FCFAF5]" : "text-white/65 hover:bg-white/5 hover:text-white"}`}
                 >
                   <span className={item.active ? "h-1.5 w-1.5 rounded-full bg-[#C5A66A]" : "h-1.5 w-1.5 rounded-full bg-white/25"} aria-hidden="true" />
                   {item.label}
