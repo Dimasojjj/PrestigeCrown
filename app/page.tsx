@@ -869,7 +869,7 @@ export default function Home() {
 
           <div className="flex flex-col justify-between gap-4 pt-7 text-[9px] tracking-[0.15em] text-white/35 md:flex-row">
             <p>© 2026 PRESTIGE CROWN. ALL RIGHTS RESERVED.</p>
-            <p>A CONSIDERED AUTOMOTIVE COLLECTION.</p>
+            <p>DRIVE YOUR PRESTIGE.</p>
           </div>
         </div>
       </footer>
