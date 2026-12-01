@@ -479,7 +479,7 @@ export default function ShopPage() {
   useEffect(() => {
     const syncVehicleLists = () => {
       setFavorites(readStoredList(WISHLIST_KEY));
-      setCompareCars(readStoredList(COMPARE_KEY));
+      setCompareCars(readStoredList(COMPARE_STORAGE_KEY));
     };
 
     syncVehicleLists();
@@ -1307,7 +1307,7 @@ export default function ShopPage() {
                       } disabled:cursor-not-allowed disabled:opacity-40`}
                       disabled={!compareCars.includes(car.slug) && compareCars.length >= MAX_COMPARE_VEHICLES}
                       aria-label={compareCars.includes(car.slug) ? `Remove ${car.name} from comparison` : `Add ${car.name} to comparison`}
-                      title={compareCars.includes(car.slug) ? "Hapus dari perbandingan" : compareCars.length >= MAX_COMPARE_VEHICLES ? "Maximum of three vehicles" : "Add to comparison"}
+                      title={compareCars.includes(car.slug) ? "Remove from comparison" : compareCars.length >= MAX_COMPARE_VEHICLES ? "Maximum of three vehicles" : "Add to comparison"}
                     >
                       {compareCars.includes(car.slug)
                         ? "✓ SELECTED"
@@ -1421,8 +1421,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setCompareOpen(true)}
-                    disabled={compareCars.length < 2}
-                    className="bg-[#C5A66A] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-[#202527] transition hover:bg-[#C5A66A] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="min-h-11 bg-[#C5A66A] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-[#202527] transition hover:bg-[#D6BD88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
                   >
                     COMPARE VEHICLES
                   </button>
@@ -2042,6 +2041,19 @@ export default function ShopPage() {
                 </button>
               </div>
 
+              <div className="mt-5 flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCompareOpen(false);
+                    router.push("/compare");
+                  }}
+                  className="min-h-11 border border-[#202527] px-5 text-[9px] font-semibold tracking-[.14em] text-[#202527] transition hover:bg-[#202527] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C6D35]"
+                >
+                  OPEN FULL COMPARISON
+                </button>
+              </div>
+
               <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {cars
                   .filter((car) =>
@@ -2101,7 +2113,7 @@ export default function ShopPage() {
                           }}
                           className="mt-5 w-full border border-[#202527] py-3 text-[8px] font-semibold tracking-[.15em] transition hover:bg-[#202527] hover:text-white"
                         >
-                          LIHAT KENDARAAN
+                          VIEW VEHICLE
                         </button>
                       </div>
                     </div>
