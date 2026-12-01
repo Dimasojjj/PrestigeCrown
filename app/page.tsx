@@ -359,7 +359,7 @@ export default function Home() {
                     aria-pressed={displayMode === "photo" || !activeVehicle.model3dUrl}
                     className={`min-h-10 px-3 text-[10px] font-semibold transition-colors ${displayMode === "photo" || !activeVehicle.model3dUrl ? "bg-[#FCFAF5] text-[#101416]" : "text-white hover:bg-white/10"}`}
                   >
-                    Foto
+                    Photo
                   </button>
                 </div>
               </div>
@@ -489,7 +489,7 @@ export default function Home() {
               <motion.section
                 id="selected-vehicle-quick-view"
                 role="region"
-                aria-label={`Detail cepat ${activeVehicle.name}`}
+                aria-label={`Quick details ${activeVehicle.name}`}
                 initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0, y: 12 }}
                 animate={{ opacity: 1, height: "auto", y: 0 }}
                 exit={{ opacity: 0, height: 0, y: 8 }}
@@ -530,7 +530,7 @@ export default function Home() {
               <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">PRESTIGE CROWN COLLECTION</p>
               <h3 className="mt-4 text-2xl font-light">A considered collection is being prepared.</h3>
               <p className="mt-3 text-sm text-[#626B70]">Visit the shop to explore the current inventory.</p>
-              <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE KOLEKSI <ArrowIcon diagonal /></Link>
+              <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></Link>
             </div>
           )}
 
@@ -845,7 +845,7 @@ export default function Home() {
             </div>
 
             <div>
-              <p className="pc-footer-heading">JELAJAHI</p>
+              <p className="pc-footer-heading">EXPLORE</p>
               <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
                 <a href="#home" className="pc-footer-link">Home</a>
                 <Link href="/shop" className="pc-footer-link">Collection</Link>
