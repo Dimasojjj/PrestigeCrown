@@ -1295,7 +1295,7 @@ export default function ShopPage() {
                       type="button"
                       onClick={() => toggleCompare(car.slug)}
                       aria-pressed={compareCars.includes(car.slug)}
-                      className={`text-[8px] font-semibold tracking-[.14em] transition ${
+                      className={`pc-vehicle-card__action text-[8px] font-semibold tracking-[.14em] transition ${
                         compareCars.includes(car.slug)
                           ? "text-[#C5A66A]"
                           : "text-[#626B70] hover:text-[#202527]"
