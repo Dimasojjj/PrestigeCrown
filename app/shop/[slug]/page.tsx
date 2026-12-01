@@ -70,7 +70,7 @@ function SectionLabel({
   children: React.ReactNode;
 }) {
   return (
-    <p className="text-[9px] font-semibold uppercase tracking-[.25em] text-[#a18a5c]">
+    <p className="text-[9px] font-semibold uppercase tracking-[.25em] text-[#A64F3D]">
       {children}
     </p>
   );
@@ -163,11 +163,11 @@ function SpecItem({
   value: string;
 }) {
   return (
-    <div className="border-b border-[#e6e5df] py-5">
-      <p className="text-[9px] font-semibold tracking-[.16em] text-[#92928c]">
+    <div className="border-b border-[#C9C5BA] py-5">
+      <p className="text-[9px] font-semibold tracking-[.16em] text-[#68716B]">
         {label}
       </p>
-      <p className="mt-2 text-sm font-medium text-[#222426]">
+      <p className="mt-2 text-sm font-medium text-[#202723]">
         {value || "Information unavailable"}
       </p>
     </div>
@@ -240,7 +240,7 @@ function VehicleDetailContent() {
             priceLabel: price > 0
               ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(price)
               : "Price on request",
-            condition: "Pre-Owned",
+            condition: String(vehicle.condition || "Pre-Owned"),
             image,
             gallery,
             mileage: String(vehicle.mileage || "Not specified"),
@@ -353,7 +353,7 @@ function VehicleDetailContent() {
 
   if (vehicleLoading) {
     return (
-      <main className="min-h-screen bg-[#f8f8f6] text-[#17191b]">
+      <main className="min-h-screen bg-[#E8E3D7] text-[#171C19]">
         <SiteHeader />
         <section className="mx-auto max-w-[1500px] space-y-5 px-5 pb-20 pt-36 md:px-12 lg:px-[7.5vw]">
           <div className="pc-skeleton h-3 w-28" />
@@ -371,7 +371,7 @@ function VehicleDetailContent() {
 
   if (!car) {
     return (
-      <main className="min-h-screen bg-[#f8f8f6] text-[#17191b]">
+      <main className="min-h-screen bg-[#E8E3D7] text-[#171C19]">
         <SiteHeader />
 
         <section className="flex min-h-[80vh] flex-col items-center justify-center px-6 text-center">
@@ -381,15 +381,15 @@ function VehicleDetailContent() {
             Kendaraan tidak ditemukan.
           </h1>
 
-          <p className="mt-4 max-w-sm text-sm leading-7 text-[#777873]">
+          <p className="mt-4 max-w-sm text-sm leading-7 text-[#68716B]">
             Kendaraan yang Anda cari mungkin sudah tidak tersedia dalam koleksi.
           </p>
 
           <Link
             href="/shop"
-            className="mt-8 bg-[#17191b] px-8 py-4 text-[9px] font-semibold tracking-[.17em] text-white transition hover:bg-[#a18a5c]"
+            className="mt-8 bg-[#171C19] px-8 py-4 text-[9px] font-semibold tracking-[.17em] text-white transition hover:bg-[#A64F3D]"
           >
-            KEMBALI KE KOLEKSI
+            BACK TO COLLECTION
           </Link>
         </section>
       </main>
@@ -408,28 +408,28 @@ function VehicleDetailContent() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-white text-[#17191b]">
+    <main className="min-h-screen overflow-hidden bg-white text-[#171C19]">
       <SiteHeader />
 
       {/* BREADCRUMB */}
-      <div className="border-b border-[#e9e8e2] px-5 pb-3 pt-28 sm:pb-4 sm:pt-32 md:px-10 lg:px-14">
+      <div className="border-b border-[#C9C5BA] px-5 pb-3 pt-28 sm:pb-4 sm:pt-32 md:px-10 lg:px-14">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[.15em] text-[#858680]">
-            <Link href="/" className="transition hover:text-[#a18a5c]">
-              BERANDA
+          <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[.15em] text-[#68716B]">
+            <Link href="/" className="transition hover:text-[#A64F3D]">
+              HOME
             </Link>
             <span>/</span>
-            <Link href="/shop" className="transition hover:text-[#a18a5c]">
+            <Link href="/shop" className="transition hover:text-[#A64F3D]">
               SHOP
             </Link>
             <span>/</span>
-            <span className="max-w-[180px] truncate text-[#17191b]">
+            <span className="max-w-[180px] truncate text-[#171C19]">
               {car.name}
             </span>
           </div>
 
-          <span className="text-[8px] tracking-[.18em] text-[#a18a5c]">
-            PRESTIGE CROWN / KOLEKSI KENDARAAN
+          <span className="text-[8px] tracking-[.18em] text-[#A64F3D]">
+            PRESTIGE CROWN / THE COLLECTOR'S INDEX
           </span>
         </div>
       </div>
@@ -447,7 +447,7 @@ function VehicleDetailContent() {
               <SectionLabel>{car.brand}</SectionLabel>
               <span className="text-[#c9c7bd]">/</span>
 
-              <span className="text-[9px] tracking-[.17em] text-[#858680]">
+              <span className="text-[9px] tracking-[.17em] text-[#68716B]">
                 {car.category.toUpperCase()}
               </span>
 
@@ -457,7 +457,7 @@ function VehicleDetailContent() {
                 className={`text-[8px] font-semibold tracking-[.14em] ${
                   car.condition === "New"
                     ? "text-[#718b70]"
-                    : "text-[#a18a5c]"
+                    : "text-[#A64F3D]"
                 }`}
               >
                 {car.condition.toUpperCase()}
@@ -468,15 +468,15 @@ function VehicleDetailContent() {
               {car.name}
             </h1>
 
-            <p className="mt-4 max-w-xl text-xs leading-6 text-[#858680] sm:text-[13px] sm:leading-7">
+            <p className="mt-4 max-w-xl text-xs leading-6 text-[#68716B] sm:text-[13px] sm:leading-7">
               {car.description}
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 border-t border-[#e6e5df] pt-5 lg:min-w-[280px] lg:border-0 lg:pt-0">
+          <div className="flex flex-col gap-4 border-t border-[#C9C5BA] pt-5 lg:min-w-[280px] lg:border-0 lg:pt-0">
             <div>
-              <p className="text-[9px] tracking-[.18em] text-[#858680]">
-                HARGA KENDARAAN
+              <p className="text-[9px] tracking-[.18em] text-[#68716B]">
+                ASKING PRICE
               </p>
 
               <p className="mt-2 text-xl font-light tracking-tight sm:text-2xl">
@@ -487,7 +487,7 @@ function VehicleDetailContent() {
             <div className="flex flex-wrap gap-2">
               <a
                 href="#configure"
-                className="flex min-h-12 flex-1 items-center justify-center bg-[#17191b] px-5 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#a18a5c]"
+                className="flex min-h-12 flex-1 items-center justify-center bg-[#171C19] px-5 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#A64F3D]"
               >
                 LIHAT SPESIFIKASI ↗
               </a>
@@ -502,9 +502,9 @@ function VehicleDetailContent() {
         </motion.div>
 
         {/* ACTION BUTTONS */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#e9e8e2] py-3">
-          <p className="text-[9px] tracking-[.2em] text-[#92928c]">
-            KENDARAAN ANDA / KOLEKSI PRESTIGE
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#C9C5BA] py-3">
+          <p className="text-[9px] tracking-[.2em] text-[#68716B]">
+            COLLECTOR'S RECORD / VEHICLE INDEX
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -514,12 +514,12 @@ function VehicleDetailContent() {
               disabled={!storageReady}
               className={`flex min-h-10 items-center gap-2 border px-4 text-[9px] font-semibold tracking-[.13em] transition ${
                 isFavorite
-                  ? "border-[#a18a5c] bg-[#f8f6f0] text-[#a18a5c]"
-                  : "border-[#e2e1dc] text-[#555650] hover:border-[#a18a5c] hover:text-[#a18a5c]"
+                  ? "border-[#A64F3D] bg-[#f8f6f0] text-[#A64F3D]"
+                  : "border-[#C9C5BA] text-[#424A45] hover:border-[#A64F3D] hover:text-[#A64F3D]"
               }`}
             >
               <HeartIcon filled={isFavorite} />
-              {isFavorite ? "TERSIMPAN" : "SIMPAN KE FAVORIT"}
+              {isFavorite ? "SAVED" : "SAVE TO WISHLIST"}
             </button>
 
             <button
@@ -528,12 +528,12 @@ function VehicleDetailContent() {
               disabled={!storageReady}
               className={`flex min-h-10 items-center gap-2 border px-4 text-[9px] font-semibold tracking-[.13em] transition ${
                 isCompared
-                  ? "border-[#a18a5c] bg-[#f8f6f0] text-[#a18a5c]"
-                  : "border-[#e2e1dc] text-[#555650] hover:border-[#a18a5c] hover:text-[#a18a5c]"
+                  ? "border-[#A64F3D] bg-[#f8f6f0] text-[#A64F3D]"
+                  : "border-[#C9C5BA] text-[#424A45] hover:border-[#A64F3D] hover:text-[#A64F3D]"
               }`}
             >
               <CompareIcon />
-              {isCompared ? "DITAMBAHKAN KE PERBANDINGAN" : "BANDINGKAN KENDARAAN"}
+              {isCompared ? "IN COMPARISON" : "COMPARE VEHICLE"}
             </button>
           </div>
         </div>
@@ -544,15 +544,15 @@ function VehicleDetailContent() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="mt-3 flex items-center justify-between gap-3 border border-[#e5e0d3] bg-[#faf9f5] px-4 py-3"
+              className="mt-3 flex items-center justify-between gap-3 border border-[#C9C5BA] bg-[#F5F2E9] px-4 py-3"
             >
-              <p className="text-[10px] text-[#777873]">{notice}</p>
+              <p className="text-[10px] text-[#68716B]">{notice}</p>
 
               <button
                 type="button"
                 onClick={() => setNotice("")}
                 aria-label="Dismiss notification"
-                className="text-lg text-[#777873] hover:text-[#17191b]"
+                className="text-lg text-[#68716B] hover:text-[#171C19]"
               >
                 ×
               </button>
@@ -573,21 +573,21 @@ function VehicleDetailContent() {
                   type="button"
                   onClick={() => setShow3d(true)}
                   aria-pressed={show3d}
-                  className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${show3d ? "border-[#17191b] bg-[#17191b] text-white" : "border-[#dedbd4] text-[#555]"}`}
+                  className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${show3d ? "border-[#171C19] bg-[#171C19] text-white" : "border-[#C9C5BA] text-[#424A45]"}`}
                 >
-                  MODEL 3D INTERAKTIF
+                  INTERACTIVE 3D
                 </button>
                 <button
                   type="button"
                   onClick={() => { setShow3d(false); setActiveImage(0); }}
                   aria-pressed={!show3d}
-                  className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${!show3d ? "border-[#17191b] bg-[#17191b] text-white" : "border-[#dedbd4] text-[#555]"}`}
+                  className={`min-h-10 border px-4 text-[8px] font-semibold tracking-[.15em] transition ${!show3d ? "border-[#171C19] bg-[#171C19] text-white" : "border-[#C9C5BA] text-[#424A45]"}`}
                 >
-                  GALERI FOTO 2D
+                  PHOTO GALLERY
                 </button>
               </div>
             )}
-            <div className="group relative overflow-hidden bg-[#f0f0ed]">
+            <div className="group relative overflow-hidden bg-[#F5F2E9]">
               <AnimatePresence initial={false} mode="wait">
                 {show3d && car.model_3d_url ? (
                   <motion.div
@@ -625,8 +625,8 @@ function VehicleDetailContent() {
                 {!show3d && `/ ${String(gallery.length).padStart(2, "0")}`}
               </span>
 
-              <span className="bg-[#17191b]/80 px-4 py-3 text-[8px] tracking-[.18em] text-white backdrop-blur-md">
-                {show3d ? "MODEL INTERAKTIF" : "GALERI KENDARAAN"}
+              <span className="bg-[#171C19]/80 px-4 py-3 text-[8px] tracking-[.18em] text-white backdrop-blur-md">
+                {show3d ? "MODEL INTERAKTIF" : "VEHICLE GALLERY"}
               </span>
             </div>
 
@@ -636,7 +636,7 @@ function VehicleDetailContent() {
                   type="button"
                   onClick={showPreviousImage}
                   aria-label="Previous image"
-                  className="flex h-11 w-11 items-center justify-center border border-white/60 bg-black/30 text-white backdrop-blur-md transition hover:bg-white hover:text-[#17191b]"
+                  className="flex h-11 w-11 items-center justify-center border border-white/60 bg-black/30 text-white backdrop-blur-md transition hover:bg-white hover:text-[#171C19]"
                 >
                   <ArrowIcon direction="left" />
                 </button>
@@ -645,7 +645,7 @@ function VehicleDetailContent() {
                   type="button"
                   onClick={showNextImage}
                   aria-label="Next image"
-                  className="flex h-11 w-11 items-center justify-center border border-white/60 bg-black/30 text-white backdrop-blur-md transition hover:bg-white hover:text-[#17191b]"
+                  className="flex h-11 w-11 items-center justify-center border border-white/60 bg-black/30 text-white backdrop-blur-md transition hover:bg-white hover:text-[#171C19]"
                 >
                   <ArrowIcon />
                 </button>
@@ -662,9 +662,9 @@ function VehicleDetailContent() {
                 onClick={() => { setShow3d(false); setActiveImage(index); }}
                 aria-label={`View image ${index + 1}`}
                 aria-pressed={!show3d && activeImage === index}
-                className={`relative w-24 shrink-0 overflow-hidden bg-[#f0f0ed] transition md:w-32 ${
+                className={`relative w-24 shrink-0 overflow-hidden bg-[#F5F2E9] transition md:w-32 ${
                   !show3d && activeImage === index
-                    ? "ring-1 ring-[#a18a5c] ring-offset-2"
+                    ? "ring-1 ring-[#A64F3D] ring-offset-2"
                     : "opacity-55 hover:opacity-100"
                 }`}
               >
@@ -677,7 +677,7 @@ function VehicleDetailContent() {
             ))}
           </div>
 
-          <p className="mt-2 text-[8px] tracking-[.12em] text-[#999991]">
+          <p className="mt-2 text-[8px] tracking-[.12em] text-[#68716B]">
             {gallery.length > 1
               ? "Pilih foto atau gunakan tombol panah untuk melihat gambar lainnya"
               : "Foto utama kendaraan. Galeri tambahan dikelola melalui panel Admin."}
@@ -685,8 +685,8 @@ function VehicleDetailContent() {
         </motion.div>
       </section>
 
-      {/* RINGKASAN KENDARAAN */}
-      <section className="border-y border-[#e7e6e1] bg-[#f8f8f6] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
+      {/* VEHICLE OVERVIEW */}
+      <section className="border-y border-[#C9C5BA] bg-[#E8E3D7] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -694,34 +694,34 @@ function VehicleDetailContent() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65 }}
           >
-            <SectionLabel>01 / RINGKASAN KENDARAAN</SectionLabel>
+            <SectionLabel>01 / VEHICLE RECORD</SectionLabel>
 
             <h2 className="mt-4 max-w-md text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl lg:text-4xl">
               Informasi kendaraan yang tercatat untuk membantu Anda menilai pilihan.
             </h2>
 
-            <p className="mt-4 max-w-md text-xs leading-6 text-[#777873] sm:text-[13px] sm:leading-7">
+            <p className="mt-4 max-w-md text-xs leading-6 text-[#68716B] sm:text-[13px] sm:leading-7">
               {car.description}
             </p>
 
             <div className="mt-8 flex items-center gap-3">
-              <span className="h-px w-10 bg-[#a18a5c]" />
-              <span className="text-[9px] font-semibold tracking-[.18em] text-[#a18a5c]">
-                PILIHAN KENDARAAN PRESTIGE
+              <span className="h-px w-10 bg-[#A64F3D]" />
+              <span className="text-[9px] font-semibold tracking-[.18em] text-[#A64F3D]">
+                A VEHICLE WORTH KNOWING
               </span>
             </div>
           </motion.div>
 
           <div className="grid grid-cols-2 gap-x-8 sm:grid-cols-3">
-            <SpecItem label="TAHUN" value={String(car.year)} />
-            <SpecItem label="MEREK" value={car.brand} />
-            <SpecItem label="KATEGORI" value={car.category} />
-            <SpecItem label="TENAGA" value={car.power} />
-            <SpecItem label="KILOMETER" value={car.mileage} />
-            <SpecItem label="TRANSMISI" value={car.transmission} />
-            <SpecItem label="KONDISI" value={car.condition} />
+            <SpecItem label="YEAR" value={String(car.year)} />
+            <SpecItem label="MAKE" value={car.brand} />
+            <SpecItem label="CATEGORY" value={car.category} />
+            <SpecItem label="POWER" value={car.power} />
+            <SpecItem label="MILEAGE" value={car.mileage} />
+            <SpecItem label="TRANSMISSION" value={car.transmission} />
+            <SpecItem label="CONDITION" value={car.condition} />
             <SpecItem label="HARGA" value={car.priceLabel} />
-            <SpecItem label="KETERSEDIAAN" value="Hubungi tim kami" />
+            <SpecItem label="AVAILABILITY" value={car.status === "published" ? "Available" : car.status === "coming_soon" ? "Coming Soon" : car.status === "reserved" ? "Reserved" : car.status === "sold" ? "Sold" : "Hubungi tim kami"} />
           </div>
         </div>
       </section>
@@ -729,48 +729,48 @@ function VehicleDetailContent() {
       {/* RECORDED VEHICLE SPECIFICATIONS */}
       <section
         id="configure"
-        className="scroll-mt-20 bg-[#f8f8f6] px-5 py-12 sm:px-8 sm:py-16 lg:px-14 lg:py-20"
+        className="scroll-mt-20 bg-[#E8E3D7] px-5 py-12 sm:px-8 sm:py-16 lg:px-14 lg:py-20"
       >
         <div className="mx-auto grid max-w-[1500px] gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-16">
           <div>
-            <SectionLabel>02 / DETAIL KENDARAAN TERCATAT</SectionLabel>
+            <SectionLabel>02 / RECORDED SPECIFICATION</SectionLabel>
             <h2 className="mt-4 max-w-2xl text-2xl font-light tracking-[-.045em] sm:text-3xl lg:text-4xl">
               Kondisi unit sebagaimana tercatat.
             </h2>
-            <p className="mt-4 max-w-2xl text-xs leading-6 text-[#777873] sm:text-[13px] sm:leading-7">
+            <p className="mt-4 max-w-2xl text-xs leading-6 text-[#68716B] sm:text-[13px] sm:leading-7">
               Spesifikasi ini merujuk pada unit bekas yang ditampilkan dan diperbarui melalui data inventaris PRESTIGE CROWN. Informasi tersebut bukan opsi kustomisasi. Gunakan foto aktual dan keterangan kondisi sebagai bahan pertimbangan.
             </p>
 
             <div className="mt-10 grid gap-3 sm:grid-cols-2">
-              <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#92928c]">WARNA EKSTERIOR</p>
+              <div className="border-l-2 border-[#A64F3D] bg-white px-4 py-4">
+                <p className="text-[9px] tracking-[.16em] text-[#68716B]">EXTERIOR</p>
                 <p className="mt-3 text-base font-medium">{car.exterior_color}</p>
               </div>
-              <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#92928c]">DESAIN RODA</p>
+              <div className="border-l-2 border-[#A64F3D] bg-white px-4 py-4">
+                <p className="text-[9px] tracking-[.16em] text-[#68716B]">WHEEL DESIGN</p>
                 <p className="mt-3 text-base font-medium">{car.wheel_design}</p>
               </div>
-              <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#92928c]">INTERIOR</p>
+              <div className="border-l-2 border-[#A64F3D] bg-white px-4 py-4">
+                <p className="text-[9px] tracking-[.16em] text-[#68716B]">INTERIOR TRIM</p>
                 <p className="mt-3 text-base font-medium">{car.interior_trim}</p>
               </div>
-              <div className="border-l-2 border-[#b49a62] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#92928c]">KILOMETER</p>
+              <div className="border-l-2 border-[#A64F3D] bg-white px-4 py-4">
+                <p className="text-[9px] tracking-[.16em] text-[#68716B]">KILOMETER</p>
                 <p className="mt-3 text-base font-medium">{car.mileage}</p>
               </div>
             </div>
           </div>
 
-          <aside className="h-fit border border-[#e4e3dd] bg-white p-5 sm:p-6 lg:sticky lg:top-24">
+          <aside className="h-fit border border-[#C9C5BA] bg-white p-5 sm:p-6 lg:sticky lg:top-24">
             <SectionLabel>PRESTIGE CROWN / CATATAN UNIT</SectionLabel>
             <h3 className="mt-4 text-2xl font-light">{car.name}</h3>
-            <p className="mt-2 text-[9px] tracking-[.16em] text-[#858680]">{car.brand} / {car.year}</p>
-            <div className="mt-7 space-y-5 border-t border-[#e2e1dc] pt-6">
+            <p className="mt-2 text-[9px] tracking-[.16em] text-[#68716B]">{car.brand} / {car.year}</p>
+            <div className="mt-7 space-y-5 border-t border-[#C9C5BA] pt-6">
               <SpecItem label="WARNA EKSTERIOR" value={car.exterior_color} />
               <SpecItem label="DESAIN RODA" value={car.wheel_design} />
               <SpecItem label="INTERIOR" value={car.interior_trim} />
             </div>
-            <p className="mt-6 text-[10px] leading-6 text-[#858680]">
+            <p className="mt-6 text-[10px] leading-6 text-[#68716B]">
               Hubungi tim kami untuk menanyakan spesifikasi, ketersediaan, atau informasi pemeriksaan unit ini.
             </p>
             <div className="mt-6">
@@ -785,13 +785,13 @@ function VehicleDetailContent() {
       </section>
 
       {/* ENQUIRY BANNER */}
-      <section className="relative overflow-hidden bg-[#17191b] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-20">
+      <section className="relative overflow-hidden bg-[#171C19] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-20">
         <div className="pointer-events-none absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full border border-white/[.06]" />
         <div className="pointer-events-none absolute -right-16 -top-16 h-[360px] w-[360px] rounded-full border border-white/[.06]" />
 
         <div className="relative mx-auto flex max-w-[1500px] flex-col justify-between gap-8 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <SectionLabel>03 / KONSULTASI KENDARAAN</SectionLabel>
+            <SectionLabel>03 / PRIVATE ENQUIRY</SectionLabel>
 
             <h2 className="mt-4 text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl lg:text-4xl">
               Tanyakan detail kendaraan ini.
@@ -820,7 +820,7 @@ function VehicleDetailContent() {
           PILIHAN KENDARAAN PRESTIGE.
         </p>
 
-        <div className="mx-auto mt-7 h-px max-w-32 bg-[#b49a62]/50" />
+        <div className="mx-auto mt-7 h-px max-w-32 bg-[#A64F3D]/50" />
 
         <p className="mt-5 text-[8px] tracking-[.12em] text-white/30">
           © {new Date().getFullYear()} PRESTIGE CROWN. ALL RIGHTS RESERVED.
@@ -833,8 +833,8 @@ export default function VehicleDetailPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#f8f8f6] text-[#17191b]">
-          <p className="text-xs tracking-[0.2em] text-[#a18a5c]">
+        <main className="flex min-h-screen items-center justify-center bg-[#E8E3D7] text-[#171C19]">
+          <p className="text-xs tracking-[0.2em] text-[#A64F3D]">
             <span className="pc-skeleton inline-block h-3 w-36" />
           </p>
         </main>
