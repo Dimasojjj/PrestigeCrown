@@ -12,7 +12,7 @@ export default function AdminLogoutButton() {
     if (loading) return;
 
     const confirmed = window.confirm(
-      "Apakah kamu yakin ingin keluar dari Admin Dashboard?"
+      "Are you sure you want to sign out of the Admin Dashboard?"
     );
 
     if (!confirmed) return;
@@ -25,11 +25,11 @@ export default function AdminLogoutButton() {
 
       if (error) throw error;
 
-      router.replace("/login");
+      router.replace("/admin/login");
       router.refresh();
     } catch (error) {
       console.error("Admin logout error:", error);
-      alert("Logout gagal. Silakan coba kembali.");
+      window.alert("Sign out failed. Please try again.");
       setLoading(false);
     }
   }

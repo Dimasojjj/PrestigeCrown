@@ -46,4 +46,4 @@ out/
 .env
 .env.*
 !.env.example
-.vercel/
+supabase/.temp/

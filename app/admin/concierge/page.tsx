@@ -1,78 +1,10 @@
-
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { createSupabaseServer } from "../../../lib/supabase/server";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
+import AdminShell from "../components/AdminShell";
 import ConciergeBoard from "./ConciergeBoard";
-
-const nav = [
-  { label: "OVERVIEW", href: "/admin", mark: "◫" },
-  { label: "VEHICLE CONCIERGE", href: "/admin/concierge", mark: "✉", active: true },
-  { label: "CUSTOMER SUPPORT", href: "/admin/customer-support", mark: "◉" },
-  { label: "INVENTORY", href: "/admin/inventory", mark: "◇" },
-  { label: "ADD VEHICLE", href: "/admin/inventory/new", mark: "+" },
-  { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
-  { label: "BID MONITORING", href: "/admin/auctions/bids", mark: "↗" },
-];
-
-function AdminSidebar() {
-  return (
-    <aside className="flex min-w-0 flex-col bg-[#101416] text-white lg:sticky lg:top-0 lg:h-screen">
-      <div className="border-b border-white/10 px-6 py-7">
-        <p className="text-[9px] font-semibold tracking-[.28em] text-[#C5A66A]">
-          PRESTIGE CROWN
-        </p>
-        <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
-          ADMINISTRATION
-        </p>
-      </div>
-
-      <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:gap-1 lg:overflow-visible lg:p-4">
-        {nav.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={item.active ? "page" : undefined}
-            className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
-              item.active
-                ? "bg-[#C5A66A] text-[#101416]"
-                : "text-white/60 hover:bg-white/5 hover:text-[#C5A66A]"
-            }`}
-          >
-            <span className="text-base">{item.mark}</span>
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-
-      <div className="mt-auto border-t border-white/10 p-5">
-        <p className="text-[8px] tracking-[.18em] text-white/35">
-          STORE STATUS
-        </p>
-        <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#A8B0B2]" />
-          Preview environment
-        </p>
-
-        <Link
-          href="/"
-          className="mt-6 block text-[9px] tracking-[.15em] text-[#C5A66A] transition hover:text-white"
-        >
-          ← BACK TO WEBSITE
-        </Link>
-
-        <Link
-          href="/admin"
-          className="mt-5 block text-[9px] tracking-[.15em] text-white/50 transition hover:text-white"
-        >
-          ← BACK TO OVERVIEW
-        </Link>
-      </div>
-    </aside>
-  );
-}
 
 async function ConciergeInboxContent() {
   await connection();
@@ -225,123 +157,88 @@ async function ConciergeInboxContent() {
   );
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#101416] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
-      <AdminSidebar />
-
-      <section className="min-w-0">
-        <header className="border-b border-[#D9D5CA] bg-white/90 px-5 py-5 md:px-10">
-          <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">
-            PRESTIGE CROWN / CUSTOMER RELATIONS
+    <AdminShell
+      activeHref="/admin/concierge"
+      title="Vehicle Concierge"
+      eyebrow="CUSTOMER RELATIONS"
+      description="Kelola permintaan konfigurasi kendaraan dan pertanyaan pelanggan melalui satu inbox khusus."
+    >
+      {(configurationError ||
+        enquiryError ||
+        conversationError ||
+        inventoryError ||
+        customerError) && (
+        <div className="mb-6 border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <p className="font-semibold">
+            Failed to load some Concierge data.
           </p>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-            <h1 className="text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-[-.045em]">
-              Vehicle Concierge
-            </h1>
-            <span className="text-[9px] tracking-[.15em] text-[#626B70]">
-              {allRequests.length} VEHICLE REQUESTS
-            </span>
+
+          <div className="mt-2 space-y-1 text-xs">
+            {configurationError && (
+              <p>Configuration: {configurationError.message}</p>
+            )}
+            {enquiryError && (
+              <p>Enquiry: {enquiryError.message}</p>
+            )}
+            {conversationError && (
+              <p>Conversation: {conversationError.message}</p>
+            )}
+            {inventoryError && (
+              <p>Inventory: {inventoryError.message}</p>
+            )}
+            {customerError && (
+              <p>Customer: {customerError.message}</p>
+            )}
           </div>
-        </header>
-
-        <div className="mx-auto max-w-6xl px-5 py-7 md:px-10 md:py-10">
-          <div className="mb-8">
-            <p className="mb-2 text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">
-              CUSTOMER EXPERIENCE
-            </p>
-            <h2 className="text-3xl font-light tracking-[-.04em]">
-              Manage vehicle requests.
-            </h2>
-            <p className="mt-3 max-w-2xl text-xs leading-6 text-[#626B70]">
-              Kelola permintaan konfigurasi kendaraan dan vehicle enquiries dalam inbox khusus.
-            </p>
-          </div>
-
-          {(configurationError ||
-            enquiryError ||
-            conversationError ||
-            inventoryError ||
-            customerError) && (
-            <div className="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700">
-              <p className="font-semibold">
-                Failed to load some Concierge data.
-              </p>
-              <div className="mt-2 space-y-1 text-xs">
-                {configurationError && (
-                  <p>Configuration: {configurationError.message}</p>
-                )}
-                {enquiryError && (
-                  <p>Enquiry: {enquiryError.message}</p>
-                )}
-                {conversationError && (
-                  <p>Conversation: {conversationError.message}</p>
-                )}
-                {inventoryError && (
-                  <p>Inventory: {inventoryError.message}</p>
-                )}
-                {customerError && (
-                  <p>Customer: {customerError.message}</p>
-                )}
-              </div>
-            </div>
-          )}
-
-          <ConciergeBoard
-            requests={allRequests}
-            vehicleOptions={(inventoryVehicles ?? []).map((vehicle) => ({
-              id: vehicle.id,
-              name: vehicle.name,
-              brand: vehicle.brand,
-            }))}
-          />
         </div>
-      </section>
-    </main>
+      )}
+
+      <ConciergeBoard
+        requests={allRequests}
+        vehicleOptions={(inventoryVehicles ?? []).map((vehicle) => ({
+          id: vehicle.id,
+          name: vehicle.name,
+          brand: vehicle.brand,
+        }))}
+      />
+    </AdminShell>
   );
 }
 
 function ConciergeLoading() {
   return (
-    <main className="min-h-screen bg-[#F3F0E8] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
-      <aside className="hidden bg-[#101416] lg:block">
-        <div className="border-b border-white/10 px-6 py-7">
-          <div className="h-3 w-32 animate-pulse rounded bg-white/10" />
-          <div className="mt-3 h-2 w-24 animate-pulse rounded bg-white/10" />
+    <AdminShell
+      activeHref="/admin/concierge"
+      title="Vehicle Concierge"
+      eyebrow="CUSTOMER RELATIONS"
+      description="Memuat permintaan konfigurasi kendaraan dan pertanyaan pelanggan."
+    >
+      <div className="space-y-8 animate-pulse">
+        <div>
+          <div className="h-2 w-36 rounded bg-[#D9D5CA]" />
+          <div className="mt-4 h-9 w-72 max-w-full rounded bg-[#D9D5CA]" />
+          <div className="mt-4 h-3 w-full max-w-md rounded bg-[#D9D5CA]" />
         </div>
-      </aside>
 
-      <section className="min-w-0">
-        <header className="border-b border-[#D9D5CA] bg-white px-5 py-6 md:px-10">
-          <div className="h-2 w-48 animate-pulse rounded bg-[#D9D5CA]" />
-          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#D9D5CA]" />
-        </header>
-
-        <div className="mx-auto max-w-6xl space-y-8 px-5 py-10 md:px-10">
-          <div>
-            <div className="h-2 w-36 animate-pulse rounded bg-[#D9D5CA]" />
-            <div className="mt-4 h-9 w-72 max-w-full animate-pulse rounded bg-[#D9D5CA]" />
-            <div className="mt-4 h-3 w-full max-w-md animate-pulse rounded bg-[#D9D5CA]" />
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[1, 2].map((item) => (
-              <div
-                key={item}
-                className="h-28 animate-pulse rounded-xl border border-[#D9D5CA] bg-white"
-              />
-            ))}
-          </div>
-
-          <div className="space-y-3">
-            {[1, 2, 3, 4].map((item) => (
-              <div
-                key={item}
-                className="h-24 animate-pulse rounded-xl border border-[#D9D5CA] bg-white"
-              />
-            ))}
-          </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[1, 2].map((item) => (
+            <div
+              key={item}
+              className="h-28 border border-[#D9D5CA] bg-white"
+            />
+          ))}
         </div>
-      </section>
-    </main>
+
+        <div className="space-y-3">
+          {[1, 2, 3, 4].map((item) => (
+            <div
+              key={item}
+              className="h-24 border border-[#D9D5CA] bg-white"
+            />
+          ))}
+        </div>
+      </div>
+    </AdminShell>
   );
 }
 

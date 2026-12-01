@@ -50,11 +50,11 @@ export default function AuctionResultsClient() {
     try {
       const response = await fetch("/api/admin/auction-results", { cache: "no-store" });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Gagal memuat hasil lelang.");
+      if (!response.ok || !result.success) throw new Error(result.message || "Failed to load auction results.");
       setAuctions(result.auctions ?? []);
       setError("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
+      setError(err instanceof Error ? err.message : "An unexpected error occurred.");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -99,10 +99,10 @@ export default function AuctionResultsClient() {
     <div className="space-y-8">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { label: "LELANG BERHASIL MENENTUKAN PEMENANG", value: counts.winner },
-          { label: "LELANG DENGAN PESERTA KALAH", value: counts.lost },
-          { label: "LELANG TANPA PEMENANG", value: counts.no_winner },
-          { label: "TOTAL LELANG BERAKHIR", value: counts.all },
+          { label: "AUCTIONS WITH WINNERS", value: counts.winner },
+          { label: "AUCTIONS WITH LOSING BIDDERS", value: counts.lost },
+          { label: "AUCTIONS WITHOUT WINNERS", value: counts.no_winner },
+          { label: "TOTAL COMPLETED AUCTIONS", value: counts.all },
         ].map((item) => <div key={item.label} className="border border-[#dedbd3] bg-white p-5"><p className="text-[8px] tracking-[0.16em] text-[#85867f]">{item.label}</p><p className="mt-4 text-3xl font-light text-[#806a3d]">{item.value}</p></div>)}
       </div>
 
@@ -117,21 +117,21 @@ export default function AuctionResultsClient() {
         </div>
 
         <div className="border-b border-[#e8e7e2] p-4 md:px-7">
-          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Cari kendaraan atau nama peserta..." className="w-full border border-[#dedbd3] bg-[#faf9f6] px-4 py-3 text-xs outline-none focus:border-[#b3975c]" />
+          <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search vehicles or participants..." className="w-full border border-[#dedbd3] bg-[#faf9f6] px-4 py-3 text-xs outline-none focus:border-[#b3975c]" />
         </div>
 
         {error && <div className="m-5 border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
         {loading ? (
           <div className="animate-pulse space-y-4 p-5">{[1,2,3].map((i) => <div key={i} className="h-36 bg-[#f1f0ec]" />)}</div>
         ) : visible.length === 0 ? (
-          <div className="px-5 py-16 text-center"><p className="text-sm text-[#777873]">Belum ada hasil pada kategori ini.</p></div>
+          <div className="px-5 py-16 text-center"><p className="text-sm text-[#777873]">No results found in this category.</p></div>
         ) : (
           <div className="divide-y divide-[#e8e7e2]">
             {visible.map((auction) => (
               <article key={auction.id} className="p-5 md:p-7">
                 <div className="flex flex-col gap-5 border-b border-[#eeede8] pb-5 md:flex-row md:items-center">
                   {auction.vehicle?.image ? <img src={auction.vehicle.image} alt={auction.vehicle.name} className="h-24 w-36 object-cover" /> : <div className="flex h-24 w-36 items-center justify-center bg-[#f1f0ec] text-3xl text-[#b3975c]">♛</div>}
-                  <div className="min-w-0 flex-1"><p className="text-[8px] tracking-[0.2em] text-[#9b8252]">{auction.vehicle?.brand ?? "PRESTIGE CROWN"} · {auction.vehicle?.year ?? "—"}</p><h3 className="mt-2 text-lg font-medium">{auction.vehicle?.name ?? "Kendaraan tidak tersedia"}</h3><p className="mt-2 text-[9px] text-[#999a94]">Auction ID: {auction.id}</p><p className="mt-1 text-[9px] text-[#999a94]">Berakhir: {date(auction.ended_at || auction.end_at)}</p></div>
+                  <div className="min-w-0 flex-1"><p className="text-[8px] tracking-[0.2em] text-[#9b8252]">{auction.vehicle?.brand ?? "PRESTIGE CROWN"} · {auction.vehicle?.year ?? "—"}</p><h3 className="mt-2 text-lg font-medium">{auction.vehicle?.name ?? "Vehicle unavailable"}</h3><p className="mt-2 text-[9px] text-[#999a94]">Auction ID: {auction.id}</p><p className="mt-1 text-[9px] text-[#999a94]">Ended: {date(auction.ended_at || auction.end_at)}</p></div>
                   <div className="md:text-right"><p className="text-[8px] tracking-[0.18em] text-[#999a94]">HASIL AKHIR</p><p className="mt-2 text-xs font-semibold text-[#806a3d]">{auction.result_status === "winner_selected" ? "WINNER SELECTED" : auction.result_status === "reserve_not_met" ? "RESERVE NOT MET" : auction.result_status === "no_bids" ? "NO BIDS" : "RESULT PENDING"}</p>{auction.winner && <p className="mt-2 text-xs text-[#806a3d]">{rupiah(auction.winner.amount)}</p>}</div>
                 </div>
 
@@ -143,9 +143,9 @@ export default function AuctionResultsClient() {
                   <div className="mt-5 grid gap-3 md:grid-cols-2">
                     {auction.participants.map((participant) => (
                       <div key={participant.bidder_id} className={`border p-4 ${participant.outcome === "winner" ? "border-[#c5a46d]/50 bg-[#fbf7ed]" : participant.outcome === "lost" ? "border-red-200 bg-red-50/60" : "border-[#dedbd3] bg-[#faf9f6]"}`}>
-                        <div className="flex items-start justify-between gap-3"><div><p className="text-[8px] tracking-[0.15em] text-[#999a94]">PESERTA</p><p className="mt-2 text-sm font-medium">{participant.bidder_display_name}</p></div><span className={`border px-2 py-1 text-[8px] tracking-wider ${participant.outcome === "winner" ? "border-[#c5a46d]/50 text-[#806a3d]" : participant.outcome === "lost" ? "border-red-200 text-red-700" : "border-[#dedbd3] text-[#777873]"}`}>{participant.outcome === "winner" ? "THE WINNER" : participant.outcome === "lost" ? "NOT WON" : participant.outcome === "no_winner" ? "NO WINNER" : "PENDING"}</span></div>
-                        <div className="mt-4 grid grid-cols-2 gap-3"><div><p className="text-[8px] tracking-[0.12em] text-[#999a94]">PENAWARAN TERTINGGI</p><p className="mt-1 text-sm font-semibold text-[#806a3d]">{rupiah(participant.highest_bid)}</p></div><div><p className="text-[8px] tracking-[0.12em] text-[#999a94]">JUMLAH BID</p><p className="mt-1 text-sm">{participant.bid_count}</p></div></div>
-                        <p className="mt-3 text-[9px] text-[#999a94]">Penawaran terakhir: {date(participant.last_bid_at)}</p>
+                        <div className="flex items-start justify-between gap-3"><div><p className="text-[8px] tracking-[0.15em] text-[#999a94]">PARTICIPANT</p><p className="mt-2 text-sm font-medium">{participant.bidder_display_name}</p></div><span className={`border px-2 py-1 text-[8px] tracking-wider ${participant.outcome === "winner" ? "border-[#c5a46d]/50 text-[#806a3d]" : participant.outcome === "lost" ? "border-red-200 text-red-700" : "border-[#dedbd3] text-[#777873]"}`}>{participant.outcome === "winner" ? "THE WINNER" : participant.outcome === "lost" ? "NOT WON" : participant.outcome === "no_winner" ? "NO WINNER" : "PENDING"}</span></div>
+                        <div className="mt-4 grid grid-cols-2 gap-3"><div><p className="text-[8px] tracking-[0.12em] text-[#999a94]">HIGHEST BID</p><p className="mt-1 text-sm font-semibold text-[#806a3d]">{rupiah(participant.highest_bid)}</p></div><div><p className="text-[8px] tracking-[0.12em] text-[#999a94]">BID COUNT</p><p className="mt-1 text-sm">{participant.bid_count}</p></div></div>
+                        <p className="mt-3 text-[9px] text-[#999a94]">Last bid: {date(participant.last_bid_at)}</p>
                       </div>
                     ))}
                   </div>

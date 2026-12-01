@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import Link from "next/link";
+import AdminShell from "../../../components/AdminShell";
 import { useParams, useRouter } from "next/navigation";
 
 type VehicleStatus =
@@ -50,14 +51,6 @@ type Vehicle = {
   model_3d_file_name?: string | null;
 };
 
-const adminNav = [
-  { label: "OVERVIEW", href: "/admin" },
-  { label: "CONCIERGE INBOX", href: "/admin/concierge" },
-  { label: "INVENTORY", href: "/admin/inventory" },
-  { label: "ADD VEHICLE", href: "/admin/inventory/new" },
-  { label: "AUCTION", href: "/admin/auctions" },
-  { label: "BID MONITORING", href: "/admin/auctions/bids" },
-];
 
 const statusOptions: {
   value: VehicleStatus;
@@ -137,13 +130,13 @@ function UploadSlot({
       file &&
       !["image/jpeg", "image/png", "image/webp"].includes(file.type)
     ) {
-      alert("Gunakan gambar JPG, PNG, atau WEBP.");
+      alert("Please use a JPG, PNG, or WEBP image.");
       event.target.value = "";
       return;
     }
 
     if (file && file.size > 5 * 1024 * 1024) {
-      alert("Ukuran gambar maksimal 5 MB.");
+      alert("Image size must not exceed 5 MB.");
       event.target.value = "";
       return;
     }
@@ -577,8 +570,13 @@ function EditVehicleAdminContent() {
 
   if (isLoading) {
     return (
-      <main className="min-h-screen bg-[#F3F0E8]">
-        <div className="mx-auto max-w-[1400px] animate-pulse px-5 py-10 md:px-10">
+      <AdminShell
+        activeHref="/admin/inventory"
+        title="Edit Vehicle"
+        eyebrow="INVENTORY MANAGEMENT"
+        description="Memuat informasi kendaraan..."
+      >
+        <div className="mx-auto max-w-[1400px] animate-pulse">
           <div className="h-5 w-48 bg-[#D9D5CA]" />
           <div className="mt-8 h-10 w-72 bg-[#D9D5CA]" />
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -586,76 +584,42 @@ function EditVehicleAdminContent() {
             <div className="h-72 bg-[#D9D5CA]" />
           </div>
         </div>
-      </main>
+      </AdminShell>
     );
   }
 
   if (!vehicle) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-[#F3F0E8] px-5 text-center">
-        <p className="text-lg font-medium">Vehicle not found</p>
-        <p className="mt-2 text-sm text-[#626B70]">
-          {feedback?.message || "Data kendaraan tidak tersedia."}
-        </p>
-        <Link
-          href="/admin/inventory"
-          className="mt-6 bg-[#101416] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#C5A66A]"
-        >
-          BACK TO INVENTORY
-        </Link>
-      </main>
+      <AdminShell
+        activeHref="/admin/inventory"
+        title="Vehicle Not Found"
+        eyebrow="INVENTORY MANAGEMENT"
+        description="Kendaraan yang diminta tidak tersedia."
+      >
+        <div className="flex min-h-[320px] flex-col items-center justify-center border border-[#D9D5CA] bg-white px-5 text-center">
+          <p className="text-lg font-medium">Vehicle not found</p>
+          <p className="mt-2 text-sm text-[#626B70]">
+            {feedback?.message || "Data kendaraan tidak tersedia."}
+          </p>
+          <Link
+            href="/admin/inventory"
+            className="mt-6 bg-[#101416] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#C5A66A]"
+          >
+            BACK TO INVENTORY
+          </Link>
+        </div>
+      </AdminShell>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#F3F0E8] text-[#101416]">
-      <header className="border-b border-[#D9D5CA] bg-[#101416] px-5 py-5 text-white md:px-10">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4">
-          <div>
-            <p className="text-[9px] font-semibold tracking-[.25em] text-[#C5A66A]">
-              PRESTIGE CROWN / ADMINISTRATION
-            </p>
-            <h1 className="mt-2 text-xl font-light tracking-wide">
-              Vehicle Management
-            </h1>
-          </div>
-
-          <Link
-            href={`/admin/inventory/${vehicle.id}`}
-            className="border border-white/25 px-4 py-3 text-[8px] font-semibold tracking-[.15em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]"
-          >
-            VIEW VEHICLE
-          </Link>
-        </div>
-      </header>
-
-      {/* GLOBAL ADMIN NAVIGATION */}
-      <nav className="sticky top-0 z-30 border-b border-[#D9D5CA] bg-white/95 shadow-sm backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-5 md:px-10">
-          {adminNav.map((item) => {
-            const active =
-              item.href === "/admin/inventory" ||
-              item.href === "/admin/inventory/new";
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`shrink-0 border-b-2 px-4 py-4 text-[8px] font-semibold tracking-[.13em] transition duration-300 ${
-                  active
-                    ? "border-[#C5A66A] text-[#C5A66A]"
-                    : "border-transparent text-[#626B70] hover:border-[#C5A66A] hover:text-[#C5A66A]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-
-      <div className="mx-auto max-w-[1400px] px-5 py-8 md:px-10 md:py-12">
+    <AdminShell
+      activeHref="/admin/inventory"
+      title="Edit Vehicle"
+      eyebrow="INVENTORY MANAGEMENT"
+      description={`Perbarui informasi dan galeri ${vehicle.name}.`}
+    >
+      <div className="mx-auto max-w-[1400px]">
         <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#D9D5CA] pb-6 sm:flex-row sm:items-end">
           <div>
             <Link
@@ -668,19 +632,19 @@ function EditVehicleAdminContent() {
             <p className="mt-4 text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">
               VEHICLE MANAGEMENT / EDIT
             </p>
-
-            <h2 className="mt-2 text-3xl font-light tracking-[-.04em] md:text-4xl">
-              Edit vehicle
-            </h2>
-
-            <p className="mt-2 text-sm text-[#626B70]">
-              Perbarui informasi dan galeri {vehicle.name}.
-            </p>
           </div>
 
-          <span className="w-fit border border-[#D9D5CA] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
-            EDIT PRODUCT
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="w-fit border border-[#D9D5CA] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
+              EDIT PRODUCT
+            </span>
+            <Link
+              href={`/admin/inventory/${vehicle.id}`}
+              className="border border-[#D9D5CA] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#626B70] transition hover:border-[#C5A66A] hover:text-[#9A8050]"
+            >
+              VIEW VEHICLE ↗
+            </Link>
+          </div>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,.9fr)] lg:gap-12">
@@ -1100,7 +1064,7 @@ function EditVehicleAdminContent() {
           </div>
         </div>
       </div>
-    </main>
+    </AdminShell>
   );
 }
 
@@ -1108,8 +1072,13 @@ export default function EditVehicleAdminPage() {
   return (
     <Suspense
       fallback={
-        <main className="min-h-screen animate-pulse bg-[#F3F0E8] px-5 py-10 md:px-10">
-          <div className="mx-auto max-w-[1400px]">
+        <AdminShell
+          activeHref="/admin/inventory"
+          title="Edit Vehicle"
+          eyebrow="INVENTORY MANAGEMENT"
+          description="Menyiapkan halaman kendaraan..."
+        >
+          <div className="mx-auto max-w-[1400px] animate-pulse">
             <div className="h-5 w-48 bg-[#D9D5CA]" />
             <div className="mt-8 h-10 w-72 bg-[#D9D5CA]" />
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -1117,7 +1086,7 @@ export default function EditVehicleAdminPage() {
               <div className="h-72 bg-[#D9D5CA]" />
             </div>
           </div>
-        </main>
+        </AdminShell>
       }
     >
       <EditVehicleAdminContent />

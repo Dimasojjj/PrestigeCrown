@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import Link from "next/link";
+import AdminShell from "../../components/AdminShell";
 import { useRouter } from "next/navigation";
 import { createSupabaseAuthBrowser } from "../../../../lib/supabase/auth-browser";
 
@@ -69,14 +70,6 @@ const statusOptions: {
   },
 ];
 
-const nav = [
-  { label: "OVERVIEW", href: "/admin", mark: "◫" },
-  { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉" },
-  { label: "INVENTORY", href: "/admin/inventory", mark: "◇", active: true },
-  { label: "ADD VEHICLE", href: "/admin/inventory/new", mark: "+" },
-  { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
-  { label: "BID MONITORING", href: "/admin/auctions/bids", mark: "↗" },
-];
 
 function FormField({
   label,
@@ -101,61 +94,6 @@ function FormField({
 const inputClass =
   "w-full border-b border-[#A8B0B2] bg-transparent px-0 py-3 text-sm outline-none transition focus:border-[#C5A66A] disabled:opacity-50";
 
-function AdminSidebar() {
-  return (
-    <aside className="flex flex-col bg-[#101416] text-white lg:sticky lg:top-0 lg:h-screen">
-      <div className="border-b border-white/10 px-6 py-7">
-        <p className="text-[9px] font-semibold tracking-[.28em] text-[#C5A66A]">
-          PRESTIGE CROWN
-        </p>
-        <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
-          ADMINISTRATION
-        </p>
-      </div>
-
-      <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:gap-1 lg:overflow-visible lg:p-4">
-        {nav.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={item.active ? "page" : undefined}
-            className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
-              item.active
-                ? "bg-[#C5A66A] text-[#101416]"
-                : "text-white/60 hover:bg-white/5 hover:text-[#C5A66A]"
-            }`}
-          >
-            <span className="text-base">{item.mark}</span>
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-
-      <div className="mt-auto border-t border-white/10 p-5">
-        <p className="text-[8px] tracking-[.18em] text-white/35">
-          SHOWROOM STATUS
-        </p>
-        <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#9eae83]" />
-          Preview environment
-        </p>
-        <Link
-          href="/"
-          className="mt-6 block text-[9px] tracking-[.15em] text-[#C5A66A] transition hover:text-white"
-        >
-          ← BACK TO WEBSITE
-        </Link>
-        <Link
-          href="/admin"
-          className="mt-5 block text-[9px] tracking-[.15em] text-white/50 transition hover:text-white"
-        >
-          ← BACK TO OVERVIEW
-        </Link>
-      </div>
-    </aside>
-  );
-}
-
 function UploadSlot({
   index,
   slot,
@@ -176,13 +114,13 @@ function UploadSlot({
       file &&
       !["image/jpeg", "image/png", "image/webp"].includes(file.type)
     ) {
-      alert("Gunakan gambar JPG, PNG, atau WEBP.");
+      alert("Please use a JPG, PNG, or WEBP image.");
       event.target.value = "";
       return;
     }
 
     if (file && file.size > 5 * 1024 * 1024) {
-      alert("Ukuran gambar maksimal 5 MB.");
+      alert("Image size must not exceed 5 MB.");
       event.target.value = "";
       return;
     }
@@ -495,28 +433,13 @@ export default function NewVehicleAdminPage() {
   );
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#E7E3D9] text-[#101416] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
-      <AdminSidebar />
-
-      <section className="min-w-0">
-        <header className="border-b border-[#D9D5CA] bg-white/90 px-5 py-5 md:px-10">
-          <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">
-            PRESTIGE CROWN / INVENTORY MANAGEMENT
-          </p>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-            <h1 className="text-[clamp(1.5rem,3vw,2.2rem)] font-light tracking-[-.045em]">
-              Add Vehicle
-            </h1>
-            <Link
-              href="/shop"
-              className="border border-[#D9D5CA] px-4 py-3 text-[8px] font-semibold tracking-[.15em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]"
-            >
-              VIEW SHOP ↗
-            </Link>
-          </div>
-        </header>
-
-        <div className="mx-auto max-w-[1400px] px-5 py-7 md:px-10 md:py-10">
+    <AdminShell
+      activeHref="/admin/inventory/new"
+      title="Add Vehicle"
+      eyebrow="INVENTORY MANAGEMENT"
+      description="Tambahkan informasi, spesifikasi, dan galeri foto kendaraan."
+    >
+      <div className="mx-auto max-w-[1400px]">
           <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#D9D5CA] pb-6 sm:flex-row sm:items-end">
             <div>
               <Link
@@ -526,18 +449,20 @@ export default function NewVehicleAdminPage() {
                 ← BACK TO INVENTORY
               </Link>
 
-              <h2 className="mt-4 text-3xl font-light tracking-[-.04em] md:text-4xl">
-                Add a vehicle
-              </h2>
 
-              <p className="mt-2 text-sm text-[#626B70]">
-                Tambahkan informasi, spesifikasi, dan galeri foto kendaraan.
-              </p>
             </div>
 
-            <span className="w-fit border border-[#D9D5CA] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
-              PRODUCT SETUP
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="w-fit border border-[#D9D5CA] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
+                PRODUCT SETUP
+              </span>
+              <Link
+                href="/shop"
+                className="border border-[#D9D5CA] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#626B70] transition hover:border-[#C5A66A] hover:text-[#9A8050]"
+              >
+                VIEW SHOP ↗
+              </Link>
+            </div>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,.9fr)] lg:gap-12">
@@ -981,8 +906,7 @@ export default function NewVehicleAdminPage() {
               </button>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
+      </div>
+    </AdminShell>
   );
 }

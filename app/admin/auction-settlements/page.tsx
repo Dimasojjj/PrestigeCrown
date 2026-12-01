@@ -1,26 +1,27 @@
-
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
-import AdminLogoutButton from "../components/AdminLogoutButton";
+import AdminShell from "../components/AdminShell";
 import SettlementManagementClient from "./SettlementManagementClient";
 
 export const metadata = {
-  title: "Auction Settlements | PRESTIGE CROWN",
+  title: "Auction History | PRESTIGE CROWN",
 };
 
 function SettlementLoading() {
   return (
-    <main className="min-h-screen bg-[#090909] px-5 py-20 text-center text-white">
-      <p className="text-xs tracking-[0.25em] text-[#c5a46d]">
-        PRESTIGE CROWN
-      </p>
-      <p className="mt-5 text-sm text-white/40">
-        Memuat halaman settlement...
-      </p>
-    </main>
+    <AdminShell
+      activeHref="/admin/auction-settlements"
+      title="Auction History"
+      eyebrow="AUCTION MANAGEMENT"
+      description="Riwayat hasil lelang untuk kebutuhan administrasi."
+    >
+      <div className="animate-pulse space-y-4">
+        <div className="h-28 rounded-sm bg-[#E8E4DA]" />
+        <div className="h-64 rounded-sm bg-[#E8E4DA]" />
+      </div>
+    </AdminShell>
   );
 }
 
@@ -48,30 +49,14 @@ async function AuctionSettlementsContent() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#101315] text-white">
-      <header className="border-b border-white/10 bg-[#0d0d0d]">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-8">
-          <div>
-            <Link href="/admin/auctions" className="mb-3 inline-flex text-[9px] tracking-[0.18em] text-[#c5a46d] transition hover:text-white">← AUCTION CENTER</Link>
-            <p className="text-[10px] font-semibold tracking-[0.35em] text-[#c5a46d]">
-              PRESTIGE CROWN
-            </p>
-            <h1 className="mt-2 text-[clamp(1.5rem,3vw,2.2rem)] font-semibold tracking-[-0.035em]">
-              AUCTION HISTORY
-            </h1>
-            <p className="mt-1 text-xs text-white/40">
-              Read-only historical auction results. No payment or settlement processing.
-            </p>
-          </div>
-
-          <AdminLogoutButton />
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-[1600px] px-5 py-7 md:px-8 md:py-10">
-        <SettlementManagementClient />
-      </div>
-    </main>
+    <AdminShell
+      activeHref="/admin/auction-settlements"
+      title="Auction History"
+      eyebrow="AUCTION MANAGEMENT"
+      description="Riwayat hasil lelang yang tersimpan sebagai catatan administrasi."
+    >
+      <SettlementManagementClient />
+    </AdminShell>
   );
 }
 

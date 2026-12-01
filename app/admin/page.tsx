@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { createSupabaseServer } from "../../lib/supabase/server";
 import { createSupabaseAuthServer } from "../../lib/supabase/auth-server";
 import AdminCommandCenter from "./components/AdminCommandCenter";
+import AdminShell from "./components/AdminShell";
 
 type DashboardVehicle = {
   id: string;
@@ -396,29 +397,27 @@ async function AdminDashboardContent() {
 
 function DashboardLoading() {
   return (
-    <main className="min-h-screen bg-[#F3F0E8] lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="hidden bg-[#101416] p-6 lg:block">
-        <div className="pc-skeleton h-8 w-36" />
-        <div className="mt-12 space-y-3">
+    <AdminShell
+      activeHref="/admin"
+      title="Command Center"
+      eyebrow="SHOWROOM OPERATIONS"
+      description="Memuat ringkasan operasional showroom."
+    >
+      <div className="space-y-8">
+        <div className="pc-skeleton pc-skeleton--light h-48" />
+
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {Array.from({ length: 4 }).map((_, index) => (
-            <div key={index} className="pc-skeleton h-10" />
+            <div
+              key={index}
+              className="pc-skeleton pc-skeleton--light h-36"
+            />
           ))}
         </div>
-      </aside>
 
-      <section className="p-5 md:p-10">
-        <div className="pc-skeleton pc-skeleton--light h-16" />
-        <div className="pc-skeleton pc-skeleton--light mt-10 h-28" />
-
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, index) => (
-            <div key={index} className="pc-skeleton pc-skeleton--light h-36" />
-          ))}
-        </div>
-
-        <div className="pc-skeleton pc-skeleton--light mt-8 h-80" />
-      </section>
-    </main>
+        <div className="pc-skeleton pc-skeleton--light h-80" />
+      </div>
+    </AdminShell>
   );
 }
 

@@ -1,10 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import AdminLogoutButton from "./AdminLogoutButton";
-import AdminMobileNavigation from "./AdminMobileNavigation";
+import AdminShell from "./AdminShell";
 
 type DashboardVehicle = {
   id: string;
@@ -57,36 +56,6 @@ type OperationsStats = {
   soldVehicles: number;
 };
 
-type NavItem = { label: string; href: string; icon: string; active?: boolean };
-
-const navigationGroups: { label: string; items: NavItem[] }[] = [
-  {
-    label: "Workspace",
-    items: [
-      { label: "Overview", href: "/admin", icon: "overview", active: true },
-      { label: "Inventory", href: "/admin/inventory", icon: "inventory" },
-      { label: "Selected Collection", href: "/admin/selected-collection", icon: "star" },
-      { label: "Add vehicle", href: "/admin/inventory/new", icon: "plus" },
-      { label: "3D model library", href: "/admin/3d-models", icon: "cube" },
-    ],
-  },
-  {
-    label: "Customer relations",
-    items: [
-      { label: "Concierge", href: "/admin/concierge", icon: "message" },
-      { label: "Customer support", href: "/admin/customer-support", icon: "support" },
-    ],
-  },
-  {
-    label: "Auction demonstration",
-    items: [
-      { label: "Auction sessions", href: "/admin/auctions", icon: "auction" },
-      { label: "Bid activity", href: "/admin/auctions/bids", icon: "activity" },
-      { label: "Results", href: "/admin/auction-results", icon: "results" },
-    ],
-  },
-];
-
 function Icon({ name, size = 18 }: { name: string; size?: number }) {
   const paths: Record<string, ReactNode> = {
     overview: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
@@ -112,7 +81,7 @@ function Icon({ name, size = 18 }: { name: string; size?: number }) {
 }
 
 function formatPrice(value: number) {
-  if (!Number.isFinite(value) || value <= 0) return "Belum tersedia";
+  if (!Number.isFinite(value) || value <= 0) return "Not available";
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
@@ -185,8 +154,6 @@ export default function AdminCommandCenter({
   operations: OperationsStats;
 }) {
   const [activeView, setActiveView] = useState<"overview" | "inventory" | "customers">("overview");
-  const [navQuery, setNavQuery] = useState("");
-  const mobileItems = useMemo(() => navigationGroups.flatMap((group) => group.items), []);
   const statusItems = [
     { label: "Published", value: inventory.published, color: "bg-[#C5A66A]" },
     { label: "Draft", value: inventory.draft, color: "bg-[#7D8A8F]" },
@@ -199,92 +166,20 @@ export default function AdminCommandCenter({
   const systemConnected = inventory.connected && concierge.connected && operations.connected;
 
   const metrics = [
-    { label: "Total kendaraan", value: inventory.connected ? inventory.total : "—", note: `${inventory.newVehicles} baru · ${inventory.preOwned} pre-owned`, icon: "inventory" },
-    { label: "Tayang di Collection", value: inventory.connected ? inventory.published : "—", note: "Kendaraan yang terlihat publik", icon: "overview" },
-    { label: "Permintaan tertunda", value: concierge.connected ? concierge.pending : "—", note: "Perlu ditinjau tim Concierge", icon: "clock" },
-    { label: "Akun pelanggan", value: concierge.connected ? concierge.customers : "—", note: `${concierge.openConversations} percakapan terbuka`, icon: "support" },
+    { label: "Total vehicles", value: inventory.connected ? inventory.total : "—", note: `${inventory.newVehicles} baru · ${inventory.preOwned} pre-owned`, icon: "inventory" },
+    { label: "Published in Collection", value: inventory.connected ? inventory.published : "—", note: "Kendaraan yang terlihat publik", icon: "overview" },
+    { label: "Pending requests", value: concierge.connected ? concierge.pending : "—", note: "Perlu ditinjau tim Concierge", icon: "clock" },
+    { label: "Customer accounts", value: concierge.connected ? concierge.customers : "—", note: `${concierge.openConversations} percakapan terbuka`, icon: "support" },
   ];
 
   return (
-    <main className="min-h-screen bg-[#F3F0E8] text-[#202527] lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-screen flex-col bg-[#101416] text-[#FCFAF5] lg:flex">
-        <div className="border-b border-white/10 px-7 py-7">
-          <Link href="/" className="flex items-center gap-3" aria-label="Prestige Crown website">
-            <span className="flex h-10 w-10 items-center justify-center border border-[#C5A66A] text-[#C5A66A]">
-              <svg width="25" height="25" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m4 10 7 6 5-11 5 11 7-6-3 15H7L4 10Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round"/><path d="M8 28h16" stroke="currentColor" strokeWidth="1.4"/></svg>
-            </span>
-            <span className="leading-none">
-              <span className="block text-sm font-semibold tracking-[.18em]">PRESTIGE</span>
-              <span className="mt-1.5 block text-[10px] tracking-[.38em] text-[#C5A66A]">CROWN</span>
-            </span>
-          </Link>
-          <p className="mt-7 text-xs text-white/55">Showroom command center</p>
-        </div>
-
-        <nav aria-label="Admin navigation" className="min-h-0 flex-1 space-y-7 overflow-y-auto px-4 py-6">
-          <label className="flex min-h-11 items-center gap-3 border border-white/15 px-3 text-white/45 focus-within:border-[#C5A66A]">
-            <Icon name="search" size={16} />
-            <input
-              value={navQuery}
-              onChange={(event) => setNavQuery(event.target.value)}
-              placeholder="Cari menu..."
-              aria-label="Cari menu administrasi"
-              className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/35"
-            />
-          </label>
-          {navigationGroups.map((group) => {
-            const visibleItems = group.items.filter((item) =>
-              item.label.toLowerCase().includes(navQuery.trim().toLowerCase())
-            );
-            if (visibleItems.length === 0) return null;
-            return (
-            <div key={group.label}>
-              <p className="px-3 text-[10px] font-semibold tracking-[.16em] text-white/40">{group.label}</p>
-              <div className="mt-3 space-y-1">
-                {visibleItems.map((item) => (
-                  <Link key={item.href} href={item.href} aria-current={item.active ? "page" : undefined} className={`group flex min-h-11 items-center gap-3 px-3 text-sm transition-colors ${item.active ? "bg-[#252D30] text-[#F3F0E8]" : "text-white/65 hover:bg-white/[.06] hover:text-white"}`}>
-                    <span className={item.active ? "text-[#C5A66A]" : "text-white/45 group-hover:text-[#C5A66A]"}><Icon name={item.icon} size={17} /></span>
-                    <span className="flex-1">{item.label}</span>
-                    {item.active && <span className="h-1.5 w-1.5 rounded-full bg-[#C5A66A]" />}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            );
-          })}
-          {navQuery.trim() && !navigationGroups.some((group) =>
-            group.items.some((item) => item.label.toLowerCase().includes(navQuery.trim().toLowerCase()))
-          ) && <p className="px-3 py-4 text-xs text-white/45">Menu tidak ditemukan.</p>}
-        </nav>
-
-        <div className="border-t border-white/10 px-6 py-5">
-          <div className="flex items-center gap-2 text-xs text-white/70">
-            <span className={systemConnected ? "h-2 w-2 rounded-full bg-[#6B9B7B]" : "h-2 w-2 rounded-full bg-[#C5A66A]"} />
-            {systemConnected ? "Data services connected" : "Some data services unavailable"}
-          </div>
-          <Link href="/" className="mt-5 flex min-h-10 items-center gap-2 text-xs text-white/55 transition-colors hover:text-[#C5A66A]">
-            <Icon name="arrow" size={15} /> View showroom
-          </Link>
-          <div className="mt-3"><AdminLogoutButton /></div>
-        </div>
-      </aside>
-
-      <section className="min-w-0">
-        <header className="sticky top-0 z-40 flex min-h-[76px] items-center justify-between border-b border-[#D9D5CA] bg-[#FCFAF5]/95 px-4 backdrop-blur-sm sm:px-7 lg:px-10">
-          <div className="min-w-0">
-            <p className="hidden text-[11px] text-[#626B70] sm:block">PRESTIGE CROWN <span className="px-1 text-[#C5A66A]">/</span> ADMIN</p>
-            <h1 className="mt-1 text-lg font-semibold tracking-[-.02em] sm:text-xl">Command center</h1>
-          </div>
-          <div className="flex items-center gap-2 sm:gap-4">
-            <span className={systemConnected ? "hidden items-center gap-2 text-xs text-[#47735B] sm:flex" : "hidden items-center gap-2 text-xs text-[#946D2E] sm:flex"}>
-              <span className="h-2 w-2 rounded-full bg-current" /> {systemConnected ? "All systems connected" : "Connection needs attention"}
-            </span>
-            <span className="flex h-10 w-10 items-center justify-center border border-[#D9D5CA] bg-white text-xs font-semibold text-[#202527]">PC</span>
-          </div>
-        </header>
-
+    <AdminShell
+      activeHref="/admin"
+      title="Command Center"
+      eyebrow="SHOWROOM OPERATIONS"
+      description="Pantau koleksi kendaraan, aktivitas pelanggan, dan operasional showroom."
+    >
         <div className="px-4 pb-12 pt-5 sm:px-7 lg:px-10 lg:pt-8">
-          <div className="lg:hidden"><AdminMobileNavigation items={mobileItems} /></div>
 
           <section className="relative isolate overflow-hidden bg-[#171D20] px-5 py-7 text-[#FCFAF5] sm:px-8 sm:py-9 lg:px-10">
             <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-[#C5A66A]/20" />
@@ -295,8 +190,8 @@ export default function AdminCommandCenter({
                 <h2 className="mt-3 max-w-2xl text-3xl font-medium leading-[1.08] tracking-[-.04em] sm:text-4xl lg:text-5xl">Good vehicles deserve<br className="hidden sm:block" /> a considered experience.</h2>
                 <p className="mt-4 max-w-xl text-sm leading-6 text-white/65">Pantau koleksi, respons pelanggan, dan aktivitas showroom dari satu ruang kerja.</p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/admin/inventory/new" className="inline-flex min-h-12 items-center gap-3 bg-[#C5A66A] px-5 text-xs font-semibold text-[#101416] transition-colors hover:bg-[#D8C49A]">Tambah kendaraan <Icon name="plus" size={16} /></Link>
-                  <Link href="/admin/3d-models" className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-medium text-white transition-colors hover:border-[#C5A66A] hover:text-[#D8C49A]">Kelola model 3D <Icon name="cube" size={16} /></Link>
+                  <Link href="/admin/inventory/new" className="inline-flex min-h-12 items-center gap-3 bg-[#C5A66A] px-5 text-xs font-semibold text-[#101416] transition-colors hover:bg-[#D8C49A]">Add vehicle <Icon name="plus" size={16} /></Link>
+                  <Link href="/admin/3d-models" className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-medium text-white transition-colors hover:border-[#C5A66A] hover:text-[#D8C49A]">Manage 3D models <Icon name="cube" size={16} /></Link>
                 </div>
               </div>
               <div className="relative min-h-[230px] overflow-hidden border border-white/15 bg-[#252D30] lg:min-h-[260px]">
@@ -415,11 +310,11 @@ export default function AdminCommandCenter({
                 </section>
 
                 <section className="bg-[#252D30] p-5 text-[#FCFAF5] sm:p-6">
-                  <p className="text-xs text-[#D8C49A]">Auction demonstration</p>
+                  <p className="text-xs text-[#D8C49A]">Auction Management</p>
                   <h3 className="mt-2 text-xl font-medium">Session overview</h3>
                   <div className="mt-5 flex items-end justify-between border-b border-white/15 pb-4"><span className="text-xs text-white/60">Live sessions</span><strong className="text-3xl tabular-nums">{operations.connected ? operations.liveAuctions : "—"}</strong></div>
-                  <div className="mt-4 flex items-center justify-between text-xs"><span className="text-white/60">Recorded demo bids</span><strong className="tabular-nums">{operations.connected ? operations.totalBids : "—"}</strong></div>
-                  <Link href="/admin/auctions" className="mt-5 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:underline">Manage demo sessions <Icon name="arrow" size={15} /></Link>
+                  <div className="mt-4 flex items-center justify-between text-xs"><span className="text-white/60">Recorded bids</span><strong className="tabular-nums">{operations.connected ? operations.totalBids : "—"}</strong></div>
+                  <Link href="/admin/auctions" className="mt-5 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:underline">Manage auction sessions <Icon name="arrow" size={15} /></Link>
                 </section>
               </div>
             </div>
@@ -481,7 +376,6 @@ export default function AdminCommandCenter({
             <span>{systemConnected ? "Supabase data connected" : "One or more data sources could not be loaded"}</span>
           </footer>
         </div>
-      </section>
-    </main>
+    </AdminShell>
   );
 }

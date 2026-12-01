@@ -606,12 +606,12 @@ export default function Home() {
 
 
       {/* CINEMATIC VEHICLE STORY — scroll-led editorial sequence */}
-      {activeVehicle && (
-        <section
-          ref={storyRef}
-          className="pc-vehicle-story relative overflow-hidden bg-[#101416] text-white"
-          aria-labelledby="vehicle-story-title"
-        >
+           <section
+        ref={storyRef}
+        className="pc-vehicle-story relative overflow-hidden bg-[#101416] text-white"
+        aria-labelledby="vehicle-story-title"
+      >
+        {activeVehicle && (
           <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:px-20 lg:py-32">
             <div className="lg:sticky lg:top-24 lg:h-[min(72vh,680px)] lg:self-start">
               <div className="relative h-[340px] overflow-hidden border border-white/10 bg-[#171D20] sm:h-[480px] lg:h-full">
@@ -677,9 +677,9 @@ export default function Home() {
                 EXPLORE THIS VEHICLE <ArrowIcon diagonal />
               </Link>
             </div>
-          </div>
-        </section>
-      )}
+                   </div>
+        )}
+      </section>
 
       {/* THE EXPERIENCE */}
       <section id="experience" className="pc-dark-surface relative overflow-hidden px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-28">

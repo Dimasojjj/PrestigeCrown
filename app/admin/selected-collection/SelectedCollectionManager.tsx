@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import AdminShell from "../components/AdminShell";
 
 type Vehicle = {
   id: string; slug: string; name: string; brand: string; year: number | null;
@@ -25,11 +26,11 @@ export default function SelectedCollectionAdminPage() {
     try {
       const response = await fetch("/api/admin/selected-collection", { cache: "no-store" });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Gagal memuat koleksi.");
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to load the collection.");
       setItems(result.data.selected || []);
       setAvailable(result.data.available || []);
     } catch (error) {
-      setFeedback({ type: "error", message: error instanceof Error ? error.message : "Gagal memuat koleksi." });
+      setFeedback({ type: "error", message: error instanceof Error ? error.message : "Unable to load the collection." });
     } finally {
       setLoading(false);
     }
@@ -47,11 +48,11 @@ export default function SelectedCollectionAdminPage() {
         body: method === "DELETE" ? undefined : JSON.stringify(body || {}),
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Perubahan gagal disimpan.");
-      setFeedback({ type: "success", message: result.message || "Perubahan berhasil disimpan." });
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to save changes.");
+      setFeedback({ type: "success", message: result.message || "Changes saved successfully." });
       await load();
     } catch (error) {
-      setFeedback({ type: "error", message: error instanceof Error ? error.message : "Perubahan gagal disimpan." });
+      setFeedback({ type: "error", message: error instanceof Error ? error.message : "Unable to save changes." });
     } finally {
       setSaving(false);
     }
@@ -61,45 +62,19 @@ export default function SelectedCollectionAdminPage() {
   const canAdd = useMemo(() => available.some((vehicle) => vehicle.id === vehicleId), [available, vehicleId]);
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#E7E3D9] text-[#101416] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
-      <aside className="flex flex-col bg-[#101416] text-white lg:sticky lg:top-0 lg:h-screen">
-        <div className="border-b border-white/10 px-6 py-7">
-          <p className="text-[9px] font-semibold tracking-[.28em] text-[#C5A66A]">PRESTIGE CROWN</p>
-          <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">ADMINISTRATION</p>
-        </div>
-        <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col lg:overflow-visible lg:p-4">
-          {[
-            ["OVERVIEW", "/admin"], ["INVENTORY", "/admin/inventory"],
-            ["SELECTED COLLECTION", "/admin/selected-collection"],
-            ["3D MODEL LIBRARY", "/admin/3d-models"], ["ADD VEHICLE", "/admin/inventory/new"],
-            ["AUCTION", "/admin/auctions"], ["BID MONITORING", "/admin/auctions/bids"],
-          ].map(([label, href]) => <Link key={href} href={href} aria-current={href === "/admin/selected-collection" ? "page" : undefined}
-            className={`flex shrink-0 items-center px-4 py-3 text-[9px] font-semibold tracking-[.12em] transition ${href === "/admin/selected-collection" ? "bg-[#C5A66A] text-[#101416]" : "text-white/60 hover:bg-white/5 hover:text-[#C5A66A]"}`}>{label}</Link>)}
-        </nav>
-        <div className="mt-auto border-t border-white/10 p-5">
-          <Link href="/" className="text-[9px] tracking-[.15em] text-[#C5A66A] hover:text-white">← VIEW WEBSITE</Link>
-        </div>
-      </aside>
-
-      <section className="min-w-0 px-5 py-7 sm:px-8 lg:px-10 lg:py-10">
+    <AdminShell
+      activeHref="/admin/selected-collection"
+      title="Selected Collection"
+      eyebrow="INVENTORY CURATION"
+      description="Kurasi kendaraan yang ditampilkan pada halaman utama. Koleksi ini terpisah dari Inventory; menghapus kendaraan dari koleksi tidak menghapus data kendaraan."
+    >
         <div className="mx-auto max-w-[1400px]">
-          <header className="flex flex-col justify-between gap-5 border-b border-[#D9D5CA] pb-8 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[9px] font-semibold tracking-[.24em] text-[#C5A66A]">PRESTIGE CROWN / CURATION</p>
-              <h1 className="mt-3 text-[clamp(2rem,4vw,3.2rem)] font-light tracking-[-.05em]">Selected Collection</h1>
-              <p className="mt-3 max-w-2xl text-xs leading-6 text-[#626B70]">Kurasi kendaraan yang tampil di halaman utama. Pengaturan ini terpisah dari Inventory; menghapus item dari koleksi tidak menghapus kendaraan.</p>
-            </div>
-            <div className="border border-[#D9D5CA] bg-white px-5 py-4">
-              <p className="text-[8px] tracking-[.16em] text-[#626B70]">CURATED VEHICLES</p>
-              <p className="mt-1 text-3xl font-light tabular-nums">{String(items.length).padStart(2, "0")}</p>
-            </div>
-          </header>
 
           <div className="mt-7 border border-[#D9D5CA] bg-white p-5 sm:p-6">
             <p className="text-[9px] font-semibold tracking-[.18em] text-[#C5A66A]">ADD TO COLLECTION</p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <select value={vehicleId} onChange={(event) => setVehicleId(event.target.value)} className="min-h-12 min-w-0 flex-1 border border-[#D9D5CA] bg-[#FCFAF5] px-4 text-sm outline-none focus:border-[#C5A66A]">
-                <option value="">Pilih kendaraan Published dari Inventory</option>
+                <option value="">Select a published vehicle from Inventory</option>
                 {available.map((vehicle) => <option key={vehicle.id} value={vehicle.id}>{vehicle.brand} {vehicle.name} · {vehicle.year || "—"}</option>)}
               </select>
               <button type="button" disabled={!canAdd || saving} onClick={() => void request("POST", { vehicleId })}
@@ -115,8 +90,8 @@ export default function SelectedCollectionAdminPage() {
             <Link href="/#collection" target="_blank" className="text-[9px] font-semibold tracking-[.14em] text-[#8C6D35] hover:text-[#101416]">PREVIEW HOMEPAGE ↗</Link>
           </div>
 
-          {loading ? <div className="mt-5 border border-[#D9D5CA] bg-white p-10 text-center text-xs text-[#626B70]">Memuat Selected Collection...</div> :
-            items.length === 0 ? <div className="mt-5 border border-dashed border-[#A8B0B2] bg-white px-6 py-16 text-center"><p className="text-[9px] tracking-[.2em] text-[#C5A66A]">COLLECTION IS EMPTY</p><h3 className="mt-3 text-2xl font-light">Mulai kurasi kendaraan pilihan.</h3><p className="mt-2 text-xs text-[#626B70]">Tambahkan kendaraan Published dari Inventory di atas.</p></div> :
+          {loading ? <div className="mt-5 border border-[#D9D5CA] bg-white p-10 text-center text-xs text-[#626B70]">Loading Selected Collection...</div> :
+            items.length === 0 ? <div className="mt-5 border border-dashed border-[#A8B0B2] bg-white px-6 py-16 text-center"><p className="text-[9px] tracking-[.2em] text-[#C5A66A]">COLLECTION IS EMPTY</p><h3 className="mt-3 text-2xl font-light">Start curating your collection.</h3><p className="mt-2 text-xs text-[#626B70]">Add a published vehicle from Inventory above.</p></div> :
             <div className="mt-5 space-y-3">
               {items.map((item, index) => {
                 const vehicle = selectedVehicle(item);
@@ -143,14 +118,13 @@ export default function SelectedCollectionAdminPage() {
                       <option value="photo">PHOTO</option>
                       <option value="3d" disabled={!vehicle.model_3d_url}>3D MODEL</option>
                     </select>
-                    {!vehicle.model_3d_url && <p className="text-[9px] leading-4 text-[#858B8C]">Tambahkan GLB di 3D Model Library untuk mengaktifkan 3D.</p>}
+                    {!vehicle.model_3d_url && <p className="text-[9px] leading-4 text-[#858B8C]">Add a GLB asset in the 3D Model Library to enable this option.</p>}
                   </div>
                 </article>;
               })}
             </div>}
           <div className="mt-8 flex justify-end"><Link href="/admin/inventory" className="text-[9px] font-semibold tracking-[.14em] text-[#626B70] hover:text-[#C5A66A]">← BACK TO INVENTORY</Link></div>
-        </div>
-      </section>
-    </main>
+      </div>
+    </AdminShell>
   );
 }

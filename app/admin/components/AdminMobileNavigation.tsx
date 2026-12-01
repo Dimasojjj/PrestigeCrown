@@ -73,8 +73,8 @@ export default function AdminMobileNavigation({
         onClick={() => setOpen((value) => !value)}
         className="flex min-h-11 w-full items-center justify-between border border-white/15 px-4 text-[9px] font-semibold tracking-[0.18em] text-white/85 transition-colors hover:border-[#C5A66A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
       >
-        <span>Navigasi admin</span>
-        <span className="text-[#C5A66A]">{open ? "Tutup" : "Buka"}</span>
+        <span>Admin navigation</span>
+        <span className="text-[#C5A66A]">{open ? "Close" : "Open"}</span>
       </button>
 
       <AnimatePresence initial={false}>
@@ -82,7 +82,7 @@ export default function AdminMobileNavigation({
           <motion.button
             key="admin-mobile-navigation-backdrop"
             type="button"
-            aria-label="Tutup navigasi admin"
+            aria-label="Close admin navigation"
             onClick={() => setOpen(false)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -101,7 +101,7 @@ export default function AdminMobileNavigation({
             id="admin-mobile-navigation"
             role="dialog"
             aria-modal="true"
-            aria-label="Navigasi admin"
+            aria-label="Admin navigation"
             initial={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
             animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
@@ -111,12 +111,12 @@ export default function AdminMobileNavigation({
             <div className="flex items-start justify-between border-b border-white/10 pb-6">
               <div>
                 <p className="text-[9px] font-semibold tracking-[0.28em] text-[#C5A66A]">PRESTIGE CROWN</p>
-                <p className="mt-2 text-[9px] tracking-[0.2em] text-white/45">Ruang kerja admin</p>
+                <p className="mt-2 text-[9px] tracking-[0.2em] text-white/45">Administration workspace</p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Tutup menu"
+                aria-label="Close menu"
                 className="flex h-11 w-11 items-center justify-center border border-white/15 text-lg text-white/75 transition-colors hover:border-[#C5A66A] hover:text-[#C5A66A]"
               >
                 ×
@@ -128,8 +128,8 @@ export default function AdminMobileNavigation({
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Cari menu..."
-                aria-label="Cari menu administrasi"
+                placeholder="Search menu..."
+                aria-label="Search administration menu"
                 className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/35"
               />
             </label>
@@ -148,7 +148,7 @@ export default function AdminMobileNavigation({
                 </Link>
               ))}
               {query.trim() && filteredItems.length === 0 && (
-                <p className="px-3 py-4 text-xs text-white/45">Menu tidak ditemukan.</p>
+                <p className="px-3 py-4 text-xs text-white/45">No matching menu found.</p>
               )}
             </nav>
             <p className="mt-auto pt-8 text-[8px] leading-5 tracking-[0.12em] text-white/35">

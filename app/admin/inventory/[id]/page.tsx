@@ -6,17 +6,9 @@ import { notFound, redirect } from "next/navigation";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 import VehicleModelViewer from "../../../components/VehicleModelViewer";
+import AdminShell from "../../components/AdminShell";
 
-const adminNav = [
-  { label: "OVERVIEW", href: "/admin" },
-  { label: "CONCIERGE INBOX", href: "/admin/concierge" },
-  { label: "INVENTORY", href: "/admin/inventory" },
-  { label: "ADD VEHICLE", href: "/admin/inventory/new" },
-  { label: "AUCTION", href: "/admin/auctions" },
-  { label: "BID MONITORING", href: "/admin/auctions/bids" },
-  { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval" },
-  { label: "PARTICIPANT HISTORY", href: "/admin/auction-deposits" },
-];
+
 
 function formatPrice(price: number | string | null) {
   return new Intl.NumberFormat("id-ID", {
@@ -124,51 +116,12 @@ async function VehicleDetailContent({ id }: { id: string }) {
   ].filter(Boolean) as string[];
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#101416]">
-      <header className="border-b border-[#D9D5CA] bg-white/90 px-5 py-5 md:px-10">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-[9px] font-semibold tracking-[.28em] text-[#8C6D35]">
-              PRESTIGE CROWN
-            </p>
-            <p className="mt-2 text-[9px] tracking-[.18em] text-[#626B70]">
-              ADMINISTRATION / INVENTORY / VEHICLE DETAIL
-            </p>
-          </div>
-
-          <Link
-            href="/admin/inventory"
-            className="border border-[#D9D5CA] px-5 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 hover:border-[#C5A66A] hover:bg-[#101416] hover:text-white"
-          >
-            ← BACK TO INVENTORY
-          </Link>
-        </div>
-      </header>
-
-      {/* GLOBAL ADMIN NAVIGATION */}
-      <nav className="sticky top-0 z-30 border-b border-[#D9D5CA] bg-white/90 shadow-sm backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1400px] gap-1 overflow-x-auto px-5 scrollbar-none md:px-10">
-          {adminNav.map((item) => {
-            const active = item.href === "/admin/inventory";
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`shrink-0 border-b-2 px-4 py-4 text-[8px] font-semibold tracking-[.13em] transition duration-300 ${
-                  active
-                    ? "border-[#C5A66A] text-[#8C6D35]"
-                    : "border-transparent text-[#626B70] hover:border-[#C5A66A] hover:text-[#8C6D35]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
-
+    <AdminShell
+      activeHref="/admin/inventory"
+      title="Vehicle Details"
+      eyebrow="INVENTORY MANAGEMENT"
+      description={`${vehicle.brand} / ${vehicle.year} / ${vehicle.category}. Informasi lengkap kendaraan yang tersimpan di inventory.`}
+    >
       <div className="mx-auto max-w-[1400px] px-5 py-9 md:px-10 md:py-12">
         {/* PAGE HEADING */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-5 border-b border-[#D9D5CA] pb-7">
@@ -388,7 +341,7 @@ async function VehicleDetailContent({ id }: { id: string }) {
           </p>
         </div>
       </div>
-    </main>
+    </AdminShell>
   );
 }
 
@@ -406,17 +359,21 @@ async function AdminVehicleDetailContent({
 
 function VehicleDetailSkeleton() {
   return (
-    <main className="min-h-screen animate-pulse bg-[#FCFAF5] px-5 py-10 md:px-10">
-      <div className="mx-auto max-w-[1400px]">
-        <div className="h-5 w-48 bg-[#D9D5CA]" />
-        <div className="mt-10 h-12 max-w-md bg-[#D9D5CA]" />
-        <div className="mt-8 aspect-[16/7] w-full bg-[#D9D5CA]" />
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <div className="h-72 bg-[#D9D5CA]" />
-          <div className="h-72 bg-[#D9D5CA]" />
+    <AdminShell
+      activeHref="/admin/inventory"
+      title="Vehicle Details"
+      eyebrow="INVENTORY MANAGEMENT"
+      description="Memuat informasi kendaraan."
+    >
+      <div className="animate-pulse space-y-8">
+        <div className="h-10 w-72 max-w-full bg-[#D9D5CA]" />
+        <div className="aspect-[16/7] w-full bg-[#D9D5CA]" />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="h-72 border border-[#D9D5CA] bg-white" />
+          <div className="h-72 border border-[#D9D5CA] bg-white" />
         </div>
       </div>
-    </main>
+    </AdminShell>
   );
 }
 

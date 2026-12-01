@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 
 type Settlement = {
   id: string;
@@ -9,16 +10,38 @@ type Settlement = {
   status: string;
   admin_note: string | null;
   created_at: string;
-  customers?: { auction_display_name?: string | null } | { auction_display_name?: string | null }[] | null;
-  auctions?: {
-    vehicles?: { name?: string; brand?: string; year?: number } | { name?: string; brand?: string; year?: number }[] | null;
+  customers?: {
+    auction_display_name?: string | null;
   } | {
-    vehicles?: { name?: string; brand?: string; year?: number } | { name?: string; brand?: string; year?: number }[] | null;
+    auction_display_name?: string | null;
+  }[] | null;
+  auctions?: {
+    vehicles?: {
+      name?: string;
+      brand?: string;
+      year?: number;
+    } | {
+      name?: string;
+      brand?: string;
+      year?: number;
+    }[] | null;
+  } | {
+    vehicles?: {
+      name?: string;
+      brand?: string;
+      year?: number;
+    } | {
+      name?: string;
+      brand?: string;
+      year?: number;
+    }[] | null;
   }[] | null;
 };
 
 function relation<T>(value: T | T[] | null | undefined): T | null {
-  return Array.isArray(value) ? value[0] ?? null : (value as T | null | undefined) ?? null;
+  return Array.isArray(value)
+    ? value[0] ?? null
+    : (value as T | null | undefined) ?? null;
 }
 
 function formatRupiah(value: number) {
@@ -46,19 +69,31 @@ export default function SettlementManagementClient() {
 
   const load = useCallback(async (silent = false) => {
     if (silent) {
-      await Promise.resolve();
       setRefreshing(true);
     }
+
     try {
-      const response = await fetch("/api/admin/auction-settlements", { cache: "no-store" });
+      const response = await fetch(
+        "/api/admin/auction-settlements",
+        { cache: "no-store" }
+      );
+
       const result = await response.json();
+
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Gagal memuat riwayat lelang.");
+        throw new Error(
+          result.message || "Failed to load auction history."
+        );
       }
+
       setSettlements(result.settlements ?? []);
       setError("");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "An unexpected error occurred."
+      );
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -66,69 +101,156 @@ export default function SettlementManagementClient() {
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- settlement state is updated after the asynchronous request.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- state updates follow the asynchronous data request.
     void load();
   }, [load]);
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
+
     return settlements.filter((item) => {
       const customer = relation(item.customers);
       const auction = relation(item.auctions);
       const vehicle = relation(auction?.vehicles);
+
       const searchable = [
         customer?.auction_display_name,
         vehicle?.name,
         vehicle?.brand,
         item.auction_id,
-      ].filter(Boolean).join(" ").toLowerCase();
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
       return searchable.includes(query);
     });
   }, [settlements, search]);
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href="/admin/auctions"
+          className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.16em] text-[#8B7448] transition hover:text-[#17191B]"
+        >
+          <span aria-hidden="true">←</span>
+          BACK TO AUCTION MANAGEMENT
+        </Link>
+
+        <span className="border border-[#D9D2C3] bg-[#F8F6F1] px-3 py-2 text-[9px] font-semibold tracking-[0.16em] text-[#81765F]">
+          READ ONLY
+        </span>
+      </div>
+
       <section className="grid gap-4 sm:grid-cols-3">
-        {[
-          { label: "TOTAL CATATAN", value: settlements.length },
-          { label: "HASIL DITAMPILKAN", value: settlements.length },
-          { label: "MODE", value: "READ ONLY" },
-        ].map((item) => (
-          <div key={item.label} className="border border-white/10 bg-[#111] p-5">
-            <p className="text-[9px] tracking-[0.18em] text-white/40">{item.label}</p>
-            <p className="mt-3 text-2xl font-light text-[#d5b77f]">{item.value}</p>
-          </div>
-        ))}
+        <div className="border border-[#E5E0D6] bg-white p-5">
+          <p className="text-[9px] font-semibold tracking-[0.18em] text-[#898477]">
+            TOTAL RECORDS
+          </p>
+          <p className="mt-3 text-3xl font-light tracking-tight text-[#17191B]">
+            {settlements.length}
+          </p>
+          <p className="mt-2 text-xs text-[#898477]">
+            Jumlah catatan hasil lelang tersimpan.
+          </p>
+        </div>
+
+        <div className="border border-[#E5E0D6] bg-white p-5">
+          <p className="text-[9px] font-semibold tracking-[0.18em] text-[#898477]">
+            DISPLAYED RESULTS
+          </p>
+          <p className="mt-3 text-3xl font-light tracking-tight text-[#17191B]">
+            {filtered.length}
+          </p>
+          <p className="mt-2 text-xs text-[#898477]">
+            Jumlah catatan sesuai pencarian.
+          </p>
+        </div>
+
+        <div className="border border-[#E5E0D6] bg-white p-5">
+          <p className="text-[9px] font-semibold tracking-[0.18em] text-[#898477]">
+            RECORD ACCESS
+          </p>
+          <p className="mt-3 text-xl font-medium tracking-wide text-[#A88B52]">
+            READ ONLY
+          </p>
+          <p className="mt-2 text-xs text-[#898477]">
+            Halaman ini tidak memproses transaksi.
+          </p>
+        </div>
       </section>
 
       <section className="space-y-5">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[10px] tracking-[0.3em] text-[#c5a46d]">AUCTION RECORDS</p>
-            <h2 className="mt-2 text-xl font-semibold">Auction History</h2>
-            <p className="mt-1 text-xs text-white/40">
-              Catatan hasil lelang lama. Tidak ada penagihan atau transaksi finansial.
+            <p className="text-[9px] font-semibold tracking-[0.24em] text-[#A88B52]">
+              HISTORICAL RECORDS
+            </p>
+            <h2 className="mt-2 text-2xl font-medium tracking-tight text-[#17191B]">
+              Auction History
+            </h2>
+            <p className="mt-2 max-w-2xl text-xs leading-6 text-[#858176]">
+              Halaman ini menyajikan catatan hasil penawaran terdahulu.
+              Tidak ada penagihan atau transaksi finansial yang diproses di sini.
             </p>
           </div>
-          <button type="button" onClick={() => void load(true)} disabled={refreshing}
-            className="border border-white/15 px-5 py-3 text-[10px] font-semibold tracking-[0.18em] transition hover:border-[#c5a46d] hover:text-[#c5a46d] disabled:opacity-40">
-            {refreshing ? "MEMUAT..." : "REFRESH DATA"}
+
+          <button
+            type="button"
+            onClick={() => void load(true)}
+            disabled={refreshing}
+            className="inline-flex min-h-11 items-center justify-center border border-[#D8D2C6] bg-white px-5 py-3 text-[9px] font-semibold tracking-[0.16em] text-[#39382F] transition hover:border-[#B99A5D] hover:bg-[#F8F6F1] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {refreshing ? "REFRESHING..." : "REFRESH DATA"}
           </button>
         </div>
 
-        <input value={search} onChange={(event) => setSearch(event.target.value)}
-          placeholder="Cari nama peserta atau kendaraan..."
-          className="w-full border border-white/10 bg-[#111] px-4 py-3 text-sm text-white outline-none placeholder:text-white/25 focus:border-[#c5a46d]" />
+        <div className="border border-[#E5E0D6] bg-white p-4">
+          <label
+            htmlFor="auction-history-search"
+            className="mb-2 block text-[9px] font-semibold tracking-[0.16em] text-[#898477]"
+          >
+            SEARCH AUCTION RECORDS
+          </label>
 
-        {error && <p className="border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-300">{error}</p>}
+          <input
+            id="auction-history-search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search participant or vehicle..."
+            className="w-full border border-[#E5E0D6] bg-[#FBFAF7] px-4 py-3 text-sm text-[#242522] outline-none transition placeholder:text-[#AAA69C] focus:border-[#B99A5D]"
+          />
+        </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          >
+            {error}
+          </div>
+        )}
 
         {loading ? (
           <div className="animate-pulse space-y-4">
-            {[1, 2, 3].map((item) => <div key={item} className="h-36 border border-white/10 bg-[#111]" />)}
+            {[1, 2, 3].map((item) => (
+              <div
+                key={item}
+                className="h-40 border border-[#E5E0D6] bg-white"
+              />
+            ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="border border-white/10 bg-[#111] px-5 py-16 text-center text-sm text-white/50">
-            Tidak ada catatan lelang ditemukan.
+          <div className="border border-[#E5E0D6] bg-white px-5 py-16 text-center">
+            <p className="text-sm font-medium text-[#39382F]">
+              No auction records found
+            </p>
+            <p className="mt-2 text-xs text-[#898477]">
+              {search
+                ? "Coba gunakan kata kunci pencarian yang berbeda."
+                : "Belum ada catatan hasil lelang yang tersedia."}
+            </p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -136,33 +258,67 @@ export default function SettlementManagementClient() {
               const customer = relation(item.customers);
               const auction = relation(item.auctions);
               const vehicle = relation(auction?.vehicles);
+
               return (
-                <article key={item.id} className="border border-white/10 bg-[#111] p-5 md:p-6">
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
-                    <div>
-                      <span className="border border-[#c5a46d]/25 bg-[#c5a46d]/10 px-3 py-2 text-[9px] tracking-wider text-[#d5b77f]">READ ONLY · SIMULATION</span>
-                      <h3 className="mt-5 text-lg font-semibold">{vehicle?.name ?? "Kendaraan tidak ditemukan"}</h3>
-                      <p className="mt-1 text-xs text-white/40">{[vehicle?.brand, vehicle?.year].filter(Boolean).join(" · ")}</p>
+                <article
+                  key={item.id}
+                  className="border border-[#E5E0D6] bg-white p-5 transition hover:border-[#C9B88F] md:p-6"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-5 border-b border-[#EEEAE2] pb-5">
+                    <div className="min-w-0">
+                      <span className="inline-flex border border-[#DED4BC] bg-[#F8F5ED] px-3 py-2 text-[9px] font-semibold tracking-[0.14em] text-[#917849]">
+                        HISTORICAL RECORD
+                      </span>
+
+                      <h3 className="mt-4 text-lg font-medium text-[#20211F]">
+                        {vehicle?.name ?? "Vehicle not found"}
+                      </h3>
+
+                      <p className="mt-1 text-xs text-[#898477]">
+                        {[vehicle?.brand, vehicle?.year]
+                          .filter(Boolean)
+                          .join(" · ") || "Informasi kendaraan tidak tersedia"}
+                      </p>
                     </div>
+
                     <div className="text-left sm:text-right">
-                      <p className="text-[9px] tracking-[0.2em] text-white/35">NILAI BID TERCATAT</p>
-                      <p className="mt-2 text-xl font-semibold text-[#d5b77f]">{formatRupiah(Number(item.amount) || 0)}</p>
+                      <p className="text-[9px] font-semibold tracking-[0.16em] text-[#898477]">
+                        RECORDED BID VALUE
+                      </p>
+                      <p className="mt-2 text-xl font-medium text-[#A4874D]">
+                        {formatRupiah(Number(item.amount) || 0)}
+                      </p>
                     </div>
                   </div>
+
                   <div className="grid gap-5 py-5 sm:grid-cols-2">
                     <div>
-                      <p className="text-[9px] tracking-[0.18em] text-white/35">NAMA TAMPILAN PESERTA</p>
-                      <p className="mt-2 text-sm">{customer?.auction_display_name || "Peserta"}</p>
+                      <p className="text-[9px] font-semibold tracking-[0.16em] text-[#898477]">
+                        PARTICIPANT DISPLAY NAME
+                      </p>
+                      <p className="mt-2 text-sm text-[#34352F]">
+                        {customer?.auction_display_name || "Participant"}
+                      </p>
                     </div>
+
                     <div>
-                      <p className="text-[9px] tracking-[0.18em] text-white/35">WAKTU CATATAN</p>
-                      <p className="mt-2 text-sm">{formatDate(item.created_at)}</p>
+                      <p className="text-[9px] font-semibold tracking-[0.16em] text-[#898477]">
+                        RECORD DATE
+                      </p>
+                      <p className="mt-2 text-sm text-[#34352F]">
+                        {formatDate(item.created_at)}
+                      </p>
                     </div>
                   </div>
+
                   {item.admin_note && (
-                    <div className="border-t border-white/10 pt-4">
-                      <p className="text-[9px] tracking-[0.18em] text-white/35">CATATAN ADMIN</p>
-                      <p className="mt-2 whitespace-pre-wrap text-xs leading-6 text-white/55">{item.admin_note}</p>
+                    <div className="border-t border-[#EEEAE2] pt-4">
+                      <p className="text-[9px] font-semibold tracking-[0.16em] text-[#898477]">
+                        ADMIN NOTE
+                      </p>
+                      <p className="mt-2 whitespace-pre-wrap text-xs leading-6 text-[#77746B]">
+                        {item.admin_note}
+                      </p>
                     </div>
                   )}
                 </article>
@@ -170,8 +326,11 @@ export default function SettlementManagementClient() {
             })}
           </div>
         )}
-        <p className="text-[10px] leading-relaxed text-white/30">
-          Riwayat ini merupakan catatan administrasi penawaran. Nilai penawaran bukan tagihan; penyelesaian transaksi hanya mengikuti konfirmasi dan dokumen resmi penyelenggara.
+
+        <p className="text-[10px] leading-6 text-[#969186]">
+          Riwayat ini merupakan catatan administrasi penawaran. Nilai
+          penawaran bukan tagihan; penyelesaian transaksi tetap mengikuti
+          konfirmasi dan dokumen resmi penyelenggara.
         </p>
       </section>
     </div>

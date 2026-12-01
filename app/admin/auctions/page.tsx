@@ -4,66 +4,9 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
-import AdminLogoutButton from "../components/AdminLogoutButton";
+import AdminShell from "../components/AdminShell";
 import AuctionAdminActions from "./AuctionAdminActions";
 import { createSupabaseServer } from "../../../lib/supabase/server";
-
-const adminNavigation = [
-  { label: "OVERVIEW", href: "/admin" },
-  { label: "CONCIERGE INBOX", href: "/admin/concierge" },
-  { label: "INVENTORY", href: "/admin/inventory" },
-  { label: "ADD VEHICLE", href: "/admin/inventory/new" },
-  { label: "AUCTION", href: "/admin/auctions" },
-  { label: "BID MONITORING", href: "/admin/auctions/bids" },
-  { label: "AUCTION RESULTS", href: "/admin/auction-results" },
-  { label: "SETTLEMENT RECORDS", href: "/admin/auction-settlements" },
-  { label: "POST-SALE OPERATIONS", href: "/admin/post-sale" },
-  { label: "AUCTION TERMS", href: "/auctions/terms" },
-];
-
-function AdminBrand() {
-  return (
-    <Link href="/admin" className="block">
-      <p className="text-[10px] tracking-[0.35em] text-[#C5A66A]">
-        PRESTIGE
-      </p>
-      <p className="text-xl font-light tracking-[0.18em]">CROWN</p>
-      <p className="mt-2 text-[8px] tracking-[0.3em] text-white/40">
-        ADMINISTRATION
-      </p>
-    </Link>
-  );
-}
-
-function AdminNavigation() {
-  return (
-    <nav className="space-y-1">
-      {adminNavigation.map((item) => {
-        const active = item.href === "/admin/auctions";
-
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={active ? "page" : undefined}
-            className={`group block rounded-sm border px-4 py-3 text-[10px] tracking-[0.12em] transition-all duration-300 ${
-              active
-                ? "border-[#C5A66A]/30 bg-[#C5A66A]/10 text-[#D8C49A]"
-                : "border-transparent text-white/55 hover:border-white/10 hover:bg-white/[0.06] hover:text-white"
-            }`}
-          >
-            <span className="flex items-center justify-between gap-2">
-              {item.label}
-              {active && (
-                <span className="h-1 w-1 rounded-full bg-[#C5A66A]" />
-              )}
-            </span>
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
 
 async function AuctionManagementContent() {
   await connection();
@@ -76,7 +19,7 @@ async function AuctionManagementContent() {
   } = await supabase.auth.getUser();
 
   if (authError || !user) {
-    redirect("/login");
+    redirect("/admin/login");
   }
 
   const adminEmails = (process.env.ADMIN_EMAIL || "")
@@ -85,7 +28,7 @@ async function AuctionManagementContent() {
     .filter(Boolean);
 
   if (!user.email || !adminEmails.includes(user.email.toLowerCase())) {
-    redirect("/login?error=unauthorized");
+    redirect("/admin/login?error=unauthorized");
   }
 
   const db = createSupabaseServer();
@@ -200,90 +143,12 @@ async function AuctionManagementContent() {
     auctionError || vehicleError || bidError || winnerError;
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#202527]">
-      <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
-        {/* DESKTOP SIDEBAR */}
-        <aside className="hidden min-w-0 flex-col bg-[#101416] p-6 text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
-          <div className="mb-12">
-            <AdminBrand />
-          </div>
-
-          <p className="mb-4 text-[9px] tracking-[0.25em] text-white/35">
-            MAIN NAVIGATION
-          </p>
-
-          <AdminNavigation />
-
-          <div className="mt-auto space-y-5 border-t border-white/10 pt-6">
-            <div>
-              <p className="text-[8px] tracking-[0.18em] text-white/35">
-                AUCTION SYSTEM
-              </p>
-              <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C5A66A]" />
-                Management Center
-              </p>
-            </div>
-
-            <Link
-              href="/"
-              className="block text-[9px] tracking-[0.15em] text-[#C5A66A] transition hover:text-white"
-            >
-              ← BACK TO WEBSITE
-            </Link>
-
-            <AdminLogoutButton />
-          </div>
-        </aside>
-
-        {/* MAIN CONTENT */}
-        <section className="min-w-0 flex-1">
-          {/* MOBILE NAVIGATION */}
-          <div className="border-b border-black/10 bg-[#101416] px-5 py-5 text-white lg:hidden">
-            <div className="flex items-center justify-between gap-4">
-              <AdminBrand />
-              <AdminLogoutButton />
-            </div>
-
-            <nav className="mt-6 flex gap-2 overflow-x-auto pb-2">
-              {adminNavigation.map((item) => {
-                const active = item.href === "/admin/auctions";
-
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={`shrink-0 rounded-sm border px-3 py-2 text-[9px] tracking-[0.12em] transition ${
-                      active
-                        ? "border-[#C5A66A]/40 bg-[#C5A66A]/10 text-[#D8C49A]"
-                        : "border-white/10 text-white/55 hover:bg-white/10 hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-
-          {/* HEADER */}
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D9D5CA] bg-white px-5 py-6 sm:px-8 lg:px-12">
-            <div>
-              <p className="text-[9px] tracking-[0.3em] text-[#9b8055]">
-                PRESTIGE CROWN / AUCTION CENTER
-              </p>
-              <h1 className="mt-3 text-[clamp(1.6rem,3vw,2.35rem)] font-light tracking-[-0.045em]">
-                Auction Management
-              </h1>
-            </div>
-
-            <span className="flex items-center gap-2 text-[9px] tracking-[0.12em] text-[#626B70]">
-              <span className="h-2 w-2 rounded-full bg-[#C5A66A]" />
-              ADMIN WORKSPACE
-            </span>
-          </header>
-
+    <AdminShell
+      activeHref="/admin/auctions"
+      title="Auction Management"
+      eyebrow="AUCTION MANAGEMENT"
+      description="Kelola jadwal lelang, pantau penawaran, dan tinjau hasil setiap kendaraan."
+    >
           <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
             {/* INTRO */}
             <div className="flex flex-col justify-between gap-6 border-b border-[#D9D5CA] pb-8 sm:flex-row sm:items-end">
@@ -670,49 +535,28 @@ async function AuctionManagementContent() {
               </div>
             </div>
           </div>
-        </section>
-      </div>
-    </main>
+    </AdminShell>
   );
 }
 
 function AuctionLoading() {
   return (
-    <main className="min-h-screen animate-pulse bg-[#F3F0E8]">
-      <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
-        <aside className="hidden w-[250px] shrink-0 bg-[#101416] p-7 lg:block">
-          <div className="h-10 w-32 rounded bg-white/10" />
-          <div className="mt-14 h-3 w-28 rounded bg-white/10" />
-
-          <div className="mt-6 space-y-3">
-            {Array.from({ length: 8 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-10 rounded bg-white/[0.06]"
-              />
-            ))}
-          </div>
-        </aside>
-
-        <section className="min-w-0 flex-1 p-5 sm:p-10 lg:p-12">
-          <div className="h-3 w-48 rounded bg-black/10" />
-          <div className="mt-5 h-10 w-72 max-w-full rounded bg-black/10" />
-          <div className="mt-3 h-3 w-64 max-w-full rounded bg-black/5" />
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-36 rounded border border-[#D9D5CA] bg-white"
-              />
-            ))}
-          </div>
-
-          <div className="mt-8 h-48 rounded border border-[#D9D5CA] bg-white" />
-          <div className="mt-8 h-72 rounded border border-[#D9D5CA] bg-white" />
-        </section>
+    <AdminShell
+      activeHref="/admin/auctions"
+      title="Auction Management"
+      eyebrow="AUCTION MANAGEMENT"
+      description="Memuat data lelang..."
+    >
+      <div className="grid animate-pulse gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, index) => (
+          <div
+            key={index}
+            className="h-36 rounded-sm border border-[#D9D5CA] bg-white"
+          />
+        ))}
       </div>
-    </main>
+      <div className="mt-8 h-72 animate-pulse rounded-sm border border-[#D9D5CA] bg-white" />
+    </AdminShell>
   );
 }
 
