@@ -701,8 +701,8 @@ function VehicleDetailContent() {
                     alt={`${car.brand} ${car.name}`}
                     initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.015 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.985 }}
+                    transition={{ duration: reduceMotion ? 0.12 : 0.42, ease: [0.22, 1, 0.36, 1] }}
                     className="aspect-[4/3] max-h-[640px] w-full object-cover sm:aspect-[16/10]"
                   />
                 )}
@@ -754,6 +754,31 @@ function VehicleDetailContent() {
             )}
           </div>
 
+          {!show3d && gallery.length > 1 && (
+            <div className="mt-4 flex items-center gap-4" aria-label="Posisi foto galeri">
+              <span className="shrink-0 font-mono text-[9px] tracking-[.12em] text-[#8C6D35]">
+                {String(activeImage + 1).padStart(2, "0")}
+                <span className="px-1 text-[#A7A198]">/</span>
+                {String(gallery.length).padStart(2, "0")}
+              </span>
+              <div className="flex flex-1 items-center gap-1.5">
+                {gallery.map((image, index) => (
+                  <button
+                    key={image + "-progress-" + index}
+                    type="button"
+                    onClick={() => setActiveImage(index)}
+                    aria-label={"Tampilkan foto " + (index + 1)}
+                    aria-current={activeImage === index ? "true" : undefined}
+                    className="pc-gallery-progress-segment"
+                  >
+                    <span className={activeImage === index ? "is-active" : ""} />
+                  </button>
+                ))}
+              </div>
+              <span className="hidden text-[8px] tracking-[.14em] text-[#737B7E] sm:block">PHOTO INDEX</span>
+            </div>
+          )}
+
           {/* THUMBNAILS */}
           <div className="mt-4 pc-horizontal-rail pc-horizontal-rail--thumbs">
             {gallery.map((image, index) => (
@@ -772,6 +797,8 @@ function VehicleDetailContent() {
                 <img
                   src={image}
                   alt={`${car.name} foto ${index + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[1.5/1] w-full object-cover"
                 />
               </button>
