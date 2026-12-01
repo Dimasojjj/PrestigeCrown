@@ -21,12 +21,12 @@ type VehicleConciergeProps = {
 type FormType = "configuration" | "enquiry";
 
 const enquiryOptions = [
-  { value: "availability", label: "Ketersediaan kendaraan" },
-  { value: "pricing", label: "Informasi harga" },
-  { value: "specifications", label: "Spesifikasi kendaraan" },
-  { value: "test_drive", label: "Atur jadwal test drive" },
-  { value: "financing", label: "Informasi pembiayaan" },
-  { value: "other", label: "Pertanyaan lainnya" },
+  { value: "availability", label: "Vehicle availability" },
+  { value: "pricing", label: "Pricing information" },
+  { value: "specifications", label: "Vehicle specifications" },
+  { value: "test_drive", label: "Request a test-drive appointment" },
+  { value: "financing", label: "Financing information" },
+  { value: "other", label: "Other questions" },
 ];
 
 export default function VehicleConcierge({
@@ -89,7 +89,7 @@ export default function VehicleConcierge({
     if (loading) return;
 
     if (formType === "enquiry" && enquiryType === "test_drive" && (!preferredDate || !preferredTime)) {
-      setError("Pilih tanggal dan waktu yang diinginkan untuk test drive.");
+      setError("Please select your preferred test-drive date and time.");
       return;
     }
 
@@ -140,7 +140,7 @@ export default function VehicleConcierge({
       if (!response.ok || !result?.success) {
         throw new Error(
           result?.message ||
-            "Permintaan belum dapat dikirim. Silakan coba kembali."
+            "Your request could not be submitted. Please try again."
         );
       }
 
@@ -150,7 +150,7 @@ export default function VehicleConcierge({
       setError(
         err instanceof Error
           ? err.message
-          : "Terjadi kendala. Silakan coba kembali."
+          : "Something went wrong. Please try again."
       );
     } finally {
       setLoading(false);
@@ -173,7 +173,7 @@ export default function VehicleConcierge({
             }}
             className={`${buttonClass} bg-[#17191b] text-white hover:bg-[#C8A96E]`}
           >
-            KIRIM KONFIGURASI
+            SEND CONFIGURATION
             <span aria-hidden="true">↗</span>
           </button>
         )}
@@ -188,7 +188,7 @@ export default function VehicleConcierge({
             }}
             className={`${buttonClass} border border-[#d7d6d0] text-[#17191b] hover:border-[#C8A96E] hover:text-[#C8A96E]`}
           >
-            KIRIM PERTANYAAN
+            SEND ENQUIRY
             <span aria-hidden="true">↗</span>
           </button>
         )}
@@ -230,16 +230,16 @@ export default function VehicleConcierge({
                       className="mt-5 text-3xl font-light tracking-tight md:text-4xl"
                     >
                       {success
-                        ? "Permintaan diterima."
+                        ? "Request received."
                         : formType === "configuration"
-                          ? "Konfigurasi pilihan Anda."
-                          : "Apa yang ingin Anda ketahui?"}
+                          ? "Your selected configuration."
+                          : "How can we assist you?"}
                     </h2>
 
                     <p className="mt-3 max-w-md text-xs leading-6 text-white/55">
                       {success
-                        ? "Terima kasih telah menghubungi PRESTIGE CROWN. Tim kami akan meninjau permintaan Anda."
-                        : "Tim kami siap membantu memberikan informasi kendaraan yang Anda perlukan."}
+                        ? "Thank you for contacting PRESTIGE CROWN. Our team will review your request."
+                        : "Our team is ready to help with the vehicle information you need."}
                     </p>
                   </div>
 
@@ -256,7 +256,7 @@ export default function VehicleConcierge({
 
                 <div className="relative mt-7 border-t border-white/15 pt-5">
                   <p className="text-[8px] tracking-[.2em] text-white/40">
-                    KENDARAAN DIPILIH
+                    SELECTED VEHICLE
                   </p>
                   <p className="mt-2 text-sm font-medium">{vehicle.name}</p>
                 </div>
@@ -270,11 +270,11 @@ export default function VehicleConcierge({
                     </div>
 
                     <h3 className="mt-6 text-xl font-light">
-                      Terima kasih atas minat Anda.
+                      Thank you for your interest.
                     </h3>
 
                     <p className="mt-3 max-w-md text-xs leading-7 text-[#777873]">
-                      Permintaan Anda telah tercatat. Tim concierge akan menghubungi Anda melalui informasi kontak yang diberikan.
+                      Your request has been recorded. Our Concierge team will contact you using the details provided.
                     </p>
 
                     <button
@@ -282,7 +282,7 @@ export default function VehicleConcierge({
                       onClick={() => setIsOpen(false)}
                       className="mt-8 flex min-h-12 items-center justify-center bg-[#17191b] px-8 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C8A96E]"
                     >
-                      TUTUP
+                      CLOSE
                     </button>
                   </div>
                 ) : (
@@ -300,7 +300,7 @@ export default function VehicleConcierge({
                             : "border-[#e2e1dc] text-[#777873] hover:border-[#C8A96E]"
                         }`}
                       >
-                        PERMINTAAN KONFIGURASI
+                        CONFIGURATION REQUEST
                       </button>
 
                       <button
@@ -315,14 +315,14 @@ export default function VehicleConcierge({
                             : "border-[#e2e1dc] text-[#777873] hover:border-[#C8A96E]"
                         }`}
                       >
-                        PERTANYAAN KENDARAAN
+                        VEHICLE ENQUIRY
                       </button>
                     </div>
 
                     {formType === "configuration" && (
                       <div className="mb-7 border border-[#e6e5df] bg-[#f8f8f6] p-5">
                         <p className="text-[8px] font-semibold tracking-[.18em] text-[#C8A96E]">
-                          KONFIGURASI SAAT INI
+                          CURRENT CONFIGURATION
                         </p>
 
                         <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -360,7 +360,7 @@ export default function VehicleConcierge({
                           autoComplete="name"
                           value={fullName}
                           onChange={(event) => setFullName(event.target.value)}
-                          placeholder="Masukkan nama lengkap"
+                          placeholder="Enter your full name"
                           className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
                         />
                       </label>
@@ -390,7 +390,7 @@ export default function VehicleConcierge({
                           autoComplete="tel"
                           value={phone}
                           onChange={(event) => setPhone(event.target.value)}
-                          placeholder="Masukkan nomor telepon"
+                          placeholder="Enter your phone number"
                           className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
                         />
                       </label>
@@ -423,7 +423,7 @@ export default function VehicleConcierge({
                       {formType === "enquiry" && (
                         <label className="block sm:col-span-2">
                           <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
-                            JENIS PERTANYAAN *
+                            ENQUIRY TYPE *
                           </span>
                           <select
                             required
@@ -439,11 +439,11 @@ export default function VehicleConcierge({
                                   }
                                   const session = await response.json();
                                   if (session.destination !== "/account") {
-                                    setError("Penjadwalan test drive tersedia melalui akun customer.");
+                                    setError("Test-drive appointments can be requested through your customer account.");
                                     return;
                                   }
                                 } catch {
-                                  setError("Sesi akun belum dapat diperiksa. Silakan masuk terlebih dahulu.");
+                                  setError("Your account session could not be verified. Please sign in first.");
                                   router.push("/login");
                                   return;
                                 }
@@ -476,7 +476,7 @@ export default function VehicleConcierge({
                           onChange={(event) => setNote(event.target.value)}
                           placeholder={
                             formType === "configuration"
-                              ? "Jelaskan konfigurasi yang ingin Anda tanyakan..."
+                              ? "Describe the configuration you would like to discuss..."
                               : "Write your question or message..."
                           }
                           className="mt-2 w-full resize-y border border-[#e2e1dc] bg-white px-4 py-3 text-xs leading-6 outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
@@ -504,7 +504,7 @@ export default function VehicleConcierge({
                         disabled={loading}
                         className="flex min-h-14 shrink-0 items-center justify-center gap-4 bg-[#17191b] px-7 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C8A96E] disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        {loading ? "MENGIRIM..." : "KIRIM PERMINTAAN"}
+                        {loading ? "SENDING..." : "SUBMIT REQUEST"}
                         {!loading && <span aria-hidden="true">↗</span>}
                       </button>
                     </div>
