@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import AdminLogoutButton from "./AdminLogoutButton";
 import AdminMobileNavigation from "./AdminMobileNavigation";
@@ -79,7 +80,7 @@ const navigationGroups: { label: string; items: NavItem[] }[] = [
 ];
 
 function Icon({ name, size = 18 }: { name: string; size?: number }) {
-  const paths: Record<string, React.ReactNode> = {
+  const paths: Record<string, ReactNode> = {
     overview: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
     inventory: <><path d="M3 8.5 12 3l9 5.5v10L12 23l-9-4.5z" /><path d="m3.5 8.5 8.5 5 8.5-5M12 13.5V23" /></>,
     plus: <><path d="M12 5v14M5 12h14" /></>,
@@ -120,7 +121,7 @@ function statusLabel(status: string) {
     reserved: "Reserved",
     sold: "Sold",
   };
-  return labels[status] ?? status.replaceAll("_", " ");
+  return labels[status] ?? status.replace(/_/g, " ");
 }
 
 function VehicleRows({ vehicles }: { vehicles: DashboardVehicle[] }) {
