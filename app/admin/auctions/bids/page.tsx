@@ -30,9 +30,9 @@ async function BidMonitoringContent() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#101315] text-white">
+    <main className="min-h-screen overflow-x-clip bg-[#18211D] text-white">
       <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
-        <aside className="hidden min-w-0 border-r border-white/10 bg-[#17191b] px-6 py-8 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+        <aside className="hidden min-w-0 border-r border-white/10 bg-[#252D28] px-6 py-8 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
           <Link
             href="/admin"
             className="text-xl font-semibold tracking-[0.25em] text-[#c5a46d]"
