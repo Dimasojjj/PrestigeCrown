@@ -58,8 +58,6 @@ const adminNav = [
   { label: "ADD VEHICLE", href: "/admin/inventory/new" },
   { label: "AUCTION", href: "/admin/auctions" },
   { label: "BID MONITORING", href: "/admin/auctions/bids" },
-  { label: "PARTICIPANT APPROVAL", href: "/admin/auction-approval" },
-  { label: "PARTICIPANT HISTORY", href: "/admin/auction-deposits" },
 ];
 
 const statusOptions: {
