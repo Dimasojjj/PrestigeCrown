@@ -18,7 +18,7 @@
   --pc-page-gutter: clamp(20px, 5vw, 80px);
   --pc-header-height: 76px;
   --pc-control-height: 48px;
-  --pc-focus-shadow: 0 0 0 3px rgb(215 183 106 / 28%);
+  --pc-focus-shadow: 0 0 0 3px rgb(197 166 106 / 28%);
 }
 
 *,
@@ -321,7 +321,7 @@ a {
 
 @media (hover: hover) and (pointer: fine) {
   .pc-card-interactive:hover {
-    transform: translate3d(0, -3px, 0);
+    transform: translate3d(0, -2px, 0);
     border-color: rgb(197 166 106 / 58%);
     box-shadow: var(--pc-shadow-raised);
   }
@@ -358,7 +358,7 @@ a {
 }
 
 .pc-bento-card-dark {
-  background: linear-gradient(145deg, #252d30, #171d20);
+  background: var(--pc-surface-dark);
 }
 
 /* SKELETONS */
@@ -386,7 +386,7 @@ a {
   display: flex;
   width: max-content;
   align-items: center;
-  animation: pc-marquee-travel 38s linear infinite;
+  animation: none;
 }
 
 .pc-marquee-track {
@@ -613,7 +613,7 @@ time,
 @media (hover: hover) and (pointer: fine) {
   .pc-image-frame:hover img,
   .pc-image-frame:hover > div {
-    transform: scale(1.035);
+    transform: scale(1.025);
   }
 }
 
