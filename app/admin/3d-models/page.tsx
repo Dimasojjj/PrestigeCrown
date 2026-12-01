@@ -97,7 +97,7 @@ export default async function Admin3DModelLibraryPage() {
               <p className="text-[9px] font-semibold tracking-[.24em] text-[#A64F3D]">PRESTIGE CROWN / INVENTORY ASSETS</p>
               <h1 className="mt-3 text-[clamp(1.8rem,4vw,3.1rem)] font-light tracking-[-.05em]">3D Model Library</h1>
               <p className="mt-3 max-w-2xl text-xs leading-6 text-[#68716B]">
-                Preview the GLB models linked to your vehicle inventory. Upload or replace a model from the vehicle editor. Vehicles without a 3D asset continue to use their photo gallery.
+                Preview the GLB models linked to your vehicle inventory. Upload or replace a model from the vehicle editor. Vehicles without a 3D asset continue to use their photo gallery. For live configuration previews, name GLB materials clearly: Body/Paint/Exterior, Wheel/Rim, and Interior/Seat/Dashboard/Trim. The configurator recolours matching materials; it does not replace wheel geometry. GLB uploads are limited to 25 MB.
               </p>
             </div>
             <Link href="/admin/inventory/new" className="pc-button-motion inline-flex min-h-11 items-center justify-center bg-[#171C19] px-5 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#A64F3D]">
