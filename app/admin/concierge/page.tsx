@@ -231,7 +231,7 @@ async function ConciergeInboxContent() {
       <AdminSidebar />
 
       <section className="min-w-0">
-        <header className="border-b border-[#C9C5BA] bg-white/90 px-5 py-5 md:px-10">
+        <header className="border-b border-[#D9D5CA] bg-white/90 px-5 py-5 md:px-10">
           <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">
             PRESTIGE CROWN / CUSTOMER RELATIONS
           </p>
@@ -303,7 +303,7 @@ async function ConciergeInboxContent() {
 
 function ConciergeLoading() {
   return (
-    <main className="min-h-screen bg-[#F5F2E9] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <main className="min-h-screen bg-[#F3F0E8] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
       <aside className="hidden bg-[#101416] lg:block">
         <div className="border-b border-white/10 px-6 py-7">
           <div className="h-3 w-32 animate-pulse rounded bg-white/10" />
@@ -312,23 +312,23 @@ function ConciergeLoading() {
       </aside>
 
       <section className="min-w-0">
-        <header className="border-b border-[#C9C5BA] bg-white px-5 py-6 md:px-10">
-          <div className="h-2 w-48 animate-pulse rounded bg-[#C9C5BA]" />
-          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#C9C5BA]" />
+        <header className="border-b border-[#D9D5CA] bg-white px-5 py-6 md:px-10">
+          <div className="h-2 w-48 animate-pulse rounded bg-[#D9D5CA]" />
+          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#D9D5CA]" />
         </header>
 
         <div className="mx-auto max-w-6xl space-y-8 px-5 py-10 md:px-10">
           <div>
-            <div className="h-2 w-36 animate-pulse rounded bg-[#C9C5BA]" />
-            <div className="mt-4 h-9 w-72 max-w-full animate-pulse rounded bg-[#C9C5BA]" />
-            <div className="mt-4 h-3 w-full max-w-md animate-pulse rounded bg-[#C9C5BA]" />
+            <div className="h-2 w-36 animate-pulse rounded bg-[#D9D5CA]" />
+            <div className="mt-4 h-9 w-72 max-w-full animate-pulse rounded bg-[#D9D5CA]" />
+            <div className="mt-4 h-3 w-full max-w-md animate-pulse rounded bg-[#D9D5CA]" />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             {[1, 2].map((item) => (
               <div
                 key={item}
-                className="h-28 animate-pulse rounded-xl border border-[#C9C5BA] bg-white"
+                className="h-28 animate-pulse rounded-xl border border-[#D9D5CA] bg-white"
               />
             ))}
           </div>
@@ -337,7 +337,7 @@ function ConciergeLoading() {
             {[1, 2, 3, 4].map((item) => (
               <div
                 key={item}
-                className="h-24 animate-pulse rounded-xl border border-[#C9C5BA] bg-white"
+                className="h-24 animate-pulse rounded-xl border border-[#D9D5CA] bg-white"
               />
             ))}
           </div>
