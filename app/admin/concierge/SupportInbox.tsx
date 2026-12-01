@@ -95,7 +95,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
       <div className="mb-6">
         <p className="text-[10px] tracking-[.25em] text-[#C5A66A]">DIRECT CUSTOMER SUPPORT</p>
         <h2 className="mt-2 text-xl font-semibold text-white">Support Conversations</h2>
-        <p className="mt-2 text-xs text-white/40">Percakapan bantuan dipisahkan dari permintaan kendaraan.</p>
+        <p className="mt-2 text-xs text-white/40">Support conversations are kept separate from vehicle enquiries.</p>
       </div>
 
       <div className="flex flex-wrap gap-2 border-b border-white/10 pb-4">
@@ -131,7 +131,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
       <div className="mt-5 grid min-h-[340px] gap-4 lg:grid-cols-[minmax(250px,0.8fr)_1.2fr]">
         <div className="space-y-2">
           {filtered.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/10 p-8 text-center text-xs text-white/35">Belum ada percakapan pada kategori ini.</div>
+            <div className="rounded-xl border border-dashed border-white/10 p-8 text-center text-xs text-white/35">There are no conversations in this category yet.</div>
           ) : paginated.map((item) => (
             <button
               key={item.id}
@@ -181,7 +181,7 @@ export default function SupportInbox({ conversations }: { conversations: Support
               </form>
             </>
           ) : (
-            <div className="flex flex-1 items-center justify-center p-8 text-center text-xs text-white/35">Pilih percakapan untuk melihat pesan.</div>
+            <div className="flex flex-1 items-center justify-center p-8 text-center text-xs text-white/35">Select a conversation to view its messages.</div>
           )}
         </div>
       </div>
