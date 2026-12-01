@@ -1893,3 +1893,64 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 12 — INTERACTIVE SHOWROOM CONTROL REFINEMENT */
+.pc-visual-mode-switch__label {
+  margin-right: 5px;
+  color: #8C6D35;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.pc-visual-mode-switch__button {
+  position: relative;
+  min-width: 132px;
+}
+.pc-visual-mode-switch__button:not(.is-active):hover {
+  border-color: #A17D43;
+  background: rgb(197 166 106 / 8%);
+  color: #101416;
+}
+.pc-visual-mode-switch__button.is-active::after {
+  position: absolute;
+  right: 8px;
+  bottom: 5px;
+  left: 8px;
+  height: 1px;
+  background: #C5A66A;
+  content: "";
+}
+.pc-model-view-preset:focus-visible,
+.pc-model-control:focus-visible {
+  outline: 2px solid #C5A66A;
+  outline-offset: 3px;
+}
+.pc-model-view-preset[aria-pressed="true"] {
+  box-shadow: inset 0 -2px 0 rgb(16 20 22 / 24%);
+}
+.pc-model-control {
+  min-height: 44px;
+}
+@media (max-width: 520px) {
+  .pc-visual-mode-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .pc-visual-mode-switch__label {
+    grid-column: 1 / -1;
+    margin-bottom: 1px;
+  }
+  .pc-visual-mode-switch__button {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 8px;
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-visual-mode-switch__button {
+    transition: none;
+  }
+}
