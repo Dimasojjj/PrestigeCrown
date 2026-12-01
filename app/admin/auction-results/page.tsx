@@ -34,7 +34,7 @@ async function AuctionResultsContent() {
       activeHref="/admin/auction-results"
       eyebrow="AUCTION MANAGEMENT"
       title="Auction Results"
-      description="Pantau peserta yang memenangkan lelang, peserta lainnya, dan sesi tanpa pemenang."
+      description="Review auction winners, other participants, and auctions without a winner."
     >
       <AuctionResultsClient />
     </AdminShell>
