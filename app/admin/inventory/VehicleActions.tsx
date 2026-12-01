@@ -17,7 +17,7 @@ export default function VehicleActions({
 
   async function handleDelete() {
     const confirmed = window.confirm(
-      `Apakah kamu yakin ingin menghapus kendaraan "${vehicleName}"?\n\nData kendaraan akan dihapus dari Inventory.`
+      `Are you sure you want to delete the vehicle "${vehicleName}"?\n\nThe vehicle record will be removed from Inventory.`
     );
 
     if (!confirmed) return;
@@ -36,16 +36,16 @@ export default function VehicleActions({
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.error || "Gagal menghapus kendaraan.");
+        throw new Error(result.error || "Unable to delete the vehicle.");
       }
 
-      window.alert("Kendaraan berhasil dihapus.");
+      window.alert("Vehicle deleted successfully.");
       router.refresh();
     } catch (error) {
       window.alert(
         error instanceof Error
           ? error.message
-          : "Terjadi kesalahan saat menghapus kendaraan."
+          : "Something went wrong while deleting the vehicle."
       );
     } finally {
       setDeleting(false);
