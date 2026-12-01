@@ -1017,7 +1017,7 @@ export default function Home() {
       {/* CONTACT */}
       <section
         id="contact"
-        className="relative overflow-hidden bg-[#A64F3D] px-5 py-16 sm:px-6 sm:py-20 md:px-12 md:py-32 lg:px-20"
+        className="relative overflow-hidden bg-[#263B32] px-5 py-16 sm:px-6 sm:py-20 md:px-12 md:py-32 lg:px-20"
       >
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -1027,10 +1027,10 @@ export default function Home() {
           className="mx-auto flex max-w-[1400px] flex-col justify-between gap-12 md:flex-row md:items-end"
         >
           <div>
-            <p className="text-[9px] font-semibold tracking-[0.3em] text-[#22252C]/65">
+            <p className="text-[9px] font-semibold tracking-[0.3em] text-white/55">
               HUBUNGI PRESTIGE CROWN
             </p>
-            <h2 className="mt-5 text-3xl font-semibold leading-[1.05] tracking-[-0.06em] text-[#151719] sm:mt-7 sm:text-4xl md:text-7xl">
+            <h2 className="mt-5 text-3xl font-semibold leading-[1.05] tracking-[-0.06em] text-[#F5F2E9] sm:mt-7 sm:text-4xl md:text-7xl">
               Make your next
               <br />
               move remarkable.
@@ -1039,7 +1039,7 @@ export default function Home() {
 
           <Link
             href="/contact"
-            className="group inline-flex items-center justify-between gap-6 border-b border-[#151719]/50 pb-3 text-[9px] font-bold tracking-[0.16em] transition-all hover:gap-8 sm:gap-10 sm:pb-4 sm:text-[10px] sm:tracking-[0.2em] sm:hover:gap-16"
+            className="group inline-flex items-center justify-between gap-6 border-b border-white/45 pb-3 text-[9px] font-bold tracking-[0.16em] text-[#F5F2E9] transition-all hover:gap-8 sm:gap-10 sm:pb-4 sm:text-[10px] sm:tracking-[0.2em] sm:hover:gap-16"
           >
             HUBUNGI KAMI
             <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
