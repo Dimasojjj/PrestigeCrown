@@ -335,9 +335,9 @@ async function VehicleDetailContent({ id }: { id: string }) {
             INVENTORY MANAGEMENT
           </p>
           <p className="mt-2 text-xs leading-6 text-[#626B70]">
-            Halaman ini menampilkan informasi kendaraan yang tersimpan di
-            database PRESTIGE CROWN. Gunakan Edit Vehicle untuk memperbarui
-            informasi dan foto kendaraan.
+            This page displays vehicle information stored in the
+            PRESTIGE CROWN database. Use Edit Vehicle to update
+            vehicle details and photos.
           </p>
         </div>
       </div>
