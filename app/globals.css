@@ -2,7 +2,7 @@
 @import "../design-system/prestige-crown/tokens.css";
 
 /* =========================================================
-   PRESTIGE CROWN — QUIET LUXURY AUTOMOTIVE EDITORIAL
+   PRESTIGE CROWN — THE COLLECTOR'S WORLD
    Global foundation. Keep legacy component hooks stable
    while pages are migrated to semantic design tokens.
    ========================================================= */
@@ -18,7 +18,7 @@
   --pc-page-gutter: clamp(20px, 5vw, 80px);
   --pc-header-height: 76px;
   --pc-control-height: 48px;
-  --pc-focus-shadow: 0 0 0 3px rgb(200 169 110 / 28%);
+  --pc-focus-shadow: 0 0 0 3px rgb(166 79 61 / 26%);
 }
 
 *,
@@ -125,7 +125,7 @@ a {
   margin-inline: auto;
 }
 
-/* NAVIGATION — legacy hooks retained for the existing header. */
+/* NAVIGATION — shared header hooks, themed for the Collector's World. */
 .pc-nav-link {
   position: relative;
   padding: 12px 0;
@@ -160,7 +160,7 @@ a {
   transform-origin: left;
 }
 
-/* HERO — preserve the original photograph and its crop. */
+/* HERO — protected: preserve the original photograph and its crop. */
 .hero-grain {
   pointer-events: none;
   background-image: none;
@@ -522,7 +522,7 @@ a {
 }
 
 
-/* QUIET LUXURY FOUNDATION */
+/* COLLECTOR'S WORLD FOUNDATION */
 html {
   color-scheme: dark;
 }
