@@ -69,7 +69,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[.55fr_1.45fr] lg:gap-20">
           <div>
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">01 / WHO WE ARE</p>
-            <p className="mt-5 max-w-xs font-serif text-3xl italic leading-tight text-[#1B2022]">A showroom with a collector's point of view.</p>
+            <p className="mt-5 max-w-xs font-serif text-3xl italic leading-tight text-[#18211D]">A showroom with a collector's point of view.</p>
           </div>
           <div>
             <h2 className="max-w-5xl text-3xl font-light leading-[1.08] tracking-[-.05em] sm:text-4xl lg:text-6xl">
@@ -103,7 +103,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#1B2022] px-5 py-16 text-[#F0EEE7] sm:px-8 sm:py-24 lg:px-20 lg:py-28">
+      <section className="bg-[#18211D] px-5 py-16 text-[#F0EEE7] sm:px-8 sm:py-24 lg:px-20 lg:py-28">
         <div className="mx-auto max-w-[1400px]">
           <div className="max-w-3xl">
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#D1BC91]">03 / BRAND IDENTITY</p>
