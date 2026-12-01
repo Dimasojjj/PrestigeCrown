@@ -60,8 +60,8 @@ export default function AdminShell({
   }));
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#202527] lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-screen flex-col bg-[#101416] text-[#FCFAF5] lg:flex">
+    <main className="pc-admin min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#202527] lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh min-h-0 flex-col bg-[#101416] text-[#FCFAF5] lg:flex">
         <div className="border-b border-white/10 px-7 py-7">
           <Link href="/" className="flex items-center gap-3" aria-label="Prestige Crown website">
             <span className="flex h-10 w-10 items-center justify-center border border-[#C5A66A] text-[#C5A66A]">
@@ -78,7 +78,7 @@ export default function AdminShell({
           <p className="mt-7 text-xs text-white/45">Administration workspace</p>
         </div>
 
-        <nav aria-label="Admin navigation" className="min-h-0 flex-1 space-y-7 overflow-y-auto px-4 py-6">
+        <nav aria-label="Admin navigation" className="min-h-0 flex-1 space-y-7 overflow-y-auto overscroll-contain px-4 py-6">
           {navigationGroups.map((group) => (
             <div key={group.label}>
               <p className="px-3 text-[9px] font-semibold tracking-[.17em] text-white/35">
