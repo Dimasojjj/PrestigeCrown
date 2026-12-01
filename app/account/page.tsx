@@ -191,7 +191,7 @@ export default function CustomerAccountPage() {
 
   if (!account) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#202723] px-6 text-center text-[#E8E3D7]">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#252D28] px-6 text-center text-[#E8E3D7]">
         <p className="text-sm tracking-[0.2em] text-[#D18A75]">
           UNABLE TO LOAD YOUR ACCOUNT
         </p>
@@ -202,7 +202,7 @@ export default function CustomerAccountPage() {
 
         <button
           onClick={loadAccount}
-          className="border border-[#D18A75] px-6 py-3 text-xs tracking-widest text-[#D18A75] transition hover:bg-[#D18A75] hover:text-[#202723]"
+          className="border border-[#D18A75] px-6 py-3 text-xs tracking-widest text-[#D18A75] transition hover:bg-[#D18A75] hover:text-[#252D28]"
         >
           TRY AGAIN
         </button>
