@@ -343,6 +343,11 @@ useEffect(() => {
         });
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.message || "Unable to save workflow.");
+        if (Number(finalPaymentValue) > 0 && dpPayment === "verified" && ["not_required", "rejected"].includes(finalPayment)) {
+          setFinalPayment("pending");
+        } else if (!Number(finalPaymentValue)) {
+          setFinalPayment("not_required");
+        }
         setSuccessMessage("Concierge workflow saved.");
       } catch (err) {
         setError(err instanceof Error ? err.message : "Unable to save workflow.");
