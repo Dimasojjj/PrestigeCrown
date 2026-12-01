@@ -92,7 +92,7 @@ export default async function Admin3DModelLibraryPage() {
       <AdminSidebar />
       <section className="min-w-0 px-5 py-7 sm:px-8 lg:px-10 lg:py-10">
         <div className="mx-auto max-w-[1500px]">
-          <div className="flex flex-col justify-between gap-6 border-b border-[#C9C5BA] pb-8 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-6 border-b border-[#D9D5CA] pb-8 md:flex-row md:items-end">
             <div>
               <p className="text-[9px] font-semibold tracking-[.24em] text-[#C5A66A]">PRESTIGE CROWN / INVENTORY ASSETS</p>
               <h1 className="mt-3 text-[clamp(1.8rem,4vw,3.1rem)] font-light tracking-[-.05em]">3D Model Library</h1>
@@ -105,7 +105,7 @@ export default async function Admin3DModelLibraryPage() {
             </Link>
           </div>
 
-          <div className="mt-8 flex items-center justify-between border border-[#C9C5BA] bg-white px-5 py-4">
+          <div className="mt-8 flex items-center justify-between border border-[#D9D5CA] bg-white px-5 py-4">
             <span className="text-[9px] font-semibold tracking-[.18em] text-[#626B70]">ASSIGNED 3D MODELS</span>
             <span className="text-2xl font-light tabular-nums">{models.length}</span>
           </div>
@@ -126,7 +126,7 @@ export default async function Admin3DModelLibraryPage() {
           ) : (
             <div className="mt-8 grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
               {models.map((model) => (
-                <article key={model.id} className="pc-card-interactive overflow-hidden border border-[#C9C5BA] bg-white">
+                <article key={model.id} className="pc-card-interactive overflow-hidden border border-[#D9D5CA] bg-white">
                   <AdminVehiclePreview
                     modelUrl={model.model_3d_url}
                     imageUrl={model.image || ""}
@@ -140,10 +140,10 @@ export default async function Admin3DModelLibraryPage() {
                       readOnly
                       aria-label={`GLB model URL for ${model.name}`}
                       value={model.model_3d_url}
-                      className="mt-3 w-full border border-[#C9C5BA] bg-[#F5F2E9] px-3 py-2 text-[8px] text-[#626B70]"
+                      className="mt-3 w-full border border-[#D9D5CA] bg-[#F3F0E8] px-3 py-2 text-[8px] text-[#626B70]"
                     />
                     <p className="mt-2 text-[8px] text-[#626B70]">Copy this URL to reuse the same GLB on another vehicle.</p>
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#C9C5BA] pt-4">
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#D9D5CA] pt-4">
                       <Link href={`/shop/${model.slug}`} className="text-[8px] font-semibold tracking-[.13em] text-[#C5A66A] hover:underline">CUSTOMER VIEW ↗</Link>
                       <Link href={`/admin/inventory/${model.id}/edit`} className="text-[8px] font-semibold tracking-[.13em] text-[#101416] hover:underline">EDIT VEHICLE ↗</Link>
                     </div>
