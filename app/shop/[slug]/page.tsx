@@ -218,6 +218,7 @@ function VehicleDetailContent() {
   const [compare, setCompare] = useState<string[]>([]);
   const [storageReady, setStorageReady] = useState(false);
   const [notice, setNotice] = useState("");
+  const [expandedSpec, setExpandedSpec] = useState("exterior");
 
   useEffect(() => {
     let active = true;
@@ -997,23 +998,48 @@ function VehicleDetailContent() {
               Spesifikasi ini merujuk pada unit bekas yang ditampilkan dan diperbarui melalui data inventaris PRESTIGE CROWN. Informasi tersebut bukan opsi kustomisasi. Gunakan foto aktual dan keterangan kondisi sebagai bahan pertimbangan.
             </p>
 
-            <div className="mt-10 grid gap-3 sm:grid-cols-2">
-              <div className="border-l-2 border-[#C5A66A] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#626B70]">EXTERIOR</p>
-                <p className="mt-3 text-base font-medium">{car.exterior_color}</p>
-              </div>
-              <div className="border-l-2 border-[#C5A66A] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#626B70]">WHEEL DESIGN</p>
-                <p className="mt-3 text-base font-medium">{car.wheel_design}</p>
-              </div>
-              <div className="border-l-2 border-[#C5A66A] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#626B70]">INTERIOR TRIM</p>
-                <p className="mt-3 text-base font-medium">{car.interior_trim}</p>
-              </div>
-              <div className="border-l-2 border-[#C5A66A] bg-white px-4 py-4">
-                <p className="text-[9px] tracking-[.16em] text-[#626B70]">KILOMETER</p>
-                <p className="mt-3 text-base font-medium">{car.mileage}</p>
-              </div>
+            <div className="mt-10 space-y-2">
+              {[
+                { id: "exterior", number: "01", label: "EXTERIOR", detail: "Warna bodi yang tercatat pada inventaris.", value: car.exterior_color },
+                { id: "wheels", number: "02", label: "WHEEL DESIGN", detail: "Desain roda yang tercatat pada inventaris.", value: car.wheel_design },
+                { id: "interior", number: "03", label: "INTERIOR", detail: "Trim kabin yang tercatat pada inventaris.", value: car.interior_trim },
+                { id: "usage", number: "04", label: "USAGE", detail: "Catatan jarak tempuh kendaraan.", value: car.mileage },
+              ].map((item) => {
+                const isOpen = expandedSpec === item.id;
+                const panelId = "vehicle-spec-" + item.id;
+                return (
+                  <div key={item.id} className={"pc-spec-accordion " + (isOpen ? "is-open" : "")}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setExpandedSpec(isOpen ? "" : item.id)}
+                      className="flex min-h-[76px] w-full items-center gap-4 px-4 py-4 text-left sm:px-5"
+                    >
+                      <span className="text-[9px] font-semibold tracking-[.16em] text-[#A17D43]">{item.number}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[10px] font-semibold tracking-[.15em] text-[#202527]">{item.label}</span>
+                        <span className="mt-1 block text-[11px] text-[#737B7E]">{item.detail}</span>
+                      </span>
+                      <span className={"pc-spec-accordion-icon " + (isOpen ? "is-open" : "")} aria-hidden="true">+</span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          id={panelId}
+                          initial={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <p className="border-t border-[#E6E2D9] px-4 py-5 text-sm font-medium text-[#202527] sm:px-5">{item.value || "Information unavailable"}</p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
