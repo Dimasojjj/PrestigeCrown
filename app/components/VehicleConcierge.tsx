@@ -359,7 +359,7 @@ export default function VehicleConcierge({
                     <div className="grid gap-5 sm:grid-cols-2">
                       <label className="block">
                         <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
-                          NAMA LENGKAP *
+                          FULL NAME *
                         </span>
                         <input
                           required
@@ -373,7 +373,7 @@ export default function VehicleConcierge({
 
                       <label className="block">
                         <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
-                          ALAMAT EMAIL *
+                          EMAIL ADDRESS *
                         </span>
                         <input
                           required
@@ -388,7 +388,7 @@ export default function VehicleConcierge({
 
                       <label className="block sm:col-span-2">
                         <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
-                          NOMOR TELEPON *
+                          PHONE NUMBER *
                         </span>
                         <input
                           required
@@ -483,10 +483,10 @@ export default function VehicleConcierge({
                       <label className="block sm:col-span-2">
                         <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
                           {formType === "configuration"
-                            ? "CATATAN TAMBAHAN"
-                            : "PESAN ANDA"}{" "}
+                            ? "ADDITIONAL NOTES"
+                            : "YOUR MESSAGE"}{" "}
                           <span className="font-normal text-[#aaa99f]">
-                            (OPSIONAL)
+                            (OPTIONAL)
                           </span>
                         </span>
                         <textarea
