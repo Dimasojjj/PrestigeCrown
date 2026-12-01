@@ -30,7 +30,7 @@ async function DepositVerificationContent() {
       activeHref="/admin/auction-deposits"
       title="Deposit Review"
       eyebrow="AUCTION MANAGEMENT"
-      description="Tinjau bukti setoran peserta dan kelola proses verifikasi deposit lelang."
+      description="Review participant deposit evidence and manage auction deposit verification."
     >
       <div className="mx-auto max-w-[1500px]">
         <div className="mb-8 flex justify-end">
