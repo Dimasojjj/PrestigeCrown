@@ -107,11 +107,11 @@ export default function CreateAuctionForm() {
         const result = await readResponse(response);
 
         if (!response.ok) {
-          throw new Error(result.error || "Gagal mengambil kendaraan.");
+          throw new Error(result.error || "Unable to retrieve vehicles.");
         }
 
         if (!Array.isArray(result.vehicles)) {
-          throw new Error("Format data kendaraan tidak valid.");
+          throw new Error("The vehicle data format is invalid.");
         }
 
         if (active) {
@@ -122,7 +122,7 @@ export default function CreateAuctionForm() {
           setError(
             err instanceof Error
               ? err.message
-              : "Gagal mengambil data kendaraan."
+              : "Unable to retrieve vehicle data."
           );
         }
       } finally {
@@ -215,7 +215,7 @@ console.log("AUCTION FORM DEBUG", {
     setSuccess("");
 
     if (!vehicleId) {
-      setError("Pilih kendaraan terlebih dahulu.");
+      setError("Select a vehicle first.");
       return;
     }
 
@@ -238,17 +238,17 @@ console.log("AUCTION FORM DEBUG", {
     const endDate = new Date(endAt);
 
     if (!startAt || !endAt || Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) {
-      setError("Lengkapi jadwal mulai dan selesai dengan benar.");
+      setError("Enter valid start and end times.");
       return;
     }
 
     if (startDate.getTime() <= Date.now()) {
-      setError("Waktu mulai auction harus berada di masa mendatang.");
+      setError("The auction start time must be in the future.");
       return;
     }
 
     if (endDate.getTime() <= startDate.getTime()) {
-      setError("Waktu selesai harus setelah waktu mulai.");
+      setError("The end time must be later than the start time.");
       return;
     }
 
@@ -277,10 +277,10 @@ console.log("AUCTION FORM DEBUG", {
       const result = await readResponse(response);
 
       if (!response.ok) {
-        throw new Error(result.error || "Gagal membuat auction.");
+        throw new Error(result.error || "Unable to create the auction.");
       }
 
-      setSuccess("Auction berhasil dibuat. Mengalihkan ke Auction Registry...");
+      setSuccess("Auction created successfully. Redirecting to Auction Registry...");
 
       redirectTimer.current = setTimeout(() => {
         router.push("/admin/auctions");
@@ -290,7 +290,7 @@ console.log("AUCTION FORM DEBUG", {
       setError(
         err instanceof Error
           ? err.message
-          : "Terjadi kesalahan saat membuat auction."
+          : "Something went wrong while creating the auction."
       );
 
       submitLock.current = false;
