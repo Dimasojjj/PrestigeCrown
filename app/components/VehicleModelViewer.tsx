@@ -139,7 +139,8 @@ export default function VehicleModelViewer({
         <img
           src={imageUrl}
           alt={alt}
-          className="absolute inset-0 h-full w-full object-contain"
+          className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
+          style={{ opacity: modelLoaded && !modelFailed ? 0 : 1 }}
           loading="lazy"
         />
       ) : (
