@@ -26,7 +26,7 @@ const adminNavigation = [
 function AdminBrand() {
   return (
     <Link href="/admin" className="block">
-      <p className="text-[10px] tracking-[0.35em] text-[#c5a46d]">
+      <p className="text-[10px] tracking-[0.35em] text-[#C5A66A]">
         PRESTIGE
       </p>
       <p className="text-xl font-light tracking-[0.18em]">CROWN</p>
@@ -50,14 +50,14 @@ function AdminNavigation() {
             aria-current={active ? "page" : undefined}
             className={`group block rounded-sm border px-4 py-3 text-[10px] tracking-[0.12em] transition-all duration-300 ${
               active
-                ? "border-[#c5a46d]/30 bg-[#c5a46d]/10 text-[#d6bd91]"
+                ? "border-[#C5A66A]/30 bg-[#C5A66A]/10 text-[#D8C49A]"
                 : "border-transparent text-white/55 hover:border-white/10 hover:bg-white/[0.06] hover:text-white"
             }`}
           >
             <span className="flex items-center justify-between gap-2">
               {item.label}
               {active && (
-                <span className="h-1 w-1 rounded-full bg-[#c5a46d]" />
+                <span className="h-1 w-1 rounded-full bg-[#C5A66A]" />
               )}
             </span>
           </Link>
@@ -202,10 +202,10 @@ async function AuctionManagementContent() {
     auctionError || vehicleError || bidError || winnerError;
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#20201e]">
+    <main className="min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#202527]">
       <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
         {/* DESKTOP SIDEBAR */}
-        <aside className="hidden min-w-0 flex-col bg-[#171817] p-6 text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
+        <aside className="hidden min-w-0 flex-col bg-[#101416] p-6 text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
           <div className="mb-12">
             <AdminBrand />
           </div>
@@ -222,14 +222,14 @@ async function AuctionManagementContent() {
                 AUCTION SYSTEM
               </p>
               <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#c5a46d]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C5A66A]" />
                 Management Center
               </p>
             </div>
 
             <Link
               href="/"
-              className="block text-[9px] tracking-[0.15em] text-[#c5a46d] transition hover:text-white"
+              className="block text-[9px] tracking-[0.15em] text-[#C5A66A] transition hover:text-white"
             >
               ← BACK TO WEBSITE
             </Link>
@@ -241,7 +241,7 @@ async function AuctionManagementContent() {
         {/* MAIN CONTENT */}
         <section className="min-w-0 flex-1">
           {/* MOBILE NAVIGATION */}
-          <div className="border-b border-black/10 bg-[#171817] px-5 py-5 text-white lg:hidden">
+          <div className="border-b border-black/10 bg-[#101416] px-5 py-5 text-white lg:hidden">
             <div className="flex items-center justify-between gap-4">
               <AdminBrand />
               <AdminLogoutButton />
@@ -258,7 +258,7 @@ async function AuctionManagementContent() {
                     aria-current={active ? "page" : undefined}
                     className={`shrink-0 rounded-sm border px-3 py-2 text-[9px] tracking-[0.12em] transition ${
                       active
-                        ? "border-[#c5a46d]/40 bg-[#c5a46d]/10 text-[#d6bd91]"
+                        ? "border-[#C5A66A]/40 bg-[#C5A66A]/10 text-[#D8C49A]"
                         : "border-white/10 text-white/55 hover:bg-white/10 hover:text-white"
                     }`}
                   >
@@ -270,7 +270,7 @@ async function AuctionManagementContent() {
           </div>
 
           {/* HEADER */}
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#dedbd3] bg-white px-5 py-6 sm:px-8 lg:px-12">
+          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D9D5CA] bg-white px-5 py-6 sm:px-8 lg:px-12">
             <div>
               <p className="text-[9px] tracking-[0.3em] text-[#9b8055]">
                 PRESTIGE CROWN / AUCTION CENTER
@@ -280,17 +280,17 @@ async function AuctionManagementContent() {
               </h1>
             </div>
 
-            <span className="flex items-center gap-2 text-[9px] tracking-[0.12em] text-[#747A73]">
-              <span className="h-2 w-2 rounded-full bg-[#c5a46d]" />
+            <span className="flex items-center gap-2 text-[9px] tracking-[0.12em] text-[#626B70]">
+              <span className="h-2 w-2 rounded-full bg-[#C5A66A]" />
               ADMIN WORKSPACE
             </span>
           </header>
 
           <div className="mx-auto max-w-[1500px] px-5 py-7 sm:px-8 lg:px-12 lg:py-10">
             {/* INTRO */}
-            <div className="flex flex-col justify-between gap-6 border-b border-[#d9d8d1] pb-8 sm:flex-row sm:items-end">
+            <div className="flex flex-col justify-between gap-6 border-b border-[#D9D5CA] pb-8 sm:flex-row sm:items-end">
               <div>
-                <p className="text-[9px] font-semibold tracking-[0.22em] text-[#A98D5C]">
+                <p className="text-[9px] font-semibold tracking-[0.22em] text-[#C5A66A]">
                   EXCLUSIVE VEHICLE AUCTIONS
                 </p>
 
@@ -299,7 +299,7 @@ async function AuctionManagementContent() {
                   <span className="italic">winning bid.</span>
                 </h2>
 
-                <p className="mt-3 max-w-xl text-xs leading-6 text-[#747A73]">
+                <p className="mt-3 max-w-xl text-xs leading-6 text-[#626B70]">
                   Kelola proses lelang kendaraan eksklusif PRESTIGE CROWN.
                   Atur jadwal, pantau penawaran, dan tentukan pemenang
                   melalui sistem yang transparan.
@@ -308,7 +308,7 @@ async function AuctionManagementContent() {
 
               <Link
                 href="/admin/auctions/new"
-                className="inline-flex w-fit items-center gap-3 bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#806D46] hover:shadow-lg"
+                className="inline-flex w-fit items-center gap-3 bg-[#101416] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8C6D35] hover:shadow-lg"
               >
                 <span className="text-base">＋</span>
                 CREATE NEW AUCTION
@@ -320,13 +320,13 @@ async function AuctionManagementContent() {
               {stats.map((item) => (
                 <div
                   key={item.label}
-                  className="border border-[#dedbd3] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#b3975c] hover:shadow-md md:p-6"
+                  className="border border-[#D9D5CA] bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A66A] hover:shadow-md md:p-6"
                 >
                   <div className="flex items-center justify-between">
                     <p className="text-[8px] font-semibold tracking-[0.18em] text-[#85867f]">
                       {item.label}
                     </p>
-                    <span className="text-lg text-[#b3975c]">
+                    <span className="text-lg text-[#C5A66A]">
                       {item.mark}
                     </span>
                   </div>
@@ -335,7 +335,7 @@ async function AuctionManagementContent() {
                     {item.value}
                   </p>
 
-                  <p className="mt-2 text-[10px] text-[#999a94]">
+                  <p className="mt-2 text-[10px] text-[#626B70]">
                     {item.note}
                   </p>
                 </div>
@@ -345,7 +345,7 @@ async function AuctionManagementContent() {
             {/* AUCTION OPERATIONS */}
             <div className="mt-9">
               <div className="mb-5">
-                <p className="text-[8px] font-semibold tracking-[0.2em] text-[#A98D5C]">
+                <p className="text-[8px] font-semibold tracking-[0.2em] text-[#C5A66A]">
                   AUCTION OPERATIONS
                 </p>
                 <h3 className="mt-2 text-xl font-light">
@@ -383,9 +383,9 @@ async function AuctionManagementContent() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="group border border-[#dedbd3] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#b3975c] hover:shadow-md"
+                    className="group border border-[#D9D5CA] bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#C5A66A] hover:shadow-md"
                   >
-                    <span className="text-2xl text-[#b3975c]">
+                    <span className="text-2xl text-[#C5A66A]">
                       {item.mark}
                     </span>
 
@@ -397,7 +397,7 @@ async function AuctionManagementContent() {
                       {item.description}
                     </p>
 
-                    <p className="mt-6 text-[9px] font-semibold tracking-[0.15em] text-[#806D46] transition group-hover:text-[#b3975c]">
+                    <p className="mt-6 text-[9px] font-semibold tracking-[0.15em] text-[#8C6D35] transition group-hover:text-[#C5A66A]">
                       {item.action} →
                     </p>
                   </Link>
@@ -406,10 +406,10 @@ async function AuctionManagementContent() {
             </div>
 
             {/* AUCTION REGISTRY */}
-            <div className="mt-9 border border-[#dedbd3] bg-white">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e8e7e2] px-5 py-5 sm:px-7">
+            <div className="mt-9 border border-[#D9D5CA] bg-white">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E7E3D9] px-5 py-5 sm:px-7">
                 <div>
-                  <p className="text-[8px] font-semibold tracking-[0.2em] text-[#A98D5C]">
+                  <p className="text-[8px] font-semibold tracking-[0.2em] text-[#C5A66A]">
                     AUCTION REGISTRY
                   </p>
                   <h3 className="mt-2 text-lg font-light">
@@ -417,7 +417,7 @@ async function AuctionManagementContent() {
                   </h3>
                 </div>
 
-                <span className="border border-[#dedbd3] px-3 py-2 text-[8px] tracking-[0.14em] text-[#85867f]">
+                <span className="border border-[#D9D5CA] px-3 py-2 text-[8px] tracking-[0.14em] text-[#85867f]">
                   {auctions.length} REGISTERED AUCTIONS
                 </span>
               </div>
@@ -433,7 +433,7 @@ async function AuctionManagementContent() {
                 </div>
               ) : auctions.length === 0 ? (
                 <div className="px-5 py-16 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#d7b76a]/50 text-2xl text-[#b3975c]">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#C5A66A]/50 text-2xl text-[#C5A66A]">
                     ♛
                   </div>
 
@@ -447,17 +447,17 @@ async function AuctionManagementContent() {
 
                   <Link
                     href="/admin/auctions/new"
-                    className="mt-7 inline-flex bg-[#171817] px-6 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806D46]"
+                    className="mt-7 inline-flex bg-[#101416] px-6 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#8C6D35]"
                   >
                     CREATE YOUR FIRST AUCTION →
                   </Link>
                 </div>
               ) : (
-                <div className="divide-y divide-[#e8e7e2]">
+                <div className="divide-y divide-[#E7E3D9]">
                   {auctions.map((auction) => (
                     <div
                       key={auction.id}
-                      className="grid gap-5 p-5 transition-colors duration-200 hover:bg-[#faf9f6] sm:p-7 xl:grid-cols-[1.2fr_1fr_1fr_auto] xl:items-center"
+                      className="grid gap-5 p-5 transition-colors duration-200 hover:bg-[#FCFAF5] sm:p-7 xl:grid-cols-[1.2fr_1fr_1fr_auto] xl:items-center"
                     >
                       {/* VEHICLE */}
                       <div className="flex min-w-0 items-center gap-4">
@@ -468,13 +468,13 @@ async function AuctionManagementContent() {
                             className="h-20 w-28 shrink-0 object-cover"
                           />
                         ) : (
-                          <div className="flex h-20 w-28 shrink-0 items-center justify-center bg-[#f4f3ef] text-2xl text-[#b3975c]">
+                          <div className="flex h-20 w-28 shrink-0 items-center justify-center bg-[#FCFAF5] text-2xl text-[#C5A66A]">
                             ♛
                           </div>
                         )}
 
                         <div className="min-w-0">
-                          <p className="text-[8px] tracking-widest text-[#A98D5C]">
+                          <p className="text-[8px] tracking-widest text-[#C5A66A]">
                             {auction.vehicle?.brand ?? "UNKNOWN BRAND"}
                           </p>
                           <h4 className="mt-2 text-sm font-medium">
@@ -489,7 +489,7 @@ async function AuctionManagementContent() {
                       {/* BID INFORMATION */}
                       <div className="space-y-3">
                         <div>
-                          <p className="text-[8px] tracking-widest text-[#999a94]">
+                          <p className="text-[8px] tracking-widest text-[#626B70]">
                             STARTING BID
                           </p>
                           <p className="mt-1 text-sm">
@@ -498,10 +498,10 @@ async function AuctionManagementContent() {
                         </div>
 
                         <div>
-                          <p className="text-[8px] tracking-widest text-[#999a94]">
+                          <p className="text-[8px] tracking-widest text-[#626B70]">
                             HIGHEST BID
                           </p>
-                          <p className="mt-1 text-sm font-medium text-[#A98D5C]">
+                          <p className="mt-1 text-sm font-medium text-[#C5A66A]">
                             {auction.currentBid > 0
                               ? formatRupiah(auction.currentBid)
                               : "No bids yet"}
@@ -519,7 +519,7 @@ async function AuctionManagementContent() {
                       {/* SCHEDULE */}
                       <div className="space-y-3">
                         <div>
-                          <p className="text-[8px] tracking-widest text-[#999a94]">
+                          <p className="text-[8px] tracking-widest text-[#626B70]">
                             START DATE
                           </p>
                           <p className="mt-1 text-[10px]">
@@ -528,7 +528,7 @@ async function AuctionManagementContent() {
                         </div>
 
                         <div>
-                          <p className="text-[8px] tracking-widest text-[#999a94]">
+                          <p className="text-[8px] tracking-widest text-[#626B70]">
                             END DATE
                           </p>
                           <p className="mt-1 text-[10px]">
@@ -539,17 +539,17 @@ async function AuctionManagementContent() {
 
                       {/* STATUS AND RESULT */}
                       <div className="flex flex-col items-start gap-3">
-                        <span className="border border-[#d7b76a]/40 bg-[#d7b76a]/10 px-3 py-2 text-[8px] font-semibold tracking-widest text-[#806D46]">
+                        <span className="border border-[#C5A66A]/40 bg-[#C5A66A]/10 px-3 py-2 text-[8px] font-semibold tracking-widest text-[#8C6D35]">
                           {auction.status.toUpperCase()}
                         </span>
 
                         {auction.status === "ended" && (
-                          <div className="border-t border-[#e8e7e2] pt-3">
-                            <p className="text-[8px] tracking-widest text-[#999a94]">
+                          <div className="border-t border-[#E7E3D9] pt-3">
+                            <p className="text-[8px] tracking-widest text-[#626B70]">
                               AUCTION RESULT
                             </p>
 
-                            <p className="mt-2 text-[10px] font-semibold text-[#806D46]">
+                            <p className="mt-2 text-[10px] font-semibold text-[#8C6D35]">
                               {auction.result_status === "winner_selected"
                                 ? "WINNER SELECTED"
                                 : auction.result_status === "reserve_not_met"
@@ -559,7 +559,7 @@ async function AuctionManagementContent() {
 
                             {auction.winner && (
                               <div className="mt-3">
-                                <p className="text-[8px] tracking-widest text-[#999a94]">
+                                <p className="text-[8px] tracking-widest text-[#626B70]">
                                   WINNING BIDDER
                                 </p>
 
@@ -567,7 +567,7 @@ async function AuctionManagementContent() {
                                   {auction.winner.bidder_display_name}
                                 </p>
 
-                                <p className="mt-1 text-xs text-[#A98D5C]">
+                                <p className="mt-1 text-xs text-[#C5A66A]">
                                   {formatRupiah(
                                     Number(auction.winner.amount)
                                   )}
@@ -607,8 +607,8 @@ async function AuctionManagementContent() {
 
             {/* AUCTION INFORMATION */}
             <div className="mt-8 grid gap-6 xl:grid-cols-[1.2fr_.8fr]">
-              <div className="border border-[#dedbd3] bg-[#1b1d1f] p-6 text-white md:p-8">
-                <p className="text-[8px] font-semibold tracking-[0.2em] text-[#d7b76a]">
+              <div className="border border-[#D9D5CA] bg-[#1b1d1f] p-6 text-white md:p-8">
+                <p className="text-[8px] font-semibold tracking-[0.2em] text-[#C5A66A]">
                   AUCTION INTEGRITY
                 </p>
 
@@ -630,7 +630,7 @@ async function AuctionManagementContent() {
                     "Automatic winner determination",
                   ].map((item) => (
                     <div key={item} className="flex items-center gap-3">
-                      <span className="text-[#d7b76a]">✓</span>
+                      <span className="text-[#C5A66A]">✓</span>
                       <span className="text-[10px] tracking-wide text-white/75">
                         {item}
                       </span>
@@ -639,8 +639,8 @@ async function AuctionManagementContent() {
                 </div>
               </div>
 
-              <div className="border border-[#dedbd3] bg-white p-6 md:p-8">
-                <p className="text-[8px] font-semibold tracking-[0.2em] text-[#A98D5C]">
+              <div className="border border-[#D9D5CA] bg-white p-6 md:p-8">
+                <p className="text-[8px] font-semibold tracking-[0.2em] text-[#C5A66A]">
                   SYSTEM INFORMATION
                 </p>
 
@@ -658,12 +658,12 @@ async function AuctionManagementContent() {
                   ].map(([label, value]) => (
                     <div
                       key={label}
-                      className="flex items-center justify-between gap-3 border-b border-[#eeede8] pb-3"
+                      className="flex items-center justify-between gap-3 border-b border-[#F3F0E8] pb-3"
                     >
-                      <span className="text-[10px] text-[#747A73]">
+                      <span className="text-[10px] text-[#626B70]">
                         {label}
                       </span>
-                      <span className="text-[9px] font-medium text-[#A98D5C]">
+                      <span className="text-[9px] font-medium text-[#C5A66A]">
                         {value}
                       </span>
                     </div>
@@ -680,9 +680,9 @@ async function AuctionManagementContent() {
 
 function AuctionLoading() {
   return (
-    <main className="min-h-screen animate-pulse bg-[#f3f0e9]">
+    <main className="min-h-screen animate-pulse bg-[#F3F0E8]">
       <div className="min-h-screen lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
-        <aside className="hidden w-[250px] shrink-0 bg-[#171817] p-7 lg:block">
+        <aside className="hidden w-[250px] shrink-0 bg-[#101416] p-7 lg:block">
           <div className="h-10 w-32 rounded bg-white/10" />
           <div className="mt-14 h-3 w-28 rounded bg-white/10" />
 
@@ -705,13 +705,13 @@ function AuctionLoading() {
             {Array.from({ length: 4 }).map((_, index) => (
               <div
                 key={index}
-                className="h-36 rounded border border-[#dedbd3] bg-white"
+                className="h-36 rounded border border-[#D9D5CA] bg-white"
               />
             ))}
           </div>
 
-          <div className="mt-8 h-48 rounded border border-[#dedbd3] bg-white" />
-          <div className="mt-8 h-72 rounded border border-[#dedbd3] bg-white" />
+          <div className="mt-8 h-48 rounded border border-[#D9D5CA] bg-white" />
+          <div className="mt-8 h-72 rounded border border-[#D9D5CA] bg-white" />
         </section>
       </div>
     </main>
