@@ -165,14 +165,14 @@ function BrandLogo() {
       aria-label="Prestige Crown Home"
       className="flex items-center gap-3 text-white"
     >
-      <span className="flex h-10 w-10 items-center justify-center border border-[#C8A96E] text-[#C8A96E]">
+      <span className="flex h-10 w-10 items-center justify-center border border-[#A64F3D] text-[#A64F3D]">
         <CrownMark />
       </span>
       <span className="leading-none">
         <span className="block text-[14px] font-semibold tracking-[0.22em]">
           PRESTIGE
         </span>
-        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#C8A96E]">
+        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#A64F3D]">
           CROWN
         </span>
       </span>
@@ -184,7 +184,7 @@ function CountBadge({ count }: { count: number }) {
   if (count === 0) return null;
 
   return (
-    <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#C8A96E] px-1 text-[8px] font-bold text-[#0D0E11]">
+    <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#A64F3D] px-1 text-[8px] font-bold text-[#171C19]">
       {count > 9 ? "9+" : count}
     </span>
   );
@@ -314,25 +314,28 @@ export default function SiteHeader() {
         transition={{ duration: reduceMotion ? 0.01 : 0.48, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
         className={`pc-glass fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
           menuOpen
-            ? "border-white/10 bg-[#0D0E11]"
-            : "border-white/10 bg-[#0D0E11]/80 backdrop-blur-xl"
+            ? "border-white/10 bg-[#171C19]"
+            : "border-white/10 bg-[#171C19]/80 backdrop-blur-xl"
         }`}
       >
         <div className="mx-auto flex h-[68px] sm:h-[72px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
           <BrandLogo />
 
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-7 xl:flex">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-5 2xl:flex">
             <Link href="/" className="pc-nav-link">
-              BERANDA
+              HOME
             </Link>
             <Link href="/shop" className="pc-nav-link">
-              SHOP
+              COLLECTION
+            </Link>
+            <Link href="/#experience" className="pc-nav-link">
+              EXPERIENCE
+            </Link>
+            <Link href="/about" className="pc-nav-link">
+              ABOUT
             </Link>
             <Link href="/auctions" className="pc-nav-link">
-              LELANG
-            </Link>
-            <Link href="/#collection" className="pc-nav-link">
-              PILIHAN KAMI
+              AUCTION
             </Link>
           </nav>
 
@@ -341,7 +344,7 @@ export default function SiteHeader() {
               href="/wishlist"  
               aria-label={`Wishlist, ${wishlistCount} saved vehicles`}
               title="Wishlist"
-              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C8A96E]"
+              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#A64F3D]"
             >
               <HeartIcon />
               <CountBadge count={wishlistCount} />
@@ -351,7 +354,7 @@ export default function SiteHeader() {
               href="/compare"
               aria-label={`Compare, ${compareCount} selected vehicles`}
               title="Compare vehicles"
-              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C8A96E] xl:hidden"
+              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#A64F3D] xl:hidden"
             >
               <CompareIcon />
               <CountBadge count={compareCount} />
@@ -362,7 +365,7 @@ export default function SiteHeader() {
     aria-label={`Pemberitahuan, ${unreadCount} belum dibaca`}
     aria-expanded={notificationOpen}
     onClick={() => setNotificationOpen((open) => !open)}
-    className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C8A96E]"
+    className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#A64F3D]"
   >
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -388,14 +391,14 @@ export default function SiteHeader() {
         >
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
             <div>
-              <p className="text-[9px] tracking-[0.25em] text-[#C8A96E]">PRESTIGE CROWN</p>
+              <p className="text-[9px] tracking-[0.25em] text-[#A64F3D]">PRESTIGE CROWN</p>
               <h3 className="mt-1 text-sm tracking-[0.12em] text-white">PEMBERITAHUAN</h3>
             </div>
             <button
               type="button"
               disabled={unreadCount === 0}
               onClick={() => void markNotificationsRead(notifications.filter((item) => !item.read).map((item) => item.key))}
-              className="text-[9px] tracking-wider text-[#C8A96E] transition hover:text-white disabled:cursor-default disabled:opacity-30"
+              className="text-[9px] tracking-wider text-[#A64F3D] transition hover:text-white disabled:cursor-default disabled:opacity-30"
             >
               TANDAI DIBACA
             </button>
@@ -416,10 +419,10 @@ export default function SiteHeader() {
                     void markNotificationsRead([item.key]);
                     setNotificationOpen(false);
                   }}
-                  className={`block border-b border-white/[0.06] px-5 py-4 transition hover:bg-white/[0.04] ${item.read ? "opacity-55" : "bg-[#C8A96E]/[0.045]"}`}
+                  className={`block border-b border-white/[0.06] px-5 py-4 transition hover:bg-white/[0.04] ${item.read ? "opacity-55" : "bg-[#A64F3D]/[0.045]"}`}
                 >
                   <div className="flex items-start gap-3">
-                    <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${item.read ? "bg-white/20" : "bg-[#C8A96E]"}`} />
+                    <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${item.read ? "bg-white/20" : "bg-[#A64F3D]"}`} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-xs font-medium text-white">{item.title}</span>
                       <span className="mt-1 block text-[11px] leading-5 text-white/45">{item.message}</span>
@@ -445,7 +448,7 @@ export default function SiteHeader() {
       aria-expanded={accountMenuOpen}
       aria-haspopup="menu"
       onClick={() => setAccountMenuOpen((open) => !open)}
-      className="inline-flex min-h-11 items-center border border-[#C8A96E]/70 px-4 text-[9px] font-semibold tracking-[0.14em] text-[#C8A96E] transition-colors hover:bg-[#C8A96E] hover:text-[#0D0E11]"
+      className="inline-flex min-h-11 items-center border border-[#A64F3D]/70 px-4 text-[9px] font-semibold tracking-[0.14em] text-[#A64F3D] transition-colors hover:bg-[#A64F3D] hover:text-[#171C19]"
     >
       {accountDestination === "/admin" ? "ADMIN" : "AKUN SAYA"}
     </button>
@@ -457,13 +460,13 @@ export default function SiteHeader() {
           exit={{ opacity: 0, y: 4 }}
           transition={{ duration: 0.16 }}
           role="menu"
-          className="absolute right-0 top-full z-[90] mt-2 min-w-48 border border-white/10 bg-[#16181D] p-2 shadow-xl"
+          className="absolute right-0 top-full z-[90] mt-2 min-w-48 border border-white/10 bg-[#263B32] p-2 shadow-xl"
         >
           <Link
             href={accountDestination}
             role="menuitem"
             onClick={() => setAccountMenuOpen(false)}
-            className="flex min-h-11 items-center px-3 text-[10px] font-semibold tracking-[0.1em] text-white/85 transition-colors hover:bg-white/[0.05] hover:text-[#C8A96E]"
+            className="flex min-h-11 items-center px-3 text-[10px] font-semibold tracking-[0.1em] text-white/85 transition-colors hover:bg-white/[0.05] hover:text-[#A64F3D]"
           >
             {accountDestination === "/admin" ? "DASHBOARD ADMIN" : "MENU CUSTOMER"}
           </Link>
@@ -482,7 +485,7 @@ export default function SiteHeader() {
 ) : (
   <Link
     href="/login"
-    className="hidden min-h-11 items-center justify-center border border-[#C8A96E]/70 px-5 text-[9px] font-semibold tracking-[0.16em] text-[#C8A96E] transition-colors hover:bg-[#C8A96E] hover:text-[#0D0E11] md:inline-flex"
+    className="hidden min-h-11 items-center justify-center border border-[#A64F3D]/70 px-5 text-[9px] font-semibold tracking-[0.16em] text-[#A64F3D] transition-colors hover:bg-[#A64F3D] hover:text-[#171C19] md:inline-flex"
   >
     MASUK / DAFTAR
   </Link>
@@ -490,7 +493,7 @@ export default function SiteHeader() {
 
 <Link
   href="/contact"
-  className="hidden items-center gap-3 border border-[#C8A96E]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#C8A96E] hover:text-[#0D0E11] md:inline-flex"
+  className="hidden items-center gap-3 border border-[#A64F3D]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#A64F3D] hover:text-[#171C19] md:inline-flex"
 >
   HUBUNGI KAMI <ArrowIcon diagonal />
 </Link>
@@ -499,7 +502,7 @@ export default function SiteHeader() {
               aria-label={menuOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
-              className="group flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[7px] border border-white/20 transition hover:border-[#C8A96E]"
+              className="group flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[7px] border border-white/20 transition hover:border-[#A64F3D]"
             >
               <motion.span
                 animate={
@@ -529,12 +532,12 @@ export default function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#0D0E11] pt-[68px] sm:pt-[72px] text-white"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#171C19] pt-[68px] sm:pt-[72px] text-white"
           >
             <div className="mx-auto grid min-h-[calc(100vh-68px)] sm:min-h-[calc(100vh-72px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
               <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
-                <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#C8A96E]">
-                  <span className="h-px w-8 bg-[#C8A96E]" />
+                <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#A64F3D]">
+                  <span className="h-px w-8 bg-[#A64F3D]" />
                   JELAJAHI PRESTIGE CROWN
                 </div>
 
@@ -557,39 +560,39 @@ export default function SiteHeader() {
                         onClick={closeMenu}
                         className={`group flex items-center justify-between border-b py-4 transition-colors duration-300 ${
                           activeMenu === index
-                            ? "border-[#C8A96E]/60"
+                            ? "border-[#A64F3D]/60"
                             : "border-white/10"
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-5">
-                          <span className="text-[9px] tracking-widest text-[#C8A96E]">
+                          <span className="text-[9px] tracking-widest text-[#A64F3D]">
                             {item.number}
                           </span>
 
                           <span
                             className={`text-xl font-light tracking-tight transition-all duration-300 md:text-3xl ${
                               activeMenu === index
-                                ? "translate-x-2 text-[#C8A96E]"
+                                ? "translate-x-2 text-[#A64F3D]"
                                 : "text-white/65 group-hover:translate-x-2 group-hover:text-white"
                             }`}
                           >
                             {item.title}
                             {item.href === "/wishlist" &&
                               wishlistCount > 0 && (
-                                <span className="ml-3 text-xs text-[#C8A96E]">
+                                <span className="ml-3 text-xs text-[#A64F3D]">
                                   {wishlistCount}
                                 </span>
                               )}
                             {item.href === "/compare" &&
                               compareCount > 0 && (
-                                <span className="ml-3 text-xs text-[#C8A96E]">
+                                <span className="ml-3 text-xs text-[#A64F3D]">
                                   {compareCount}/3
                                 </span>
                               )}
                           </span>
                         </span>
 
-                        <span className="text-white/40 transition group-hover:translate-x-1 group-hover:text-[#C8A96E]">
+                        <span className="text-white/40 transition group-hover:translate-x-1 group-hover:text-[#A64F3D]">
                           <ArrowIcon diagonal />
                         </span>
                       </Link>
@@ -601,14 +604,14 @@ export default function SiteHeader() {
                   <Link
                     href="/contact"
                     onClick={closeMenu}
-                    className="hover:text-[#C8A96E]"
+                    className="hover:text-[#A64F3D]"
                   >
                     KONTAK
                   </Link>
                   <Link
                     href="/about"
                     onClick={closeMenu}
-                    className="hover:text-[#C8A96E]"
+                    className="hover:text-[#A64F3D]"
                   >
                     TENTANG KAMI
                   </Link>
@@ -620,7 +623,7 @@ export default function SiteHeader() {
                       <Link
                         href={accountDestination}
                         onClick={closeMenu}
-                        className="inline-flex min-h-11 items-center border border-[#C8A96E]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#C8A96E] transition-colors hover:bg-[#C8A96E] hover:text-[#0D0E11]"
+                        className="inline-flex min-h-11 items-center border border-[#A64F3D]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#A64F3D] transition-colors hover:bg-[#A64F3D] hover:text-[#171C19]"
                       >
                         {accountDestination === "/admin" ? "DASHBOARD ADMIN" : "MENU CUSTOMER"}
                       </Link>
@@ -636,7 +639,7 @@ export default function SiteHeader() {
                     <Link
                       href="/login"
                       onClick={closeMenu}
-                      className="inline-flex min-h-11 items-center border border-[#C8A96E]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#C8A96E] transition-colors hover:bg-[#C8A96E] hover:text-[#0D0E11]"
+                      className="inline-flex min-h-11 items-center border border-[#A64F3D]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#A64F3D] transition-colors hover:bg-[#A64F3D] hover:text-[#171C19]"
                     >
                       MASUK / DAFTAR
                     </Link>
@@ -659,10 +662,10 @@ export default function SiteHeader() {
                   />
                 </AnimatePresence>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0E11] via-[#0D0E11]/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171C19] via-[#171C19]/10 to-transparent" />
 
                 <div className="absolute bottom-14 left-12 right-12">
-                  <p className="text-[9px] tracking-[0.28em] text-[#C8A96E]">
+                  <p className="text-[9px] tracking-[0.28em] text-[#A64F3D]">
                     {menuItems[activeMenu].number} / PRESTIGE CROWN
                   </p>
                   <h3 className="mt-4 text-4xl font-light">
