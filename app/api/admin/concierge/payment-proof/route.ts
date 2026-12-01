@@ -79,13 +79,20 @@ export async function PATCH(request: Request) {
 
     const { data: enquiry, error: enquiryError } = await supabase
       .from("vehicle_enquiries")
-      .select("id, inspection_payment_status, dp_payment_status")
+      .select("id, inspection_payment_status, dp_payment_status, final_payment_status")
       .eq("id", proof.enquiry_id)
       .maybeSingle();
     if (enquiryError) throw enquiryError;
     if (!enquiry) return NextResponse.json({ success: false, message: "Vehicle request not found." }, { status: 404 });
 
-    const statusColumn = proof.payment_type === "inspection_fee" ? "inspection_payment_status" : "dp_payment_status";
+    const statusColumn = proof.payment_type === "inspection_fee"
+      ? "inspection_payment_status"
+      : proof.payment_type === "down_payment"
+        ? "dp_payment_status"
+        : "final_payment_status";
+    if (proof.payment_type === "final_payment" && enquiry.dp_payment_status !== "verified") {
+      return NextResponse.json({ success: false, message: "Final payment review requires a verified down payment." }, { status: 409 });
+    }
     const previousStatus = enquiry[statusColumn];
     const reviewedAt = new Date().toISOString();
 
