@@ -513,25 +513,50 @@ export default function Home() {
           )}
 
           {cars.length > 1 && (
-            <div className="mt-6 flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Pilih kendaraan dalam Selected Collection">
-              {cars.map((car, index) => (
-                <button
-                  key={car.slug}
-                  type="button"
-                  onClick={() => selectCar(index)}
-                  aria-pressed={activeCar === index}
-                  aria-label={`Pilih ${car.brand} ${car.name}`}
-                  className={`group flex min-w-[170px] max-w-[190px] flex-1 items-center gap-3 border p-2 text-left transition-colors sm:min-w-[190px] ${activeCar === index ? "border-[#C5A66A] bg-[#F3F0E8]" : "border-[#D9D5CA] bg-white hover:border-[#A8B0B2]"}`}
-                >
-                  <span className="h-14 w-20 shrink-0 overflow-hidden bg-[#252D30]">
-                    <img src={car.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-[10px] text-[#626B70]">{car.brand}</span>
-                    <span className="mt-1 block truncate text-xs font-semibold text-[#202527]">{car.name}</span>
-                  </span>
-                </button>
-              ))}
+            <div className="pc-collection-navigation mt-7" aria-label="Navigasi Selected Collection">
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <span className="text-[9px] font-semibold tracking-[.18em] text-[#626B70]">COLLECTION INDEX</span>
+                <span className="tabular-nums text-[10px] font-semibold tracking-[.16em] text-[#202527]" aria-live="polite">
+                  {String(activeCar + 1).padStart(2, "0")}
+                  <span className="mx-2 text-[#C5A66A]">/</span>
+                  {String(cars.length).padStart(2, "0")}
+                </span>
+              </div>
+              <div className="mb-4 h-[2px] overflow-hidden bg-[#E5E1D8]" aria-hidden="true">
+                <motion.div
+                  className="h-full origin-left bg-[#C5A66A]"
+                  initial={false}
+                  animate={{ width: `${((activeCar + 1) / cars.length) * 100}%` }}
+                  transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </div>
+              <div className="flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Pilih kendaraan dalam Selected Collection">
+                {cars.map((car, index) => (
+                  <button
+                    key={car.slug}
+                    type="button"
+                    onClick={() => selectCar(index)}
+                    aria-pressed={activeCar === index}
+                    aria-label={`Pilih ${car.brand} ${car.name}, nomor ${index + 1}`}
+                    className={`pc-collection-thumb group relative flex min-w-[180px] max-w-[220px] flex-1 items-center gap-3 border p-2 text-left transition-colors sm:min-w-[205px] ${activeCar === index ? "is-active border-[#C5A66A] bg-[#F3F0E8]" : "border-[#D9D5CA] bg-white hover:border-[#A8B0B2]"}`}
+                  >
+                    <span className="relative h-14 w-20 shrink-0 overflow-hidden bg-[#252D30]">
+                      <img src={car.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
+                      <span className="absolute left-1.5 top-1.5 bg-[#101416]/80 px-1.5 py-1 text-[8px] font-semibold tabular-nums text-white">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[9px] tracking-[.08em] text-[#626B70]">{car.brand}</span>
+                      <span className="mt-1 block truncate text-xs font-semibold text-[#202527]">{car.name}</span>
+                      <span className="mt-1.5 block text-[8px] font-semibold tracking-[.12em] text-[#A17F42]">
+                        {activeCar === index ? "NOW VIEWING" : car.model3dUrl ? "3D AVAILABLE" : "PHOTO VIEW"}
+                      </span>
+                    </span>
+                    <span className="pc-collection-thumb__indicator" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
