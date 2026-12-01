@@ -62,21 +62,21 @@ export default function CustomerLoginPage() {
       initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0.12 : 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0D0E11] px-5 py-12 text-[#F4F2EC] sm:py-16"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#171C19] px-5 py-12 text-[#E8E3D7] sm:py-16"
     >
-      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#D18A75]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#D18A75]/10 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-[430px]">
         <Link
           href="/shop"
-          className="mb-10 inline-block text-xs tracking-[0.25em] text-[#C8A96E] hover:text-white"
+          className="mb-10 inline-block text-xs tracking-[0.25em] text-[#D18A75] hover:text-white"
         >
           ← KEMBALI KE SHOWROOM
         </Link>
 
         <div className="mb-9 text-center">
-          <p className="mb-3 text-[10px] tracking-[0.45em] text-[#C8A96E]">
+          <p className="mb-3 text-[10px] tracking-[0.45em] text-[#D18A75]">
             PRESTIGE CROWN
           </p>
           <h1 className="text-3xl font-light tracking-[0.16em]">
@@ -89,7 +89,7 @@ export default function CustomerLoginPage() {
 
         <form
           onSubmit={handleLogin}
-          className="space-y-6 border border-white/10 bg-[#16181D]/90 p-7 shadow-2xl sm:p-9"
+          className="space-y-6 border border-white/10 bg-[#263B32]/90 p-7 shadow-2xl sm:p-9"
         >
           <div>
             <label className="mb-2 block text-[10px] tracking-[0.2em] text-white/55">
@@ -102,7 +102,7 @@ export default function CustomerLoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               placeholder="name@example.com"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D18A75]"
             />
           </div>
 
@@ -114,7 +114,7 @@ export default function CustomerLoginPage() {
 
               <Link
                 href="/account/forgot-password"
-                className="text-[10px] text-[#C8A96E] transition hover:text-white"
+                className="text-[10px] text-[#D18A75] transition hover:text-white"
               >
                 Lupa kata sandi?
               </Link>
@@ -127,7 +127,7 @@ export default function CustomerLoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
               placeholder="Masukkan kata sandi"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D18A75]"
             />
           </div>
 
@@ -143,7 +143,7 @@ export default function CustomerLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#C8A96E] px-5 py-4 text-xs font-semibold tracking-[0.22em] text-[#0D0E11] transition hover:bg-[#E4D1A5] disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full bg-[#D18A75] px-5 py-4 text-xs font-semibold tracking-[0.22em] text-[#171C19] transition hover:bg-[#D18A75] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "MEMERIKSA AKUN..." : "MASUK"}
           </button>
@@ -152,7 +152,7 @@ export default function CustomerLoginPage() {
             Belum memiliki akun?{" "}
             <Link
               href="/account/register"
-              className="text-[#C8A96E] hover:text-white"
+              className="text-[#D18A75] hover:text-white"
             >
               Buat akun
             </Link>
