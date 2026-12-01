@@ -1282,7 +1282,6 @@ export default function ShopPage() {
                           ? "text-[#C5A66A]"
                           : "text-[#626B70] hover:text-[#202527]"
                       }`}
-                    >
                       aria-label={favorites.includes(car.slug) ? `Hapus ${car.name} dari wishlist` : `Simpan ${car.name} ke wishlist`}
                       title={favorites.includes(car.slug) ? "Hapus dari wishlist" : "Simpan ke wishlist"}
                     >
@@ -1300,7 +1299,6 @@ export default function ShopPage() {
                           ? "text-[#C5A66A]"
                           : "text-[#626B70] hover:text-[#202527]"
                       }`}
-                    >
                       aria-label={compareCars.includes(car.slug) ? `Hapus ${car.name} dari perbandingan` : `Tambahkan ${car.name} ke perbandingan`}
                       title={compareCars.includes(car.slug) ? "Hapus dari perbandingan" : compareCars.length >= 3 ? "Maksimal tiga kendaraan dapat dibandingkan" : "Tambahkan ke perbandingan"}
                     >
