@@ -288,11 +288,40 @@ export default function AdminCommandCenter({
                   <Link href="/admin/3d-models" className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-medium text-white transition-colors hover:border-[#C5A66A] hover:text-[#D8C49A]">Kelola model 3D <Icon name="cube" size={16} /></Link>
                 </div>
               </div>
-              <div className="border-t border-white/15 pt-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
-                <p className="text-xs text-white/45">Inventory value</p>
-                <p className="mt-2 break-words text-2xl font-semibold tracking-[-.03em] text-[#F3F0E8] sm:text-3xl">{operations.connected ? formatPrice(operations.inventoryValue) : "—"}</p>
-                <p className="mt-2 text-xs leading-5 text-white/50">Akumulasi nilai unit yang belum berstatus sold.</p>
-                <Link href="/admin/inventory" className="mt-5 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:underline">Lihat inventaris <Icon name="arrow" size={15} /></Link>
+              <div className="relative min-h-[230px] overflow-hidden border border-white/15 bg-[#252D30] lg:min-h-[260px]">
+                {inventory.recentVehicles[0]?.image ? (
+                  <img
+                    src={inventory.recentVehicles[0].image}
+                    alt={`Foto ${inventory.recentVehicles[0].brand} ${inventory.recentVehicles[0].name}`}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-white/30"><Icon name="inventory" size={42} /></div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101416] via-[#101416]/45 to-transparent" />
+                <div className="absolute inset-x-5 bottom-5">
+                  <div className="flex items-center justify-between gap-3 text-[10px] text-white/65">
+                    <span>Latest addition</span>
+                    <span>{inventory.recentVehicles[0] ? statusLabel(inventory.recentVehicles[0].status) : "Inventory preview"}</span>
+                  </div>
+                  <h3 className="mt-2 truncate text-lg font-semibold text-white">
+                    {inventory.recentVehicles[0]
+                      ? `${inventory.recentVehicles[0].brand} ${inventory.recentVehicles[0].name}`
+                      : "Your collection starts here"}
+                  </h3>
+                  <div className="mt-3 flex flex-wrap items-end justify-between gap-3 border-t border-white/20 pt-3">
+                    <div>
+                      <p className="text-[10px] text-white/55">Inventory value</p>
+                      <p className="mt-1 text-sm font-semibold text-[#F3F0E8]">{operations.connected ? formatPrice(operations.inventoryValue) : "—"}</p>
+                    </div>
+                    {inventory.recentVehicles[0] ? (
+                      <Link href={`/admin/inventory/${inventory.recentVehicles[0].id}`} className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:underline">Open record <Icon name="arrow" size={15} /></Link>
+                    ) : (
+                      <Link href="/admin/inventory/new" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:underline">Add first vehicle <Icon name="arrow" size={15} /></Link>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
           </section>
