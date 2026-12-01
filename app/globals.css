@@ -1329,3 +1329,31 @@ a:hover .pc-brand-submark {
     transition: none !important;
   }
 }
+
+
+/* SESSION 05 — IMMERSIVE VEHICLE PHOTO ARCHIVE */
+.pc-gallery-lightbox {
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.pc-gallery-lightbox img {
+  will-change: transform;
+}
+.pc-gallery-lightbox__thumbs {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(197 166 106 / 55%) transparent;
+}
+.pc-gallery-lightbox__thumbs::-webkit-scrollbar {
+  height: 3px;
+}
+.pc-gallery-lightbox__thumbs::-webkit-scrollbar-track {
+  background: rgb(255 255 255 / 8%);
+}
+.pc-gallery-lightbox__thumbs::-webkit-scrollbar-thumb {
+  background: rgb(197 166 106 / 55%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-gallery-lightbox img {
+    will-change: auto;
+  }
+}
