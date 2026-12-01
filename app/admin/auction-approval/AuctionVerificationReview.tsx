@@ -66,16 +66,16 @@ export default function AuctionVerificationReview() {
       const access = await accessResponse.json();
 
       if (!reviewResponse.ok) {
-        throw new Error(review.error || "Gagal mengambil pengajuan.");
+        throw new Error(review.error || "Unable to retrieve applications.");
       }
       if (!accessResponse.ok) {
-        throw new Error(access.error || "Gagal mengambil riwayat akses.");
+        throw new Error(access.error || "Unable to retrieve access history.");
       }
 
       setSubmissions(review.submissions || []);
       setHistory(access.history || []);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Terjadi kesalahan.");
+      setError(e instanceof Error ? e.message : "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -127,7 +127,7 @@ export default function AuctionVerificationReview() {
         .prompt(
           status === "suspended"
             ? "Alasan penangguhan akses:"
-            : "Alasan pengaktifan kembali akses:"
+            : "Reason for restoring access:"
         )
         ?.trim() || "";
 
@@ -139,8 +139,8 @@ export default function AuctionVerificationReview() {
     if (
       !window.confirm(
         status === "suspended"
-          ? "Nonaktifkan akses peserta ini?"
-          : "Aktifkan kembali akses peserta ini?"
+          ? "Suspend this participant's access?"
+          : "Restore this participant's access?"
       )
     ) {
       return;
@@ -159,12 +159,12 @@ export default function AuctionVerificationReview() {
       });
       const result = await response.json();
       if (!response.ok) {
-        throw new Error(result.error || "Gagal mengubah akses.");
+        throw new Error(result.error || "Unable to update access.");
       }
       await load();
     } catch (e) {
       window.alert(
-        e instanceof Error ? e.message : "Terjadi kesalahan."
+        e instanceof Error ? e.message : "Something went wrong."
       );
     } finally {
       setBusy(null);
@@ -266,8 +266,8 @@ export default function AuctionVerificationReview() {
             <Empty
               text={
                 accessTab === "active"
-                  ? "Tidak ada peserta dengan akses aktif."
-                  : "Tidak ada peserta yang sedang ditangguhkan."
+                  ? "There are no participants with active access."
+                  : "There are no suspended participants."
               }
             />
           ) : (
@@ -286,7 +286,7 @@ export default function AuctionVerificationReview() {
                     <div className="flex flex-wrap items-start justify-between gap-4 p-5">
                       <div>
                         <p className="text-sm font-semibold">
-                          {customer.auction_display_name || "Peserta"}
+                          {customer.auction_display_name || "Participant"}
                         </p>
                         <p className="mt-2 text-xs text-[#9b8055]">
                           Auction name:{" "}
@@ -349,7 +349,7 @@ export default function AuctionVerificationReview() {
                       <div className="border-t border-[#eeede8] p-5">
                         {rows.length === 0 ? (
                           <p className="text-xs text-[#85867f]">
-                            Belum ada riwayat perubahan akses.
+                            There is no access-change history yet.
                           </p>
                         ) : (
                           <div className="space-y-3">
@@ -383,7 +383,7 @@ export default function AuctionVerificationReview() {
           )}
         </>
       ) : visible.length === 0 ? (
-        <Empty text="Tidak ada pengajuan pada tab ini." />
+        <Empty text="There are no applications in this tab." />
       ) : (
         <div className="space-y-5">
           {visible.map((item) => (
@@ -444,7 +444,7 @@ export default function AuctionVerificationReview() {
                     REGISTRATION REVIEW
                   </p>
                   <p className="mt-3 text-xs leading-6 text-[#6f6a60]">
-                    Periksa kesesuaian data peserta, nomor referensi, kelengkapan dokumen, dan persetujuan sebelum menetapkan keputusan pemeriksaan.
+                    Check participant details, reference numbers, document completeness, and consent before making a review decision.
                   </p>
                   <p className="mt-4 border-t border-[#e8e1d4] pt-4 text-[10px] leading-5 text-[#8a8377]">
                     Consent recorded: {item.consent_at ? new Date(item.consent_at).toLocaleString("id-ID") : "Not recorded"}
