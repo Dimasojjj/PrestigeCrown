@@ -569,7 +569,7 @@ function VehicleDetailContent() {
 
             <div className="flex flex-wrap gap-2">
               <a
-                href="#configure"
+                href={car.condition === "New" ? "#configure" : "#recorded-specification"}
                 className="flex min-h-12 flex-1 items-center justify-center bg-[#101416] px-5 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#C5A66A]"
               >
                 LIHAT SPESIFIKASI ↗
@@ -929,8 +929,20 @@ function VehicleDetailContent() {
         </section>
       )}
 
+      {/* VEHICLE SECTION INDEX */}
+      <nav aria-label="Navigasi informasi kendaraan" className="sticky top-[var(--pc-header-height,72px)] z-30 border-y border-[#D9D5CA] bg-[#FCFAF5]/95 px-5 py-3 backdrop-blur-md sm:px-8 lg:px-14">
+        <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-3 overflow-x-auto">
+          <span className="hidden shrink-0 text-[8px] font-semibold tracking-[.18em] text-[#8C6D35] sm:block">VEHICLE INDEX</span>
+          <div className="flex min-w-max items-center gap-2 sm:gap-5">
+            <a href="#vehicle-overview" className="pc-detail-index-link">01 <span>OVERVIEW</span></a>
+            <a href="#recorded-specification" className="pc-detail-index-link">02 <span>SPECIFICATION</span></a>
+            <a href="#private-enquiry" className="pc-detail-index-link">03 <span>ENQUIRY</span></a>
+          </div>
+        </div>
+      </nav>
+
       {/* VEHICLE OVERVIEW */}
-      <section className="border-y border-[#D9D5CA] bg-[#E7E3D9] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
+      <section id="vehicle-overview" className="scroll-mt-28 border-y border-[#D9D5CA] bg-[#E7E3D9] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
         <div className="mx-auto grid max-w-[1500px] gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -972,7 +984,7 @@ function VehicleDetailContent() {
 
       {/* RECORDED VEHICLE SPECIFICATIONS */}
       <section
-        id="configure"
+        id="recorded-specification"
         className="scroll-mt-20 bg-[#E7E3D9] px-5 py-12 sm:px-8 sm:py-16 lg:px-14 lg:py-20"
       >
         <div className="mx-auto grid max-w-[1500px] gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-16">
@@ -1029,7 +1041,7 @@ function VehicleDetailContent() {
       </section>
 
       {/* ENQUIRY BANNER */}
-      <section className="relative overflow-hidden bg-[#101416] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-20">
+      <section id="private-enquiry" className="relative scroll-mt-24 overflow-hidden bg-[#101416] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-20">
         <div className="pointer-events-none absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full border border-white/[.06]" />
         <div className="pointer-events-none absolute -right-16 -top-16 h-[360px] w-[360px] rounded-full border border-white/[.06]" />
 
