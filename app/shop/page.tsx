@@ -17,6 +17,12 @@ import {
 import { useRouter } from "next/navigation";
 import SiteHeader from "../components/SiteHeader";
 import VehicleModelViewer from "../components/VehicleModelViewer";
+import {
+  COMPARE_STORAGE_KEY,
+  MAX_COMPARE_VEHICLES,
+  VEHICLES_UPDATED_EVENT,
+  normalizeCompareSlugs,
+} from "@/lib/vehicle-compare";
 
 type VehicleStatus = "published" | "coming_soon" | "reserved" | "sold";
 
@@ -48,8 +54,6 @@ type RequestType = "configuration" | "enquiry";
 
 
 const WISHLIST_KEY = "prestige-crown-wishlist";
-const COMPARE_KEY = "prestige-crown-compare";
-const VEHICLES_UPDATED_EVENT = "prestige-crown-vehicles-updated";
 
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85";
@@ -126,6 +130,8 @@ function readStoredList(key: string): string[] {
 
     if (!Array.isArray(parsed)) return [];
 
+    if (key === COMPARE_STORAGE_KEY) return normalizeCompareSlugs(parsed);
+
     return parsed.filter(
       (item): item is string => typeof item === "string"
     );
@@ -144,8 +150,8 @@ function saveVehicleLists(
       JSON.stringify(favorites)
     );
     localStorage.setItem(
-      COMPARE_KEY,
-      JSON.stringify(compareCars)
+      COMPARE_STORAGE_KEY,
+      JSON.stringify(normalizeCompareSlugs(compareCars))
     );
 
     window.dispatchEvent(
@@ -390,7 +396,7 @@ export default function ShopPage() {
       ).filter((slug) => availableSlugs.has(slug));
 
       const updatedCompare = readStoredList(
-        COMPARE_KEY
+        COMPARE_STORAGE_KEY
       ).filter((slug) => availableSlugs.has(slug));
 
       setFavorites(updatedFavorites);
@@ -698,7 +704,7 @@ export default function ShopPage() {
         (item) => item !== slug
       );
     } else {
-      if (compareCars.length >= 3) return;
+      if (compareCars.length >= MAX_COMPARE_VEHICLES) return;
 
       updatedCompare = [...compareCars, slug];
     }
@@ -1298,13 +1304,14 @@ export default function ShopPage() {
                         compareCars.includes(car.slug)
                           ? "text-[#C5A66A]"
                           : "text-[#626B70] hover:text-[#202527]"
-                      }`}
-                      aria-label={compareCars.includes(car.slug) ? `Hapus ${car.name} dari perbandingan` : `Tambahkan ${car.name} ke perbandingan`}
-                      title={compareCars.includes(car.slug) ? "Hapus dari perbandingan" : compareCars.length >= 3 ? "Maksimal tiga kendaraan dapat dibandingkan" : "Tambahkan ke perbandingan"}
+                      } disabled:cursor-not-allowed disabled:opacity-40`}
+                      disabled={!compareCars.includes(car.slug) && compareCars.length >= MAX_COMPARE_VEHICLES}
+                      aria-label={compareCars.includes(car.slug) ? `Remove ${car.name} from comparison` : `Add ${car.name} to comparison`}
+                      title={compareCars.includes(car.slug) ? "Hapus dari perbandingan" : compareCars.length >= MAX_COMPARE_VEHICLES ? "Maximum of three vehicles" : "Add to comparison"}
                     >
                       {compareCars.includes(car.slug)
-                        ? "✓ DIPILIH"
-                        : "+ BANDINGKAN"}
+                        ? "✓ SELECTED"
+                        : "+ COMPARE"}
                     </button>
                   </div>
 
@@ -1376,10 +1383,10 @@ export default function ShopPage() {
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                   <p className="text-[9px] font-semibold tracking-[.18em] text-[#C5A66A]">
-                    PERBANDINGAN KENDARAAN
+                    VEHICLES TO COMPARE
                   </p>
                   <p className="mt-2 text-xs text-white/65">
-                    {compareCars.length} dari 3 unit dipilih
+                    {compareCars.length} of {MAX_COMPARE_VEHICLES} vehicles selected
                   </p>
                 </div>
 
@@ -1408,7 +1415,7 @@ export default function ShopPage() {
                     onClick={clearCompare}
                     className="border border-white/25 px-4 py-3 text-[9px] tracking-[.12em] transition hover:border-[#C5A66A]"
                   >
-                    HAPUS
+                    CLEAR ALL
                   </button>
 
                   <button
@@ -1417,7 +1424,7 @@ export default function ShopPage() {
                     disabled={compareCars.length < 2}
                     className="bg-[#C5A66A] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-[#202527] transition hover:bg-[#C5A66A] disabled:cursor-not-allowed disabled:opacity-40"
                   >
-                    BANDINGKAN KENDARAAN
+                    COMPARE VEHICLES
                   </button>
                 </div>
               </div>
