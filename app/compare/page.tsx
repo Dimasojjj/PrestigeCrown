@@ -99,18 +99,6 @@ function SectionLabel({ children, light = false }: { children: React.ReactNode; 
   );
 }
 
-function formatCompactPrice(price: number) {
-  if (price >= 1_000_000_000) {
-    return `Rp ${(price / 1_000_000_000).toLocaleString("id-ID", {
-      maximumFractionDigits: 2,
-    })} M`;
-  }
-
-  return `Rp ${(price / 1_000_000).toLocaleString("id-ID", {
-    maximumFractionDigits: 0,
-  })} Jt`;
-}
-
 export default function ComparePage() {
   const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
@@ -686,7 +674,7 @@ export default function ComparePage() {
                 <div className="mt-4 grid gap-3 md:grid-cols-[.8fr_1.2fr]">
                   <div className="border border-[#e5e4de] bg-[#F3F0E8] p-5">
                     <p className="text-[10px] font-semibold tracking-[.12em] text-[#626B70]">PRICE DIFFERENCE</p>
-                    <p className="mt-3 text-2xl font-medium">{priceSpread !== null ? formatCompactPrice(priceSpread) : "Not recorded"}</p>
+                    <p className="mt-3 text-2xl font-medium">{priceSpread !== null ? formatPrice(priceSpread) : "Not recorded"}</p>
                     <p className="mt-2 text-xs leading-6 text-[#626B70]">Difference between the highest and lowest listed prices.</p>
                   </div>
                   <div className="border border-[#e5e4de] bg-white p-5">
