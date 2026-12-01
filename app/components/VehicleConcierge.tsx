@@ -398,7 +398,7 @@ export default function VehicleConcierge({
                       {formType === "enquiry" && enquiryType === "test_drive" && (
                         <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2">
                           <label className="block">
-                            <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">TANGGAL YANG DIINGINKAN *</span>
+                            <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">PREFERRED DATE *</span>
                             <input
                               type="date"
                               required
@@ -408,7 +408,7 @@ export default function VehicleConcierge({
                             />
                           </label>
                           <label className="block">
-                            <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">WAKTU YANG DIINGINKAN *</span>
+                            <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">PREFERRED TIME *</span>
                             <input
                               type="time"
                               required
