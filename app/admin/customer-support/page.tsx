@@ -92,7 +92,7 @@ async function CustomerSupportContent() {
       activeHref="/admin/customer-support"
       title="Customer Support"
       eyebrow="CUSTOMER RELATIONS"
-      description="Kelola pertanyaan dan bantuan terkait lelang, akun pelanggan, serta kebutuhan umum melalui inbox terpisah."
+      description="Manage auction, customer account, and general assistance requests in a dedicated inbox."
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -100,7 +100,7 @@ async function CustomerSupportContent() {
             CUSTOMER CARE
           </p>
           <p className="mt-2 text-sm text-[#77746B]">
-            Menangani kebutuhan pelanggan di luar permintaan kendaraan.
+            Supporting customers with requests beyond vehicle enquiries.
           </p>
         </div>
 
@@ -137,7 +137,7 @@ function SupportLoading() {
       activeHref="/admin/customer-support"
       title="Customer Support"
       eyebrow="CUSTOMER RELATIONS"
-      description="Memuat percakapan dan permintaan bantuan pelanggan."
+      description="Loading customer conversations and support requests."
     >
       <div className="animate-pulse space-y-5">
         <div className="h-9 w-72 max-w-full bg-[#D9D5CA]" />
