@@ -251,6 +251,9 @@ export default function AdminCommandCenter({
             </div>
             );
           })}
+          {navQuery.trim() && !navigationGroups.some((group) =>
+            group.items.some((item) => item.label.toLowerCase().includes(navQuery.trim().toLowerCase()))
+          ) && <p className="px-3 py-4 text-xs text-white/45">Menu tidak ditemukan.</p>}
         </nav>
 
         <div className="border-t border-white/10 px-6 py-5">
