@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s | PRESTIGE CROWN",
   },
   description:
-    "Explore the curated vehicle collection, vehicle details, showroom services, and auction information at PRESTIGE CROWN.",
+    "DRIVE YOUR PRESTIGE. Discover a considered automotive collection, personal concierge services, and a more thoughtful way to find your next vehicle.",
   applicationName: "PRESTIGE CROWN",
   other: {
     "page-type": "product",
