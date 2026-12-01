@@ -39,7 +39,6 @@ type Vehicle = {
   transmission: string | null;
   description: string | null;
   status: VehicleStatus;
-  is_selected?: boolean;
   image: string | null;
   image_2: string | null;
   image_3: string | null;
@@ -288,7 +287,6 @@ function EditVehicleAdminContent() {
   const [modelUrl, setModelUrl] = useState("");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<VehicleStatus>("draft");
-  const [isSelected, setIsSelected] = useState(false);
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -366,7 +364,6 @@ function EditVehicleAdminContent() {
         setModelUrl(data.model_3d_url || "");
         setDescription(data.description || "");
         setStatus(data.status || "draft");
-        setIsSelected(Boolean(data.is_selected));
 
         const nextImages: ImageSlot[] = [
           data.image,
@@ -511,7 +508,6 @@ function EditVehicleAdminContent() {
     if (modelFile) formData.append("model_3d", modelFile);
     formData.append("description", description.trim());
     formData.append("status", status);
-    formData.append("is_selected", String(isSelected));
 
     images.forEach((image, index) => {
       if (image.file) {
@@ -974,14 +970,6 @@ function EditVehicleAdminContent() {
                   ))}
                 </select>
               </FormField>
-
-              <label className="mt-5 flex cursor-pointer items-start gap-3 border border-[#C5A66A]/50 bg-[#F3F0E8] p-4">
-                <input type="checkbox" checked={isSelected} onChange={(event) => setIsSelected(event.target.checked)} disabled={isSaving} className="mt-0.5 h-4 w-4 accent-[#C5A66A]" />
-                <span>
-                  <span className="block text-[10px] font-semibold tracking-[.12em] text-[#C5A66A]">FEATURE IN SELECTED COLLECTION</span>
-                  <span className="mt-1 block text-xs leading-5 text-[#626B70]">Jika diaktifkan, kendaraan tampil di Selected Collection halaman utama dan tetap ada di Shop.</span>
-                </span>
-              </label>
 
               <div className="mt-4 border border-[#D9D5CA] bg-[#F3F0E8] p-4">
                 <p className="text-[9px] font-bold tracking-[.13em] text-[#C5A66A]">
