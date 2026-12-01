@@ -14,6 +14,7 @@ const nav = [
   { label: "OVERVIEW", href: "/admin", mark: "◫" },
   { label: "CONCIERGE INBOX", href: "/admin/concierge", mark: "✉" },
   { label: "INVENTORY", href: "/admin/inventory", mark: "◇" },
+  { label: "SELECTED COLLECTION", href: "/admin/selected-collection", mark: "✦" },
   { label: "3D MODEL LIBRARY", href: "/admin/3d-models", mark: "◈", active: true },
   { label: "ADD VEHICLE", href: "/admin/inventory/new", mark: "+" },
   { label: "AUCTION", href: "/admin/auctions", mark: "♛" },
