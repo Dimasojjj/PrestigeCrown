@@ -59,10 +59,10 @@ const interiorFactors: Record<string, [number, number, number, number]> = {
 };
 
 const cameraViews = [
-  { label: "DEPAN", orbit: "0deg 75deg 105%" },
-  { label: "SAMPING", orbit: "90deg 75deg 105%" },
-  { label: "BELAKANG", orbit: "180deg 75deg 105%" },
-  { label: "ATAS", orbit: "0deg 25deg 115%" },
+  { label: "3/4 DEPAN", orbit: "35deg 75deg 110%" },
+  { label: "SAMPING", orbit: "90deg 75deg 110%" },
+  { label: "3/4 BELAKANG", orbit: "145deg 75deg 110%" },
+  { label: "ATAS", orbit: "0deg 28deg 120%" },
 ] as const;
 
 export default function VehicleModelViewer({
