@@ -41,12 +41,12 @@ const statusOptions: {
   {
     value: "draft",
     label: "Draft",
-    description: "Belum siap ditampilkan di Shop.",
+    description: "Not ready to appear in Shop.",
   },
   {
     value: "published",
     label: "Published",
-    description: "Kendaraan tersedia dan ditampilkan di Shop.",
+    description: "Vehicle is available and visible in Shop.",
   },
   {
     value: "unpublished",
@@ -56,7 +56,7 @@ const statusOptions: {
   {
     value: "coming_soon",
     label: "Coming Soon",
-    description: "Akan segera tersedia.",
+    description: "Coming soon.",
   },
   {
     value: "reserved",
@@ -66,7 +66,7 @@ const statusOptions: {
   {
     value: "sold",
     label: "Sold",
-    description: "Kendaraan sudah terjual.",
+    description: "Vehicle has been sold.",
   },
 ];
 
@@ -153,7 +153,7 @@ function UploadSlot({
           >
             {isPrimary
               ? "FOTO UTAMA — SHOP COVER"
-              : "FOTO GALERI KENDARAAN"}
+              : "VEHICLE GALLERY"}
           </p>
         </div>
 
@@ -186,7 +186,7 @@ function UploadSlot({
               +
             </span>
             <span className="mt-4 text-[9px] font-semibold tracking-[.16em] text-[#4D575B]">
-              UNGGAH GAMBAR {index + 1}
+              UPLOAD IMAGE {index + 1}
             </span>
             <span className="mt-2 text-[10px] text-[#626B70]">
               JPG, PNG atau WEBP · Maks. 5 MB
@@ -205,7 +205,7 @@ function UploadSlot({
 
       <div className="flex items-center justify-between gap-2 px-4 py-3">
         <p className="min-w-0 truncate text-[10px] text-[#626B70]">
-          {slot.file ? slot.file.name : "Belum ada gambar"}
+          {slot.file ? slot.file.name : "No image selected"}
         </p>
 
         {slot.file && (
@@ -215,7 +215,7 @@ function UploadSlot({
             onClick={() => onChange(null)}
             className="shrink-0 text-[8px] font-semibold tracking-[.12em] text-[#C5A66A] underline underline-offset-4 transition hover:text-[#101416] disabled:opacity-40"
           >
-            HAPUS
+            REMOVE
           </button>
         )}
       </div>
@@ -291,7 +291,7 @@ export default function NewVehicleAdminPage() {
     if (!name.trim() || !brand.trim() || !category || !year || !price) {
       setFeedback({
         type: "error",
-        message: "Lengkapi nama, brand, kategori, tahun, dan harga kendaraan.",
+        message: "Complete the vehicle name, brand, category, year, and price.",
       });
       return;
     }
@@ -299,7 +299,7 @@ export default function NewVehicleAdminPage() {
     if (status !== "draft" && !images[0].file) {
       setFeedback({
         type: "error",
-        message: "Foto utama wajib diunggah sebelum kendaraan dipublikasikan.",
+        message: "A primary image is required before the vehicle can be published.",
       });
       return;
     }
@@ -314,7 +314,7 @@ export default function NewVehicleAdminPage() {
     ) {
       setFeedback({
         type: "error",
-        message: "Tahun kendaraan tidak valid.",
+        message: "The vehicle year is invalid.",
       });
       return;
     }
@@ -322,14 +322,14 @@ export default function NewVehicleAdminPage() {
     if (!Number.isSafeInteger(numericPrice) || numericPrice < 0) {
       setFeedback({
         type: "error",
-        message: "Harga kendaraan tidak valid.",
+        message: "The vehicle price is invalid.",
       });
       return;
     }
 
     try {
       setIsSaving(true);
-      setFeedback({ type: "success", message: "Mengunggah foto dan model 3D..." });
+      setFeedback({ type: "success", message: "Uploading photos and 3D model..." });
 
       const supabase = createSupabaseAuthBrowser();
 
@@ -347,7 +347,7 @@ export default function NewVehicleAdminPage() {
 
         const signed = await signResponse.json();
         if (!signResponse.ok || !signed.success) {
-          throw new Error(signed.message || "Gagal menyiapkan unggahan file.");
+          throw new Error(signed.message || "Unable to prepare the file upload.");
         }
 
         const { error: uploadError } = await supabase.storage
@@ -358,7 +358,7 @@ export default function NewVehicleAdminPage() {
           });
 
         if (uploadError) {
-          throw new Error(`Gagal mengunggah ${file.name}: ${uploadError.message}`);
+          throw new Error(`Unable to upload ${file.name}: ${uploadError.message}`);
         }
 
         return signed.path as string;
@@ -372,7 +372,7 @@ export default function NewVehicleAdminPage() {
 
       const modelPath = modelFile ? await uploadFile(modelFile, "model") : null;
 
-      setFeedback({ type: "success", message: "Menyimpan data kendaraan..." });
+      setFeedback({ type: "success", message: "Saving vehicle details..." });
 
       const response = await fetch("/api/admin/vehicles/create", {
         method: "POST",
@@ -401,12 +401,12 @@ export default function NewVehicleAdminPage() {
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Gagal menyimpan kendaraan.");
+        throw new Error(result.message || "Unable to save the vehicle.");
       }
 
       setFeedback({
         type: "success",
-        message: "Kendaraan berhasil disimpan. Mengalihkan ke Inventory...",
+        message: "Vehicle saved successfully. Redirecting to Inventory...",
       });
 
       router.push("/admin/inventory");
@@ -417,7 +417,7 @@ export default function NewVehicleAdminPage() {
         message:
           error instanceof Error
             ? error.message
-            : "Terjadi kesalahan saat menyimpan kendaraan.",
+            : "Something went wrong while saving the vehicle.",
       });
     } finally {
       setIsSaving(false);
@@ -437,7 +437,7 @@ export default function NewVehicleAdminPage() {
       activeHref="/admin/inventory/new"
       title="Add Vehicle"
       eyebrow="INVENTORY MANAGEMENT"
-      description="Tambahkan informasi, spesifikasi, dan galeri foto kendaraan."
+      description="Add vehicle information, specifications, and a photo gallery."
     >
       <div className="mx-auto max-w-[1400px]">
           <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#D9D5CA] pb-6 sm:flex-row sm:items-end">
@@ -646,12 +646,12 @@ export default function NewVehicleAdminPage() {
                         onChange={(event) => {
                           const file = event.target.files?.[0] ?? null;
                           if (file && !file.name.toLowerCase().endsWith(".glb")) {
-                            setFeedback({ type: "error", message: "Gunakan model kendaraan berformat GLB." });
+                            setFeedback({ type: "error", message: "Use a vehicle model in GLB format." });
                             event.target.value = "";
                             return;
                           }
                           if (file && file.size > 25 * 1024 * 1024) {
-                            setFeedback({ type: "error", message: "Ukuran model 3D maksimal 25 MB." });
+                            setFeedback({ type: "error", message: "The maximum 3D model file size is 25 MB." });
                             event.target.value = "";
                             return;
                           }
@@ -662,7 +662,7 @@ export default function NewVehicleAdminPage() {
                         className="block w-full text-xs"
                       />
                       <p className="mt-3 text-[10px] text-[#626B70]">
-                        {modelFile?.name || "Belum ada model 3D dipilih. Kendaraan tetap dapat dipublikasikan dengan galeri foto."}
+                        {modelFile?.name || "No 3D model selected. The vehicle can still be published with its photo gallery."}
                       </p>
                       <p className="mt-1 text-[9px] text-[#626B70]">GLB · Maksimal 25 MB · Opsional</p>
                     </div>
@@ -684,7 +684,7 @@ export default function NewVehicleAdminPage() {
                   <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Tuliskan deskripsi kendaraan, fitur unggulan, kondisi, dan informasi penting lainnya..."
+                    placeholder="Describe the vehicle, key features, condition, and other important details..."
                     rows={6}
                     maxLength={5000}
                     disabled={isSaving}
@@ -705,8 +705,8 @@ export default function NewVehicleAdminPage() {
                     Four image slots
                   </h3>
                   <p className="mt-2 max-w-2xl text-xs leading-5 text-[#626B70]">
-                    Setiap gambar bisa diunggah atau diganti sendiri. Slot
-                    pertama menjadi foto utama kendaraan.
+                    Each image can be uploaded or replaced individually. The
+                    first slot is the vehicle's primary image.
                   </p>
                 </div>
 
@@ -728,7 +728,7 @@ export default function NewVehicleAdminPage() {
                   </p>
                   <p className="mt-1 text-xs leading-5 text-[#626B70]">
                     Slot GAMBAR 1 adalah foto utama. Foto ini yang akan
-                    ditampilkan sebagai cover kendaraan di halaman Shop dan
+                    displayed as the vehicle cover in Shop and
                     daftar produk.
                   </p>
                 </div>
@@ -743,7 +743,7 @@ export default function NewVehicleAdminPage() {
                     Vehicle availability
                   </h3>
                   <p className="mt-2 text-xs leading-5 text-[#626B70]">
-                    Tentukan status kendaraan dalam sistem Inventory.
+                    Set the vehicle status in Inventory.
                   </p>
                 </div>
 
@@ -766,7 +766,7 @@ export default function NewVehicleAdminPage() {
 
                 <div className="mt-4 border border-[#D9D5CA] bg-[#F3F0E8] p-4">
                   <p className="text-[9px] font-bold tracking-[.13em] text-[#C5A66A]">
-                    STATUS TERPILIH
+                    SELECTED STATUS
                   </p>
                   <p className="mt-2 text-sm font-medium">
                     {selectedStatus?.label}
@@ -856,7 +856,7 @@ export default function NewVehicleAdminPage() {
                   DATABASE CONNECTION
                 </p>
                 <p className="mt-2 text-xs leading-5 text-[#626B70]">
-                  Preview akan disimpan ke database dan foto akan diunggah
+                  The preview will be saved to the database and photos uploaded
                   secara permanen ke Supabase Storage setelah tombol Save
                   Vehicle ditekan.
                 </p>
