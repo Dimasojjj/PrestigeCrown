@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import Link from "next/link";
@@ -211,6 +212,7 @@ function VehicleDetailContent() {
   const [show3d, setShow3d] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [lightboxZoom, setLightboxZoom] = useState(1);
+  const gallerySwipeStart = useRef<{ x: number; y: number } | null>(null);
   const [configuration, setConfiguration] = useState({ paint: "Carrara White", wheel: "Classic", interior: "Black Leather" });
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
@@ -410,6 +412,24 @@ function VehicleDetailContent() {
     setActiveImage((current) =>
       current === gallery.length - 1 ? 0 : current + 1
     );
+  };
+
+  const handleGalleryPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "touch" || (event.target as HTMLElement).closest("button")) return;
+    gallerySwipeStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handleGalleryPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = gallerySwipeStart.current;
+    gallerySwipeStart.current = null;
+    if (!start || event.pointerType !== "touch" || show3d || gallery.length < 2) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+
+    if (deltaX < 0) showNextImage();
+    else showPreviousImage();
   };
 
   if (vehicleLoading) {
@@ -650,7 +670,12 @@ function VehicleDetailContent() {
                 </button>
               </div>
             )}
-            <div className="group relative overflow-hidden bg-[#F3F0E8]">
+            <div
+              className="group relative overflow-hidden bg-[#F3F0E8]"
+              onPointerDown={handleGalleryPointerDown}
+              onPointerUp={handleGalleryPointerUp}
+              onPointerCancel={() => { gallerySwipeStart.current = null; }}
+            >
               <AnimatePresence initial={false} mode="wait">
                 {show3d && car.model_3d_url ? (
                   <motion.div
@@ -754,7 +779,7 @@ function VehicleDetailContent() {
 
           <p className="mt-2 text-[8px] tracking-[.12em] text-[#626B70]">
             {gallery.length > 1
-              ? "Pilih foto atau gunakan tombol panah untuk melihat gambar lainnya"
+              ? "Geser foto di layar sentuh, pilih thumbnail, atau gunakan tombol panah untuk melihat gambar lainnya"
               : "Foto utama kendaraan. Galeri tambahan dikelola melalui panel Admin."}
           </p>
 
