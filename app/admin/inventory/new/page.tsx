@@ -724,12 +724,10 @@ export default function NewVehicleAdminPage() {
 
                 <div className="mt-5 border-l-2 border-[#C5A66A] bg-[#F3F0E8] px-4 py-3">
                   <p className="text-[9px] font-bold tracking-[.13em] text-[#C5A66A]">
-                    PENTING — FOTO UTAMA
+                    IMPORTANT — PRIMARY IMAGE
                   </p>
                   <p className="mt-1 text-xs leading-5 text-[#626B70]">
-                    Slot GAMBAR 1 adalah foto utama. Foto ini yang akan
-                    displayed as the vehicle cover in Shop and
-                    daftar produk.
+                    Image slot 1 is the primary photo. It will be displayed as the vehicle cover in Shop and product listings.
                   </p>
                 </div>
               </div>
