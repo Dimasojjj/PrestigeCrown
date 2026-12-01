@@ -16,6 +16,10 @@ export default function AdminMobileNavigation({
   items: AdminNavigationItem[];
 }) {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const filteredItems = items.filter((item) =>
+    item.label.toLowerCase().includes(query.trim().toLowerCase())
+  );
   const reduceMotion = useReducedMotion();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -119,8 +123,19 @@ export default function AdminMobileNavigation({
               </button>
             </div>
 
-            <nav aria-label="Tautan administrasi" className="mt-6 grid gap-1">
-              {items.map((item) => (
+            <label className="mt-6 flex min-h-11 items-center gap-3 border border-white/15 px-3 text-white/45 focus-within:border-[#C5A66A]">
+              <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg></span>
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Cari menu..."
+                aria-label="Cari menu administrasi"
+                className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/35"
+              />
+            </label>
+
+            <nav aria-label="Tautan administrasi" className="mt-4 grid gap-1">
+              {filteredItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -132,6 +147,9 @@ export default function AdminMobileNavigation({
                   {item.label}
                 </Link>
               ))}
+              {query.trim() && filteredItems.length === 0 && (
+                <p className="px-3 py-4 text-xs text-white/45">Menu tidak ditemukan.</p>
+              )}
             </nav>
             <p className="mt-auto pt-8 text-[8px] leading-5 tracking-[0.12em] text-white/35">
               Prestige Crown · Administration
