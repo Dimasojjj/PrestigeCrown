@@ -79,21 +79,21 @@ export default function CustomerRegisterPage() {
       initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0.12 : 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0D0E11] px-5 py-12 text-[#F4F2EC] sm:py-16"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#171C19] px-5 py-12 text-[#E8E3D7] sm:py-16"
     >
-      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#D18A75]/10 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#D18A75]/10 blur-[120px]" />
 
       <div className="relative z-10 w-full max-w-[560px]">
         <Link
           href="/shop"
-          className="mb-10 inline-block text-xs tracking-[0.25em] text-[#C8A96E] hover:text-white"
+          className="mb-10 inline-block text-xs tracking-[0.25em] text-[#D18A75] hover:text-white"
         >
           ← KEMBALI KE SHOWROOM
         </Link>
 
         <div className="mb-9 text-center">
-          <p className="mb-3 text-[10px] tracking-[0.45em] text-[#C8A96E]">
+          <p className="mb-3 text-[10px] tracking-[0.45em] text-[#D18A75]">
             PRESTIGE CROWN
           </p>
           <h1 className="text-3xl font-light tracking-[0.16em] sm:text-4xl">
@@ -106,7 +106,7 @@ export default function CustomerRegisterPage() {
 
         <form
           onSubmit={handleRegister}
-          className="space-y-5 border border-white/10 bg-[#16181D]/90 p-6 shadow-2xl sm:p-9"
+          className="space-y-5 border border-white/10 bg-[#263B32]/90 p-6 shadow-2xl sm:p-9"
         >
           <div>
             <label className="mb-2 block text-[10px] tracking-[0.2em] text-white/55">
@@ -118,7 +118,7 @@ export default function CustomerRegisterPage() {
               onChange={(e) => setFullName(e.target.value)}
               autoComplete="name"
               placeholder="Masukkan nama lengkap"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D18A75]"
             />
           </div>
 
@@ -133,7 +133,7 @@ export default function CustomerRegisterPage() {
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
               placeholder="name@example.com"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D18A75]"
             />
           </div>
 
@@ -146,7 +146,7 @@ export default function CustomerRegisterPage() {
               onChange={(e) => setPhone(e.target.value)}
               autoComplete="tel"
               placeholder="Masukkan nomor telepon"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D18A75]"
             />
           </div>
 
@@ -162,7 +162,7 @@ export default function CustomerRegisterPage() {
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="new-password"
               placeholder="Minimal 8 karakter"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D18A75]"
             />
           </div>
 
@@ -177,7 +177,7 @@ export default function CustomerRegisterPage() {
               onChange={(e) => setConfirmPassword(e.target.value)}
               autoComplete="new-password"
               placeholder="Masukkan kembali kata sandi"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
+              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#D18A75]"
             />
           </div>
 
@@ -188,7 +188,7 @@ export default function CustomerRegisterPage() {
           )}
 
           {success && (
-            <div className="border border-[#C8A96E]/20 bg-[#C8A96E]/10 p-3 text-xs leading-6 text-[#C8A96E]">
+            <div className="border border-[#D18A75]/20 bg-[#D18A75]/10 p-3 text-xs leading-6 text-[#D18A75]">
               {success}
             </div>
           )}
@@ -196,7 +196,7 @@ export default function CustomerRegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#C8A96E] px-5 py-4 text-xs font-semibold tracking-[0.22em] text-[#0D0E11] transition hover:bg-[#E4D1A5] disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full bg-[#D18A75] px-5 py-4 text-xs font-semibold tracking-[0.22em] text-[#171C19] transition hover:bg-[#D18A75] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "MEMBUAT AKUN..." : "BUAT AKUN"}
           </button>
@@ -205,7 +205,7 @@ export default function CustomerRegisterPage() {
             Sudah memiliki akun?{" "}
             <Link
               href="/account/login"
-              className="text-[#C8A96E] hover:text-white"
+              className="text-[#D18A75] hover:text-white"
             >
               Masuk
             </Link>
