@@ -57,7 +57,7 @@ export async function GET() {
 
       supabase
         .from("vehicle_enquiries")
-        .select("id, vehicle_slug, vehicle_name, enquiry_type, message, status, created_at, updated_at, approval_status, scheduled_at, inspection_fee_amount, inspection_payment_status, dp_amount, dp_payment_status")
+        .select("id, vehicle_slug, vehicle_name, enquiry_type, message, status, created_at, updated_at, approval_status, scheduled_at, inspection_fee_amount, inspection_payment_status, dp_amount, dp_payment_status, final_payment_amount, final_payment_status, final_payment_due_at, handover_scheduled_at, handover_location, handover_status, handover_completed_at, handover_note")
         .eq("customer_id", customer.id)
         .order("created_at", { ascending: false }),
 
@@ -94,6 +94,8 @@ export async function GET() {
         latestProofByPayment.get(`${item.id}:inspection_fee`)?.review_note ?? null,
       dp_payment_review_note:
         latestProofByPayment.get(`${item.id}:down_payment`)?.review_note ?? null,
+      final_payment_review_note:
+        latestProofByPayment.get(`${item.id}:final_payment`)?.review_note ?? null,
     }));
 
     const conversationIds = (conversations || []).map(
