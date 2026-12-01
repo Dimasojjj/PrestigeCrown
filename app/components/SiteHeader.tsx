@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { createSupabaseAuthBrowser } from "@/lib/supabase/auth-browser";
 
@@ -188,6 +188,7 @@ function CountBadge({ count }: { count: number }) {
 
 export default function SiteHeader() {
   const router = useRouter();
+  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountDestination, setAccountDestination] = useState<"/admin" | "/account" | null>(null);
@@ -320,7 +321,7 @@ export default function SiteHeader() {
           <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex">
             <Link href="/" className="pc-nav-link">Home</Link>
             <Link href="/shop" className="pc-nav-link">Collection</Link>
-            <Link href="/#experience" className="pc-nav-link">Experience</Link>
+            <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="pc-nav-link">Experience</Link>
             <Link href="/about" className="pc-nav-link">About</Link>
             <Link href="/auctions" className="pc-nav-link">Auction</Link>
           </nav>
