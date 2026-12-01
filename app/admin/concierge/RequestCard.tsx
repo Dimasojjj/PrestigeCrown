@@ -53,10 +53,10 @@
   ];
 
   const statusLabels: Record<string, string> = {
-    pending: "Menunggu",
+    pending: "Pending",
     processing: "Diproses",
     replied: "Dibalas",
-    completed: "Selesai",
+    completed: "Completed",
     cancelled: "Dibatalkan",
   };
 
@@ -133,10 +133,10 @@
     const displayStatusLabels: Record<string, string> =
       enquiryType === "test_drive"
         ? {
-            pending: "Menunggu konfirmasi",
-            processing: "Disetujui",
-            replied: "Jadwal diperbarui",
-            completed: "Selesai",
+            pending: "Pending konfirmasi",
+            processing: "Approved",
+            replied: "Schedule updated",
+            completed: "Completed",
             cancelled: "Dibatalkan",
           }
         : statusLabels;
@@ -195,7 +195,7 @@ useEffect(() => {
           throw new Error(result.message || "Failed to update status.");
         }
 
-        setSuccessMessage("Status permintaan berhasil diperbarui.");
+        setSuccessMessage("Request status updated successfully.");
       } catch (err) {
         setStatus(previousStatus);
         setError(
@@ -209,7 +209,7 @@ useEffect(() => {
     const loadMessages = useCallback(
       async (showRefresh = false) => {
         if (!conversationId) {
-          setChatError("Conversation belum terhubung dengan permintaan ini.");
+          setChatError("This conversation is not linked to the request.");
           return;
         }
 
@@ -295,7 +295,7 @@ useEffect(() => {
         });
 
         setReply("");
-        setSuccessMessage("Balasan berhasil dikirim.");
+        setSuccessMessage("Reply sent successfully.");
 
         if (result.request_status_updated) {
           setStatus("replied");
@@ -591,7 +591,7 @@ useEffect(() => {
                 <div className="rounded-lg border border-white/[0.06] bg-[#101416] p-4">
                   <p className="text-[10px] text-white/35">ENQUIRY TYPE</p>
                   <p className="mt-2 text-sm capitalize text-white">
-                    {enquiryType === "test_drive" ? "Jadwal test drive" : enquiryType?.replaceAll("_", " ") || "Belum ditentukan"}
+                    {enquiryType === "test_drive" ? "Test drive schedule" : enquiryType?.replaceAll("_", " ") || "Not specified"}
                   </p>
                 </div>
               )}
@@ -603,7 +603,7 @@ useEffect(() => {
               </p>
               <div className="rounded-lg border border-white/[0.06] bg-[#101416] p-4">
                 <p className="whitespace-pre-wrap text-sm leading-relaxed text-white/70">
-                  {note || "Tidak ada pesan tambahan."}
+                  {note || "No additional message."}
                 </p>
               </div>
             </div>
