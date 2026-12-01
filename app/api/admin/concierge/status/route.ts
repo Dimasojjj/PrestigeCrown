@@ -192,9 +192,12 @@ const { id, category, status, workflow } = body;
         if (effectiveFinalStatus !== "verified") return NextResponse.json({ success: false, message: "The final payment must be verified before handover can be scheduled or completed." }, { status: 409 });
         if (!effectiveHandoverAt || !effectiveHandoverLocation) return NextResponse.json({ success: false, message: "Set the handover date, time, and location first." }, { status: 400 });
       }
+      if (previous.handover_status === "completed" && effectiveHandoverStatus !== "completed") {
+        return NextResponse.json({ success: false, message: "A completed handover cannot be reopened or cancelled." }, { status: 409 });
+      }
       if (effectiveHandoverStatus === "completed") {
-        if (previous.handover_status !== "scheduled" && updatePayload.handover_status !== "scheduled") return NextResponse.json({ success: false, message: "Only a scheduled handover can be marked as completed." }, { status: 409 });
-        updatePayload.handover_completed_at = new Date().toISOString();
+        if (previous.handover_status !== "scheduled" && previous.handover_status !== "completed" && updatePayload.handover_status !== "scheduled") return NextResponse.json({ success: false, message: "Only a scheduled handover can be marked as completed." }, { status: 409 });
+        if (previous.handover_status !== "completed") updatePayload.handover_completed_at = new Date().toISOString();
       } else if (updatePayload.handover_status !== undefined) {
         updatePayload.handover_completed_at = null;
       }
@@ -230,6 +233,7 @@ const { id, category, status, workflow } = body;
       if (changes.length) {
         const rows = changes.map(([field, value]) => ({
           enquiry_id: id,
+          changed_by: user.id,
           field_name: field,
           old_value: (previous as Record<string, unknown>)[field] == null ? null : String((previous as Record<string, unknown>)[field]),
           new_value: value == null ? null : String(value),
