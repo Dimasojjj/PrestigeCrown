@@ -478,11 +478,17 @@ export default function ComparePage() {
                   onClick={() => addCar(car.slug)}
                   className="group flex items-center gap-4 border border-[#e8e7e1] p-3 text-left transition hover:border-[#a18a5c] hover:bg-[#faf9f5]"
                 >
-                  <img
-                    src={car.image}
-                    alt={car.name}
-                    className="h-20 w-28 shrink-0 object-cover"
-                  />
+                  {car.image ? (
+                    <img
+                      src={car.image}
+                      alt={car.name}
+                      className="h-20 w-28 shrink-0 object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-20 w-28 shrink-0 items-center justify-center bg-[#E9E5DC] px-2 text-center text-[10px] font-semibold tracking-[.08em] text-[#626B70]">
+                      PHOTO NOT AVAILABLE
+                    </span>
+                  )}
 
                   <span className="min-w-0 flex-1">
                     <span className="block text-[10px] tracking-[.14em] text-[#80642E]">
@@ -562,11 +568,17 @@ export default function ComparePage() {
                   className="group overflow-hidden border border-[#e5e4de] bg-white"
                 >
                   <div className="relative overflow-hidden bg-[#eeeee9]">
-                    <img
-                      src={car.image}
-                      alt={car.name}
-                      className="aspect-[1.55/1] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                    />
+                    {car.image ? (
+                      <img
+                        src={car.image}
+                        alt={car.name}
+                        className="aspect-[1.55/1] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <div className="flex aspect-[1.55/1] w-full items-center justify-center bg-[#E9E5DC] text-xs font-semibold tracking-[.12em] text-[#626B70]">
+                        PHOTO NOT AVAILABLE
+                      </div>
+                    )}
 
                     <span className="absolute left-4 top-4 bg-[#17191b]/90 px-3 py-2 text-[10px] font-semibold tracking-[.15em] text-white">
                       VEHICLE 0{index + 1}
