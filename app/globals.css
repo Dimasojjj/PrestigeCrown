@@ -38,8 +38,8 @@ html {
 body {
   min-height: 100%;
   margin: 0;
-  background: var(--pc-bg-dark);
-  color: var(--pc-text-on-dark);
+  background: var(--pc-bg-light);
+  color: var(--pc-text-on-light);
   font-family: var(--pc-font-interface);
   font-size: 16px;
   line-height: 1.65;
@@ -524,7 +524,7 @@ a {
 
 /* COLLECTOR'S WORLD FOUNDATION */
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -559,3 +559,94 @@ time,
     line-height: 1.6;
   }
 }
+
+
+/* EDITORIAL SYSTEM — consistent across customer-facing pages */
+.pc-editorial-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.pc-section-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--pc-color-oxide);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.pc-section-index::before {
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.pc-editorial-title {
+  max-width: 980px;
+  font-size: clamp(2.5rem, 6vw, 6.5rem);
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+
+.pc-editorial-copy {
+  max-width: 620px;
+  color: var(--pc-color-muted-graphite);
+  font-size: clamp(13px, 1.2vw, 15px);
+  line-height: 1.85;
+}
+
+.pc-image-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--pc-color-racing-green);
+}
+
+.pc-image-frame img,
+.pc-image-frame > div {
+  transition: transform 900ms var(--pc-ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pc-image-frame:hover img,
+  .pc-image-frame:hover > div {
+    transform: scale(1.035);
+  }
+}
+
+.pc-editorial-rule {
+  border-color: rgb(37 45 40 / 15%);
+}
+
+.pc-dark-surface {
+  background: var(--pc-color-archive-ink);
+  color: var(--pc-color-archive-paper);
+}
+
+.pc-light-surface {
+  background: var(--pc-color-limestone);
+  color: var(--pc-color-carbon-text);
+}
+
+.pc-paper-surface {
+  background: var(--pc-color-archive-paper);
+  color: var(--pc-color-carbon-text);
+}
+
+.pc-accent-text {
+  color: var(--pc-color-oxide);
+}
+
+.pc-nav-link {
+  letter-spacing: .16em;
+}
+
+@media (max-width: 767px) {
+  .pc-editorial-title {
+    font-size: clamp(2.5rem, 12vw, 4.25rem);
+  }
+}
+
