@@ -23,8 +23,16 @@ type ModelViewerMaterial = {
   };
 };
 
+type CameraOrbit = { theta: number; phi: number; radius: number };
 type ModelViewerElement = HTMLElement & {
   model?: { materials?: ModelViewerMaterial[] };
+  availableAnimations?: string[];
+  animationName?: string;
+  paused?: boolean;
+  play?: () => void;
+  pause?: () => void;
+  getCameraOrbit?: () => CameraOrbit;
+  setCameraOrbit?: (orbit: string) => void;
 };
 
 const paintFactors: Record<string, [number, number, number, number]> = {
@@ -48,10 +56,10 @@ const interiorFactors: Record<string, [number, number, number, number]> = {
 };
 
 const cameraViews = [
-  { label: "FRONT", orbit: "0deg 75deg 105%" },
-  { label: "SIDE", orbit: "90deg 75deg 105%" },
-  { label: "REAR", orbit: "180deg 75deg 105%" },
-  { label: "RESET", orbit: "45deg 75deg 105%" },
+  { label: "DEPAN", orbit: "0deg 75deg 105%" },
+  { label: "SAMPING", orbit: "90deg 75deg 105%" },
+  { label: "BELAKANG", orbit: "180deg 75deg 105%" },
+  { label: "ATAS", orbit: "0deg 25deg 115%" },
 ] as const;
 
 export default function VehicleModelViewer({
@@ -64,13 +72,19 @@ export default function VehicleModelViewer({
   const [scriptFailed, setScriptFailed] = useState(false);
   const [modelLoaded, setModelLoaded] = useState(false);
   const [modelFailed, setModelFailed] = useState(false);
-  const [cameraOrbit, setCameraOrbit] = useState<string>("45deg 75deg 105%");
+  const [cameraOrbit, setCameraOrbit] = useState("45deg 75deg 105%");
+  const [availableAnimations, setAvailableAnimations] = useState<string[]>([]);
+  const [activeAnimation, setActiveAnimation] = useState("");
+  const [animationPlaying, setAnimationPlaying] = useState(false);
   const modelViewerRef = useRef<ModelViewerElement | null>(null);
 
   useEffect(() => {
     setModelLoaded(false);
     setModelFailed(false);
     setCameraOrbit("45deg 75deg 105%");
+    setAvailableAnimations([]);
+    setActiveAnimation("");
+    setAnimationPlaying(false);
   }, [modelUrl]);
 
   useEffect(() => {
@@ -86,47 +100,54 @@ export default function VehicleModelViewer({
     for (const material of materials) {
       const name = material.name?.toLowerCase() || "";
       let factor: [number, number, number, number] | undefined;
-
-      if (/body|paint|exterior|carros/.test(name)) {
-        factor = paintFactors[paint];
-      } else if (/wheel|rim/.test(name)) {
-        factor = wheelFactors[wheel];
-      } else if (/interior|seat|dashboard|trim/.test(name)) {
-        factor = interiorFactors[interior];
-      }
-
+      if (/body|paint|exterior|carros/.test(name)) factor = paintFactors[paint];
+      else if (/wheel|rim/.test(name)) factor = wheelFactors[wheel];
+      else if (/interior|seat|dashboard|trim/.test(name)) factor = interiorFactors[interior];
       if (factor) material.pbrMetallicRoughness?.setBaseColorFactor?.(factor);
     }
   }, [configuration?.paint, configuration?.wheel, configuration?.interior, modelLoaded]);
 
+  const setView = (orbit: string) => {
+    setCameraOrbit(orbit);
+    modelViewerRef.current?.setCameraOrbit?.(orbit);
+  };
+
+  const changeZoom = (direction: -1 | 1) => {
+    const viewer = modelViewerRef.current;
+    const current = viewer?.getCameraOrbit?.();
+    const currentRadius = current?.radius || 1.05;
+    const nextRadius = Math.min(1.8, Math.max(0.7, currentRadius + direction * 0.15));
+    const theta = current?.theta ?? (45 * Math.PI) / 180;
+    const phi = current?.phi ?? (75 * Math.PI) / 180;
+    const degrees = (value: number) => (value * 180) / Math.PI;
+    const orbit = `${degrees(theta)}deg ${degrees(phi)}deg ${Math.round(nextRadius * 100)}%`;
+    setView(orbit);
+  };
+
+  const handleModelLoad = () => {
+    setModelLoaded(true);
+    setModelFailed(false);
+    const animations = modelViewerRef.current?.availableAnimations || [];
+    setAvailableAnimations(animations);
+    if (animations.length) {
+      setActiveAnimation(animations[0]);
+      modelViewerRef.current!.animationName = animations[0];
+    }
+  };
+
   if (!modelUrl) {
     return (
-      <div className="relative h-full min-h-[280px] w-full overflow-hidden bg-[#E7E3D9]">
-        {imageUrl ? (
-          <img src={imageUrl} alt={alt} className="h-full w-full object-contain" />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#F3F0E8] text-[9px] tracking-[.2em] text-[#626B70]">
-            PRESTIGE CROWN
-          </div>
-        )}
-        <span className="absolute bottom-4 left-4 border border-[#202527]/15 bg-white/85 px-3 py-2 text-[8px] font-semibold tracking-[.16em] text-[#4D575B]">
-          PHOTO VIEW
-        </span>
+      <div className="relative flex h-full min-h-[280px] w-full items-center justify-center overflow-hidden bg-[#171D20]">
+        {imageUrl ? <img src={imageUrl} alt={alt} className="h-full w-full object-contain" /> : <span className="text-sm text-white/50">Model 3D belum tersedia</span>}
+        <span className="absolute bottom-4 left-4 border border-white/20 bg-[#101416]/85 px-3 py-2 text-[10px] text-white">PHOTO VIEW</span>
       </div>
     );
   }
 
   const showFallback = scriptFailed || modelFailed;
-  const statusLabel = scriptFailed
-    ? "3D VIEWER COULD NOT START"
-    : modelFailed
-      ? "MODEL COULD NOT LOAD — PHOTO SHOWN"
-      : modelLoaded
-        ? "DRAG TO EXPLORE · PINCH TO ZOOM"
-        : "PREPARING 3D MODEL";
 
   return (
-    <div className="relative h-full min-h-[280px] w-full overflow-hidden bg-[#E7E3D9]">
+    <div className="pc-model-studio relative h-full min-h-[280px] w-full overflow-hidden">
       <Script
         src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"
         type="module"
@@ -135,17 +156,16 @@ export default function VehicleModelViewer({
         onError={() => setScriptFailed(true)}
       />
 
-      {imageUrl ? (
-        <img
-          src={imageUrl}
-          alt={alt}
-          className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
-          style={{ opacity: modelLoaded && !modelFailed ? 0 : 1 }}
-          loading="lazy"
-        />
-      ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#F3F0E8] text-[9px] tracking-[.2em] text-[#626B70]">
-          PRESTIGE CROWN
+      <div className="pc-model-studio__architecture absolute inset-0" aria-hidden="true">
+        <span className="pc-model-studio__light" />
+        <span className="pc-model-studio__floor" />
+        <span className="pc-model-studio__plinth" />
+      </div>
+
+      {showFallback && imageUrl && (
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#171D20] p-5">
+          <img src={imageUrl} alt={alt} className="h-full w-full object-contain" />
+          <span className="absolute bottom-4 left-4 border border-white/20 bg-[#101416]/90 px-3 py-2 text-[10px] text-white">PHOTO FALLBACK · 3D TIDAK TERSEDIA</span>
         </div>
       )}
 
@@ -153,31 +173,31 @@ export default function VehicleModelViewer({
         ? createElement("model-viewer", {
             ref: modelViewerRef,
             src: modelUrl,
-            poster: imageUrl || undefined,
             alt,
             "camera-controls": "true",
-            "interaction-prompt": "auto",
-            "shadow-intensity": "0.65",
-            exposure: "0.95",
+            "interaction-prompt": "none",
+            "shadow-intensity": "1",
+            "shadow-softness": "0.85",
+            exposure: "1.05",
             "environment-image": "neutral",
+            "tone-mapping": "commerce",
             loading: "lazy",
             reveal: "auto",
             "camera-orbit": cameraOrbit,
             "min-camera-orbit": "auto 15deg 70%",
             "max-camera-orbit": "auto 150deg 180%",
+            "disable-pan": "false",
             style: {
               position: "absolute",
               inset: 0,
+              zIndex: 2,
               width: "100%",
               height: "100%",
               background: "transparent",
               touchAction: "pan-y",
               opacity: showFallback ? 0 : 1,
             },
-            onLoad: () => {
-              setModelLoaded(true);
-              setModelFailed(false);
-            },
+            onLoad: handleModelLoad,
             onError: () => {
               setModelFailed(true);
               setModelLoaded(false);
@@ -185,43 +205,49 @@ export default function VehicleModelViewer({
           })
         : null}
 
-      {!modelLoaded && (
-        <div className="absolute inset-x-4 bottom-4 z-10 flex items-center justify-between gap-3 border border-white/70 bg-white/90 px-3 py-2.5 backdrop-blur">
-          <span className="text-[8px] font-semibold tracking-[.13em] text-[#4D575B]">
-            {statusLabel}
-          </span>
-          {!showFallback && <span className="pc-skeleton pc-skeleton--light h-2 w-14 shrink-0" />}
+      {!modelLoaded && !showFallback && (
+        <div className="absolute inset-x-4 bottom-5 z-10 flex items-center gap-3 border border-white/15 bg-[#101416]/85 px-4 py-3 text-white backdrop-blur-sm">
+          <span className="pc-skeleton h-2 w-2 rounded-full" />
+          <span className="text-[10px] tracking-[.12em]">{scriptFailed ? "3D VIEWER TIDAK DAPAT DIMUAT" : "MENYIAPKAN MODEL 3D"}</span>
         </div>
       )}
 
       {modelLoaded && !modelFailed && (
-        <div
-          className="absolute bottom-4 right-4 z-10 flex max-w-[calc(100%-2rem)] flex-wrap justify-end gap-1 border border-white/60 bg-white/90 p-1 backdrop-blur"
-          role="group"
-          aria-label="3D camera viewpoints"
-        >
-          {cameraViews.map((view) => (
-            <button
-              key={view.label}
-              type="button"
-              onClick={() => setCameraOrbit(view.orbit)}
-              aria-label={`Set camera view to ${view.label.toLowerCase()}`}
-              aria-pressed={cameraOrbit === view.orbit}
-              className={`min-h-11 px-3 text-[8px] font-semibold tracking-[.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A66A] ${
-                cameraOrbit === view.orbit
-                  ? "bg-[#101416] text-white"
-                  : "text-[#4D575B] hover:bg-[#E7E3D9]"
-              }`}
-            >
-              {view.label}
-            </button>
-          ))}
-        </div>
-      )}
+        <>
+          <div className="absolute left-4 top-4 z-10 flex items-center gap-2 border border-white/15 bg-[#101416]/75 px-3 py-2 text-[9px] tracking-[.14em] text-white backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C5A66A]" />
+            INTERACTIVE MODEL
+          </div>
 
-      <span className="absolute left-4 top-4 z-10 border border-[#202527]/15 bg-white/85 px-3 py-2 text-[8px] font-semibold tracking-[.16em] text-[#4D575B]">
-        INTERACTIVE 3D
-      </span>
+          <div className="absolute inset-x-3 bottom-3 z-10 flex flex-col gap-2 sm:inset-x-5 sm:bottom-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Sudut pandang model">
+                {cameraViews.map((view) => (
+                  <button key={view.label} type="button" onClick={() => setView(view.orbit)} aria-pressed={cameraOrbit === view.orbit} className={`min-h-10 px-3 text-[9px] font-semibold tracking-[.08em] transition ${cameraOrbit === view.orbit ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>
+                    {view.label}
+                  </button>
+                ))}
+              </div>
+              <div className="flex gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Zoom model">
+                <button type="button" onClick={() => changeZoom(-1)} aria-label="Perkecil model" className="h-10 w-10 text-lg text-white transition hover:bg-white/10">−</button>
+                <button type="button" onClick={() => changeZoom(1)} aria-label="Perbesar model" className="h-10 w-10 text-lg text-white transition hover:bg-white/10">+</button>
+              </div>
+            </div>
+            {availableAnimations.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 border border-white/15 bg-[#101416]/85 p-2 backdrop-blur-sm">
+                <label htmlFor="pc-model-animation" className="px-2 text-[9px] tracking-[.1em] text-white/70">ANIMASI MODEL</label>
+                <select id="pc-model-animation" value={activeAnimation} onChange={(event) => { setActiveAnimation(event.target.value); if (modelViewerRef.current) modelViewerRef.current.animationName = event.target.value; setAnimationPlaying(false); }} className="min-h-10 min-w-0 flex-1 bg-[#252D30] px-3 text-xs text-white">
+                  {availableAnimations.map((name) => <option key={name} value={name}>{name}</option>)}
+                </select>
+                <button type="button" onClick={() => { const viewer = modelViewerRef.current; if (!viewer) return; if (animationPlaying) viewer.pause?.(); else viewer.play?.(); setAnimationPlaying(!animationPlaying); }} className="min-h-10 border border-[#C5A66A] px-4 text-[9px] font-semibold tracking-[.1em] text-[#E7D5AE] hover:bg-[#C5A66A] hover:text-[#101416]">
+                  {animationPlaying ? "JEDA ANIMASI" : "PUTAR ANIMASI"}
+                </button>
+              </div>
+            )}
+            <p className="px-1 text-[9px] tracking-[.08em] text-white/60">Seret untuk mengitari kendaraan · scroll atau gunakan + / − untuk zoom</p>
+          </div>
+        </>
+      )}
     </div>
   );
 }
