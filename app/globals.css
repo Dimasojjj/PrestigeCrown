@@ -1610,3 +1610,153 @@ a:hover .pc-brand-submark {
     transition: none !important;
   }
 }
+
+
+/* SESSION 07 — MOBILE-FIRST REFINEMENT */
+@media (max-width: 640px) {
+  /* Keep the header controls comfortably tappable without crowding the wordmark. */
+  .pc-glass .pc-brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .pc-glass .pc-brand-mark svg {
+    width: 26px;
+    height: 26px;
+  }
+  .pc-glass .pc-brand-wordmark {
+    font-size: 12px;
+    letter-spacing: .19em;
+  }
+  .pc-glass .pc-brand-submark {
+    font-size: 8px;
+    letter-spacing: .4em;
+  }
+  .pc-glass a[aria-label^="Wishlist"],
+  .pc-glass a[aria-label^="Compare"],
+  .pc-glass button[aria-label^="Pemberitahuan"] {
+    width: 34px;
+    min-width: 34px;
+    height: 42px;
+  }
+  .pc-glass button[aria-label="Open navigation"],
+  .pc-glass button[aria-label="Close navigation"] {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* Menu content respects the fixed header and device safe-area. */
+  .pc-glass + .fixed,
+  .pc-glass ~ .fixed {
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .pc-experience-opening {
+    min-height: 620px;
+    min-height: 76svh;
+    padding-top: calc(var(--pc-header-height, 68px) + 72px);
+    padding-bottom: max(44px, env(safe-area-inset-bottom));
+  }
+  .pc-experience-opening h1 {
+    max-width: 11ch;
+    font-size: clamp(3rem, 13vw, 5.2rem);
+    line-height: .92;
+    overflow-wrap: anywhere;
+  }
+  .pc-experience-principles__orbit {
+    opacity: .65;
+  }
+  .pc-experience-principle {
+    overflow-wrap: anywhere;
+  }
+
+  /* The 3D viewer stays usable on touch screens; controls wrap into full tap targets. */
+  .pc-model-studio {
+    min-height: 300px;
+  }
+  .pc-model-studio model-viewer {
+    min-height: 300px;
+    touch-action: pan-y;
+  }
+  .pc-model-control {
+    min-height: 44px;
+    flex: 1 1 calc(50% - 8px);
+    padding-inline: 9px;
+    font-size: 8px;
+    letter-spacing: .06em;
+  }
+  .pc-model-studio__light {
+    filter: blur(42px);
+  }
+
+  /* Keep gallery and collection controls from causing horizontal overflow. */
+  .pc-gallery-lightbox {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .pc-vehicle-card {
+    min-width: 0;
+  }
+  .pc-vehicle-card__media {
+    touch-action: manipulation;
+  }
+  .pc-about-cta {
+    min-height: 46px;
+    padding-inline: 14px;
+    font-size: 8px;
+    letter-spacing: .1em;
+  }
+}
+
+@media (max-width: 380px) {
+  .pc-glass .pc-brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .pc-glass .pc-brand-mark svg {
+    width: 23px;
+    height: 23px;
+  }
+  .pc-glass .pc-brand-wordmark {
+    font-size: 10px;
+    letter-spacing: .16em;
+  }
+  .pc-glass .pc-brand-submark {
+    font-size: 7px;
+    letter-spacing: .34em;
+  }
+  .pc-glass .pc-brand-mark + span {
+    gap: 0;
+  }
+  .pc-model-control {
+    flex-basis: 100%;
+  }
+  .pc-experience-opening h1 {
+    font-size: clamp(2.7rem, 12vw, 3.6rem);
+  }
+}
+
+/* Hover depth is intentionally reserved for pointer devices; touch gets clear pressed states. */
+@media (hover: none), (pointer: coarse) {
+  .pc-vehicle-card,
+  .pc-route-card,
+  .pc-about-principle,
+  .pc-about-identity-card,
+  .pc-experience-principle {
+    transform: none;
+  }
+  .pc-vehicle-card:active .pc-vehicle-card__image {
+    transform: scale(1.025);
+  }
+  .pc-route-card:active,
+  .pc-about-cta:active,
+  .pc-model-control:active {
+    opacity: .86;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-branded-loading__light,
+  .pc-model-studio__light {
+    filter: none;
+  }
+}
