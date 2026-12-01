@@ -84,16 +84,16 @@ function parseNumericMetric(value: string): number | null {
 
   const normalized = match[0]
     .replace(/\.(?=\d{3}(?:\D|$))/g, "")
-    .replace(/,(?=\\d{3}(?:\\D|$))/g, "")
+    .replace(/,(?=\d{3}(?:\D|$))/g, "")
     .replace(",", ".");
   const parsed = Number(normalized);
 
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-function SectionLabel({ children }: { children: React.ReactNode }) {
+function SectionLabel({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <p className="text-[9px] font-semibold uppercase tracking-[.25em] text-[#b49a62]">
+    <p className={`text-[9px] font-semibold uppercase tracking-[.25em] ${light ? "text-[#C5A66A]" : "text-[#80642E]"}`}>
       {children}
     </p>
   );
@@ -278,7 +278,7 @@ export default function ComparePage() {
   const highestPower = powerValues.length ? Math.max(...powerValues) : null;
   const lowestMileage = mileageValues.length ? Math.min(...mileageValues) : null;
   const newestYear = yearValues.length ? Math.max(...yearValues) : null;
-  const priceSpread = lowestPrice !== null && highestPrice !== null
+  const priceSpread = pricedCars.length >= 2 && lowestPrice !== null && highestPrice !== null
     ? highestPrice - lowestPrice
     : null;
 
@@ -377,7 +377,7 @@ export default function ComparePage() {
 
         <div className="relative mx-auto max-w-[1500px]">
           <div className="flex flex-wrap items-center justify-between gap-5">
-            <SectionLabel>PRESTIGE CROWN / VEHICLE COMPARISON</SectionLabel>
+            <SectionLabel light>PRESTIGE CROWN / VEHICLE COMPARISON</SectionLabel>
 
             <span className="text-[9px] tracking-[.17em] text-white/40">
               {selectedCars.length} / {MAX_COMPARE} VEHICLES SELECTED
@@ -472,7 +472,9 @@ export default function ComparePage() {
               </div>
 
               <div className="w-full sm:w-72">
+                <label htmlFor="compare-vehicle-search" className="mb-2 block text-xs font-medium text-[#202527]">Search collection</label>
                 <input
+                  id="compare-vehicle-search"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search name, brand, category..."
@@ -585,7 +587,7 @@ export default function ComparePage() {
                     <button
                       onClick={() => removeCar(car.slug)}
                       aria-label={`Remove ${car.name}`}
-                      className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-sm transition hover:bg-red-600 hover:text-white"
+                      className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-sm transition hover:bg-red-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
                     >
                       ×
                     </button>
@@ -724,7 +726,7 @@ export default function ComparePage() {
                 </div>
 
                 <p className="text-[9px] tracking-[.13em] text-[#92928c]">
-                  {selectedCars.length} VEHICLES / {specs.length} SPECIFICATIONS
+                  {selectedCars.length} VEHICLES / {specs.length + 1} SPECIFICATIONS
                 </p>
               </div>
 
@@ -830,7 +832,7 @@ export default function ComparePage() {
             <section className="mt-16 overflow-hidden bg-[#17191b] px-6 py-12 text-white md:px-12 md:py-16">
               <div className="grid items-end gap-8 md:grid-cols-[1fr_auto]">
                 <div>
-                  <SectionLabel>04 / YOUR NEXT JOURNEY</SectionLabel>
+                  <SectionLabel light>04 / YOUR NEXT JOURNEY</SectionLabel>
                   <h2 className="mt-5 max-w-2xl text-3xl font-light leading-tight tracking-[-.04em] md:text-5xl">
                     Found the one that speaks to you?
                   </h2>
