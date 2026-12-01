@@ -29,6 +29,16 @@ type Vehicle = {
   interior_trim: string;
 };
 
+function getStatusLabel(status: string) {
+  switch (status) {
+    case "published": return "Available";
+    case "coming_soon": return "Coming soon";
+    case "reserved": return "Reserved";
+    case "sold": return "Sold";
+    default: return "Not recorded";
+  }
+}
+
 function formatPrice(price: number) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -49,6 +59,7 @@ const specs: Spec[] = [
   { label: "MODEL YEAR", getValue: (car) => car.year > 0 ? String(car.year) : "Not recorded" },
   { label: "CATEGORY", getValue: (car) => car.category },
   { label: "CONDITION", getValue: (car) => car.condition },
+  { label: "AVAILABILITY", getValue: (car) => getStatusLabel(car.status) },
   { label: "ENGINE POWER", getValue: (car) => car.power },
   { label: "TRANSMISSION", getValue: (car) => car.transmission },
   { label: "MILEAGE", getValue: (car) => car.mileage },
@@ -611,7 +622,7 @@ export default function ComparePage() {
                         <p className="text-[10px] tracking-[.13em] text-[#626B70]">
                           YEAR
                         </p>
-                        <p className="mt-2 text-xs">{car.year}</p>
+                        <p className="mt-2 text-xs">{car.year > 0 ? car.year : "Not recorded"}</p>
                       </div>
                       <div>
                         <p className="text-[10px] tracking-[.13em] text-[#626B70]">
@@ -643,7 +654,7 @@ export default function ComparePage() {
                     ADD ANOTHER VEHICLE
                   </span>
                   <span className="mt-2 text-[10px] text-[#626B70]">
-                    {MAX_COMPARE - selectedCars.length} slot available
+                    {MAX_COMPARE - selectedCars.length} {MAX_COMPARE - selectedCars.length === 1 ? "slot" : "slots"} available
                   </span>
                 </button>
               )}
@@ -734,13 +745,14 @@ export default function ComparePage() {
                 <table className="w-full min-w-[650px] border-collapse text-left">
                   <thead>
                     <tr className="bg-[#17191b] text-white">
-                      <th className="w-36 px-5 py-5 text-[10px] font-semibold tracking-[.16em] md:w-48">
+                      <th scope="col" className="sticky left-0 z-10 w-36 bg-[#17191b] px-5 py-5 text-[10px] font-semibold tracking-[.16em] md:w-48">
                         SPECIFICATION
                       </th>
 
                       {selectedCars.map((car) => (
                         <th
                           key={car.slug}
+                          scope="col"
                           className="min-w-44 border-l border-white/10 px-5 py-5"
                         >
                           <span className="block text-[10px] font-medium tracking-[.14em] text-[#b49a62]">
@@ -763,14 +775,14 @@ export default function ComparePage() {
                           key={spec.label}
                           className="border-b border-[#eeede8] last:border-0"
                         >
-                          <td className="bg-[#f8f8f6] px-5 py-5 text-[10px] font-semibold tracking-[.13em] text-[#626B70]">
+                          <th scope="row" className="sticky left-0 z-[1] bg-[#f8f8f6] px-5 py-5 text-[10px] font-semibold tracking-[.13em] text-[#626B70]">
                             <span>{spec.label}</span>
                             {different && (
                               <span className="mt-2 block text-[10px] font-semibold tracking-[.1em] text-[#80642E]">
                                 DIFFERENT
                               </span>
                             )}
-                          </td>
+                          </th>
 
                           {selectedCars.map((car) => {
                             const highlight = getHighlight(car, spec);
