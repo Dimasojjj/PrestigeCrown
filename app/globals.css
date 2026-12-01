@@ -1018,3 +1018,222 @@ time,
     transition-duration: .01ms !important;
   }
 }
+
+
+/* SESSION 02 — COLLECTOR'S MOTION LANGUAGE */
+.pc-route-transition {
+  min-height: 100%;
+  animation: pc-route-arrive 240ms cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes pc-route-arrive {
+  from { opacity: .92; }
+  to { opacity: 1; }
+}
+
+/* Crown mark: an authored line reveal, not a bouncing logo. */
+.pc-brand-mark {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+.pc-brand-mark svg path:first-child {
+  stroke-dasharray: 72;
+  stroke-dashoffset: 72;
+  transition: stroke-dashoffset 520ms cubic-bezier(.22,1,.36,1);
+}
+.pc-brand-mark svg path:last-child {
+  transform: scaleX(.35);
+  transform-origin: center;
+  transition: transform 360ms cubic-bezier(.22,1,.36,1);
+}
+.pc-brand-mark:hover,
+a:focus-visible .pc-brand-mark {
+  border-color: #D8C49A;
+  background: rgb(197 166 106 / 9%);
+}
+.pc-brand-mark:hover svg path:first-child,
+a:focus-visible .pc-brand-mark svg path:first-child {
+  stroke-dashoffset: 0;
+}
+.pc-brand-mark:hover svg path:last-child,
+a:focus-visible .pc-brand-mark svg path:last-child {
+  transform: scaleX(1);
+}
+.pc-brand-wordmark,
+.pc-brand-submark {
+  transition: letter-spacing 260ms ease, color 220ms ease;
+}
+a:hover .pc-brand-wordmark {
+  letter-spacing: .25em;
+}
+a:hover .pc-brand-submark {
+  letter-spacing: .56em;
+}
+
+/* Shop vehicle cards: layered depth, precise reveal, useful focus states. */
+.pc-vehicle-card {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(.2,.8,.2,1);
+}
+.pc-vehicle-card__media {
+  isolation: isolate;
+  transform-style: preserve-3d;
+  outline: 1px solid rgb(32 37 39 / 7%);
+  outline-offset: -1px;
+}
+.pc-vehicle-card__media::after {
+  position: absolute;
+  z-index: 1;
+  inset: 12px;
+  border: 1px solid rgb(252 250 245 / 0%);
+  content: "";
+  pointer-events: none;
+  transition: inset 360ms cubic-bezier(.22,1,.36,1), border-color 300ms ease;
+}
+.pc-vehicle-card__image {
+  transform: translateZ(0) scale(1);
+  filter: saturate(.92);
+  transition:
+    transform 780ms cubic-bezier(.16,1,.3,1),
+    filter 480ms ease;
+}
+.pc-vehicle-card__open {
+  transform: translateZ(18px) rotate(0);
+  transition:
+    transform 320ms cubic-bezier(.22,1,.36,1),
+    background-color 220ms ease,
+    color 220ms ease;
+}
+.pc-vehicle-card__action {
+  min-height: 34px;
+  transition: color 160ms ease, letter-spacing 180ms ease, transform 150ms ease;
+}
+.pc-vehicle-card__action:active {
+  transform: scale(.96);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-vehicle-card:hover {
+    transform: translate3d(0,-5px,0);
+  }
+  .pc-vehicle-card:hover .pc-vehicle-card__image {
+    transform: translate3d(0,0,22px) scale(1.065);
+    filter: saturate(1.08) contrast(1.025);
+  }
+  .pc-vehicle-card:hover .pc-vehicle-card__media::after {
+    inset: 8px;
+    border-color: rgb(252 250 245 / 36%);
+  }
+  .pc-vehicle-card:hover .pc-vehicle-card__open {
+    transform: translate3d(-3px,-3px,30px) rotate(-5deg);
+    background: #C5A66A;
+    color: #101416;
+  }
+  .pc-vehicle-card:hover .pc-vehicle-card__action {
+    letter-spacing: .18em;
+  }
+}
+
+/* Home journey cards use a directional reveal instead of identical lift-only hover. */
+.pc-home-journey-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+.pc-home-journey-card::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #C5A66A;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 440ms cubic-bezier(.22,1,.36,1);
+}
+.pc-home-journey-card > * {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-home-journey-card:hover::after {
+    transform: scaleX(1);
+  }
+  .pc-home-journey-card:hover h3 {
+    transform: translate3d(5px,0,0);
+  }
+  .pc-home-journey-card h3 {
+    transition: transform 300ms cubic-bezier(.22,1,.36,1);
+  }
+}
+
+/* Destination cards: a quiet architectural outline and moving arrow. */
+.pc-route-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: perspective(900px) translateZ(0);
+  transition:
+    transform 360ms cubic-bezier(.22,1,.36,1),
+    border-color 260ms ease,
+    background-color 260ms ease,
+    box-shadow 360ms ease;
+}
+.pc-route-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(125deg, rgb(197 166 106 / 10%), transparent 54%);
+  content: "";
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+.pc-route-card svg {
+  transition: transform 320ms cubic-bezier(.22,1,.36,1), color 220ms ease;
+}
+.pc-route-card__title {
+  transition: transform 320ms cubic-bezier(.22,1,.36,1), color 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-route-card:hover {
+    transform: perspective(900px) translate3d(0,-5px,12px);
+    border-color: #C5A66A;
+    background: #FCFAF5;
+    box-shadow: 0 18px 38px rgb(16 20 22 / 9%);
+  }
+  .pc-route-card:hover::before { opacity: 1; }
+  .pc-route-card:hover svg { transform: translate3d(3px,-3px,0) rotate(4deg); color: #8C6D35; }
+  .pc-route-card:hover .pc-route-card__title { transform: translateX(3px); }
+}
+.pc-route-card:active {
+  transform: scale(.985);
+}
+
+/* Focus and touch feedback match the desktop affordance without hover dependence. */
+.pc-vehicle-card__media:focus-visible,
+.pc-route-card:focus-visible {
+  outline: 2px solid #C5A66A;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-route-transition { animation: none; }
+  .pc-brand-mark svg path,
+  .pc-brand-wordmark,
+  .pc-brand-submark,
+  .pc-vehicle-card,
+  .pc-vehicle-card__image,
+  .pc-vehicle-card__media::after,
+  .pc-vehicle-card__open,
+  .pc-home-journey-card::after,
+  .pc-route-card,
+  .pc-route-card::before,
+  .pc-route-card svg,
+  .pc-route-card__title {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
