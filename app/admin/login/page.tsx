@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
       setError(
         err instanceof Error
           ? err.message
-          : "Login gagal. Periksa email dan password."
+          : "Login failed. Check your email and password."
       );
     } finally {
       setLoading(false);
