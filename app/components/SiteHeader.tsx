@@ -368,7 +368,7 @@ export default function SiteHeader() {
               href="/compare"
               aria-label={`Compare, ${compareCount} selected vehicles`}
               title="Compare vehicles"
-              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C5A66A] xl:hidden"
+              className="relative flex h-11 w-11 items-center justify-center text-white/80 transition hover:text-[#C5A66A] xl:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
             >
               <CompareIcon />
               <CountBadge count={compareCount} />
