@@ -91,9 +91,9 @@ function FormField({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-[9px] font-semibold tracking-[.14em] text-[#666862]">
+      <span className="mb-2 block text-[9px] font-semibold tracking-[.14em] text-[#68716B]">
         {label}
-        {required && <span className="ml-1 text-[#9b8252]">*</span>}
+        {required && <span className="ml-1 text-[#A64F3D]">*</span>}
       </span>
       {children}
     </label>
@@ -101,13 +101,13 @@ function FormField({
 }
 
 const inputClass =
-  "w-full border-b border-[#c9c8c1] bg-transparent px-0 py-3 text-sm outline-none transition focus:border-[#9b8252] disabled:opacity-50";
+  "w-full border-b border-[#A9AEA8] bg-transparent px-0 py-3 text-sm outline-none transition focus:border-[#A64F3D] disabled:opacity-50";
 
 function AdminSidebar() {
   return (
-    <aside className="flex flex-col bg-[#17191b] text-white lg:sticky lg:top-0 lg:h-screen">
+    <aside className="flex flex-col bg-[#171C19] text-white lg:sticky lg:top-0 lg:h-screen">
       <div className="border-b border-white/10 px-6 py-7">
-        <p className="text-[9px] font-semibold tracking-[.28em] text-[#d7b76a]">
+        <p className="text-[9px] font-semibold tracking-[.28em] text-[#A64F3D]">
           PRESTIGE CROWN
         </p>
         <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
@@ -123,8 +123,8 @@ function AdminSidebar() {
             aria-current={item.active ? "page" : undefined}
             className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
               item.active
-                ? "bg-[#d7b76a] text-[#17191b]"
-                : "text-white/60 hover:bg-white/5 hover:text-[#d7b76a]"
+                ? "bg-[#A64F3D] text-[#171C19]"
+                : "text-white/60 hover:bg-white/5 hover:text-[#A64F3D]"
             }`}
           >
             <span className="text-base">{item.mark}</span>
@@ -135,7 +135,7 @@ function AdminSidebar() {
 
       <div className="mt-auto border-t border-white/10 p-5">
         <p className="text-[8px] tracking-[.18em] text-white/35">
-          STORE STATUS
+          SHOWROOM STATUS
         </p>
         <p className="mt-2 flex items-center gap-2 text-xs text-white/75">
           <span className="h-1.5 w-1.5 rounded-full bg-[#9eae83]" />
@@ -143,7 +143,7 @@ function AdminSidebar() {
         </p>
         <Link
           href="/"
-          className="mt-6 block text-[9px] tracking-[.15em] text-[#d7b76a] transition hover:text-white"
+          className="mt-6 block text-[9px] tracking-[.15em] text-[#A64F3D] transition hover:text-white"
         >
           ← BACK TO WEBSITE
         </Link>
@@ -195,15 +195,15 @@ function UploadSlot({
 
   return (
     <div
-      className={`overflow-hidden border bg-white transition duration-300 hover:border-[#b49a62] ${
-        isPrimary ? "border-[#b49a62]" : "border-[#deded8]"
+      className={`overflow-hidden border bg-white transition duration-300 hover:border-[#A64F3D] ${
+        isPrimary ? "border-[#A64F3D]" : "border-[#C9C5BA]"
       }`}
     >
       <div
         className={`flex items-center justify-between gap-3 px-4 py-3 ${
           isPrimary
-            ? "bg-[#17191b] text-white"
-            : "bg-[#f5f5f2] text-[#262824]"
+            ? "bg-[#171C19] text-white"
+            : "bg-[#F5F2E9] text-[#202723]"
         }`}
       >
         <div>
@@ -212,7 +212,7 @@ function UploadSlot({
           </p>
           <p
             className={`mt-1 text-[10px] ${
-              isPrimary ? "text-[#d7b76a]" : "text-[#777873]"
+              isPrimary ? "text-[#A64F3D]" : "text-[#68716B]"
             }`}
           >
             {isPrimary
@@ -222,14 +222,14 @@ function UploadSlot({
         </div>
 
         {isPrimary && (
-          <span className="shrink-0 border border-[#d7b76a]/60 px-2 py-1 text-[8px] font-semibold tracking-[.12em] text-[#d7b76a]">
+          <span className="shrink-0 border border-[#A64F3D]/60 px-2 py-1 text-[8px] font-semibold tracking-[.12em] text-[#A64F3D]">
             COVER
           </span>
         )}
       </div>
 
       <label
-        className={`group relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#f0f0ed] ${
+        className={`group relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#E8E3D7] ${
           disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer"
         }`}
       >
@@ -240,19 +240,19 @@ function UploadSlot({
               alt={`Preview gambar ${index + 1}`}
               className="h-full w-full object-cover"
             />
-            <span className="absolute bottom-3 right-3 bg-white/95 px-3 py-2 text-[8px] font-semibold tracking-[.14em] text-[#17191b] shadow-sm">
+            <span className="absolute bottom-3 right-3 bg-white/95 px-3 py-2 text-[8px] font-semibold tracking-[.14em] text-[#171C19] shadow-sm">
               GANTI GAMBAR
             </span>
           </>
         ) : (
           <div className="flex flex-col items-center px-4 text-center">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#c9c8c1] text-xl text-[#777873] transition group-hover:border-[#b49a62] group-hover:text-[#8b713e]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#A9AEA8] text-xl text-[#68716B] transition group-hover:border-[#A64F3D] group-hover:text-[#A64F3D]">
               +
             </span>
-            <span className="mt-4 text-[9px] font-semibold tracking-[.16em] text-[#444640]">
+            <span className="mt-4 text-[9px] font-semibold tracking-[.16em] text-[#424A45]">
               UNGGAH GAMBAR {index + 1}
             </span>
-            <span className="mt-2 text-[10px] text-[#898a84]">
+            <span className="mt-2 text-[10px] text-[#68716B]">
               JPG, PNG atau WEBP · Maks. 5 MB
             </span>
           </div>
@@ -268,7 +268,7 @@ function UploadSlot({
       </label>
 
       <div className="flex items-center justify-between gap-2 px-4 py-3">
-        <p className="min-w-0 truncate text-[10px] text-[#777873]">
+        <p className="min-w-0 truncate text-[10px] text-[#68716B]">
           {slot.file ? slot.file.name : "Belum ada gambar"}
         </p>
 
@@ -277,7 +277,7 @@ function UploadSlot({
             type="button"
             disabled={disabled}
             onClick={() => onChange(null)}
-            className="shrink-0 text-[8px] font-semibold tracking-[.12em] text-[#8b713e] underline underline-offset-4 transition hover:text-[#17191b] disabled:opacity-40"
+            className="shrink-0 text-[8px] font-semibold tracking-[.12em] text-[#A64F3D] underline underline-offset-4 transition hover:text-[#171C19] disabled:opacity-40"
           >
             HAPUS
           </button>
@@ -499,12 +499,12 @@ export default function NewVehicleAdminPage() {
   );
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#17191b] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#E8E3D7] text-[#171C19] lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
       <AdminSidebar />
 
       <section className="min-w-0">
-        <header className="border-b border-[#deddd7] bg-white/90 px-5 py-5 md:px-10">
-          <p className="text-[9px] tracking-[.2em] text-[#9b8252]">
+        <header className="border-b border-[#C9C5BA] bg-white/90 px-5 py-5 md:px-10">
+          <p className="text-[9px] tracking-[.2em] text-[#A64F3D]">
             PRESTIGE CROWN / INVENTORY MANAGEMENT
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
@@ -513,7 +513,7 @@ export default function NewVehicleAdminPage() {
             </h1>
             <Link
               href="/shop"
-              className="border border-[#deddd7] px-4 py-3 text-[8px] font-semibold tracking-[.15em] transition hover:border-[#b49a62] hover:text-[#8b713e]"
+              className="border border-[#C9C5BA] px-4 py-3 text-[8px] font-semibold tracking-[.15em] transition hover:border-[#A64F3D] hover:text-[#A64F3D]"
             >
               VIEW SHOP ↗
             </Link>
@@ -521,11 +521,11 @@ export default function NewVehicleAdminPage() {
         </header>
 
         <div className="mx-auto max-w-[1400px] px-5 py-7 md:px-10 md:py-10">
-          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#deded8] pb-6 sm:flex-row sm:items-end">
+          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#C9C5BA] pb-6 sm:flex-row sm:items-end">
             <div>
               <Link
                 href="/admin/inventory"
-                className="text-[9px] font-semibold tracking-[.14em] text-[#8b713e] transition hover:text-[#17191b]"
+                className="text-[9px] font-semibold tracking-[.14em] text-[#A64F3D] transition hover:text-[#171C19]"
               >
                 ← BACK TO INVENTORY
               </Link>
@@ -534,29 +534,29 @@ export default function NewVehicleAdminPage() {
                 Add a vehicle
               </h2>
 
-              <p className="mt-2 text-sm text-[#777873]">
+              <p className="mt-2 text-sm text-[#68716B]">
                 Tambahkan informasi, spesifikasi, dan galeri foto kendaraan.
               </p>
             </div>
 
-            <span className="w-fit border border-[#d8d7d0] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#777873]">
+            <span className="w-fit border border-[#C9C5BA] px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-[#68716B]">
               PRODUCT SETUP
             </span>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,.9fr)] lg:gap-12">
             <section className="order-2 space-y-5 lg:order-1">
-              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-                <div className="mb-6 flex items-center justify-between border-b border-[#e8e7e2] pb-4">
+              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
+                <div className="mb-6 flex items-center justify-between border-b border-[#C9C5BA] pb-4">
                   <div>
-                    <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+                    <p className="text-[9px] font-semibold tracking-[.2em] text-[#A64F3D]">
                       01 / VEHICLE DETAILS
                     </p>
                     <h3 className="mt-2 text-lg font-medium">
                       Basic information
                     </h3>
                   </div>
-                  <span className="text-[9px] text-[#888982]">
+                  <span className="text-[9px] text-[#68716B]">
                     Required fields *
                   </span>
                 </div>
@@ -633,9 +633,9 @@ export default function NewVehicleAdminPage() {
                 </div>
               </div>
 
-              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-                <div className="mb-6 border-b border-[#e8e7e2] pb-4">
-                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
+                <div className="mb-6 border-b border-[#C9C5BA] pb-4">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#A64F3D]">
                     02 / VEHICLE SPECIFICATIONS
                   </p>
                   <h3 className="mt-2 text-lg font-medium">
@@ -703,9 +703,9 @@ export default function NewVehicleAdminPage() {
                       disabled={isSaving}
                     />
 </FormField>
-                  <a href="/admin/3d-models" className="text-[9px] font-semibold tracking-[.12em] text-[#806a3d] underline underline-offset-4">BROWSE 3D MODEL LIBRARY ↗</a>
+                  <a href="/admin/3d-models" className="text-[9px] font-semibold tracking-[.12em] text-[#A64F3D] underline underline-offset-4">BROWSE 3D MODEL LIBRARY ↗</a>
                   <FormField label="OPTIONAL 3D VEHICLE MODEL (.GLB)">
-                    <div className="border border-dashed border-[#c9c8c1] bg-[#fafaf8] p-4">
+                    <div className="border border-dashed border-[#A9AEA8] bg-[#F5F2E9] p-4">
                       <input
                         type="file"
                         accept=".glb,model/gltf-binary,application/octet-stream"
@@ -728,18 +728,18 @@ export default function NewVehicleAdminPage() {
                         }}
                         className="block w-full text-xs"
                       />
-                      <p className="mt-3 text-[10px] text-[#777873]">
+                      <p className="mt-3 text-[10px] text-[#68716B]">
                         {modelFile?.name || "Belum ada model 3D dipilih. Kendaraan tetap dapat dipublikasikan dengan galeri foto."}
                       </p>
-                      <p className="mt-1 text-[9px] text-[#999a94]">GLB · Maksimal 25 MB · Opsional</p>
+                      <p className="mt-1 text-[9px] text-[#68716B]">GLB · Maksimal 25 MB · Opsional</p>
                     </div>
                   </FormField>
                 </div>
               </div>
 
-              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-                <div className="mb-5 border-b border-[#e8e7e2] pb-4">
-                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
+                <div className="mb-5 border-b border-[#C9C5BA] pb-4">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#A64F3D]">
                     03 / VEHICLE DESCRIPTION
                   </p>
                   <h3 className="mt-2 text-lg font-medium">
@@ -755,23 +755,23 @@ export default function NewVehicleAdminPage() {
                     rows={6}
                     maxLength={5000}
                     disabled={isSaving}
-                    className="w-full resize-y border border-[#deded8] bg-[#fafaf8] p-4 text-sm leading-6 outline-none transition focus:border-[#9b8252] disabled:opacity-60"
+                    className="w-full resize-y border border-[#C9C5BA] bg-[#F5F2E9] p-4 text-sm leading-6 outline-none transition focus:border-[#A64F3D] disabled:opacity-60"
                   />
-                  <span className="mt-2 block text-right text-[9px] text-[#898a84]">
+                  <span className="mt-2 block text-right text-[9px] text-[#68716B]">
                     {description.length}/5000 characters
                   </span>
                 </FormField>
               </div>
 
-              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-                <div className="mb-5 border-b border-[#e8e7e2] pb-4">
-                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
+                <div className="mb-5 border-b border-[#C9C5BA] pb-4">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#A64F3D]">
                     04 / VEHICLE GALLERY
                   </p>
                   <h3 className="mt-2 text-lg font-medium">
                     Four image slots
                   </h3>
-                  <p className="mt-2 max-w-2xl text-xs leading-5 text-[#777873]">
+                  <p className="mt-2 max-w-2xl text-xs leading-5 text-[#68716B]">
                     Setiap gambar bisa diunggah atau diganti sendiri. Slot
                     pertama menjadi foto utama kendaraan.
                   </p>
@@ -789,11 +789,11 @@ export default function NewVehicleAdminPage() {
                   ))}
                 </div>
 
-                <div className="mt-5 border-l-2 border-[#b49a62] bg-[#f8f6f0] px-4 py-3">
-                  <p className="text-[9px] font-bold tracking-[.13em] text-[#806a3d]">
+                <div className="mt-5 border-l-2 border-[#A64F3D] bg-[#F5F2E9] px-4 py-3">
+                  <p className="text-[9px] font-bold tracking-[.13em] text-[#A64F3D]">
                     PENTING — FOTO UTAMA
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-[#65665f]">
+                  <p className="mt-1 text-xs leading-5 text-[#68716B]">
                     Slot GAMBAR 1 adalah foto utama. Foto ini yang akan
                     ditampilkan sebagai cover kendaraan di halaman Shop dan
                     daftar produk.
@@ -801,15 +801,15 @@ export default function NewVehicleAdminPage() {
                 </div>
               </div>
 
-              <div className="border border-[#e0dfd9] bg-white p-5 md:p-7">
-                <div className="mb-6 border-b border-[#e8e7e2] pb-4">
-                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+              <div className="border border-[#C9C5BA] bg-white p-5 md:p-7">
+                <div className="mb-6 border-b border-[#C9C5BA] pb-4">
+                  <p className="text-[9px] font-semibold tracking-[.2em] text-[#A64F3D]">
                     05 / INVENTORY MANAGEMENT
                   </p>
                   <h3 className="mt-2 text-lg font-medium">
                     Vehicle availability
                   </h3>
-                  <p className="mt-2 text-xs leading-5 text-[#777873]">
+                  <p className="mt-2 text-xs leading-5 text-[#68716B]">
                     Tentukan status kendaraan dalam sistem Inventory.
                   </p>
                 </div>
@@ -831,37 +831,37 @@ export default function NewVehicleAdminPage() {
                   </select>
                 </FormField>
 
-                <label className="mt-5 flex cursor-pointer items-start gap-3 border border-[#d7b76a]/50 bg-[#fbf8ef] p-4">
-                  <input type="checkbox" checked={isSelected} onChange={(event) => setIsSelected(event.target.checked)} disabled={isSaving} className="mt-0.5 h-4 w-4 accent-[#b89a58]" />
+                <label className="mt-5 flex cursor-pointer items-start gap-3 border border-[#A64F3D]/50 bg-[#F5F2E9] p-4">
+                  <input type="checkbox" checked={isSelected} onChange={(event) => setIsSelected(event.target.checked)} disabled={isSaving} className="mt-0.5 h-4 w-4 accent-[#A64F3D]" />
                   <span>
-                    <span className="block text-[10px] font-semibold tracking-[.12em] text-[#806a3d]">FEATURE IN SELECTED COLLECTION</span>
-                    <span className="mt-1 block text-xs leading-5 text-[#777873]">Jika diaktifkan, kendaraan ini akan tampil di Selected Collection halaman utama sekaligus tetap tersedia di Shop.</span>
+                    <span className="block text-[10px] font-semibold tracking-[.12em] text-[#A64F3D]">FEATURE IN SELECTED COLLECTION</span>
+                    <span className="mt-1 block text-xs leading-5 text-[#68716B]">Jika diaktifkan, kendaraan ini akan tampil di Selected Collection halaman utama sekaligus tetap tersedia di Shop.</span>
                   </span>
                 </label>
 
-                <div className="mt-4 border border-[#e8e7e2] bg-[#fafaf8] p-4">
-                  <p className="text-[9px] font-bold tracking-[.13em] text-[#806a3d]">
+                <div className="mt-4 border border-[#C9C5BA] bg-[#F5F2E9] p-4">
+                  <p className="text-[9px] font-bold tracking-[.13em] text-[#A64F3D]">
                     STATUS TERPILIH
                   </p>
                   <p className="mt-2 text-sm font-medium">
                     {selectedStatus?.label}
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-[#777873]">
+                  <p className="mt-1 text-xs leading-5 text-[#68716B]">
                     {selectedStatus?.description}
                   </p>
                 </div>
               </div>
             </section>
 
-            <aside className="order-1 h-fit border border-[#e0dfd9] bg-white p-5 md:p-7 lg:sticky lg:top-8 lg:order-2">
-              <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+            <aside className="order-1 h-fit border border-[#C9C5BA] bg-white p-5 md:p-7 lg:sticky lg:top-8 lg:order-2">
+              <p className="text-[9px] font-semibold tracking-[.2em] text-[#A64F3D]">
                 LIVE PREVIEW
               </p>
               <h3 className="mt-2 text-lg font-medium">
                 Shop cover preview
               </h3>
 
-              <div className="mt-5 aspect-[4/3] overflow-hidden bg-[#f0f0ed]">
+              <div className="mt-5 aspect-[4/3] overflow-hidden bg-[#E8E3D7]">
                 {images[0].preview ? (
                   <img
                     src={images[0].preview}
@@ -870,15 +870,15 @@ export default function NewVehicleAdminPage() {
                   />
                 ) : (
                   <div className="flex h-full flex-col items-center justify-center text-center">
-                    <span className="text-3xl text-[#aaa99f]">＋</span>
-                    <p className="mt-3 text-[9px] font-semibold tracking-[.16em] text-[#777873]">
+                    <span className="text-3xl text-[#A9AEA8]">＋</span>
+                    <p className="mt-3 text-[9px] font-semibold tracking-[.16em] text-[#68716B]">
                       PRIMARY IMAGE PREVIEW
                     </p>
                   </div>
                 )}
               </div>
 
-              <p className="mt-5 text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+              <p className="mt-5 text-[9px] font-semibold tracking-[.2em] text-[#A64F3D]">
                 {brand || "VEHICLE BRAND"}
               </p>
 
@@ -886,39 +886,39 @@ export default function NewVehicleAdminPage() {
                 {name || "Vehicle name"}
               </h4>
 
-              <p className="mt-3 text-sm text-[#666862]">
+              <p className="mt-3 text-sm text-[#68716B]">
                 {formattedPrice}
               </p>
 
-              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#e8e7e2] pt-4">
+              <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#C9C5BA] pt-4">
                 <div>
-                  <p className="text-[8px] tracking-[.12em] text-[#898a84]">
+                  <p className="text-[8px] tracking-[.12em] text-[#68716B]">
                     YEAR
                   </p>
                   <p className="mt-1 text-xs">{year || "—"}</p>
                 </div>
                 <div>
-                  <p className="text-[8px] tracking-[.12em] text-[#898a84]">
+                  <p className="text-[8px] tracking-[.12em] text-[#68716B]">
                     CATEGORY
                   </p>
                   <p className="mt-1 text-xs">{category || "—"}</p>
                 </div>
                 <div>
-                  <p className="text-[8px] tracking-[.12em] text-[#898a84]">
+                  <p className="text-[8px] tracking-[.12em] text-[#68716B]">
                     CONDITION
                   </p>
                   <p className="mt-1 text-xs">{condition}</p>
                 </div>
                 <div>
-                  <p className="text-[8px] tracking-[.12em] text-[#898a84]">
+                  <p className="text-[8px] tracking-[.12em] text-[#68716B]">
                     TRANSMISSION
                   </p>
                   <p className="mt-1 text-xs">{transmission || "—"}</p>
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-[#e8e7e2] pt-4">
-                <p className="text-[8px] tracking-[.14em] text-[#777873]">
+              <div className="mt-5 border-t border-[#C9C5BA] pt-4">
+                <p className="text-[8px] tracking-[.14em] text-[#68716B]">
                   INVENTORY STATUS
                 </p>
                 <p className="mt-2 text-sm font-medium">
@@ -926,11 +926,11 @@ export default function NewVehicleAdminPage() {
                 </p>
               </div>
 
-              <div className="mt-6 border border-[#e5e4df] bg-[#f8f8f6] p-4">
-                <p className="text-[9px] font-semibold tracking-[.13em] text-[#565851]">
+              <div className="mt-6 border border-[#C9C5BA] bg-[#E8E3D7] p-4">
+                <p className="text-[9px] font-semibold tracking-[.13em] text-[#424A45]">
                   DATABASE CONNECTION
                 </p>
-                <p className="mt-2 text-xs leading-5 text-[#777873]">
+                <p className="mt-2 text-xs leading-5 text-[#68716B]">
                   Preview akan disimpan ke database dan foto akan diunggah
                   secara permanen ke Supabase Storage setelah tombol Save
                   Vehicle ditekan.
@@ -939,7 +939,7 @@ export default function NewVehicleAdminPage() {
             </aside>
           </div>
 
-          <div className="mt-8 border border-[#e0dfd9] bg-white p-5 md:p-7">
+          <div className="mt-8 border border-[#C9C5BA] bg-white p-5 md:p-7">
             {feedback && (
               <div
                 role="status"
@@ -955,10 +955,10 @@ export default function NewVehicleAdminPage() {
 
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
               <div>
-                <p className="text-[9px] font-semibold tracking-[.17em] text-[#9b8252]">
+                <p className="text-[9px] font-semibold tracking-[.17em] text-[#A64F3D]">
                   READY TO SAVE
                 </p>
-                <p className="mt-2 text-xs leading-5 text-[#777873]">
+                <p className="mt-2 text-xs leading-5 text-[#68716B]">
                   Pastikan informasi kendaraan dan foto utama sudah benar
                   sebelum menyimpan.
                 </p>
@@ -968,7 +968,7 @@ export default function NewVehicleAdminPage() {
                 type="button"
                 onClick={handleSave}
                 disabled={isSaving}
-                className="flex min-w-[220px] items-center justify-center gap-3 bg-[#17191b] px-8 py-4 text-[9px] font-semibold tracking-[.18em] text-white transition duration-300 hover:bg-[#343638] disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex min-w-[220px] items-center justify-center gap-3 bg-[#171C19] px-8 py-4 text-[9px] font-semibold tracking-[.18em] text-white transition duration-300 hover:bg-[#424A45] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSaving ? (
                   <>
