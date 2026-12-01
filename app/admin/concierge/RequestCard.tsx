@@ -2,6 +2,7 @@
   "use client";
 
   import { useCallback, useEffect, useRef, useState } from "react";
+  import PaymentProofReview from "./PaymentProofReview";
 
   type Message = {
     id: string;
@@ -437,25 +438,29 @@ useEffect(() => {
               {enquiryType !== "test_drive" && <label className="text-xs text-white/55">Inspection fee (IDR)
                 <input type="number" min="0" step="1" value={inspectionFee} onChange={(event) => setInspectionFee(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set inspection fee" />
               </label>}
-              {enquiryType !== "test_drive" && <label className="text-xs text-white/55">Inspection payment
-                <select value={inspectionPayment} onChange={(event) => setInspectionPayment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white">
-                  <option value="not_required">Not required</option><option value="pending">Awaiting payment</option><option value="submitted">Submitted</option><option value="verified">Verified</option><option value="rejected">Rejected</option>
-                </select>
-              </label>}
+              {enquiryType !== "test_drive" && <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
+                <p className="text-xs text-white/45">Inspection payment status</p>
+                <p className="mt-2 text-sm text-white">{inspectionPayment.replaceAll("_", " ")}</p>
+              </div>}
               {enquiryType === "purchase_intention" && <label className="text-xs text-white/55">Down payment (IDR)
                 <input type="number" min="0" step="1" value={dpValue} onChange={(event) => setDpValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set DP amount" />
               </label>}
-              {enquiryType === "purchase_intention" && <label className="text-xs text-white/55">DP verification
-                <select value={dpPayment} onChange={(event) => setDpPayment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white">
-                  <option value="not_required">Not required</option><option value="pending">Awaiting payment</option><option value="submitted">Submitted</option><option value="verified">Verified</option><option value="rejected">Rejected</option>
-                </select>
-              </label>}
+              {enquiryType === "purchase_intention" && <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
+                <p className="text-xs text-white/45">Down payment status</p>
+                <p className="mt-2 text-sm text-white">{dpPayment.replaceAll("_", " ")}</p>
+              </div>}
               <label className="text-xs text-white/55 sm:col-span-2">Internal note / requirements
                 <textarea rows={3} maxLength={2000} value={adminNote} onChange={(event) => setAdminNote(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Add requirements or customer follow-up notes..." />
               </label>
             </div>
+            {enquiryType !== "test_drive" && (
+              <div className="mt-4 grid gap-3 lg:grid-cols-2">
+                <PaymentProofReview enquiryId={id} paymentType="inspection_fee" />
+                {enquiryType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" />}
+              </div>
+            )}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[10px] leading-5 text-white/35">Inspection fees and DP are tracked independently. Payment proof handling is not enabled in this workflow yet.</p>
+              <p className="text-[10px] leading-5 text-white/35">Inspection fees and down payments are tracked separately. Payment status changes only after proof review.</p>
               <button type="button" onClick={saveWorkflow} disabled={savingWorkflow} className="rounded-lg bg-[#C5A66A] px-5 py-2.5 text-xs font-semibold text-[#101416] transition hover:bg-[#D8C49A] disabled:opacity-50">{savingWorkflow ? "Saving..." : "Save Workflow"}</button>
             </div>
           </section>
