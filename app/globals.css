@@ -2343,3 +2343,57 @@ a:hover .pc-brand-submark {
     transform: none;
   }
 }
+
+
+/* SESSION 28 — INTERACTIVE SHOWROOM ACCESSIBILITY & MOBILE COMFORT */
+.pc-model-studio__controls button:focus-visible,
+.pc-model-studio__controls select:focus-visible {
+  outline: 2px solid #D8C49A;
+  outline-offset: 2px;
+}
+.pc-model-camera-presets .pc-model-view-preset[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px rgb(16 20 22 / 18%);
+}
+.pc-model-studio__controls [role="status"] {
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .pc-model-studio__controls {
+    inset-inline: 10px;
+    bottom: 10px;
+    max-height: 52%;
+    padding: 6px;
+    background: linear-gradient(180deg, rgb(16 20 22 / 0%), rgb(16 20 22 / 28%) 14%, rgb(16 20 22 / 58%));
+  }
+  .pc-model-camera-presets {
+    gap: 3px;
+  }
+  .pc-model-camera-presets .pc-model-view-preset {
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .pc-model-studio__controls > div[role="group"] {
+    min-width: 0;
+  }
+  .pc-model-studio__controls .pc-model-control {
+    min-height: 44px;
+    flex: 1 1 auto;
+    line-height: 1.35;
+  }
+}
+@media (max-width: 380px) {
+  .pc-model-studio__controls {
+    max-height: 55%;
+    gap: 5px;
+  }
+  .pc-model-studio__controls .pc-model-control {
+    flex-basis: calc(50% - 5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-model-camera-presets .pc-model-view-preset,
+  .pc-model-studio__controls button {
+    transition: none;
+  }
+}
