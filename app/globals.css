@@ -1852,3 +1852,44 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 11 — CINEMATIC VEHICLE GALLERY INDEX */
+.pc-gallery-progress-segment {
+  display: block;
+  min-width: 12px;
+  min-height: 30px;
+  flex: 1 1 0%;
+  padding-block: 13px;
+  cursor: pointer;
+}
+.pc-gallery-progress-segment > span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #D9D5CA;
+  transition: height 180ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+.pc-gallery-progress-segment:hover > span,
+.pc-gallery-progress-segment:focus-visible > span {
+  background: #A17D43;
+}
+.pc-gallery-progress-segment > span.is-active {
+  height: 3px;
+  background: #C5A66A;
+  box-shadow: 0 0 12px rgb(197 166 106 / 28%);
+}
+.pc-gallery-progress-segment:focus-visible {
+  outline: 1px solid #8C6D35;
+  outline-offset: 2px;
+}
+@media (max-width: 420px) {
+  .pc-gallery-progress-segment {
+    min-width: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-gallery-progress-segment > span {
+    transition: none;
+  }
+}
