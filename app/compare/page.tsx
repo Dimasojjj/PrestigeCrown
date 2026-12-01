@@ -93,7 +93,7 @@ function parseNumericMetric(value: string): number | null {
 
 function SectionLabel({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <p className={`text-[9px] font-semibold uppercase tracking-[.25em] ${light ? "text-[#C5A66A]" : "text-[#80642E]"}`}>
+    <p className={`text-[10px] font-semibold uppercase tracking-[.25em] ${light ? "text-[#C5A66A]" : "text-[#80642E]"}`}>
       {children}
     </p>
   );
@@ -379,14 +379,14 @@ export default function ComparePage() {
           <div className="flex flex-wrap items-center justify-between gap-5">
             <SectionLabel light>PRESTIGE CROWN / VEHICLE COMPARISON</SectionLabel>
 
-            <span className="text-[9px] tracking-[.17em] text-white/40">
+            <span className="text-[10px] tracking-[.17em] text-white/70">
               {selectedCars.length} / {MAX_COMPARE} VEHICLES SELECTED
             </span>
           </div>
 
           <div className="mt-12 grid items-end gap-10 lg:grid-cols-[1fr_auto]">
             <div>
-              <p className="text-[9px] tracking-[.22em] text-[#b49a62]">
+              <p className="text-[10px] tracking-[.22em] text-[#b49a62]">
                 MAKE AN INFORMED DECISION
               </p>
 
@@ -398,7 +398,7 @@ export default function ComparePage() {
                 </span>
               </h1>
 
-              <p className="mt-7 max-w-xl text-sm leading-8 text-white/50">
+              <p className="mt-7 max-w-xl text-sm leading-8 text-white/65">
                 Explore the differences between your selected vehicles.
                 Compare specifications, pricing, and characteristics before
                 choosing your next journey.
@@ -410,7 +410,7 @@ export default function ComparePage() {
                 <p className="text-3xl font-light tabular-nums">
                   {String(selectedCars.length).padStart(2, "0")}
                 </p>
-                <p className="mt-2 text-[8px] tracking-[.16em] text-white/40">
+                <p className="mt-2 text-[10px] tracking-[.16em] text-white/70">
                   SELECTED
                 </p>
               </div>
@@ -418,7 +418,7 @@ export default function ComparePage() {
                 <p className="text-3xl font-light tabular-nums">
                   {String(MAX_COMPARE).padStart(2, "0")}
                 </p>
-                <p className="mt-2 text-[8px] tracking-[.16em] text-white/40">
+                <p className="mt-2 text-[10px] tracking-[.16em] text-white/70">
                   MAXIMUM
                 </p>
               </div>
@@ -435,7 +435,7 @@ export default function ComparePage() {
             <h2 className="mt-4 text-3xl font-light tracking-[-.045em] md:text-4xl">
               Your comparison list.
             </h2>
-            <p className="mt-3 text-xs leading-6 text-[#858680]">
+            <p className="mt-3 text-xs leading-6 text-[#626B70]">
               Add up to three vehicles to explore their differences.
             </p>
           </div>
@@ -444,7 +444,7 @@ export default function ComparePage() {
             {selectedCars.length > 0 && (
               <button
                 onClick={clearAll}
-                className="min-h-11 border border-[#deddd6] px-5 text-[9px] font-semibold tracking-[.14em] transition hover:border-red-400 hover:text-red-600"
+                className="min-h-11 border border-[#deddd6] px-5 text-[10px] font-semibold tracking-[.14em] transition hover:border-red-400 hover:text-red-600"
               >
                 CLEAR ALL
               </button>
@@ -453,7 +453,7 @@ export default function ComparePage() {
             <button
               onClick={() => setShowSelector(!showSelector)}
               disabled={selectedCars.length >= MAX_COMPARE}
-              className="min-h-11 bg-[#17191b] px-6 text-[9px] font-semibold tracking-[.14em] text-white transition hover:bg-[#a18a5c] disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 bg-[#17191b] px-6 text-[10px] font-semibold tracking-[.14em] text-white transition hover:bg-[#a18a5c] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {showSelector ? "CLOSE SELECTOR" : "+ ADD VEHICLE"}
             </button>
@@ -478,7 +478,7 @@ export default function ComparePage() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search name, brand, category..."
-                  className="h-11 w-full border border-[#deddd6] bg-[#fafaf8] px-4 text-xs outline-none transition focus:border-[#a18a5c]"
+                  className="h-11 w-full border border-[#deddd6] bg-[#fafaf8] px-4 text-sm outline-none transition focus:border-[#80642E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#80642E]"
                 />
               </div>
             </div>
@@ -497,25 +497,25 @@ export default function ComparePage() {
                   />
 
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[8px] tracking-[.14em] text-[#a18a5c]">
+                    <span className="block text-[10px] tracking-[.14em] text-[#80642E]">
                       {car.brand}
                     </span>
                     <span className="mt-2 block truncate text-xs font-semibold">
                       {car.name}
                     </span>
-                    <span className="mt-1 block text-[10px] text-[#858680]">
+                    <span className="mt-1 block text-[10px] text-[#626B70]">
                       {car.priceLabel}
                     </span>
                   </span>
 
-                  <span className="text-lg text-[#a18a5c] transition group-hover:translate-x-1">
+                  <span className="text-lg text-[#80642E] transition group-hover:translate-x-1">
                     +
                   </span>
                 </button>
               ))}
 
               {availableCars.length === 0 && (
-                <p className="col-span-full py-8 text-center text-xs text-[#858680]">
+                <p className="col-span-full py-8 text-center text-xs text-[#626B70]">
                   No matching vehicles found.
                 </p>
               )}
@@ -536,7 +536,7 @@ export default function ComparePage() {
               Start your comparison.
             </h3>
 
-            <p className="mx-auto mt-4 max-w-md text-xs leading-7 text-[#858680]">
+            <p className="mx-auto mt-4 max-w-md text-xs leading-7 text-[#626B70]">
               Your selected vehicles will appear here. Visit our collection
               and add the vehicles you want to compare.
             </p>
@@ -544,14 +544,14 @@ export default function ComparePage() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href="/shop"
-                className="flex min-h-12 items-center bg-[#17191b] px-7 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#a18a5c]"
+                className="flex min-h-12 items-center bg-[#17191b] px-7 text-[10px] font-semibold tracking-[.15em] text-white transition hover:bg-[#a18a5c]"
               >
                 EXPLORE COLLECTION ↗
               </Link>
 
               <button
                 onClick={() => setShowSelector(true)}
-                className="min-h-12 border border-[#d9d8d1] px-7 text-[9px] font-semibold tracking-[.15em] transition hover:border-[#17191b]"
+                className="min-h-12 border border-[#d9d8d1] px-7 text-[10px] font-semibold tracking-[.15em] transition hover:border-[#17191b]"
               >
                 SELECT VEHICLES
               </button>
@@ -580,7 +580,7 @@ export default function ComparePage() {
                       className="aspect-[1.55/1] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                     />
 
-                    <span className="absolute left-4 top-4 bg-[#17191b]/90 px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-white">
+                    <span className="absolute left-4 top-4 bg-[#17191b]/90 px-3 py-2 text-[10px] font-semibold tracking-[.15em] text-white">
                       VEHICLE 0{index + 1}
                     </span>
 
@@ -594,7 +594,7 @@ export default function ComparePage() {
                   </div>
 
                   <div className="p-5 md:p-6">
-                    <p className="text-[9px] font-semibold tracking-[.17em] text-[#a18a5c]">
+                    <p className="text-[10px] font-semibold tracking-[.17em] text-[#80642E]">
                       {car.brand}
                     </p>
 
@@ -608,13 +608,13 @@ export default function ComparePage() {
 
                     <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#e8e7e1] pt-5">
                       <div>
-                        <p className="text-[8px] tracking-[.13em] text-[#999991]">
+                        <p className="text-[10px] tracking-[.13em] text-[#626B70]">
                           YEAR
                         </p>
                         <p className="mt-2 text-xs">{car.year}</p>
                       </div>
                       <div>
-                        <p className="text-[8px] tracking-[.13em] text-[#999991]">
+                        <p className="text-[10px] tracking-[.13em] text-[#626B70]">
                           POWER
                         </p>
                         <p className="mt-2 text-xs">{car.power}</p>
@@ -623,7 +623,7 @@ export default function ComparePage() {
 
                     <Link
                       href={`/shop/${car.slug}`}
-                      className="mt-6 flex min-h-11 items-center justify-between border border-[#deddd6] px-4 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#17191b]"
+                      className="mt-6 flex min-h-11 items-center justify-between border border-[#deddd6] px-4 text-[10px] font-semibold tracking-[.13em] transition hover:border-[#17191b]"
                     >
                       VIEW VEHICLE DETAILS <span>↗</span>
                     </Link>
@@ -636,13 +636,13 @@ export default function ComparePage() {
                   onClick={() => setShowSelector(true)}
                   className="flex min-h-64 flex-col items-center justify-center border border-dashed border-[#d6d4cb] bg-white p-6 transition hover:border-[#a18a5c] hover:bg-[#faf9f5]"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#e1dfd6] text-2xl font-light text-[#a18a5c]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#e1dfd6] text-2xl font-light text-[#80642E]">
                     +
                   </span>
-                  <span className="mt-5 text-[9px] font-semibold tracking-[.16em]">
+                  <span className="mt-5 text-[10px] font-semibold tracking-[.16em]">
                     ADD ANOTHER VEHICLE
                   </span>
-                  <span className="mt-2 text-[10px] text-[#999991]">
+                  <span className="mt-2 text-[10px] text-[#626B70]">
                     {MAX_COMPARE - selectedCars.length} slot available
                   </span>
                 </button>
@@ -659,25 +659,25 @@ export default function ComparePage() {
 
                 <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">LOWEST LISTED PRICE</p>
+                    <p className="text-[10px] font-semibold tracking-[.12em] text-[#626B70]">LOWEST LISTED PRICE</p>
                     <p className="mt-4 text-lg font-medium">{lowestPrice !== null ? selectedCars.find((car) => car.price === lowestPrice)?.name : "Not recorded"}</p>
                     <p className="mt-2 text-sm text-[#8C6D35]">{lowestPrice !== null ? formatPrice(lowestPrice) : "No verified price"}</p>
                   </div>
 
                   <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">HIGHEST RECORDED POWER</p>
+                    <p className="text-[10px] font-semibold tracking-[.12em] text-[#626B70]">HIGHEST RECORDED POWER</p>
                     <p className="mt-4 text-lg font-medium">{highestPower !== null ? selectedCars.find((car) => parseNumericMetric(car.power) === highestPower)?.name : "Not recorded"}</p>
                     <p className="mt-2 text-sm text-[#8C6D35]">{highestPower !== null ? selectedCars.find((car) => parseNumericMetric(car.power) === highestPower)?.power : "No verified power value"}</p>
                   </div>
 
                   <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">LOWEST RECORDED MILEAGE</p>
+                    <p className="text-[10px] font-semibold tracking-[.12em] text-[#626B70]">LOWEST RECORDED MILEAGE</p>
                     <p className="mt-4 text-lg font-medium">{lowestMileage !== null ? selectedCars.find((car) => parseNumericMetric(car.mileage) === lowestMileage)?.name : "Not recorded"}</p>
                     <p className="mt-2 text-sm text-[#8C6D35]">{lowestMileage !== null ? selectedCars.find((car) => parseNumericMetric(car.mileage) === lowestMileage)?.mileage : "No numeric mileage recorded"}</p>
                   </div>
 
                   <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">LATEST MODEL YEAR</p>
+                    <p className="text-[10px] font-semibold tracking-[.12em] text-[#626B70]">LATEST MODEL YEAR</p>
                     <p className="mt-4 text-lg font-medium">{newestYear !== null ? selectedCars.find((car) => car.year === newestYear)?.name : "Not recorded"}</p>
                     <p className="mt-2 text-sm text-[#8C6D35]">{newestYear ?? "No verified year"}</p>
                   </div>
@@ -685,12 +685,12 @@ export default function ComparePage() {
 
                 <div className="mt-4 grid gap-3 md:grid-cols-[.8fr_1.2fr]">
                   <div className="border border-[#e5e4de] bg-[#F3F0E8] p-5">
-                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">PRICE DIFFERENCE</p>
+                    <p className="text-[10px] font-semibold tracking-[.12em] text-[#626B70]">PRICE DIFFERENCE</p>
                     <p className="mt-3 text-2xl font-medium">{priceSpread !== null ? formatCompactPrice(priceSpread) : "Not recorded"}</p>
                     <p className="mt-2 text-xs leading-6 text-[#626B70]">Difference between the highest and lowest listed prices.</p>
                   </div>
                   <div className="border border-[#e5e4de] bg-white p-5">
-                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#626B70]">VEHICLE ADVANTAGES</p>
+                    <p className="text-[10px] font-semibold tracking-[.12em] text-[#626B70]">VEHICLE ADVANTAGES</p>
                     <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                       {selectedCars.map((car) => {
                         const advantages = [
@@ -725,7 +725,7 @@ export default function ComparePage() {
                   </h2>
                 </div>
 
-                <p className="text-[9px] tracking-[.13em] text-[#92928c]">
+                <p className="text-[10px] tracking-[.13em] text-[#626B70]">
                   {selectedCars.length} VEHICLES / {specs.length + 1} SPECIFICATIONS
                 </p>
               </div>
@@ -734,7 +734,7 @@ export default function ComparePage() {
                 <table className="w-full min-w-[650px] border-collapse text-left">
                   <thead>
                     <tr className="bg-[#17191b] text-white">
-                      <th className="w-36 px-5 py-5 text-[8px] font-semibold tracking-[.16em] md:w-48">
+                      <th className="w-36 px-5 py-5 text-[10px] font-semibold tracking-[.16em] md:w-48">
                         SPECIFICATION
                       </th>
 
@@ -743,7 +743,7 @@ export default function ComparePage() {
                           key={car.slug}
                           className="min-w-44 border-l border-white/10 px-5 py-5"
                         >
-                          <span className="block text-[8px] font-medium tracking-[.14em] text-[#b49a62]">
+                          <span className="block text-[10px] font-medium tracking-[.14em] text-[#b49a62]">
                             {car.brand}
                           </span>
                           <span className="mt-2 block text-xs font-medium">
@@ -763,10 +763,10 @@ export default function ComparePage() {
                           key={spec.label}
                           className="border-b border-[#eeede8] last:border-0"
                         >
-                          <td className="bg-[#f8f8f6] px-5 py-5 text-[8px] font-semibold tracking-[.13em] text-[#858680]">
+                          <td className="bg-[#f8f8f6] px-5 py-5 text-[10px] font-semibold tracking-[.13em] text-[#626B70]">
                             <span>{spec.label}</span>
                             {different && (
-                              <span className="mt-2 block text-[7px] font-semibold tracking-[.1em] text-[#a18a5c]">
+                              <span className="mt-2 block text-[10px] font-semibold tracking-[.1em] text-[#80642E]">
                                 DIFFERENT
                               </span>
                             )}
@@ -780,18 +780,18 @@ export default function ComparePage() {
                                 key={car.slug}
                                 className={`border-l border-[#eeede8] px-5 py-5 text-xs ${
                                   highlight
-                                    ? "bg-[#faf8f1] font-semibold text-[#94783f]"
+                                    ? "bg-[#faf8f1] font-semibold text-[#80642E]"
                                     : "text-[#333532]"
                                 }`}
                               >
                                 <span className="flex items-center gap-2">
                                   {spec.getValue(car)}
                                   {highlight && (
-                                    <span className="text-[9px]">✦</span>
+                                    <span className="text-[10px]">✦</span>
                                   )}
                                 </span>
                                 {highlight && (
-                                  <span className="mt-1 block text-[7px] font-medium tracking-[.1em]">
+                                  <span className="mt-1 block text-[10px] font-medium tracking-[.1em]">
                                     {highlight === "lowest"
                                       ? "LOWEST PRICE"
                                       : highlight === "highest"
@@ -808,7 +808,7 @@ export default function ComparePage() {
                       );
                     })}
                     <tr className="border-t border-[#D9D5CA] bg-[#F3F0E8]">
-                      <td className="px-5 py-5 text-[9px] font-semibold tracking-[.12em] text-[#626B70]">PRICE DIFFERENCE</td>
+                      <td className="px-5 py-5 text-[10px] font-semibold tracking-[.12em] text-[#626B70]">PRICE DIFFERENCE</td>
                       {selectedCars.map((car) => (
                         <td key={car.slug} className="border-l border-[#D9D5CA] px-5 py-5 text-xs font-medium text-[#202527]">
                           {lowestPrice !== null && car.price > 0
@@ -823,7 +823,7 @@ export default function ComparePage() {
                 </table>
               </div>
 
-              <p className="mt-4 text-[9px] leading-6 text-[#999991]">
+              <p className="mt-4 text-[10px] leading-6 text-[#626B70]">
                 Comparison insights use the vehicle information currently recorded in the collection. Engine capacity, torque, and dimensions are omitted because they are not currently exposed by the vehicle record used on this page. Confirm specifications and availability with the showroom team.
               </p>
             </section>
@@ -836,7 +836,7 @@ export default function ComparePage() {
                   <h2 className="mt-5 max-w-2xl text-3xl font-light leading-tight tracking-[-.04em] md:text-5xl">
                     Found the one that speaks to you?
                   </h2>
-                  <p className="mt-5 max-w-lg text-xs leading-7 text-white/50">
+                  <p className="mt-5 max-w-lg text-xs leading-7 text-white/65">
                     Explore the vehicle in greater detail or connect with our
                     team for assistance with your selection.
                   </p>
@@ -845,14 +845,14 @@ export default function ComparePage() {
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/shop"
-                    className="flex min-h-12 items-center border border-white/30 px-6 text-[9px] font-semibold tracking-[.14em] transition hover:border-[#b49a62]"
+                    className="flex min-h-12 items-center border border-white/30 px-6 text-[10px] font-semibold tracking-[.14em] transition hover:border-[#b49a62]"
                   >
                     BACK TO SHOP
                   </Link>
 
                   <Link
                     href="/contact"
-                    className="flex min-h-12 items-center bg-[#b49a62] px-6 text-[9px] font-semibold tracking-[.14em] text-[#17191b] transition hover:bg-white"
+                    className="flex min-h-12 items-center bg-[#b49a62] px-6 text-[10px] font-semibold tracking-[.14em] text-[#17191b] transition hover:bg-white"
                   >
                     CONTACT OUR TEAM ↗
                   </Link>
@@ -868,11 +868,11 @@ export default function ComparePage() {
         <p className="text-[10px] font-semibold tracking-[.25em]">
           PRESTIGE CROWN
         </p>
-        <p className="mt-3 text-[8px] tracking-[.2em] text-white/40">
+        <p className="mt-3 text-[10px] tracking-[.2em] text-white/70">
           DRIVE YOUR PRESTIGE.
         </p>
         <div className="mx-auto mt-7 h-px max-w-32 bg-[#b49a62]/50" />
-        <p className="mt-5 text-[8px] tracking-[.12em] text-white/30">
+        <p className="mt-5 text-[10px] tracking-[.12em] text-white/60">
           © {new Date().getFullYear()} PRESTIGE CROWN. ALL RIGHTS RESERVED.
         </p>
       </footer>
