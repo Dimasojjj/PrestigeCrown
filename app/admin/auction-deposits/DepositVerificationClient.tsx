@@ -158,7 +158,7 @@ export default function DepositVerificationClient() {
         </button>
         <button type="button" onClick={() => setActiveTab("approved")}
           className={`relative px-4 py-4 text-[9px] font-semibold tracking-[0.15em] transition ${activeTab === "approved" ? "text-[#806a3d]" : "text-black/40 hover:text-black"}`}>
-          SUDAH APPROVED <span className="ml-2 tabular-nums">({verifiedCount})</span>
+          APPROVED <span className="ml-2 tabular-nums">({verifiedCount})</span>
           {activeTab === "approved" && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#a78b55]" />}
         </button>
       </div>
@@ -215,7 +215,7 @@ export default function DepositVerificationClient() {
                   <div>
                     <p className="text-[9px] tracking-[0.15em] text-black/35">SENDER DETAILS</p>
                     <p className="mt-2 text-xs">{deposit.sender_name || "Not provided"}</p>
-                    <p className="mt-1 text-xs tracking-wider text-black/55">{deposit.sender_account_number || "000000000000"}</p>
+                    <p className="mt-1 text-xs tracking-wider text-black/55">{deposit.sender_account_number || "Not provided"}</p>
                   </div>
                   <div>
                     <p className="text-[9px] tracking-[0.15em] text-black/35">SUBMISSION</p>
