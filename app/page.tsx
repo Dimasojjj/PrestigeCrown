@@ -113,6 +113,7 @@ export default function Home() {
   const [activeCar, setActiveCar] = useState(0);
   const [displayMode, setDisplayMode] = useState<"3d" | "photo">("3d");
   const [quickViewOpen, setQuickViewOpen] = useState(false);
+  const collectionThumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const heroRef = useRef<HTMLElement | null>(null);
   const storyRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
@@ -435,8 +436,10 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={previousCar}
-                      aria-label="Previous car"
-                      className="pc-carousel-button"
+                      aria-label="Kendaraan sebelumnya"
+                      title="Kendaraan sebelumnya"
+                      disabled={cars.length < 2}
+                      className="pc-carousel-button disabled:cursor-not-allowed disabled:opacity-35"
                     >
                       <span className="rotate-180">
                         <ArrowIcon />
@@ -446,8 +449,10 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={nextCar}
-                      aria-label="Next car"
-                      className="pc-carousel-button"
+                      aria-label="Kendaraan berikutnya"
+                      title="Kendaraan berikutnya"
+                      disabled={cars.length < 2}
+                      className="pc-carousel-button disabled:cursor-not-allowed disabled:opacity-35"
                     >
                       <ArrowIcon />
                     </button>
@@ -542,13 +547,25 @@ export default function Home() {
                   transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
-              <div className="flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Pilih kendaraan dalam Selected Collection">
+              <p id="pc-collection-keyboard-help" className="sr-only">Gunakan tombol panah kiri dan kanan untuk berpindah kendaraan saat salah satu pilihan terfokus.</p>
+              <div className="flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Pilih kendaraan dalam Selected Collection" aria-describedby="pc-collection-keyboard-help">
                 {cars.map((car, index) => (
                   <button
                     key={car.slug}
+                    ref={(element) => { collectionThumbRefs.current[index] = element; }}
                     type="button"
+                    tabIndex={activeCar === index ? 0 : -1}
                     onClick={() => selectCar(index)}
+                    onKeyDown={(event) => {
+                      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+                      event.preventDefault();
+                      const direction = event.key === "ArrowRight" ? 1 : -1;
+                      const nextIndex = (index + direction + cars.length) % cars.length;
+                      selectCar(nextIndex);
+                      collectionThumbRefs.current[nextIndex]?.focus();
+                    }}
                     aria-pressed={activeCar === index}
+                    aria-current={activeCar === index ? "true" : undefined}
                     aria-label={`Pilih ${car.brand} ${car.name}, nomor ${index + 1}`}
                     className={`pc-collection-thumb group relative flex min-w-[180px] max-w-[220px] flex-1 items-center gap-3 border p-2 text-left transition-colors sm:min-w-[205px] ${activeCar === index ? "is-active border-[#C5A66A] bg-[#F3F0E8]" : "border-[#D9D5CA] bg-white hover:border-[#A8B0B2]"}`}
                   >
