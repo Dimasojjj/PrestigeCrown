@@ -144,6 +144,13 @@ async function ConciergeInboxContent() {
       customerPhone: customer?.phone ?? undefined,
       enquiryType: item.enquiry_type ?? undefined,
       note: item.message ?? undefined,
+      scheduledAt: item.scheduled_at ?? null,
+      approvalStatus: item.approval_status ?? "pending",
+      inspectionFeeAmount: item.inspection_fee_amount ?? null,
+      inspectionPaymentStatus: item.inspection_payment_status ?? "not_required",
+      dpAmount: item.dp_amount ?? null,
+      dpPaymentStatus: item.dp_payment_status ?? "not_required",
+      adminNote: item.admin_note ?? null,
     };
   });
 
