@@ -27,6 +27,13 @@
     interior?: string;
     enquiryType?: string;
     note?: string;
+    scheduledAt?: string | null;
+    approvalStatus?: string;
+    inspectionFeeAmount?: number | null;
+    inspectionPaymentStatus?: string;
+    dpAmount?: number | null;
+    dpPaymentStatus?: string;
+    adminNote?: string | null;
   };
 
   const statuses = [
@@ -84,8 +91,23 @@
     interior,
     enquiryType,
     note,
+    scheduledAt,
+    approvalStatus: initialApprovalStatus,
+    inspectionFeeAmount,
+    inspectionPaymentStatus: initialInspectionPaymentStatus,
+    dpAmount,
+    dpPaymentStatus: initialDpPaymentStatus,
+    adminNote: initialAdminNote,
   }: RequestCardProps) {
     const [status, setStatus] = useState(initialStatus || "pending");
+    const [approvalStatus, setApprovalStatus] = useState(initialApprovalStatus || "pending");
+    const [appointment, setAppointment] = useState(scheduledAt?.slice(0, 16) || "");
+    const [inspectionFee, setInspectionFee] = useState(inspectionFeeAmount == null ? "" : String(inspectionFeeAmount));
+    const [inspectionPayment, setInspectionPayment] = useState(initialInspectionPaymentStatus || "not_required");
+    const [dpValue, setDpValue] = useState(dpAmount == null ? "" : String(dpAmount));
+    const [dpPayment, setDpPayment] = useState(initialDpPaymentStatus || "not_required");
+    const [adminNote, setAdminNote] = useState(initialAdminNote || "");
+    const [savingWorkflow, setSavingWorkflow] = useState(false);
     const displayStatusLabels: Record<string, string> =
       enquiryType === "test_drive"
         ? {
@@ -267,6 +289,40 @@ useEffect(() => {
       }
     }
 
+    async function saveWorkflow() {
+      if (category !== "enquiry" || savingWorkflow) return;
+      setSavingWorkflow(true);
+      setError("");
+      setSuccessMessage("");
+      try {
+        const response = await fetch("/api/admin/concierge/status", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id,
+            category,
+            status,
+            workflow: {
+              approval_status: approvalStatus,
+              scheduled_at: appointment ? new Date(appointment).toISOString() : null,
+              inspection_fee_amount: inspectionFee === "" ? null : Number(inspectionFee),
+              inspection_payment_status: inspectionPayment,
+              dp_amount: dpValue === "" ? null : Number(dpValue),
+              dp_payment_status: dpPayment,
+              admin_note: adminNote,
+            },
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to save workflow.");
+        setSuccessMessage("Concierge workflow saved.");
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Unable to save workflow.");
+      } finally {
+        setSavingWorkflow(false);
+      }
+    }
+
     const isConfiguration = category === "configuration";
     const isTerminalStatus =
       status === "completed" || status === "cancelled";
@@ -358,6 +414,51 @@ useEffect(() => {
 
         {successMessage && !chatOpen && (
           <p className="mt-3 text-xs text-emerald-300">{successMessage}</p>
+        )}
+
+        {!isConfiguration && ["vehicle_inspection", "test_drive", "purchase_intention"].includes(enquiryType || "") && (
+          <section className="mt-5 rounded-xl border border-[#C5A66A]/20 bg-[#101416] p-4 sm:p-5">
+            <div className="mb-4">
+              <p className="text-[10px] tracking-[0.18em] text-[#C5A66A]">REQUEST WORKFLOW</p>
+              <h4 className="mt-1 text-sm font-semibold text-white">
+                {enquiryType === "vehicle_inspection" ? "Vehicle Inspection" : enquiryType === "test_drive" ? "Test Drive Appointment" : "Purchase Intention"}
+              </h4>
+              {enquiryType === "test_drive" && <p className="mt-2 text-xs leading-5 text-amber-200/80">Confirm the intended driver is legally eligible and holds a valid driving licence before approving the appointment.</p>}
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="text-xs text-white/55">Approval
+                <select value={approvalStatus} onChange={(event) => setApprovalStatus(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white">
+                  <option value="pending">Pending review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="schedule_requested">Schedule requested</option>
+                </select>
+              </label>
+              <label className="text-xs text-white/55">Appointment date & time
+                <input type="datetime-local" value={appointment} onChange={(event) => setAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" />
+              </label>
+              <label className="text-xs text-white/55">Inspection fee (IDR)
+                <input type="number" min="0" step="1" value={inspectionFee} onChange={(event) => setInspectionFee(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set inspection fee" />
+              </label>
+              <label className="text-xs text-white/55">Inspection payment
+                <select value={inspectionPayment} onChange={(event) => setInspectionPayment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white">
+                  <option value="not_required">Not required</option><option value="pending">Awaiting payment</option><option value="submitted">Submitted</option><option value="verified">Verified</option><option value="rejected">Rejected</option>
+                </select>
+              </label>
+              <label className="text-xs text-white/55">Down payment (IDR)
+                <input type="number" min="0" step="1" value={dpValue} onChange={(event) => setDpValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set DP amount" />
+              </label>
+              <label className="text-xs text-white/55">DP verification
+                <select value={dpPayment} onChange={(event) => setDpPayment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white">
+                  <option value="not_required">Not required</option><option value="pending">Awaiting payment</option><option value="submitted">Submitted</option><option value="verified">Verified</option><option value="rejected">Rejected</option>
+                </select>
+              </label>
+              <label className="text-xs text-white/55 sm:col-span-2">Internal note / requirements
+                <textarea rows={3} maxLength={2000} value={adminNote} onChange={(event) => setAdminNote(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Add requirements or customer follow-up notes..." />
+              </label>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-[10px] leading-5 text-white/35">Inspection fees and DP are tracked independently. Payment proof handling is not enabled in this workflow yet.</p>
+              <button type="button" onClick={saveWorkflow} disabled={savingWorkflow} className="rounded-lg bg-[#C5A66A] px-5 py-2.5 text-xs font-semibold text-[#101416] transition hover:bg-[#D8C49A] disabled:opacity-50">{savingWorkflow ? "Saving..." : "Save Workflow"}</button>
+            </div>
+          </section>
         )}
 
         {/* DETAILS */}
