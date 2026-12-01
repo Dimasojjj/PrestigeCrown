@@ -184,7 +184,7 @@ async function AdminInventoryContent({
       <AdminSidebar />
 
       <section className="min-w-0">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9C5BA] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D9D5CA] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
           <div>
             <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">
               PRESTIGE CROWN / MANAGEMENT
@@ -203,7 +203,7 @@ async function AdminInventoryContent({
         </header>
 
         <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-          <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[#C9C5BA] pb-7 sm:flex-row sm:items-end">
+          <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[#D9D5CA] pb-7 sm:flex-row sm:items-end">
             <div>
               <Link
                 href="/admin"
@@ -225,7 +225,7 @@ async function AdminInventoryContent({
               </p>
             </div>
 
-            <div className="border border-[#C9C5BA] bg-white px-5 py-4">
+            <div className="border border-[#D9D5CA] bg-white px-5 py-4">
               <p className="text-[8px] tracking-[.16em] text-[#626B70]">
                 TOTAL VEHICLES
               </p>
@@ -244,8 +244,8 @@ async function AdminInventoryContent({
                   href={`/admin/inventory?status=${item.value}`}
                   className={`border p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#C5A66A] ${
                     activeStatus === item.value
-                      ? "border-[#C5A66A] bg-[#F5F2E9]"
-                      : "border-[#C9C5BA] bg-white"
+                      ? "border-[#C5A66A] bg-[#F3F0E8]"
+                      : "border-[#D9D5CA] bg-white"
                   }`}
                 >
                   <p className="text-[8px] font-semibold tracking-[.12em] text-[#626B70]">
@@ -274,7 +274,7 @@ async function AdminInventoryContent({
                   className={`shrink-0 border px-4 py-3 text-[8px] font-semibold tracking-[.12em] transition duration-300 ${
                     isActive
                       ? "border-[#101416] bg-[#101416] text-white"
-                      : "border-[#C9C5BA] bg-white text-[#626B70] hover:border-[#C5A66A] hover:text-[#101416]"
+                      : "border-[#D9D5CA] bg-white text-[#626B70] hover:border-[#C5A66A] hover:text-[#101416]"
                   }`}
                 >
                   {item.label.toUpperCase()}
@@ -288,8 +288,8 @@ async function AdminInventoryContent({
             })}
           </div>
 
-          <div className="overflow-hidden border border-[#C9C5BA] bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C9C5BA] bg-[#F5F2E9] px-5 py-4">
+          <div className="overflow-hidden border border-[#D9D5CA] bg-white">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D9D5CA] bg-[#F3F0E8] px-5 py-4">
               <div>
                 <p className="text-[9px] font-bold tracking-[.16em]">
                   {activeStatus === "all"
@@ -329,7 +329,7 @@ async function AdminInventoryContent({
               </div>
             ) : (
               <>
-                <div className="hidden grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] gap-3 border-b border-[#C9C5BA] bg-[#F5F2E9] px-5 py-4 text-[8px] font-semibold tracking-[.14em] text-[#626B70] xl:grid">
+                <div className="hidden grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] gap-3 border-b border-[#D9D5CA] bg-[#F3F0E8] px-5 py-4 text-[8px] font-semibold tracking-[.14em] text-[#626B70] xl:grid">
                   <span>VEHICLE</span>
                   <span>BRAND</span>
                   <span>YEAR</span>
@@ -342,10 +342,10 @@ async function AdminInventoryContent({
                 {filteredVehicles.map((car) => (
                   <div
                     key={car.id}
-                    className="grid gap-4 border-b border-[#E7E3D9] px-4 py-5 transition-colors duration-300 last:border-0 hover:bg-[#F5F2E9] xl:grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] xl:items-center xl:gap-3 xl:px-5"
+                    className="grid gap-4 border-b border-[#E7E3D9] px-4 py-5 transition-colors duration-300 last:border-0 hover:bg-[#F3F0E8] xl:grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] xl:items-center xl:gap-3 xl:px-5"
                   >
                     <div className="flex min-w-0 items-center gap-4">
-                      <div className="h-16 w-24 shrink-0 overflow-hidden bg-[#F5F2E9]">
+                      <div className="h-16 w-24 shrink-0 overflow-hidden bg-[#F3F0E8]">
                         {car.image ? (
                           <img
                             src={car.image}
@@ -404,7 +404,7 @@ async function AdminInventoryContent({
                         {getStatusLabel(car.status)}
                       </span>
                       {car.is_selected && (
-                        <span className="ml-2 inline-flex border border-[#C5A66A]/50 bg-[#F5F2E9] px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#C5A66A]">
+                        <span className="ml-2 inline-flex border border-[#C5A66A]/50 bg-[#F3F0E8] px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#C5A66A]">
                           SELECTED
                         </span>
                       )}
@@ -415,7 +415,7 @@ async function AdminInventoryContent({
                       )}
                     </p>
 
-                    <p className="text-left text-[10px] text-[#424A45] xl:text-right">
+                    <p className="text-left text-[10px] text-[#4D575B] xl:text-right">
                       <span className="mr-2 text-[8px] text-[#A8B0B2] xl:hidden">
                         PRICE
                       </span>
@@ -437,7 +437,7 @@ async function AdminInventoryContent({
             )}
           </div>
 
-          <div className="mt-5 border-l-2 border-[#C5A66A] bg-[#F5F2E9] px-4 py-3">
+          <div className="mt-5 border-l-2 border-[#C5A66A] bg-[#F3F0E8] px-4 py-3">
             <p className="text-[9px] font-bold tracking-[.13em] text-[#C5A66A]">
               LIVE DATABASE
             </p>
@@ -455,7 +455,7 @@ async function AdminInventoryContent({
 
 function InventoryLoading() {
   return (
-    <main className="min-h-screen bg-[#F5F2E9] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <main className="min-h-screen bg-[#F3F0E8] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
       <aside className="hidden bg-[#101416] lg:block">
         <div className="border-b border-white/10 px-6 py-7">
           <div className="h-3 w-32 animate-pulse rounded bg-white/10" />
@@ -464,22 +464,22 @@ function InventoryLoading() {
       </aside>
 
       <section className="min-w-0">
-        <header className="border-b border-[#C9C5BA] bg-white px-5 py-6 md:px-10">
-          <div className="h-2 w-48 animate-pulse rounded bg-[#C9C5BA]" />
-          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#C9C5BA]" />
+        <header className="border-b border-[#D9D5CA] bg-white px-5 py-6 md:px-10">
+          <div className="h-2 w-48 animate-pulse rounded bg-[#D9D5CA]" />
+          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#D9D5CA]" />
         </header>
 
         <div className="space-y-7 px-5 py-10 md:px-10">
           <div>
-            <div className="h-2 w-36 animate-pulse rounded bg-[#C9C5BA]" />
-            <div className="mt-4 h-9 w-64 animate-pulse rounded bg-[#C9C5BA]" />
+            <div className="h-2 w-36 animate-pulse rounded bg-[#D9D5CA]" />
+            <div className="mt-4 h-9 w-64 animate-pulse rounded bg-[#D9D5CA]" />
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="h-24 animate-pulse border border-[#C9C5BA] bg-white"
+                className="h-24 animate-pulse border border-[#D9D5CA] bg-white"
               />
             ))}
           </div>
@@ -488,7 +488,7 @@ function InventoryLoading() {
             {Array.from({ length: 5 }).map((_, index) => (
               <div
                 key={index}
-                className="h-24 animate-pulse border border-[#C9C5BA] bg-white"
+                className="h-24 animate-pulse border border-[#D9D5CA] bg-white"
               />
             ))}
           </div>
