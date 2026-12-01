@@ -610,7 +610,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-      )
+      )}
 
       {/* THE EXPERIENCE */}
       <section id="experience" className="pc-dark-surface relative overflow-hidden px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-28">
