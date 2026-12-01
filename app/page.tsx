@@ -601,7 +601,7 @@ export default function Home() {
                   <ArrowIcon diagonal />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-light tracking-[-.04em] text-[#202527] transition-colors group-hover:text-[#9B7B3D]">{item.title}</h3>
+                  <h3 className="text-2xl font-light tracking-[-.04em] text-[#202527] transition-colors group-hover:text-[#8C6D35]">{item.title}</h3>
                   <p className="mt-2 text-xs leading-5 text-[#626B70]">{item.description}</p>
                 </div>
               </Link>
