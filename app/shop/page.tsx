@@ -16,6 +16,7 @@ import {
 } from "framer-motion";
 import { useRouter } from "next/navigation";
 import SiteHeader from "../components/SiteHeader";
+import VehicleModelViewer from "../components/VehicleModelViewer";
 
 type VehicleStatus = "published" | "coming_soon" | "reserved" | "sold";
 
@@ -322,6 +323,7 @@ export default function ShopPage() {
   const [selectedCar, setSelectedCar] =
     useState<Car | null>(null);
   const [activeImage, setActiveImage] = useState(0);
+  const [selectedViewMode, setSelectedViewMode] = useState<"photo" | "3d">("photo");
   const [configureOpen, setConfigureOpen] = useState(false);
   const [zoomImage, setZoomImage] = useState(false);
 
@@ -667,6 +669,7 @@ export default function ShopPage() {
   function openCar(car: Car) {
     setSelectedCar(car);
     setActiveImage(0);
+    setSelectedViewMode("photo");
     setConfigureOpen(false);
     setZoomImage(false);
   }
@@ -1663,57 +1666,62 @@ export default function ShopPage() {
               </button>
 
               <div className="grid max-h-[92vh] grid-cols-1 overflow-y-auto lg:grid-cols-[1.2fr_.8fr]">
-                {/* GALLERY */}
-                <div className="bg-[#D9D5CA]">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#D9D5CA] sm:aspect-[16/9] lg:aspect-[1.1/1]">
-                    <AnimatePresence mode="wait">
-                      <motion.img
-                        key={selectedCar.gallery[activeImage]}
-                        src={selectedCar.gallery[activeImage]}
-                        alt={`${selectedCar.name} gallery ${activeImage + 1}`}
-                        initial={{ opacity: 0, scale: 1.02 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        onClick={() => setZoomImage(true)}
-                        className="h-full w-full cursor-zoom-in object-cover"
+                {/* GALLERY / INTERACTIVE 3D STUDIO */}
+                <div className="bg-[#101416]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#171D20] sm:aspect-[16/9] lg:aspect-[1.1/1]">
+                    {selectedCar.model3dUrl && (
+                      <div className="absolute left-4 top-4 z-20 flex border border-white/20 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Pilih media kendaraan">
+                        <button type="button" onClick={() => setSelectedViewMode("photo")} aria-pressed={selectedViewMode === "photo"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "photo" ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>FOTO</button>
+                        <button type="button" onClick={() => setSelectedViewMode("3d")} aria-pressed={selectedViewMode === "3d"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "3d" ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>3D STUDIO</button>
+                      </div>
+                    )}
+                    {selectedViewMode === "3d" && selectedCar.model3dUrl ? (
+                      <VehicleModelViewer
+                        modelUrl={selectedCar.model3dUrl}
+                        imageUrl={selectedCar.gallery[0] || selectedCar.image}
+                        alt={`${selectedCar.brand} ${selectedCar.name} 3D model`}
                       />
-                    </AnimatePresence>
-
-                    <span className="absolute bottom-4 left-4 bg-[#202527]/85 px-3 py-2 text-[8px] tracking-[.16em] text-white">
-                      {String(activeImage + 1).padStart(2, "0")} /{" "}
-                      {String(selectedCar.gallery.length).padStart(2, "0")}
-                    </span>
-
-                    <span className="absolute bottom-4 right-4 bg-[#202527]/75 px-3 py-2 text-[8px] tracking-[.12em] text-white">
-                      KLIK UNTUK MEMPERBESAR
-                    </span>
+                    ) : (
+                      <>
+                        <AnimatePresence mode="wait">
+                          <motion.img
+                            key={selectedCar.gallery[activeImage]}
+                            src={selectedCar.gallery[activeImage]}
+                            alt={`${selectedCar.name} gallery ${activeImage + 1}`}
+                            initial={{ opacity: 0, scale: 1.02 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: reduceMotion ? 0.01 : 0.3 }}
+                            onClick={() => setZoomImage(true)}
+                            className="h-full w-full cursor-zoom-in object-contain"
+                          />
+                        </AnimatePresence>
+                        <span className="absolute bottom-4 left-4 bg-[#202527]/85 px-3 py-2 text-[9px] tracking-[.12em] text-white">
+                          {String(activeImage + 1).padStart(2, "0")} / {String(selectedCar.gallery.length).padStart(2, "0")}
+                        </span>
+                        <span className="absolute bottom-4 right-4 bg-[#202527]/75 px-3 py-2 text-[9px] tracking-[.12em] text-white">
+                          KLIK UNTUK MEMPERBESAR
+                        </span>
+                      </>
+                    )}
                   </div>
 
-                  <div className="grid grid-cols-4 gap-2 p-3 sm:p-5">
-                    {selectedCar.gallery.map(
-                      (image, index) => (
+                  {selectedViewMode === "photo" && (
+                    <div className="grid grid-cols-4 gap-2 p-3 sm:p-5">
+                      {selectedCar.gallery.map((image, index) => (
                         <button
                           type="button"
                           key={`${selectedCar.slug}-gallery-${index}`}
-                          onClick={() =>
-                            setActiveImage(index)
-                          }
-                          className={`aspect-[4/3] overflow-hidden border-2 transition ${
-                            activeImage === index
-                              ? "border-[#C5A66A]"
-                              : "border-transparent opacity-65 hover:opacity-100"
-                          }`}
+                          onClick={() => setActiveImage(index)}
+                          aria-label={`Lihat foto kendaraan ${index + 1}`}
+                          aria-pressed={activeImage === index}
+                          className={`aspect-[4/3] overflow-hidden border-2 transition ${activeImage === index ? "border-[#C5A66A]" : "border-transparent opacity-65 hover:opacity-100"}`}
                         >
-                          <img
-                            src={image}
-                            alt={`Vehicle view ${index + 1}`}
-                            className="h-full w-full object-cover"
-                          />
+                          <img src={image} alt={`Vehicle view ${index + 1}`} className="h-full w-full object-cover" />
                         </button>
-                      )
-                    )}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* VEHICLE INFORMATION */}
