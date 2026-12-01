@@ -69,10 +69,10 @@ export default function DepositVerificationClient() {
     try {
       const response = await fetch("/api/admin/auction-deposits", { cache: "no-store" });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Gagal memuat deposit.");
+      if (!response.ok) throw new Error(result.error || "Unable to load deposits.");
       setDeposits(result.deposits ?? []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -87,11 +87,11 @@ export default function DepositVerificationClient() {
   const review = async (depositId: string, decision: "approve" | "reject") => {
     let note = "";
     if (decision === "reject") {
-      const entered = window.prompt("Masukkan catatan perbaikan untuk peserta:");
+      const entered = window.prompt("Enter a revision note for the participant:");
       if (entered === null) return;
       note = entered.trim();
       if (note.length < 3) {
-        setError("Catatan penolakan minimal 3 karakter.");
+        setError("The rejection note must contain at least 3 characters.");
         return;
       }
     }
@@ -105,11 +105,11 @@ export default function DepositVerificationClient() {
         body: JSON.stringify({ depositId, decision, note }),
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || "Gagal memperbarui deposit.");
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to update the deposit.");
       setNotice(result.message || "Status deposit diperbarui.");
       await loadDeposits(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setWorkingId("");
     }
@@ -139,9 +139,9 @@ export default function DepositVerificationClient() {
     <div>
       <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {[
-          ["MENUNGGU PEMERIKSAAN", submittedCount],
-          ["DISETUJUI", verifiedCount],
-          ["PERLU PENGAJUAN ULANG", pendingCount],
+          ["AWAITING REVIEW", submittedCount],
+          ["APPROVED", verifiedCount],
+          ["REVISION REQUIRED", pendingCount],
         ].map(([label, value]) => (
           <div key={String(label)} className="border border-black/5 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg">
             <p className="text-[9px] tracking-[0.2em] text-black/40">{label}</p>
@@ -153,22 +153,22 @@ export default function DepositVerificationClient() {
       <div className="mb-5 grid grid-cols-2 border-b border-black/10">
         <button type="button" onClick={() => setActiveTab("pending")}
           className={`relative px-4 py-4 text-[9px] font-semibold tracking-[0.15em] transition ${activeTab === "pending" ? "text-[#806a3d]" : "text-black/40 hover:text-black"}`}>
-          MENUNGGU PERSETUJUAN <span className="ml-2 tabular-nums">({submittedCount + pendingCount})</span>
+          AWAITING APPROVAL <span className="ml-2 tabular-nums">({submittedCount + pendingCount})</span>
           {activeTab === "pending" && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#a78b55]" />}
         </button>
         <button type="button" onClick={() => setActiveTab("approved")}
           className={`relative px-4 py-4 text-[9px] font-semibold tracking-[0.15em] transition ${activeTab === "approved" ? "text-[#806a3d]" : "text-black/40 hover:text-black"}`}>
-          SUDAH DISETUJUI <span className="ml-2 tabular-nums">({verifiedCount})</span>
+          SUDAH APPROVED <span className="ml-2 tabular-nums">({verifiedCount})</span>
           {activeTab === "approved" && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#a78b55]" />}
         </button>
       </div>
       <div className="mb-5 flex flex-col gap-3 sm:flex-row">
         <input value={search} onChange={(event) => setSearch(event.target.value)}
-          placeholder="Cari peserta atau kendaraan..."
+          placeholder="Search participants or vehicles..."
           className="min-w-0 flex-1 border border-black/10 bg-white px-4 py-3 text-xs outline-none focus:border-[#b49768]" />
         <button onClick={() => loadDeposits(true)} disabled={refreshing}
           className="border border-[#171817] bg-[#171817] px-5 py-3 text-[9px] tracking-[0.15em] text-white transition hover:border-[#b49768] hover:bg-[#b49768] disabled:opacity-50">
-          {refreshing ? "MEMUAT..." : "REFRESH"}
+          {refreshing ? "LOADING..." : "REFRESH"}
         </button>
       </div>
 
@@ -179,15 +179,15 @@ export default function DepositVerificationClient() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-black/5 px-5 py-5">
           <div>
             <p className="text-[10px] tracking-[0.2em]">AUCTION DEPOSIT REVIEW</p>
-            <p className="mt-1 text-[10px] text-black/40">Periksa file contoh fiktif. Jangan gunakan halaman ini untuk memverifikasi transfer atau dokumen keuangan sungguhan.</p>
+            <p className="mt-1 text-[10px] text-black/40">Review submitted deposit information and payment evidence before making a decision.</p>
           </div>
           <span className="text-[10px] text-black/40">{filteredDeposits.length} RECORDS</span>
         </div>
 
         {loading ? <SkeletonRows /> : filteredDeposits.length === 0 ? (
           <div className="px-5 py-16 text-center">
-            <p className="text-sm font-light">{activeTab === "pending" ? "Tidak ada pengajuan yang menunggu persetujuan." : "Belum ada pengajuan yang disetujui."}</p>
-            <p className="mt-2 text-[10px] text-black/40">{activeTab === "pending" ? "Pengajuan baru akan muncul pada tab ini." : "Pengajuan yang telah disetujui akan tersimpan di sini."}</p>
+            <p className="text-sm font-light">{activeTab === "pending" ? "No submissions are awaiting approval." : "No submissions have been approved yet."}</p>
+            <p className="mt-2 text-[10px] text-black/40">{activeTab === "pending" ? "New submissions will appear in this tab." : "Approved submissions will appear here."}</p>
           </div>
         ) : (
           <div className="divide-y divide-black/5">
@@ -195,30 +195,30 @@ export default function DepositVerificationClient() {
               const vehicle = deposit.auction?.vehicle;
               const waiting = deposit.status === "payment_submitted";
               const statusText = deposit.status === "verified"
-                ? "DISETUJUI"
-                : waiting ? "MENUNGGU PEMERIKSAAN"
-                : deposit.status === "pending" ? "PERLU PENGAJUAN ULANG"
+                ? "APPROVED"
+                : waiting ? "AWAITING REVIEW"
+                : deposit.status === "pending" ? "REVISION REQUIRED"
                 : deposit.status.toUpperCase();
 
               return (
                 <article key={deposit.id} className="grid gap-5 p-5 lg:grid-cols-[1fr_1.2fr_1fr_1fr] lg:items-center">
                   <div>
-                    <p className="text-[9px] tracking-[0.15em] text-black/35">PESERTA</p>
+                    <p className="text-[9px] tracking-[0.15em] text-black/35">PARTICIPANT</p>
                     <p className="mt-2 text-sm">{deposit.customer?.auction_display_name || "Unknown participant"}</p>
                     <p className="mt-1 text-[9px] text-black/40">{deposit.id.slice(0, 8).toUpperCase()}</p>
                   </div>
                   <div>
-                    <p className="text-[9px] tracking-[0.15em] text-black/35">KENDARAAN & NOMINAL</p>
+                    <p className="text-[9px] tracking-[0.15em] text-black/35">VEHICLE & AMOUNT</p>
                     <p className="mt-2 text-xs">{vehicle ? `${vehicle.brand} ${vehicle.name} ${vehicle.year}` : "Vehicle unavailable"}</p>
                     <p className="mt-1 text-xs text-[#927648]">{formatRupiah(deposit.amount)}</p>
                   </div>
                   <div>
-                    <p className="text-[9px] tracking-[0.15em] text-black/35">DATA PENGIRIM (DUMMY)</p>
-                    <p className="mt-2 text-xs">{deposit.sender_name || "Pengirim Dummy"}</p>
+                    <p className="text-[9px] tracking-[0.15em] text-black/35">SENDER DETAILS</p>
+                    <p className="mt-2 text-xs">{deposit.sender_name || "Not provided"}</p>
                     <p className="mt-1 text-xs tracking-wider text-black/55">{deposit.sender_account_number || "000000000000"}</p>
                   </div>
                   <div>
-                    <p className="text-[9px] tracking-[0.15em] text-black/35">PENGAJUAN</p>
+                    <p className="text-[9px] tracking-[0.15em] text-black/35">SUBMISSION</p>
                     <p className="mt-2 text-xs">{formatDate(deposit.submitted_at)}</p>
                     <span className="mt-2 inline-flex border border-black/10 px-3 py-2 text-[8px] tracking-[0.1em]">{statusText}</span>
                     {deposit.payment_note && <p className="mt-2 max-w-sm text-[10px] leading-5 text-black/45">{deposit.payment_note}</p>}
@@ -227,18 +227,18 @@ export default function DepositVerificationClient() {
                     {deposit.proof_url ? (
                       <a href={deposit.proof_url} target="_blank" rel="noreferrer"
                         className="border border-black/15 px-4 py-3 text-[9px] tracking-wider transition hover:border-[#b49768] hover:bg-[#b49768] hover:text-white">
-                        LIHAT FILE CONTOH
+                        VIEW PAYMENT PROOF
                       </a>
-                    ) : <span className="self-center text-[9px] text-black/35">TIDAK ADA LAMPIRAN</span>}
+                    ) : <span className="self-center text-[9px] text-black/35">NO ATTACHMENT</span>}
                     {waiting && (
                       <>
                         <button onClick={() => review(deposit.id, "approve")} disabled={workingId === deposit.id}
                           className="border border-[#9a8050] bg-[#9a8050] px-4 py-3 text-[9px] tracking-wider text-white transition hover:bg-[#75613d] disabled:opacity-50">
-                          {workingId === deposit.id ? "MEMPROSES..." : "SETUJUI"}
+                          {workingId === deposit.id ? "PROCESSING..." : "APPROVE"}
                         </button>
                         <button onClick={() => review(deposit.id, "reject")} disabled={workingId === deposit.id}
                           className="border border-red-200 px-4 py-3 text-[9px] tracking-wider text-red-700 transition hover:bg-red-50 disabled:opacity-50">
-                          TOLAK
+                          REJECT
                         </button>
                       </>
                     )}
