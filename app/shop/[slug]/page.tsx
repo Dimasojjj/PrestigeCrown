@@ -722,7 +722,7 @@ function VehicleDetailContent() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
                     transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    className="aspect-[4/3] max-h-[640px] w-full sm:aspect-[16/10]"
+                    className="aspect-[4/3] min-h-[380px] max-h-[640px] w-full sm:aspect-[16/10] sm:min-h-[420px]"
                   >
                     <VehicleModelViewer
                       modelUrl={car.model_3d_url}
