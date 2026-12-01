@@ -185,14 +185,23 @@ export default function Home() {
   const storyImageY = useTransform(storyProgress, [0, 1], ["-5%", "5%"]);
   const storyImageScale = useTransform(storyProgress, [0, 1], [1.08, 1]);
 
+  const selectCar = (index: number) => {
+    const nextVehicle = cars[index];
+    if (!nextVehicle) return;
+
+    setActiveCar(index);
+    setDisplayMode(nextVehicle.model3dUrl ? "3d" : "photo");
+    setQuickViewOpen(false);
+  };
+
   const nextCar = () => {
     if (cars.length < 2) return;
-    setActiveCar((current) => (current + 1) % cars.length);
+    selectCar((activeCar + 1) % cars.length);
   };
 
   const previousCar = () => {
     if (cars.length < 2) return;
-    setActiveCar((current) => (current - 1 + cars.length) % cars.length);
+    selectCar((activeCar - 1 + cars.length) % cars.length);
   };
 
   const activeVehicle = cars[activeCar];
@@ -271,6 +280,10 @@ export default function Home() {
 
           {activeVehicle ? (
           <>
+          <p className="sr-only" aria-live="polite" aria-atomic="true">
+            Selected vehicle {activeVehicle.brand} {activeVehicle.name}, item {activeCar + 1} of {cars.length}.
+            {activeVehicle.model3dUrl ? " Interactive 3D model available." : " Photo gallery view selected; 3D model unavailable."}
+          </p>
           <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
             <motion.div
               whileHover={reduceMotion ? undefined : { y: -5, rotateX: 1.25, rotateY: -1.5, scale: 1.003 }}
@@ -505,7 +518,7 @@ export default function Home() {
                 <button
                   key={car.slug}
                   type="button"
-                  onClick={() => setActiveCar(index)}
+                  onClick={() => selectCar(index)}
                   aria-pressed={activeCar === index}
                   aria-label={`Pilih ${car.brand} ${car.name}`}
                   className={`group flex min-w-[170px] max-w-[190px] flex-1 items-center gap-3 border p-2 text-left transition-colors sm:min-w-[190px] ${activeCar === index ? "border-[#C5A66A] bg-[#F3F0E8]" : "border-[#D9D5CA] bg-white hover:border-[#A8B0B2]"}`}
