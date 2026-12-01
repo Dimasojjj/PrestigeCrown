@@ -101,7 +101,7 @@ async function VehicleDetailContent({ id }: { id: string }) {
     .maybeSingle();
 
   if (error) {
-    throw new Error(`Gagal mengambil detail kendaraan: ${error.message}`);
+    throw new Error(`Unable to retrieve vehicle details: ${error.message}`);
   }
 
   if (!vehicle) {
@@ -120,7 +120,7 @@ async function VehicleDetailContent({ id }: { id: string }) {
       activeHref="/admin/inventory"
       title="Vehicle Details"
       eyebrow="INVENTORY MANAGEMENT"
-      description={`${vehicle.brand} / ${vehicle.year} / ${vehicle.category}. Informasi lengkap kendaraan yang tersimpan di inventory.`}
+      description={`${vehicle.brand} / ${vehicle.year} / ${vehicle.category}. Complete vehicle information stored in Inventory.`}
     >
       <div className="mx-auto max-w-[1400px] px-5 py-9 md:px-10 md:py-12">
         {/* PAGE HEADING */}
@@ -363,7 +363,7 @@ function VehicleDetailSkeleton() {
       activeHref="/admin/inventory"
       title="Vehicle Details"
       eyebrow="INVENTORY MANAGEMENT"
-      description="Memuat informasi kendaraan."
+      description="Loading vehicle information."
     >
       <div className="animate-pulse space-y-8">
         <div className="h-10 w-72 max-w-full bg-[#D9D5CA]" />
