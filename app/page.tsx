@@ -268,7 +268,7 @@ export default function Home() {
               whileHover={reduceMotion ? undefined : { y: -5, rotateX: 1.25, rotateY: -1.5, scale: 1.003 }}
               style={{ transformPerspective: 1400, transformStyle: "preserve-3d" }}
               transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}
-              className="pc-card-interactive pc-showroom-3d-stage relative min-h-[300px] overflow-hidden bg-[#E7E3D9] sm:min-h-[400px] md:min-h-[560px]"
+              className="pc-card-interactive pc-showroom-3d-stage relative min-h-[300px] overflow-hidden border-[#C5A66A]/45 bg-[#101416] shadow-[0_28px_70px_rgba(16,20,22,.2)] sm:min-h-[400px] md:min-h-[560px]"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {activeVehicle.model3dUrl && displayMode === "3d" ? (
@@ -451,7 +451,7 @@ export default function Home() {
                 animate={{ opacity: 1, height: "auto", y: 0 }}
                 exit={{ opacity: 0, height: 0, y: 8 }}
                 transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.2, 0.8, 0.2, 1] }}
-                className="mt-4 grid overflow-hidden border border-[#D9D5CA] bg-[#FCFAF5] sm:grid-cols-2 lg:grid-cols-4"
+                className="pc-selected-specs mt-4 grid overflow-hidden border border-[#C5A66A]/35 bg-[#171D20] text-[#FCFAF5] sm:grid-cols-2 lg:grid-cols-4"
               >
                 {[
                   { label: "ENGINE / POWER", value: activeVehicle.power },
@@ -459,9 +459,9 @@ export default function Home() {
                   { label: "TRANSMISSION", value: activeVehicle.transmission },
                   { label: "MILEAGE", value: activeVehicle.mileage ? `${activeVehicle.mileage} km` : "—" },
                 ].map((item) => (
-                  <div key={item.label} className="border-b border-[#D9D5CA] p-5 last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0">
-                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#8B6E3F]">{item.label}</p>
-                    <p className="mt-2 text-base font-medium text-[#202527]">{item.value || "—"}</p>
+                  <div key={item.label} className="group border-b border-white/10 p-5 transition-colors hover:bg-white/[.04] last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0">
+                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#C5A66A]">{item.label}</p>
+                    <p className="mt-2 text-lg font-medium tracking-[-.02em] text-[#FCFAF5] sm:text-xl">{item.value || "—"}</p>
                   </div>
                 ))}
               </motion.section>
@@ -502,7 +502,7 @@ export default function Home() {
                   aria-label={`Pilih ${car.brand} ${car.name}`}
                   className={`group flex min-w-[170px] max-w-[190px] flex-1 items-center gap-3 border p-2 text-left transition-colors sm:min-w-[190px] ${activeCar === index ? "border-[#C5A66A] bg-[#F3F0E8]" : "border-[#D9D5CA] bg-white hover:border-[#A8B0B2]"}`}
                 >
-                  <span className="h-14 w-20 shrink-0 overflow-hidden bg-[#E7E3D9]">
+                  <span className="h-14 w-20 shrink-0 overflow-hidden bg-[#252D30]">
                     <img src={car.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
                   </span>
                   <span className="min-w-0">
