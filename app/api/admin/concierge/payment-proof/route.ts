@@ -89,7 +89,7 @@ export async function PATCH(request: Request) {
     const previousStatus = enquiry[statusColumn];
     const reviewedAt = new Date().toISOString();
 
-    const { error: updateProofError } = await supabase
+    const { data: updateProof, error: updateProofError } = await supabase
       .from("vehicle_enquiry_payment_proofs")
       .update({
         status: nextStatus,
