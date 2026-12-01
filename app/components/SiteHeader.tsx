@@ -32,14 +32,6 @@ const menuItems = [
   },
   {
     number: "02",
-    title: "Layanan",
-    subtitle: "Konsultasi dan bantuan pemilihan kendaraan",
-    href: "/services",
-    image:
-      "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=85",
-  },
-  {
-    number: "03",
     title: "Experience",
     subtitle: "Pendampingan dan pengalaman bersama showroom",
     href: "/services",
@@ -47,7 +39,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "04",
+    number: "03",
     title: "Lelang",
     subtitle: "Agenda dan informasi lelang",
     href: "/auctions",
@@ -55,7 +47,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "05",
+    number: "04",
     title: "Tentang Kami",
     subtitle: "Kenali Prestige Crown",
     href: "/about",
@@ -542,7 +534,7 @@ export default function SiteHeader() {
                 <div className="mt-9">
                   {menuItems.map((item, index) => (
                     <motion.div
-                      key={item.number}
+                      key={item.href}
                       initial={reduceMotion ? false : { opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{
@@ -562,11 +554,7 @@ export default function SiteHeader() {
                             : "border-white/10"
                         }`}
                       >
-                        <span className="flex min-w-0 items-center gap-5">
-                          <span className="text-[9px] tracking-widest text-[#C5A66A]">
-                            {item.number}
-                          </span>
-
+                        <span className="flex min-w-0 items-center gap-0">
                           <span
                             className={`text-xl font-light tracking-tight transition-all duration-300 md:text-3xl ${
                               activeMenu === index
