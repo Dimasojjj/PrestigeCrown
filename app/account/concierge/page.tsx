@@ -23,6 +23,13 @@ type RequestItem = {
   enquiry_type?: string;
   message?: string;
   note?: string;
+  approval_status?: string;
+  scheduled_at?: string | null;
+  inspection_fee_amount?: number | null;
+  inspection_payment_status?: string;
+  dp_amount?: number | null;
+  dp_payment_status?: string;
+  admin_note?: string | null;
 };
 
 type Message = {
@@ -571,6 +578,28 @@ const loadData = useCallback(async (silent = false) => {
                           </div>
                         )}
 
+                        {item.category === "enquiry" && ["vehicle_inspection", "test_drive", "purchase_intention"].includes(item.enquiry_type || "") && (
+                          <div className="mt-5 space-y-3 border-t border-white/[0.08] pt-4">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-[9px] tracking-wider text-white/40">ADMIN DECISION</span>
+                              <StatusBadge status={item.approval_status || "pending"} />
+                            </div>
+                            {item.scheduled_at && <p className="text-xs text-white/70">Appointment: {new Date(item.scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
+                            {item.enquiry_type !== "test_drive" && (
+                              <div className="grid gap-2 sm:grid-cols-2">
+                                <div className="rounded-lg bg-white/[0.04] p-3">
+                                  <p className="text-[9px] text-white/35">INSPECTION FEE</p>
+                                  <p className="mt-1 text-xs text-white/75">{item.inspection_fee_amount == null ? "To be confirmed" : "IDR " + item.inspection_fee_amount.toLocaleString("id-ID")} · {(item.inspection_payment_status || "not_required").replaceAll("_", " ")}</p>
+                                </div>
+                                {item.enquiry_type === "purchase_intention" && <div className="rounded-lg bg-white/[0.04] p-3">
+                                  <p className="text-[9px] text-white/35">DOWN PAYMENT</p>
+                                  <p className="mt-1 text-xs text-white/75">{item.dp_amount == null ? "To be confirmed" : "IDR " + item.dp_amount.toLocaleString("id-ID")} · {(item.dp_payment_status || "not_required").replaceAll("_", " ")}</p>
+                                </div>}
+                              </div>
+                            )}
+                            {item.admin_note && <p className="rounded-lg border border-[#D18A75]/15 bg-[#D18A75]/5 p-3 text-xs leading-5 text-white/65">{item.admin_note}</p>}
+                          </div>
+                        )}
                         <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
                           <p className="text-[10px] text-white/35">
                             {formatDate(item.created_at)}
