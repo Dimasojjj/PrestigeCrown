@@ -514,19 +514,25 @@ function VehicleDetailContent() {
       {/* BREADCRUMB */}
       <div className="border-b border-[#D9D5CA] px-5 pb-3 pt-28 sm:pb-4 sm:pt-32 md:px-10 lg:px-14">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[.15em] text-[#626B70]">
-            <Link href="/" className="transition hover:text-[#C5A66A]">
-              HOME
-            </Link>
-            <span>/</span>
-            <Link href="/shop" className="transition hover:text-[#C5A66A]">
-              SHOP
-            </Link>
-            <span>/</span>
-            <span className="max-w-[180px] truncate text-[#101416]">
-              {car.name}
-            </span>
-          </div>
+          <nav aria-label="Breadcrumb" className="min-w-0">
+            <ol className="flex flex-wrap items-center gap-3 text-[9px] font-semibold tracking-[.15em] text-[#626B70]">
+              <li>
+                <Link href="/" className="transition hover:text-[#C5A66A]">
+                  HOME
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/shop" className="transition hover:text-[#C5A66A]">
+                  SHOP
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="max-w-[180px] truncate text-[#101416]">
+                {car.name}
+              </li>
+            </ol>
+          </nav>
 
           <span className="text-[8px] tracking-[.18em] text-[#C5A66A]">
             PRESTIGE CROWN / THE COLLECTOR'S INDEX
@@ -767,7 +773,7 @@ function VehicleDetailContent() {
                 <button
                   type="button"
                   onClick={showPreviousImage}
-                  aria-label="Previous image"
+                  aria-label="Foto sebelumnya"
                   className="flex h-11 w-11 items-center justify-center border border-white/60 bg-black/30 text-white backdrop-blur-md transition hover:bg-white hover:text-[#101416]"
                 >
                   <ArrowIcon direction="left" />
@@ -776,7 +782,7 @@ function VehicleDetailContent() {
                 <button
                   type="button"
                   onClick={showNextImage}
-                  aria-label="Next image"
+                  aria-label="Foto berikutnya"
                   className="flex h-11 w-11 items-center justify-center border border-white/60 bg-black/30 text-white backdrop-blur-md transition hover:bg-white hover:text-[#101416]"
                 >
                   <ArrowIcon />
@@ -798,7 +804,7 @@ function VehicleDetailContent() {
                     key={image + "-progress-" + index}
                     type="button"
                     onClick={() => setActiveImage(index)}
-                    aria-label={"Tampilkan foto " + (index + 1)}
+                    aria-label={"Tampilkan foto " + (index + 1) + " dari " + gallery.length}
                     aria-current={activeImage === index ? "true" : undefined}
                     className="pc-gallery-progress-segment"
                   >
@@ -817,8 +823,10 @@ function VehicleDetailContent() {
                 key={`${image}-${index}`}
                 type="button"
                 onClick={() => { setShow3d(false); setActiveImage(index); }}
-                aria-label={`View image ${index + 1}`}
+                aria-label={`Tampilkan foto ${index + 1} dari ${gallery.length}`}
+                aria-current={!show3d && activeImage === index ? "true" : undefined}
                 aria-pressed={!show3d && activeImage === index}
+                title={`Foto ${index + 1}`}
                 className={`relative w-24 shrink-0 overflow-hidden bg-[#F3F0E8] transition md:w-32 ${
                   !show3d && activeImage === index
                     ? "ring-1 ring-[#C5A66A] ring-offset-2"
