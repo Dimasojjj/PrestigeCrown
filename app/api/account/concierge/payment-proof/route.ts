@@ -3,8 +3,6 @@ import { randomUUID } from "node:crypto";
 import { createSupabaseAuthServer } from "@/lib/supabase/auth-server";
 import { createSupabaseServer } from "@/lib/supabase/server";
 
-export const runtime = "nodejs";
-
 const BUCKET = "vehicle-enquiry-payment-proofs";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const MIME_EXTENSIONS: Record<string, string> = {
@@ -14,14 +12,6 @@ const MIME_EXTENSIONS: Record<string, string> = {
   "application/pdf": "pdf",
 };
 
-function matchesFileSignature(type: string, bytes: Uint8Array) {
-  if (type === "image/jpeg") return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-  if (type === "image/png") return bytes.length >= 8 && [137, 80, 78, 71, 13, 10, 26, 10].every((value, index) => bytes[index] === value);
-  if (type === "image/webp") return bytes.length >= 12 && String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
-  if (type === "application/pdf") return bytes.length >= 5 && String.fromCharCode(...bytes.slice(0, 5)) === "%PDF-";
-  return false;
-}
-
 export async function POST(request: Request) {
   try {
     const auth = await createSupabaseAuthServer();
@@ -30,28 +20,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: "Please sign in first." }, { status: 401 });
     }
 
-    const form = await request.formData();
-    const enquiryId = form.get("enquiry_id");
-    const paymentType = form.get("payment_type");
-    const file = form.get("file");
+    const body = await request.json();
+    const enquiryId = body?.enquiry_id;
+    const paymentType = body?.payment_type;
+    const fileName = typeof body?.file_name === "string" ? body.file_name : "";
+    const fileType = typeof body?.file_type === "string" ? body.file_type : "";
+    const fileSize = Number(body?.file_size);
+    const extension = MIME_EXTENSIONS[fileType];
 
     if (
       typeof enquiryId !== "string" ||
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(enquiryId) ||
       (paymentType !== "inspection_fee" && paymentType !== "down_payment") ||
-      !(file instanceof File)
+      !fileName.trim() ||
+      !extension ||
+      !Number.isSafeInteger(fileSize) ||
+      fileSize < 1 ||
+      fileSize > MAX_FILE_SIZE
     ) {
-      return NextResponse.json({ success: false, message: "Invalid upload details." }, { status: 400 });
-    }
-
-    const extension = MIME_EXTENSIONS[file.type];
-    if (!extension || file.size < 1 || file.size > MAX_FILE_SIZE) {
-      return NextResponse.json({ success: false, message: "Upload a JPG, PNG, WEBP, or PDF file up to 5 MB." }, { status: 400 });
-    }
-
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    if (!matchesFileSignature(file.type, bytes)) {
-      return NextResponse.json({ success: false, message: "The file content does not match its file type." }, { status: 400 });
+      return NextResponse.json({ success: false, message: "Invalid upload details. Use JPG, PNG, WEBP, or PDF up to 5 MB." }, { status: 400 });
     }
 
     const supabase = createSupabaseServer();
@@ -65,7 +52,7 @@ export async function POST(request: Request) {
 
     const { data: enquiry, error: enquiryError } = await supabase
       .from("vehicle_enquiries")
-      .select("id, customer_id, enquiry_type, approval_status, inspection_fee_amount, inspection_payment_status, dp_amount, dp_payment_status")
+      .select("id, enquiry_type, approval_status, inspection_fee_amount, inspection_payment_status, dp_amount, dp_payment_status")
       .eq("id", enquiryId)
       .eq("customer_id", customer.id)
       .maybeSingle();
@@ -86,71 +73,22 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: "A proof has already been submitted or verified for this payment." }, { status: 409 });
     }
 
-    const safeOriginalName = file.name.replace(/[\\/\\u0000-\\u001f]/g, "_").slice(0, 120) || `payment-proof.${extension}`;
+    const safeOriginalName = fileName.replace(/[\\/\\u0000-\\u001f]/g, "_").slice(0, 120) || `payment-proof.${extension}`;
     const storagePath = `${customer.id}/${enquiry.id}/${paymentType}/${randomUUID()}.${extension}`;
+    const { data, error } = await supabase.storage.from(BUCKET).createSignedUploadUrl(storagePath);
+    if (error || !data?.token) throw new Error(error?.message || "Unable to prepare a secure upload.");
 
-    const { error: uploadError } = await supabase.storage
-      .from(BUCKET)
-      .upload(storagePath, file, {
-        contentType: file.type,
-        cacheControl: "3600",
-        upsert: false,
-      });
-    if (uploadError) throw uploadError;
-
-    const { data: proof, error: proofError } = await supabase
-      .from("vehicle_enquiry_payment_proofs")
-      .insert({
-        enquiry_id: enquiry.id,
-        payment_type: paymentType,
-        storage_path: storagePath,
-        original_filename: safeOriginalName,
-        mime_type: file.type,
-        file_size: file.size,
-        status: "submitted",
-      })
-      .select("id, payment_type, status, original_filename, submitted_at")
-      .single();
-
-    if (proofError) {
-      await supabase.storage.from(BUCKET).remove([storagePath]);
-      throw proofError;
-    }
-
-    const statusColumn = isInspection ? "inspection_payment_status" : "dp_payment_status";
-    const pathColumn = isInspection ? "inspection_payment_proof_path" : "dp_payment_proof_path";
-    const { data: updatedEnquiry, error: updateError } = await supabase
-      .from("vehicle_enquiries")
-      .update({
-        [statusColumn]: "submitted",
-        [pathColumn]: storagePath,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", enquiry.id)
-      .eq("customer_id", customer.id)
-      .eq(statusColumn, currentStatus)
-      .select("id")
-      .maybeSingle();
-
-    if (updateError || !updatedEnquiry) {
-      await supabase.from("vehicle_enquiry_payment_proofs").delete().eq("id", proof.id);
-      await supabase.storage.from(BUCKET).remove([storagePath]);
-      if (updateError) throw updateError;
-      return NextResponse.json({ success: false, message: "Another proof was submitted at the same time. Refresh the page and try again." }, { status: 409 });
-    }
-
-    await supabase.from("vehicle_enquiry_status_history").insert({
-      enquiry_id: enquiry.id,
-      changed_by: "customer",
-      field_name: statusColumn,
-      old_value: currentStatus,
-      new_value: "submitted",
-      note: "Customer submitted payment proof.",
+    return NextResponse.json({
+      success: true,
+      bucket: BUCKET,
+      path: data.path,
+      token: data.token,
+      original_filename: safeOriginalName,
+      expected_file_size: fileSize,
+      payment_type: paymentType,
     });
-
-    return NextResponse.json({ success: true, message: "Payment proof submitted for review.", data: proof });
   } catch (error) {
-    console.error("CONCIERGE PAYMENT PROOF UPLOAD ERROR:", error);
-    return NextResponse.json({ success: false, message: error instanceof Error ? error.message : "Unable to upload payment proof." }, { status: 500 });
+    console.error("CONCIERGE PAYMENT PROOF SIGNING ERROR:", error);
+    return NextResponse.json({ success: false, message: error instanceof Error ? error.message : "Unable to prepare payment proof upload." }, { status: 500 });
   }
 }
