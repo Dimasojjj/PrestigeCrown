@@ -1,27 +1,24 @@
-/* PRESTIGE CROWN — THE COLLECTOR'S WORLD
-   Semantic tokens: Collector's Dossier / Motorsport / Industrial Atelier.
-   Legacy aliases remain available while existing components are migrated.
+/* PRESTIGE CROWN — THE COLLECTOR'S DOSSIER
+   A warm archival palette: racing green, limestone, brushed brass and ink.
+   Legacy aliases remain available for existing components.
 */
 :root {
   color-scheme: light;
 
-  /* Brand palette */
-  --pc-color-archive-ink: #171A18;
-  --pc-color-racing-green: #252A26;
-  --pc-color-workshop-slate: #353A35;
-  --pc-color-limestone: #F3F0E8;
-  --pc-color-archive-paper: #F8F6F0;
-  --pc-color-oxide: #A68B57;
-  --pc-color-brushed-alloy: #B6B7AF;
-  --pc-color-carbon-text: #252A26;
-  --pc-color-muted-graphite: #747970;
+  --pc-color-archive-ink: #18211D;
+  --pc-color-racing-green: #26372F;
+  --pc-color-workshop-slate: #39463F;
+  --pc-color-limestone: #F0EEE7;
+  --pc-color-archive-paper: #FAF9F5;
+  --pc-color-oxide: #A98D5C;
+  --pc-color-brushed-alloy: #B8BDB6;
+  --pc-color-carbon-text: #252D28;
+  --pc-color-muted-graphite: #747A73;
 
-  /* Semantic status */
-  --pc-color-success: #557a62;
-  --pc-color-warning: #98713a;
+  --pc-color-success: #557A62;
+  --pc-color-warning: #98713A;
   --pc-color-danger: #A64F3D;
 
-  /* New semantic surfaces */
   --pc-bg-dark: var(--pc-color-archive-ink);
   --pc-surface-dark: var(--pc-color-racing-green);
   --pc-surface-raised-dark: var(--pc-color-workshop-slate);
@@ -31,17 +28,15 @@
   --pc-surface-light: var(--pc-color-archive-paper);
   --pc-text-on-light: var(--pc-color-carbon-text);
   --pc-text-muted-on-light: var(--pc-color-muted-graphite);
-  --pc-accent: var(--pc-color-brass);
-  --pc-accent-strong: #E5CB8B;
-  --pc-border-dark: rgb(245 242 233 / 14%);
-  --pc-border-light: rgb(32 39 35 / 16%);
+  --pc-accent: var(--pc-color-oxide);
+  --pc-accent-strong: #D1BC91;
+  --pc-border-dark: rgb(250 249 245 / 13%);
+  --pc-border-light: rgb(37 45 40 / 15%);
 
-  /* Typography: keep existing loaded font variables */
   --pc-font-display: var(--font-cormorant), Georgia, serif;
   --pc-font-interface: var(--font-manrope), Arial, sans-serif;
   --pc-font-numeric: var(--font-manrope), Arial, sans-serif;
 
-  /* Spacing */
   --pc-space-1: 0.25rem;
   --pc-space-2: 0.5rem;
   --pc-space-3: 0.75rem;
@@ -52,32 +47,28 @@
   --pc-space-16: 4rem;
   --pc-space-24: 6rem;
 
-  /* Geometry */
   --pc-radius-control: 2px;
-  --pc-radius-card: 3px;
-  --pc-radius-overlay: 6px;
-  --pc-shadow-raised: 0 18px 42px rgb(16 19 21 / 14%);
+  --pc-radius-card: 2px;
+  --pc-radius-overlay: 5px;
+  --pc-shadow-raised: 0 20px 54px rgb(24 33 29 / 13%);
 
-  /* Motion */
   --pc-motion-fast: 160ms;
   --pc-motion-standard: 260ms;
   --pc-motion-editorial: 650ms;
   --pc-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Layout */
   --pc-content-max: 1440px;
   --pc-page-gutter: clamp(20px, 5vw, 80px);
   --pc-header-height: 76px;
   --pc-control-height: 48px;
 
-  /* Backward-compatible aliases for existing UI hooks */
   --pc-color-obsidian: var(--pc-color-archive-ink);
   --pc-color-carbon: var(--pc-color-racing-green);
   --pc-color-graphite: var(--pc-color-workshop-slate);
   --pc-color-porcelain: var(--pc-color-limestone);
   --pc-color-chalk: var(--pc-color-archive-paper);
   --pc-color-brass: var(--pc-color-oxide);
-  --pc-color-pale-brass: var(--pc-color-accent-legacy, #E5CB8B);
+  --pc-color-pale-brass: var(--pc-color-accent-strong);
   --pc-color-steel: var(--pc-color-brushed-alloy);
   --pc-color-ink: var(--pc-color-carbon-text);
   --pc-color-muted-ink: var(--pc-color-muted-graphite);
@@ -89,9 +80,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
