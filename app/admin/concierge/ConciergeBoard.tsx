@@ -172,20 +172,20 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
     return (
       <article
         key={`${item.category}:${item.id}`}
-        className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#202326] transition duration-300 hover:border-[#D7B76A]/30"
+        className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#202527] transition duration-300 hover:border-[#C5A66A]/30"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] bg-white/[0.015] px-5 py-4">
           <div className="flex items-center gap-3">
             <span
               className={`h-2.5 w-2.5 rounded-full ${
-                isConfiguration ? "bg-[#D7B76A]" : "bg-sky-400"
+                isConfiguration ? "bg-[#C5A66A]" : "bg-sky-400"
               }`}
             />
 
             <div>
               <p
                 className={`text-[10px] font-semibold tracking-[0.2em] ${
-                  isConfiguration ? "text-[#D7B76A]" : "text-sky-300"
+                  isConfiguration ? "text-[#C5A66A]" : "text-sky-300"
                 }`}
               >
                 {isConfiguration
@@ -233,8 +233,8 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
       label: "ACTIVE REQUESTS",
       value: activeTotal,
       description: "All ongoing requests",
-      accent: "text-[#D7B76A]",
-      border: "border-[#D7B76A]/20",
+      accent: "text-[#C5A66A]",
+      border: "border-[#C5A66A]/20",
     },
     {
       label: "AWAITING RESPONSE",
@@ -265,7 +265,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
       <section>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] tracking-[0.25em] text-[#D7B76A]">
+            <p className="text-[10px] tracking-[0.25em] text-[#C5A66A]">
               OVERVIEW
             </p>
             <h2 className="mt-2 text-xl font-semibold text-white">
@@ -282,7 +282,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
           {statCards.map((stat) => (
             <div
               key={stat.label}
-              className={`rounded-2xl border ${stat.border} bg-[#202326] p-5 transition hover:bg-[#25292c]`}
+              className={`rounded-2xl border ${stat.border} bg-[#202527] p-5 transition hover:bg-[#252D30]`}
             >
               <p className="text-[10px] font-medium tracking-[0.17em] text-white/45">
                 {stat.label}
@@ -302,11 +302,11 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
 
       {/* Categories and history summary */}
       <section className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-[#D7B76A]/15 bg-[#202326] p-4">
+        <div className="rounded-xl border border-[#C5A66A]/15 bg-[#202527] p-4">
           <p className="text-[10px] tracking-wider text-white/40">
             CONFIGURATION
           </p>
-          <p className="mt-2 text-2xl font-semibold text-[#D7B76A]">
+          <p className="mt-2 text-2xl font-semibold text-[#C5A66A]">
             {configurationTotal}
           </p>
           <p className="mt-1 text-xs text-white/35">
@@ -314,7 +314,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
           </p>
         </div>
 
-        <div className="rounded-xl border border-sky-300/15 bg-[#202326] p-4">
+        <div className="rounded-xl border border-sky-300/15 bg-[#202527] p-4">
           <p className="text-[10px] tracking-wider text-white/40">
             VEHICLE ENQUIRY
           </p>
@@ -326,7 +326,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#202326] p-4">
+        <div className="rounded-xl border border-white/10 bg-[#202527] p-4">
           <p className="text-[10px] tracking-wider text-white/40">
             REQUEST HISTORY
           </p>
@@ -347,7 +347,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
             onClick={() => changeTab("active")}
             className={`rounded-xl px-5 py-3 text-sm transition ${
               activeTab === "active"
-                ? "bg-[#D7B76A] font-semibold text-[#151719]"
+                ? "bg-[#C5A66A] font-semibold text-[#101416]"
                 : "border border-white/10 text-white/55 hover:bg-white/5 hover:text-white"
             }`}
           >
@@ -360,7 +360,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
             onClick={() => changeTab("history")}
             className={`rounded-xl px-5 py-3 text-sm transition ${
               activeTab === "history"
-                ? "bg-[#D7B76A] font-semibold text-[#151719]"
+                ? "bg-[#C5A66A] font-semibold text-[#101416]"
                 : "border border-white/10 text-white/55 hover:bg-white/5 hover:text-white"
             }`}
           >
@@ -373,7 +373,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
       </section>
 
       {/* Filters */}
-      <section className="rounded-2xl border border-white/10 bg-[#202326] p-4 sm:p-5">
+      <section className="rounded-2xl border border-white/10 bg-[#202527] p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm font-medium text-white">
@@ -387,7 +387,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs text-[#D7B76A] transition hover:text-white"
+            className="text-xs text-[#C5A66A] transition hover:text-white"
           >
             Reset filters
           </button>
@@ -399,13 +399,13 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
             value={search}
             onChange={(event) => { setSearch(event.target.value); setPage(1); }}
             placeholder="Search customer, vehicle, email..."
-            className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#D7B76A]/60"
+            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#C5A66A]/60"
           />
 
           <select
             value={categoryFilter}
             onChange={(event) => { setCategoryFilter(event.target.value); setPage(1); }}
-            className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/60"
+            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none focus:border-[#C5A66A]/60"
           >
             <option value="all">All Categories</option>
             <option value="configuration">Configuration Request</option>
@@ -415,7 +415,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
           <select
             value={statusFilter}
             onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }}
-            className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/60"
+            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none focus:border-[#C5A66A]/60"
           >
             <option value="all">All Statuses</option>
 
@@ -435,7 +435,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
           <select
             value={vehicleFilter}
             onChange={(event) => { setVehicleFilter(event.target.value); setPage(1); }}
-            className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/60"
+            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none focus:border-[#C5A66A]/60"
           >
             <option value="all">All Vehicles</option>
             {vehicleOptions.map((vehicle) => (
@@ -448,7 +448,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
           <select
             value={sortOrder}
             onChange={(event) => { setSortOrder(event.target.value as "priority" | "newest" | "oldest"); setPage(1); }}
-            className="min-w-0 rounded-xl border border-white/10 bg-[#151719] px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]/60"
+            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none focus:border-[#C5A66A]/60"
           >
             <option value="priority">Needs Reply First</option>
             <option value="newest">Newest First</option>
@@ -476,7 +476,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
       <section>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] tracking-[0.25em] text-[#D7B76A]">
+            <p className="text-[10px] tracking-[0.25em] text-[#C5A66A]">
               CUSTOMER MANAGEMENT
             </p>
 
@@ -500,7 +500,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
 
         <div className="space-y-4">
           {filteredRequests.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-[#202326] px-6 py-14 text-center">
+            <div className="rounded-2xl border border-white/10 bg-[#202527] px-6 py-14 text-center">
               <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-xl text-white/35">
                 {search || categoryFilter !== "all" || statusFilter !== "all"
                   ? "⌕"
@@ -522,7 +522,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-5 rounded-lg border border-[#D7B76A]/30 px-4 py-2 text-xs text-[#D7B76A] transition hover:bg-[#D7B76A]/10"
+                className="mt-5 rounded-lg border border-[#C5A66A]/30 px-4 py-2 text-xs text-[#C5A66A] transition hover:bg-[#C5A66A]/10"
               >
                 Clear filters
               </button>
@@ -533,11 +533,11 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
         </div>
 
         {filteredRequests.length > pageSize && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#202326] px-4 py-3">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#202527] px-4 py-3">
             <p className="text-xs text-white/45">Page {page} of {pageCount} · {filteredRequests.length} results</p>
             <div className="flex gap-2">
-              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 transition hover:border-[#D7B76A]/50 disabled:opacity-30">Previous</button>
-              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page === pageCount} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 transition hover:border-[#D7B76A]/50 disabled:opacity-30">Next</button>
+              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 transition hover:border-[#C5A66A]/50 disabled:opacity-30">Previous</button>
+              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page === pageCount} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 transition hover:border-[#C5A66A]/50 disabled:opacity-30">Next</button>
             </div>
           </div>
         )}
