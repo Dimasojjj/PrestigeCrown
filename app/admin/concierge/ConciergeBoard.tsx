@@ -25,6 +25,13 @@ type RequestItem = {
   inspectionPaymentStatus?: string;
   dpAmount?: number | null;
   dpPaymentStatus?: string;
+  finalPaymentAmount?: number | null;
+  finalPaymentStatus?: string;
+  finalPaymentDueAt?: string | null;
+  handoverScheduledAt?: string | null;
+  handoverLocation?: string | null;
+  handoverStatus?: string;
+  handoverNote?: string | null;
   adminNote?: string | null;
 };
 
@@ -235,6 +242,13 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
             inspectionPaymentStatus={item.inspectionPaymentStatus}
             dpAmount={item.dpAmount}
             dpPaymentStatus={item.dpPaymentStatus}
+            finalPaymentAmount={item.finalPaymentAmount}
+            finalPaymentStatus={item.finalPaymentStatus}
+            finalPaymentDueAt={item.finalPaymentDueAt}
+            handoverScheduledAt={item.handoverScheduledAt}
+            handoverLocation={item.handoverLocation}
+            handoverStatus={item.handoverStatus}
+            handoverNote={item.handoverNote}
             adminNote={item.adminNote}
           />
         </div>
