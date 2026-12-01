@@ -205,7 +205,7 @@ export default function VehicleModelViewer({
               type="button"
               onClick={() => setCameraOrbit(view.orbit)}
               aria-pressed={cameraOrbit === view.orbit}
-              className={`min-h-8 px-2 text-[7px] font-semibold tracking-[.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#A64F3D] ${
+              className={`min-h-8 px-2 text-[7px] font-semibold tracking-[.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#A98D5C] ${
                 cameraOrbit === view.orbit
                   ? "bg-[#171C19] text-white"
                   : "text-[#424A45] hover:bg-[#E8E3D7]"
