@@ -39,22 +39,22 @@ const WISHLIST_KEY = "prestige-crown-wishlist";
 const COMPARE_KEY = "prestige-crown-compare";
 const UPDATE_EVENT = "prestige-crown-vehicles-updated";
 const paintOptions = [
-  { value: "Carrara White", hex: "#E7E4DA" },
+  { value: "Carrara White", hex: "#F3F0E8" },
   { value: "Jet Black", hex: "#101416" },
   { value: "Guards Red", hex: "#A62E28" },
   { value: "Racing Blue", hex: "#214E8A" },
-  { value: "Crown Gold", hex: "#A98745" },
+  { value: "Crown Gold", hex: "#C5A66A" },
 ];
 
 const wheelOptions = [
   { value: "Classic", hex: "#A8B0B2" },
-  { value: "Sport", hex: "#555B58" },
+  { value: "Sport", hex: "#626B70" },
   { value: "Performance", hex: "#202527" },
 ];
 
 const interiorOptions = [
-  { value: "Black Leather", hex: "#272A28" },
-  { value: "Tan Leather", hex: "#A87545" },
+  { value: "Black Leather", hex: "#202527" },
+  { value: "Tan Leather", hex: "#8C6D35" },
   { value: "Bordeaux", hex: "#652D3A" },
 ];
 
@@ -478,13 +478,13 @@ function VehicleDetailContent() {
           <div className="max-w-4xl">
             <div className="flex flex-wrap items-center gap-3">
               <SectionLabel>{car.brand}</SectionLabel>
-              <span className="text-[#c9c7bd]">/</span>
+              <span className="text-[#D9D5CA]">/</span>
 
               <span className="text-[9px] tracking-[.17em] text-[#626B70]">
                 {car.category.toUpperCase()}
               </span>
 
-              <span className="text-[#c9c7bd]">/</span>
+              <span className="text-[#D9D5CA]">/</span>
 
               <span
                 className={`text-[8px] font-semibold tracking-[.14em] ${
@@ -547,7 +547,7 @@ function VehicleDetailContent() {
               disabled={!storageReady}
               className={`flex min-h-10 items-center gap-2 border px-4 text-[9px] font-semibold tracking-[.13em] transition ${
                 isFavorite
-                  ? "border-[#C5A66A] bg-[#f8f6f0] text-[#C5A66A]"
+                  ? "border-[#C5A66A] bg-[#FCFAF5] text-[#C5A66A]"
                   : "border-[#D9D5CA] text-[#4D575B] hover:border-[#C5A66A] hover:text-[#C5A66A]"
               }`}
             >
@@ -561,7 +561,7 @@ function VehicleDetailContent() {
               disabled={!storageReady}
               className={`flex min-h-10 items-center gap-2 border px-4 text-[9px] font-semibold tracking-[.13em] transition ${
                 isCompared
-                  ? "border-[#C5A66A] bg-[#f8f6f0] text-[#C5A66A]"
+                  ? "border-[#C5A66A] bg-[#FCFAF5] text-[#C5A66A]"
                   : "border-[#D9D5CA] text-[#4D575B] hover:border-[#C5A66A] hover:text-[#C5A66A]"
               }`}
             >
