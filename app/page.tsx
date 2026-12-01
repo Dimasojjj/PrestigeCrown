@@ -254,52 +254,23 @@ export default function Home() {
           />
         </motion.div>
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#0D0E11]/55 via-[#0D0E11]/15 to-transparent"
-        />
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10">
-          <div className="mx-auto flex min-h-[230px] max-w-[1600px] flex-col justify-end px-5 pb-8 pt-20 sm:min-h-[280px] sm:px-8 sm:pb-10 md:px-12 lg:px-20">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 18, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: reduceMotion ? 0.01 : 0.72, delay: reduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-2xl"
-            >
-              <p className="mb-3 text-[9px] font-semibold tracking-[0.24em] text-[#E4D1A5] sm:text-[10px]">
-                PILIHAN OTOMOTIF PRESTIGE CROWN
-              </p>
-              <h1 className="pc-display max-w-2xl text-4xl leading-[0.98] tracking-[-0.035em] text-[#FCFAF5] sm:text-5xl md:text-6xl lg:text-7xl">
-                Temukan mobil <span className="italic text-[#E4D1A5]">pilihan Anda.</span>
-              </h1>
-              <p className="mt-3 max-w-sm text-[11px] leading-5 text-white/80 sm:mt-4 sm:text-xs sm:leading-6">
-                Koleksi mobil pilihan dengan informasi kendaraan yang jelas dan pendampingan langsung dari tim Prestige Crown.
-              </p>
-              <div className="pointer-events-auto mt-5 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3">
-                <Link href="/shop" className="pc-gold-button">
-                  JELAJAHI KOLEKSI <ArrowIcon diagonal />
-                </Link>
-                <Link href="/auctions" className="pc-outline-button">
-                  LIHAT LELANG <ArrowIcon />
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        </div>
       </section>
-      {/* BRAND MARQUEE */}
-      <section className="overflow-hidden border-y border-white/10 bg-[#101315] py-5 text-[#D7B76A]" aria-label="PRESTIGE CROWN brand statement">
-        <div className="pc-marquee-track">
-          <div className="pc-marquee gap-8 whitespace-nowrap text-[9px] font-medium tracking-[.28em] sm:gap-12 sm:text-[10px]">
-            {Array.from({ length: 2 }).map((_, index) => (
-              <span key={index} className="flex items-center gap-8 sm:gap-12" aria-hidden={index === 1}>
-                <span>PRESTIGE CROWN</span><span aria-hidden="true">✦</span>
-                <span>CURATED AUTOMOTIVE COLLECTION</span><span aria-hidden="true">✦</span>
-                <span>THE COLLECTOR'S WORLD</span><span aria-hidden="true">✦</span>
-                <span>SELECTED AUTOMOBILES</span><span aria-hidden="true">✦</span>
-              </span>
-            ))}
+      {/* EDITORIAL INTRO — copy sits below the photograph, never over it */}
+      <section className="border-b border-[#D8D3C7] bg-[#F4F2EC] px-5 py-10 text-[#202326] sm:px-8 sm:py-14 lg:px-20">
+        <div className="mx-auto grid max-w-[1400px] gap-6 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <p className="text-[9px] font-semibold tracking-[.24em] text-[#9B8355]">PRESTIGE CROWN / AUTOMOTIVE COLLECTION</p>
+            <h1 className="pc-display mt-3 max-w-3xl text-3xl leading-[1.02] tracking-[-.045em] sm:text-4xl md:text-5xl">
+              Temukan kendaraan <span className="italic text-[#9B8355]">pilihan Anda.</span>
+            </h1>
+            <p className="mt-3 max-w-xl text-xs leading-6 text-[#68716B] sm:text-sm">
+              Jelajahi koleksi terkurasi, lihat detail kendaraan, dan temukan informasi yang Anda perlukan.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 md:justify-end">
+            <Link href="/shop" className="pc-dark-button">JELAJAHI KOLEKSI <ArrowIcon diagonal /></Link>
+            <Link href="/about" className="inline-flex min-h-12 items-center gap-3 border border-[#C9C5BA] px-5 py-3 text-[10px] font-semibold tracking-[.12em] transition hover:border-[#9B8355] hover:text-[#9B8355]">TENTANG KAMI <ArrowIcon diagonal /></Link>
           </div>
         </div>
       </section>
