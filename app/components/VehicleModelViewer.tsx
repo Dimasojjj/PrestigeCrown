@@ -76,7 +76,7 @@ export default function VehicleModelViewer({
   const [modelLoaded, setModelLoaded] = useState(false);
   const [modelFailed, setModelFailed] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(0);
-  const [cameraOrbit, setCameraOrbit] = useState(cameraViews[0].orbit);
+  const [cameraOrbit, setCameraOrbit] = useState<string>(cameraViews[0].orbit);
   const [activeCameraView, setActiveCameraView] = useState<string>(cameraViews[0].label);
   const [availableAnimations, setAvailableAnimations] = useState<string[]>([]);
   const [activeAnimation, setActiveAnimation] = useState("");
