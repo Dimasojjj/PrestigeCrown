@@ -1,5 +1,4 @@
-import { NextResponse } from "next/server";
-import { connection } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { createSupabaseAuthServer } from "../../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../../lib/supabase/server";
 
