@@ -71,16 +71,16 @@ function BrandLogo({ dark = false }: { dark?: boolean }) {
     <a
       href="#home"
       aria-label="Prestige Crown Home"
-      className={`flex items-center gap-3 ${dark ? "text-[#252D28]" : "text-white"}`}
+      className={`flex items-center gap-3 ${dark ? "text-[#202527]" : "text-white"}`}
     >
-      <span className="flex h-10 w-10 items-center justify-center border border-[#B49A68] text-[#B49A68]">
+      <span className="flex h-10 w-10 items-center justify-center border border-[#C5A66A] text-[#C5A66A]">
         <CrownMark />
       </span>
       <span className="leading-none">
         <span className="block text-[14px] font-semibold tracking-[0.22em]">
           PRESTIGE
         </span>
-        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#B49A68]">
+        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#C5A66A]">
           CROWN
         </span>
       </span>
@@ -98,10 +98,10 @@ function SectionLabel({
   return (
     <div
       className={`flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] ${
-        light ? "text-[#D1BC91]" : "text-[#B49A68]"
+        light ? "text-[#D8C49A]" : "text-[#C5A66A]"
       }`}
     >
-      <span className="h-px w-8 bg-[#B49A68]" />
+      <span className="h-px w-8 bg-[#C5A66A]" />
       {children}
     </div>
   );
@@ -228,7 +228,7 @@ export default function Home() {
   const activeVehicle = cars[activeCar];
 
   return (
-    <main className="overflow-hidden bg-[#F0EEE7] text-[#252D28]">
+    <main className="overflow-hidden bg-[#F3F0E8] text-[#202527]">
       <SiteHeader />
 
       {/* HERO */}
@@ -236,7 +236,7 @@ export default function Home() {
         id="home"
         ref={heroRef}
         aria-label="Showroom kendaraan Prestige Crown"
-        className="relative h-[75svh] min-h-[520px] max-h-[950px] overflow-hidden bg-[#18211D] sm:h-[85svh] md:h-screen"
+        className="relative h-[75svh] min-h-[520px] max-h-[950px] overflow-hidden bg-[#101416] sm:h-[85svh] md:h-screen"
       >
         <motion.div
           style={
@@ -257,20 +257,20 @@ export default function Home() {
 
       </section>
       {/* EDITORIAL INTRO — copy sits below the photograph, never over it */}
-      <section className="border-b border-[#D2D0C6] bg-[#F0EEE7] px-5 py-10 text-[#252D28] sm:px-8 sm:py-14 lg:px-20">
+      <section className="border-b border-[#D9D5CA] bg-[#F3F0E8] px-5 py-10 text-[#202527] sm:px-8 sm:py-14 lg:px-20">
         <div className="mx-auto grid max-w-[1400px] gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#A98D5C]">PRESTIGE CROWN / AUTOMOTIVE COLLECTION</p>
+            <p className="text-[9px] font-semibold tracking-[.24em] text-[#C5A66A]">PRESTIGE CROWN / AUTOMOTIVE COLLECTION</p>
             <h1 className="pc-display mt-3 max-w-3xl text-3xl leading-[1.02] tracking-[-.045em] sm:text-4xl md:text-5xl">
-              Temukan kendaraan <span className="italic text-[#A98D5C]">pilihan Anda.</span>
+              Temukan kendaraan <span className="italic text-[#C5A66A]">pilihan Anda.</span>
             </h1>
-            <p className="mt-3 max-w-xl text-xs leading-6 text-[#747A73] sm:text-sm">
+            <p className="mt-3 max-w-xl text-xs leading-6 text-[#626B70] sm:text-sm">
               Jelajahi koleksi terkurasi, lihat detail kendaraan, dan temukan informasi yang Anda perlukan.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 md:justify-end">
             <Link href="/shop" className="pc-dark-button">JELAJAHI KOLEKSI <ArrowIcon diagonal /></Link>
-            <Link href="/about" className="inline-flex min-h-12 items-center gap-3 border border-[#C7C5BB] px-5 py-3 text-[10px] font-semibold tracking-[.12em] transition hover:border-[#A98D5C] hover:text-[#A98D5C]">TENTANG KAMI <ArrowIcon diagonal /></Link>
+            <Link href="/about" className="inline-flex min-h-12 items-center gap-3 border border-[#D9D5CA] px-5 py-3 text-[10px] font-semibold tracking-[.12em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">TENTANG KAMI <ArrowIcon diagonal /></Link>
           </div>
         </div>
       </section>
@@ -293,11 +293,11 @@ export default function Home() {
               <SectionLabel><ScrambleText text="SELECTED COLLECTION / 3D EXPERIENCE" disabled={Boolean(reduceMotion)} /></SectionLabel>
               <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
                 <span>Kendaraan dengan</span>
-                <span className="font-light italic text-[#B49A68]">karakter.</span>
+                <span className="font-light italic text-[#C5A66A]">karakter.</span>
               </h2>
             </div>
 
-            <p className="max-w-xs text-xs leading-6 text-[#747A73] sm:text-sm sm:leading-7">
+            <p className="max-w-xs text-xs leading-6 text-[#626B70] sm:text-sm sm:leading-7">
               Pilihan unit dengan perhatian pada desain, kondisi, dan spesifikasi kendaraan.
             </p>
           </motion.div>
@@ -310,7 +310,7 @@ export default function Home() {
               viewport={{ once: true }}
               whileHover={reduceMotion ? undefined : { y: -3 }}
               transition={{ duration: reduceMotion ? 0.01 : 0.62, ease: [0.22, 1, 0.36, 1] }}
-              className="pc-card-interactive relative min-h-[300px] overflow-hidden bg-[#E4E1D8] sm:min-h-[400px] md:min-h-[560px]"
+              className="pc-card-interactive relative min-h-[300px] overflow-hidden bg-[#E7E3D9] sm:min-h-[400px] md:min-h-[560px]"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {activeVehicle.model3dUrl ? (
@@ -352,7 +352,7 @@ export default function Home() {
 
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between sm:bottom-8 sm:left-8 sm:right-8">
                 <div>
-                  <p className="text-[9px] tracking-[0.25em] text-[#B49A68]">
+                  <p className="text-[9px] tracking-[0.25em] text-[#C5A66A]">
                     {activeVehicle.brand}
                   </p>
                   <h3 className="mt-2 text-2xl font-medium tracking-[-0.04em] text-white sm:text-4xl md:text-5xl">
@@ -371,12 +371,12 @@ export default function Home() {
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="pc-card-interactive flex flex-col justify-between border border-[#D2D0C6] p-5 sm:p-8 md:p-9"
+              className="pc-card-interactive flex flex-col justify-between border border-[#D9D5CA] p-5 sm:p-8 md:p-9"
             >
               <div>
                 <SectionLabel>RINGKASAN KENDARAAN</SectionLabel>
 
-                <p className="mt-6 text-[9px] tracking-[0.2em] text-[#747A73] sm:mt-10 sm:text-[10px]">
+                <p className="mt-6 text-[9px] tracking-[0.2em] text-[#626B70] sm:mt-10 sm:text-[10px]">
                   {activeVehicle.brand}
                 </p>
 
@@ -384,13 +384,13 @@ export default function Home() {
                   {activeVehicle.name}
                 </h3>
 
-                <p className="mt-2 text-[9px] tracking-[0.18em] text-[#747A73] sm:text-[10px]">
+                <p className="mt-2 text-[9px] tracking-[0.18em] text-[#626B70] sm:text-[10px]">
                   {activeVehicle.type}
                 </p>
 
-                <div className="mt-6 grid grid-cols-2 gap-4 border-y border-[#D2D0C6] py-5 sm:mt-10 sm:grid-cols-3 sm:gap-6 sm:py-7">
+                <div className="mt-6 grid grid-cols-2 gap-4 border-y border-[#D9D5CA] py-5 sm:mt-10 sm:grid-cols-3 sm:gap-6 sm:py-7">
                   <div>
-                    <p className="text-[9px] tracking-[0.18em] text-[#747A73]">
+                    <p className="text-[9px] tracking-[0.18em] text-[#626B70]">
                       TAHUN
                     </p>
                     <p className="mt-2 text-base sm:text-lg">
@@ -399,7 +399,7 @@ export default function Home() {
                   </div>
 
                   <div>
-                    <p className="text-[9px] tracking-[0.18em] text-[#747A73]">
+                    <p className="text-[9px] tracking-[0.18em] text-[#626B70]">
                       KILOMETER
                     </p>
                     <p className="mt-2 text-base sm:text-lg">
@@ -407,12 +407,12 @@ export default function Home() {
                     </p>
                   </div>
                   <div className="col-span-2 sm:col-span-1">
-                    <p className="text-[9px] tracking-[0.18em] text-[#747A73] sm:text-[10px]">TRANSMISI</p>
+                    <p className="text-[9px] tracking-[0.18em] text-[#626B70] sm:text-[10px]">TRANSMISI</p>
                     <p className="mt-2 text-base sm:text-lg">{activeVehicle.transmission}</p>
                   </div>
                 </div>
 
-                <p className="mt-6 text-[9px] tracking-[0.2em] text-[#747A73] sm:mt-8">
+                <p className="mt-6 text-[9px] tracking-[0.2em] text-[#626B70] sm:mt-8">
                   HARGA
                 </p>
 
@@ -422,7 +422,7 @@ export default function Home() {
               </div>
 
               <div className="mt-8 sm:mt-12">
-                <div className="flex items-center justify-between border-t border-[#D2D0C6] pt-5 sm:pt-6">
+                <div className="flex items-center justify-between border-t border-[#D9D5CA] pt-5 sm:pt-6">
                   <div className="flex gap-2">
                     <button
                       type="button"
@@ -445,9 +445,9 @@ export default function Home() {
                     </button>
                   </div>
 
-                  <span className="text-[10px] tracking-[0.18em] text-[#747A73]">
+                  <span className="text-[10px] tracking-[0.18em] text-[#626B70]">
                     {String(activeCar + 1).padStart(2, "0")}
-                    <span className="mx-2 text-[#B49A68]">/</span>
+                    <span className="mx-2 text-[#C5A66A]">/</span>
                     {String(cars.length).padStart(2, "0")}
                   </span>
                 </div>
@@ -464,7 +464,7 @@ export default function Home() {
           ) : vehiclesLoading ? (
             <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8" aria-label="Loading featured vehicles" aria-busy="true">
               <div className="pc-skeleton pc-skeleton--light min-h-[300px] sm:min-h-[400px] md:min-h-[560px]" />
-              <div className="space-y-5 border border-[#D2D0C6] p-5 sm:p-8">
+              <div className="space-y-5 border border-[#D9D5CA] p-5 sm:p-8">
                 <div className="pc-skeleton pc-skeleton--light h-3 w-28" />
                 <div className="pc-skeleton pc-skeleton--light h-9 w-3/4" />
                 <div className="pc-skeleton pc-skeleton--light h-3 w-1/2" />
@@ -476,16 +476,16 @@ export default function Home() {
               </div>
             </div>
           ) : (
-            <div className="border border-[#D2D0C6] px-6 py-16 text-center">
-              <p className="text-[9px] tracking-[.2em] text-[#B49A68]">KOLEKSI PRESTIGE CROWN</p>
+            <div className="border border-[#D9D5CA] px-6 py-16 text-center">
+              <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">KOLEKSI PRESTIGE CROWN</p>
               <h3 className="mt-4 text-2xl font-light">Koleksi pilihan sedang disiapkan.</h3>
-              <p className="mt-3 text-sm text-[#747A73]">Visit the shop to explore the current inventory.</p>
+              <p className="mt-3 text-sm text-[#626B70]">Visit the shop to explore the current inventory.</p>
               <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">JELAJAHI KOLEKSI <ArrowIcon diagonal /></Link>
             </div>
           )}
 
-          <div className="mt-7 flex flex-col justify-between gap-3 border-t border-[#D2D0C6] pt-5 sm:mt-9 sm:flex-row sm:items-center">
-            <p className="max-w-xl text-[9px] leading-5 text-[#747A73] sm:text-[10px]">
+          <div className="mt-7 flex flex-col justify-between gap-3 border-t border-[#D9D5CA] pt-5 sm:mt-9 sm:flex-row sm:items-center">
+            <p className="max-w-xl text-[9px] leading-5 text-[#626B70] sm:text-[10px]">
               Vehicle details, specifications, pricing, and availability are subject to confirmation with our concierge.
             </p>
 
@@ -504,10 +504,10 @@ export default function Home() {
         <div className="relative mx-auto max-w-[1400px]">
           <div className="grid gap-8 border-b border-white/15 pb-9 lg:grid-cols-[1fr_.7fr] lg:items-end lg:pb-12">
             <div>
-              <p className="pc-section-index !text-[#D1BC91]">THE PRESTIGE EXPERIENCE / 01—03</p>
+              <p className="pc-section-index !text-[#D8C49A]">THE PRESTIGE EXPERIENCE / 01—03</p>
               <h2 className="pc-editorial-title mt-6 text-white">
                 Bukan sekadar menemukan mobil.
-                <span className="block font-light italic text-[#D1BC91]">Menemukan yang tepat.</span>
+                <span className="block font-light italic text-[#D8C49A]">Menemukan yang tepat.</span>
               </h2>
             </div>
             <p className="max-w-md text-sm leading-7 text-white/55 lg:justify-self-end">
@@ -521,10 +521,10 @@ export default function Home() {
               { number: "02", title: "Explore", description: "Kenali karakter kendaraan melalui galeri dan pengalaman 3D pilihan." },
               { number: "03", title: "Connect", description: "Diskusikan pertanyaan dan jadwalkan langkah berikutnya bersama Concierge." },
             ].map((item) => (
-              <article key={item.number} className="group min-h-[210px] bg-[#18211D] p-6 transition-colors duration-300 hover:bg-[#26372F] sm:p-8 lg:min-h-[250px] lg:p-10">
+              <article key={item.number} className="group min-h-[210px] bg-[#101416] p-6 transition-colors duration-300 hover:bg-[#171D20] sm:p-8 lg:min-h-[250px] lg:p-10">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] tracking-[.2em] text-[#D1BC91]">{item.number} / JOURNEY</span>
-                  <span className="text-white/25 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#D1BC91]">↗</span>
+                  <span className="text-[10px] tracking-[.2em] text-[#D8C49A]">{item.number} / JOURNEY</span>
+                  <span className="text-white/25 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#D8C49A]">↗</span>
                 </div>
                 <h3 className="mt-12 font-[family-name:var(--font-cormorant)] text-3xl font-medium tracking-[-.03em] text-white sm:text-4xl">{item.title}</h3>
                 <p className="mt-3 max-w-xs text-xs leading-6 text-white/50">{item.description}</p>
@@ -536,7 +536,7 @@ export default function Home() {
             <p className="max-w-lg text-[10px] leading-6 tracking-[.04em] text-white/35">
               PERSONAL ATTENTION. CLEAR INFORMATION. A MORE CONSIDERED WAY TO EXPLORE.
             </p>
-            <Link href="/services" className="pc-outline-button w-fit !border-white/30 !text-white hover:!border-[#B49A68] hover:!bg-[#B49A68] hover:!text-[#18211D]">
+            <Link href="/services" className="pc-outline-button w-fit !border-white/30 !text-white hover:!border-[#C5A66A] hover:!bg-[#C5A66A] hover:!text-[#101416]">
               KENALI EXPERIENCE KAMI <ArrowIcon diagonal />
             </Link>
           </div>
@@ -544,14 +544,14 @@ export default function Home() {
       </section>
 
       {/* SHORTCUTS TO DEDICATED PAGES */}
-      <section className="bg-[#F0EEE7] px-5 py-14 sm:px-8 sm:py-20 lg:px-20">
+      <section className="bg-[#F3F0E8] px-5 py-14 sm:px-8 sm:py-20 lg:px-20">
         <div className="mx-auto max-w-[1400px]">
-          <div className="flex flex-col justify-between gap-5 border-b border-[#D2D0C6] pb-6 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-5 border-b border-[#D9D5CA] pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[9px] font-semibold tracking-[.24em] text-[#A98D5C]">EXPLORE PRESTIGE CROWN</p>
-              <h2 className="mt-3 max-w-2xl text-3xl font-light tracking-[-.05em] text-[#252D28] sm:text-5xl">Lebih dekat dengan dunia Prestige Crown.</h2>
+              <p className="text-[9px] font-semibold tracking-[.24em] text-[#C5A66A]">EXPLORE PRESTIGE CROWN</p>
+              <h2 className="mt-3 max-w-2xl text-3xl font-light tracking-[-.05em] text-[#202527] sm:text-5xl">Lebih dekat dengan dunia Prestige Crown.</h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#747A73]">Informasi lengkap kami susun dalam halaman tersendiri agar lebih mudah dijelajahi.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#626B70]">Informasi lengkap kami susun dalam halaman tersendiri agar lebih mudah dijelajahi.</p>
           </div>
           <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -560,14 +560,14 @@ export default function Home() {
               { number: "03", title: "About Us", description: "Cerita, prinsip, dan identitas showroom.", href: "/about" },
               { number: "04", title: "Auction", description: "Lihat agenda dan informasi lelang.", href: "/auctions" },
             ].map((item) => (
-              <Link key={item.number} href={item.href} className="group flex min-h-[170px] flex-col justify-between border border-[#D2D0C6] bg-white p-5 transition-colors duration-300 hover:border-[#A98D5C] sm:p-6">
+              <Link key={item.number} href={item.href} className="group flex min-h-[170px] flex-col justify-between border border-[#D9D5CA] bg-white p-5 transition-colors duration-300 hover:border-[#C5A66A] sm:p-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-[9px] tracking-[.2em] text-[#A98D5C]">{item.number} / PRESTIGE CROWN</span>
+                  <span className="text-[9px] tracking-[.2em] text-[#C5A66A]">{item.number} / PRESTIGE CROWN</span>
                   <ArrowIcon diagonal />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-light tracking-[-.04em] text-[#252D28] transition-colors group-hover:text-[#9B7B3D]">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-5 text-[#747A73]">{item.description}</p>
+                  <h3 className="text-2xl font-light tracking-[-.04em] text-[#202527] transition-colors group-hover:text-[#9B7B3D]">{item.title}</h3>
+                  <p className="mt-2 text-xs leading-5 text-[#626B70]">{item.description}</p>
                 </div>
               </Link>
             ))}
@@ -575,7 +575,7 @@ export default function Home() {
         </div>
       </section>
       {/* FOOTER */}
-      <footer className="bg-[#18211D] px-5 pb-6 pt-12 text-white sm:px-6 sm:pt-16 md:px-12 lg:px-20">
+      <footer className="bg-[#101416] px-5 pb-6 pt-12 text-white sm:px-6 sm:pt-16 md:px-12 lg:px-20">
         <div className="mx-auto max-w-[1400px]">
           <div className="grid gap-8 border-b border-white/10 pb-10 sm:gap-12 sm:pb-14 md:grid-cols-2 lg:grid-cols-4">
             <div className="lg:col-span-2">
