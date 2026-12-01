@@ -569,7 +569,6 @@ export async function PATCH(request: Request) {
     const interiorTrim = getText(formData, "interior_trim");
     const description = getText(formData, "description");
     const status = getText(formData, "status");
-    const isSelected = formData.get("is_selected") === "true";
     const modelFileValue = formData.get("model_3d");
     const modelFile =
       modelFileValue instanceof File && modelFileValue.size > 0
