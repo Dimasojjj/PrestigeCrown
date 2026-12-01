@@ -1,12 +1,50 @@
 "use client";
 
-import { createElement, useEffect, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 import Script from "next/script";
+
+type VehicleConfiguration = {
+  paint?: string;
+  wheel?: string;
+  interior?: string;
+};
 
 type VehicleModelViewerProps = {
   modelUrl?: string | null;
   imageUrl: string;
   alt: string;
+  configuration?: VehicleConfiguration;
+};
+
+type ModelViewerMaterial = {
+  name?: string;
+  pbrMetallicRoughness?: {
+    setBaseColorFactor?: (factor: [number, number, number, number]) => void;
+  };
+};
+
+type ModelViewerElement = HTMLElement & {
+  model?: { materials?: ModelViewerMaterial[] };
+};
+
+const paintFactors: Record<string, [number, number, number, number]> = {
+  "carrara white": [0.88, 0.87, 0.82, 1],
+  "jet black": [0.035, 0.04, 0.045, 1],
+  "guards red": [0.58, 0.055, 0.045, 1],
+  "racing blue": [0.035, 0.16, 0.48, 1],
+  "crown gold": [0.62, 0.43, 0.16, 1],
+};
+
+const wheelFactors: Record<string, [number, number, number, number]> = {
+  classic: [0.68, 0.7, 0.69, 1],
+  sport: [0.28, 0.3, 0.29, 1],
+  performance: [0.09, 0.1, 0.1, 1],
+};
+
+const interiorFactors: Record<string, [number, number, number, number]> = {
+  "black leather": [0.08, 0.075, 0.07, 1],
+  "tan leather": [0.53, 0.34, 0.18, 1],
+  bordeaux: [0.28, 0.045, 0.075, 1],
 };
 
 const cameraViews = [
@@ -20,18 +58,46 @@ export default function VehicleModelViewer({
   modelUrl,
   imageUrl,
   alt,
+  configuration,
 }: VehicleModelViewerProps) {
   const [scriptReady, setScriptReady] = useState(false);
   const [scriptFailed, setScriptFailed] = useState(false);
   const [modelLoaded, setModelLoaded] = useState(false);
   const [modelFailed, setModelFailed] = useState(false);
   const [cameraOrbit, setCameraOrbit] = useState<string>("45deg 75deg 105%");
+  const modelViewerRef = useRef<ModelViewerElement | null>(null);
 
   useEffect(() => {
     setModelLoaded(false);
     setModelFailed(false);
     setCameraOrbit("45deg 75deg 105%");
   }, [modelUrl]);
+
+  useEffect(() => {
+    if (!modelLoaded) return;
+
+    const materials = modelViewerRef.current?.model?.materials;
+    if (!materials?.length) return;
+
+    const paint = configuration?.paint?.toLowerCase() || "";
+    const wheel = configuration?.wheel?.toLowerCase() || "";
+    const interior = configuration?.interior?.toLowerCase() || "";
+
+    for (const material of materials) {
+      const name = material.name?.toLowerCase() || "";
+      let factor: [number, number, number, number] | undefined;
+
+      if (/body|paint|exterior|carros/.test(name)) {
+        factor = paintFactors[paint];
+      } else if (/wheel|rim/.test(name)) {
+        factor = wheelFactors[wheel];
+      } else if (/interior|seat|dashboard|trim/.test(name)) {
+        factor = interiorFactors[interior];
+      }
+
+      if (factor) material.pbrMetallicRoughness?.setBaseColorFactor?.(factor);
+    }
+  }, [configuration?.paint, configuration?.wheel, configuration?.interior, modelLoaded]);
 
   if (!modelUrl) {
     return (
@@ -84,6 +150,7 @@ export default function VehicleModelViewer({
 
       {scriptReady && !scriptFailed
         ? createElement("model-viewer", {
+            ref: modelViewerRef,
             src: modelUrl,
             poster: imageUrl || undefined,
             alt,
