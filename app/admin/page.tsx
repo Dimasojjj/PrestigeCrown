@@ -420,7 +420,7 @@ async function AdminDashboardContent() {
       <section className="min-w-0">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9C5BA] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
           <div>
-            <p className="text-[9px] tracking-[.2em] text-[#A64F3D]">
+            <p className="text-[9px] tracking-[.2em] text-[#A98D5C]">
               PRESTIGE CROWN / PUSAT KENDALI
             </p>
             <h1 className="mt-2 text-2xl font-light tracking-[-.04em]">
@@ -429,7 +429,7 @@ async function AdminDashboardContent() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-[9px] tracking-[.12em] text-[#68716B] sm:inline">
+            <span className="hidden text-[9px] tracking-[.12em] text-[#747A73] sm:inline">
               RUANG KERJA ADMIN
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9C5BA] text-xs">
@@ -442,7 +442,7 @@ async function AdminDashboardContent() {
           {/* INTRO */}
           <div className="flex flex-col justify-between gap-5 border-b border-[#C9C5BA] pb-7 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
+              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">
                 SELAMAT DATANG, ADMIN
               </p>
 
@@ -450,7 +450,7 @@ async function AdminDashboardContent() {
                 Showroom Anda, <span className="italic">dalam satu ringkasan.</span>
               </h2>
 
-              <p className="mt-3 max-w-xl text-xs leading-6 text-[#68716B]">
+              <p className="mt-3 max-w-xl text-xs leading-6 text-[#747A73]">
                 Kelola inventaris kendaraan, pantau permintaan pelanggan, dan tinjau aktivitas lelang serta jadwal test drive.
               </p>
             </div>
@@ -458,13 +458,13 @@ async function AdminDashboardContent() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/admin/inventory/new"
-                className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#A64F3D] hover:shadow-lg"
+                className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#A98D5C] hover:shadow-lg"
               >
                 ＋ TAMBAH KENDARAAN
               </Link>
               <Link
                 href="/admin/3d-models"
-                className="pc-button-motion inline-flex w-fit items-center gap-3 border border-[#A9AEA8] bg-white px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-[#171C19] transition duration-300 hover:border-[#A64F3D] hover:bg-[#F5F2E9]"
+                className="pc-button-motion inline-flex w-fit items-center gap-3 border border-[#A9AEA8] bg-white px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-[#171C19] transition duration-300 hover:border-[#A98D5C] hover:bg-[#F5F2E9]"
               >
                 ◈ PUSTAKA MODEL 3D
               </Link>
@@ -478,7 +478,7 @@ async function AdminDashboardContent() {
                 key={item.label}
                 className="pc-card-interactive col-span-12 border border-[#C9C5BA] bg-white p-5 sm:col-span-6 xl:col-span-3 md:p-6"
               >
-                <p className="text-[8px] font-semibold tracking-[.18em] text-[#68716B]">
+                <p className="text-[8px] font-semibold tracking-[.18em] text-[#747A73]">
                   {item.label}
                 </p>
 
@@ -492,7 +492,7 @@ async function AdminDashboardContent() {
                   {item.value}
                 </p>
 
-                <p className="mt-2 text-[10px] text-[#68716B]">
+                <p className="mt-2 text-[10px] text-[#747A73]">
                   {item.note}
                 </p>
               </div>
@@ -503,17 +503,17 @@ async function AdminDashboardContent() {
           <section className="mt-8 border border-[#C9C5BA] bg-white p-5 sm:p-7">
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#C9C5BA] pb-5">
               <div>
-                <p className="text-[8px] font-semibold tracking-[.2em] text-[#A64F3D]">RINGKASAN OPERASIONAL</p>
+                <p className="text-[8px] font-semibold tracking-[.2em] text-[#A98D5C]">RINGKASAN OPERASIONAL</p>
                 <h3 className="mt-2 text-xl font-light">Aktivitas showroom</h3>
               </div>
-              <p className="text-[9px] text-[#68716B]">Berdasarkan catatan inventaris dan lelang</p>
+              <p className="text-[9px] text-[#747A73]">Berdasarkan catatan inventaris dan lelang</p>
             </div>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
               {activityBars.map((item) => (
                 <div key={item.label}>
                   <div className="mb-2 flex items-center justify-between gap-3 text-[10px]">
-                    <span className="text-[#68716B]">{item.label}</span>
-                    <span className="font-semibold tabular-nums text-[#202723]">{operations.connected ? item.value.toLocaleString("id-ID") : "—"}</span>
+                    <span className="text-[#747A73]">{item.label}</span>
+                    <span className="font-semibold tabular-nums text-[#252D28]">{operations.connected ? item.value.toLocaleString("id-ID") : "—"}</span>
                   </div>
                   <div className="h-2 overflow-hidden bg-[#E8E3D7]">
                     <div
@@ -532,7 +532,7 @@ async function AdminDashboardContent() {
             <div className="border border-[#C9C5BA] bg-white">
               <div className="flex items-center justify-between gap-3 border-b border-[#C9C5BA] px-5 py-5 md:px-7">
                 <div>
-                  <p className="text-[8px] font-semibold tracking-[.2em] text-[#A64F3D]">
+                  <p className="text-[8px] font-semibold tracking-[.2em] text-[#A98D5C]">
                     INVENTARIS SHOWROOM
                   </p>
                   <h3 className="mt-2 text-lg font-light">
@@ -542,7 +542,7 @@ async function AdminDashboardContent() {
 
                 <Link
                   href="/admin/inventory"
-                  className="text-[8px] font-semibold tracking-[.14em] text-[#A64F3D] transition hover:underline"
+                  className="text-[8px] font-semibold tracking-[.14em] text-[#A98D5C] transition hover:underline"
                 >
                   LIHAT INVENTARIS ↗
                 </Link>
@@ -571,13 +571,13 @@ async function AdminDashboardContent() {
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="text-[8px] tracking-[.16em] text-[#A64F3D]">
+                        <p className="text-[8px] tracking-[.16em] text-[#A98D5C]">
                           {car.brand}
                         </p>
                         <p className="mt-1 truncate text-xs font-medium tracking-[.04em]">
                           {car.name}
                         </p>
-                        <p className="mt-1 text-[9px] text-[#68716B]">
+                        <p className="mt-1 text-[9px] text-[#747A73]">
                           {car.year} · {car.condition}
                         </p>
                       </div>
@@ -586,7 +586,7 @@ async function AdminDashboardContent() {
                         <p className="hidden text-[10px] text-[#424A45] sm:block">
                           {formatPrice(car.price)}
                         </p>
-                        <p className="mt-1 text-[8px] tracking-wider text-[#A64F3D]">
+                        <p className="mt-1 text-[8px] tracking-wider text-[#A98D5C]">
                           {car.status.replace("_", " ").toUpperCase()}
                         </p>
                       </div>
@@ -594,14 +594,14 @@ async function AdminDashboardContent() {
                   ))
                 ) : (
                   <div className="px-5 py-12 text-center md:px-7">
-                    <p className="text-xs text-[#68716B]">
+                    <p className="text-xs text-[#747A73]">
                       {inventory.connected
                         ? "Belum ada kendaraan di inventory."
                         : "Data inventory belum berhasil dimuat."}
                     </p>
                     <Link
                       href="/admin/inventory/new"
-                      className="mt-4 inline-block text-[9px] font-semibold tracking-wider text-[#A64F3D] hover:underline"
+                      className="mt-4 inline-block text-[9px] font-semibold tracking-wider text-[#A98D5C] hover:underline"
                     >
                       TAMBAHKAN KENDARAAN PERTAMA →
                     </Link>
@@ -654,7 +654,7 @@ async function AdminDashboardContent() {
 
               {/* AUCTION SHORTCUTS */}
               <div className="border border-[#C9C5BA] bg-white p-6">
-                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A64F3D]">
+                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A98D5C]">
                   PENGELOLAAN LELANG
                 </p>
 
@@ -677,7 +677,7 @@ async function AdminDashboardContent() {
                       href={item.href}
                       className="group flex items-center gap-3 py-4 transition hover:pl-2"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#C9C5BA] text-base text-[#A64F3D] transition group-hover:border-[#A64F3D] group-hover:bg-[#F5F2E9]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#C9C5BA] text-base text-[#A98D5C] transition group-hover:border-[#A98D5C] group-hover:bg-[#F5F2E9]">
                         {item.mark}
                       </span>
 
@@ -685,12 +685,12 @@ async function AdminDashboardContent() {
                         <span className="block text-[10px] font-medium">
                           {item.label}
                         </span>
-                        <span className="mt-1 block text-[9px] text-[#68716B]">
+                        <span className="mt-1 block text-[9px] text-[#747A73]">
                           {item.description}
                         </span>
                       </span>
 
-                      <span className="text-xs text-[#A64F3D] transition group-hover:translate-x-1">
+                      <span className="text-xs text-[#A98D5C] transition group-hover:translate-x-1">
                         →
                       </span>
                     </Link>
@@ -701,18 +701,18 @@ async function AdminDashboardContent() {
               {/* CONCIERGE STATUS */}
               <div className="border border-[#C9C5BA] bg-white p-6">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[8px] font-semibold tracking-[.18em] text-[#A64F3D]">
+                  <p className="text-[8px] font-semibold tracking-[.18em] text-[#A98D5C]">
                     CROWN CONCIERGE STATUS
                   </p>
 
                   <span
                     className={`h-2 w-2 rounded-full ${
-                      concierge.connected ? "bg-[#A9AEA8]" : "bg-[#A64F3D]"
+                      concierge.connected ? "bg-[#A9AEA8]" : "bg-[#A98D5C]"
                     }`}
                   />
                 </div>
 
-                <p className="mt-3 text-xs leading-6 text-[#68716B]">
+                <p className="mt-3 text-xs leading-6 text-[#747A73]">
                   {concierge.connected
                     ? "Supabase terhubung. Data Configuration Requests dan Vehicle Enquiries berhasil dibaca dari database."
                     : "Data Concierge belum berhasil dimuat. Periksa koneksi Supabase, environment variables, dan struktur tabel."}
@@ -720,7 +720,7 @@ async function AdminDashboardContent() {
 
                 <Link
                   href="/admin/concierge"
-                  className="mt-4 inline-block text-[9px] font-semibold tracking-[.14em] text-[#A64F3D] hover:underline"
+                  className="mt-4 inline-block text-[9px] font-semibold tracking-[.14em] text-[#A98D5C] hover:underline"
                 >
                   MANAGE CUSTOMER REQUESTS →
                 </Link>
@@ -728,10 +728,10 @@ async function AdminDashboardContent() {
 
               {/* SYSTEM NOTE */}
               <div className="border border-[#C9C5BA] bg-white p-6">
-                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A64F3D]">
+                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A98D5C]">
                   SYSTEM NOTE
                 </p>
-                <p className="mt-3 text-xs leading-6 text-[#68716B]">
+                <p className="mt-3 text-xs leading-6 text-[#747A73]">
                   Dashboard mengambil statistik dan daftar kendaraan langsung
                   dari Supabase Inventory. Status kendaraan mengikuti data
                   publikasi yang tersimpan di database.
