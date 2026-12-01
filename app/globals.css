@@ -1281,3 +1281,51 @@ a:hover .pc-brand-submark {
     transition: none;
   }
 }
+
+
+/* SESSION 04 — CINEMATIC VEHICLE STORY */
+.pc-vehicle-story {
+  isolation: isolate;
+}
+.pc-vehicle-story::before {
+  position: absolute;
+  top: 12%;
+  right: -18rem;
+  width: min(58vw, 48rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(216 196 154 / 9%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.pc-vehicle-story__chapter {
+  position: relative;
+  transition: border-color 260ms ease, padding-left 320ms cubic-bezier(.22,1,.36,1);
+}
+.pc-vehicle-story__chapter::before {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 42px;
+  height: 1px;
+  background: var(--pc-color-brass);
+  content: "";
+  transform: scaleX(.35);
+  transform-origin: left;
+  transition: transform 420ms cubic-bezier(.22,1,.36,1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pc-vehicle-story__chapter:hover {
+    border-color: rgb(197 166 106 / 55%);
+    padding-left: 8px;
+  }
+  .pc-vehicle-story__chapter:hover::before {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pc-vehicle-story__chapter,
+  .pc-vehicle-story__chapter::before {
+    transition: none !important;
+  }
+}
