@@ -219,6 +219,7 @@ function VehicleDetailContent() {
   const [storageReady, setStorageReady] = useState(false);
   const [notice, setNotice] = useState("");
   const [expandedSpec, setExpandedSpec] = useState("exterior");
+  const [activeDetailSection, setActiveDetailSection] = useState("vehicle-media");
 
   useEffect(() => {
     let active = true;
@@ -304,6 +305,21 @@ function VehicleDetailContent() {
     };
   }, [slug]);
 
+  useEffect(() => {
+    if (!car) return;
+
+    const sectionIds = ["vehicle-media", "vehicle-overview", "recorded-specification", "private-enquiry"];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter((section): section is HTMLElement => section !== null);
+    if (!("IntersectionObserver" in window) || sections.length === 0) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSections = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visibleSections[0]) setActiveDetailSection(visibleSections[0].target.id);
+    }, { rootMargin: "-22% 0px -58% 0px", threshold: [0, 0.1, 0.25, 0.5] });
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [car]);
   const gallery = useMemo(() => car?.gallery ?? [], [car]);
 
   useEffect(() => {
@@ -964,10 +980,10 @@ function VehicleDetailContent() {
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-3 overflow-x-auto">
           <span className="hidden shrink-0 text-[8px] font-semibold tracking-[.18em] text-[#8C6D35] sm:block">VEHICLE INDEX</span>
           <div className="flex min-w-max items-center gap-2 sm:gap-5">
-            <a href="#vehicle-media" className="pc-detail-index-link">01 <span>MEDIA</span></a>
-            <a href="#vehicle-overview" className="pc-detail-index-link">02 <span>DOSSIER</span></a>
-            <a href="#recorded-specification" className="pc-detail-index-link">03 <span>DETAILS</span></a>
-            <a href="#private-enquiry" className="pc-detail-index-link">04 <span>ENQUIRY</span></a>
+            <a href="#vehicle-media" aria-current={activeDetailSection === "vehicle-media" ? "location" : undefined} className={"pc-detail-index-link " + (activeDetailSection === "vehicle-media" ? "is-active" : "")}>01 <span>MEDIA</span></a>
+            <a href="#vehicle-overview" aria-current={activeDetailSection === "vehicle-overview" ? "location" : undefined} className={"pc-detail-index-link " + (activeDetailSection === "vehicle-overview" ? "is-active" : "")}>02 <span>DOSSIER</span></a>
+            <a href="#recorded-specification" aria-current={activeDetailSection === "recorded-specification" ? "location" : undefined} className={"pc-detail-index-link " + (activeDetailSection === "recorded-specification" ? "is-active" : "")}>03 <span>DETAILS</span></a>
+            <a href="#private-enquiry" aria-current={activeDetailSection === "private-enquiry" ? "location" : undefined} className={"pc-detail-index-link " + (activeDetailSection === "private-enquiry" ? "is-active" : "")}>04 <span>ENQUIRY</span></a>
           </div>
         </div>
       </nav>
@@ -1031,7 +1047,7 @@ function VehicleDetailContent() {
       >
         <div className="mx-auto grid max-w-[1500px] gap-10 lg:grid-cols-[1fr_.8fr] lg:gap-16">
           <div>
-            <SectionLabel>02 / RECORDED SPECIFICATION</SectionLabel>
+            <SectionLabel>03 / RECORDED SPECIFICATION</SectionLabel>
             <h2 className="mt-4 max-w-2xl text-2xl font-light tracking-[-.045em] sm:text-3xl lg:text-4xl">
               Kondisi unit sebagaimana tercatat.
             </h2>
