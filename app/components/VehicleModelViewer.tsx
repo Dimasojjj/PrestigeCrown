@@ -101,15 +101,15 @@ export default function VehicleModelViewer({
 
   if (!modelUrl) {
     return (
-      <div className="relative h-full min-h-[280px] w-full overflow-hidden bg-[#E8E3D7]">
+      <div className="relative h-full min-h-[280px] w-full overflow-hidden bg-[#E7E3D9]">
         {imageUrl ? (
           <img src={imageUrl} alt={alt} className="h-full w-full object-contain" />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#F5F2E9] text-[9px] tracking-[.2em] text-[#68716B]">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#F3F0E8] text-[9px] tracking-[.2em] text-[#626B70]">
             PRESTIGE CROWN
           </div>
         )}
-        <span className="absolute bottom-4 left-4 border border-[#202723]/15 bg-white/85 px-3 py-2 text-[8px] font-semibold tracking-[.16em] text-[#424A45]">
+        <span className="absolute bottom-4 left-4 border border-[#202527]/15 bg-white/85 px-3 py-2 text-[8px] font-semibold tracking-[.16em] text-[#4D575B]">
           PHOTO VIEW
         </span>
       </div>
@@ -126,7 +126,7 @@ export default function VehicleModelViewer({
         : "PREPARING 3D MODEL";
 
   return (
-    <div className="relative h-full min-h-[280px] w-full overflow-hidden bg-[#E8E3D7]">
+    <div className="relative h-full min-h-[280px] w-full overflow-hidden bg-[#E7E3D9]">
       <Script
         src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"
         type="module"
@@ -140,10 +140,10 @@ export default function VehicleModelViewer({
           src={imageUrl}
           alt={alt}
           className="absolute inset-0 h-full w-full object-contain"
-          loading="eager"
+          loading="lazy"
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#F5F2E9] text-[9px] tracking-[.2em] text-[#68716B]">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#F3F0E8] text-[9px] tracking-[.2em] text-[#626B70]">
           PRESTIGE CROWN
         </div>
       )}
@@ -159,7 +159,7 @@ export default function VehicleModelViewer({
             "shadow-intensity": "0.65",
             exposure: "0.95",
             "environment-image": "neutral",
-            loading: "eager",
+            loading: "lazy",
             reveal: "auto",
             "camera-orbit": cameraOrbit,
             "min-camera-orbit": "auto 15deg 70%",
@@ -186,7 +186,7 @@ export default function VehicleModelViewer({
 
       {!modelLoaded && (
         <div className="absolute inset-x-4 bottom-4 z-10 flex items-center justify-between gap-3 border border-white/70 bg-white/90 px-3 py-2.5 backdrop-blur">
-          <span className="text-[8px] font-semibold tracking-[.13em] text-[#424A45]">
+          <span className="text-[8px] font-semibold tracking-[.13em] text-[#4D575B]">
             {statusLabel}
           </span>
           {!showFallback && <span className="pc-skeleton pc-skeleton--light h-2 w-14 shrink-0" />}
@@ -204,11 +204,12 @@ export default function VehicleModelViewer({
               key={view.label}
               type="button"
               onClick={() => setCameraOrbit(view.orbit)}
+              aria-label={`Set camera view to ${view.label.toLowerCase()}`}
               aria-pressed={cameraOrbit === view.orbit}
-              className={`min-h-8 px-2 text-[7px] font-semibold tracking-[.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#A98D5C] ${
+              className={`min-h-11 px-3 text-[8px] font-semibold tracking-[.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A66A] ${
                 cameraOrbit === view.orbit
-                  ? "bg-[#171C19] text-white"
-                  : "text-[#424A45] hover:bg-[#E8E3D7]"
+                  ? "bg-[#101416] text-white"
+                  : "text-[#4D575B] hover:bg-[#E7E3D9]"
               }`}
             >
               {view.label}
@@ -217,7 +218,7 @@ export default function VehicleModelViewer({
         </div>
       )}
 
-      <span className="absolute left-4 top-4 z-10 border border-[#202723]/15 bg-white/85 px-3 py-2 text-[8px] font-semibold tracking-[.16em] text-[#424A45]">
+      <span className="absolute left-4 top-4 z-10 border border-[#202527]/15 bg-white/85 px-3 py-2 text-[8px] font-semibold tracking-[.16em] text-[#4D575B]">
         INTERACTIVE 3D
       </span>
     </div>
