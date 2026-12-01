@@ -1182,21 +1182,9 @@ export default function ShopPage() {
             </button>
           </div>
         ) : (
-          <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-14">
+          <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
             {filteredCars.map((car, index) => {
               const featured = car.isSelected;
-
-              const layoutVariant = index % 4;
-              const editorialFeature =
-                layoutVariant === 0 && activeCategory === "SEMUA KENDARAAN";
-              const layoutClass =
-                layoutVariant === 0
-                  ? "lg:col-span-7"
-                  : layoutVariant === 1
-                    ? "lg:col-span-5 lg:pt-12"
-                    : layoutVariant === 2
-                      ? "lg:col-span-5"
-                      : "lg:col-span-7 lg:pt-10";
 
               return (
                 <motion.article
@@ -1221,7 +1209,7 @@ export default function ShopPage() {
                     delay: reduceMotion ? 0 : (index % 3) * 0.06,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={`pc-vehicle-card group min-w-0 ${featured ? "pc-vehicle-card--selected" : ""} ${layoutClass}`}
+                  className={`pc-vehicle-card group min-w-0 ${featured ? "pc-vehicle-card--selected" : ""}`}
                 >
                   <button
                     type="button"
@@ -1229,12 +1217,7 @@ export default function ShopPage() {
                     className="pc-vehicle-card__media pc-button-motion relative block w-full overflow-hidden bg-[#E7E3D9] text-left"
                     aria-label={`View ${car.name}`}
                   >
-                    <div
-                      className={`overflow-hidden ${
-                        editorialFeature
-                          ? "aspect-[16/8]"
-                          : "aspect-[16/10]"
-                      }`}
+                    <div className="aspect-[16/10] overflow-hidden">
                     >
                       <img
                         src={car.image}
@@ -1271,10 +1254,6 @@ export default function ShopPage() {
                       <Arrow diagonal />
                     </span>
 
-                    {editorialFeature && (
-                      <span className="absolute bottom-6 left-5 hidden text-[9px] font-semibold tracking-[.2em] text-white md:block">
-                        UNIT PILIHAN
-                      </span>
                     )}
                   </button>
 
@@ -1327,12 +1306,7 @@ export default function ShopPage() {
                         </p>
                       )}
 
-                      <h3
-                        className={`mt-2 font-medium leading-[1.08] tracking-[-.045em] ${
-                          editorialFeature
-                            ? "text-2xl sm:text-3xl"
-                            : "text-lg sm:text-xl"
-                        }`}
+                      <h3 className="mt-2 text-xl font-medium leading-[1.08] tracking-[-.045em]">
                       >
                         {car.name}
                       </h3>
