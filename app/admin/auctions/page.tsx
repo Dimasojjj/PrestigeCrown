@@ -163,9 +163,9 @@ async function AuctionManagementContent() {
                 </h2>
 
                 <p className="mt-3 max-w-xl text-xs leading-6 text-[#626B70]">
-                  Kelola proses lelang kendaraan eksklusif PRESTIGE CROWN.
-                  Atur jadwal, pantau penawaran, dan tentukan pemenang
-                  melalui sistem yang transparan.
+                  Manage PRESTIGE CROWN vehicle auctions.
+                  Set schedules, monitor bids, and determine winners
+                  through a transparent process.
                 </p>
               </div>
 
@@ -480,9 +480,9 @@ async function AuctionManagementContent() {
                 </h3>
 
                 <p className="mt-3 max-w-xl text-xs leading-6 text-white/55">
-                  Setiap aktivitas lelang harus memiliki aturan yang jelas,
-                  proses penawaran yang tercatat, dan hasil yang dapat
-                  diverifikasi oleh administrator maupun peserta.
+                  Every auction must follow clear rules,
+                  maintain a recorded bidding process, and provide results
+                  that administrators and participants can verify.
                 </p>
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2">
