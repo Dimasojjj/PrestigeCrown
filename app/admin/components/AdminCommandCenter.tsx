@@ -65,6 +65,7 @@ const navigationGroups: { label: string; items: NavItem[] }[] = [
     items: [
       { label: "Overview", href: "/admin", icon: "overview", active: true },
       { label: "Inventory", href: "/admin/inventory", icon: "inventory" },
+      { label: "Selected Collection", href: "/admin/selected-collection", icon: "star" },
       { label: "Add vehicle", href: "/admin/inventory/new", icon: "plus" },
       { label: "3D model library", href: "/admin/3d-models", icon: "cube" },
     ],
