@@ -176,14 +176,14 @@ export default function CustomerAccountPage() {
 
   if (loading) {
     return (
-      <main aria-busy="true" aria-label="Loading customer account" className="pc-customer-workspace min-h-screen bg-[#101416] px-5 py-10 text-[#E8E3D7] sm:px-8">
+      <main aria-busy="true" aria-label="Loading customer account" className="pc-customer-workspace min-h-screen bg-[#F4F6FA] px-5 py-10 text-[#172033] sm:px-8">
         <div className="mx-auto max-w-7xl animate-pulse">
           <div className="flex items-center justify-between border-b border-[#E3E8F0] pb-6">
-            <div className="space-y-2"><div className="h-3 w-36 rounded bg-white/10" /><div className="h-2 w-24 rounded bg-white/5" /></div>
-            <div className="h-9 w-20 rounded border border-[#E3E8F0] bg-white/5" />
+            <div className="space-y-2"><div className="h-3 w-36 rounded bg-[#E8EDF5]" /><div className="h-2 w-24 rounded bg-[#EDF1F7]" /></div>
+            <div className="h-9 w-20 rounded border border-[#E3E8F0] bg-[#EDF1F7]" />
           </div>
-          <div className="mt-12 space-y-4"><div className="h-2 w-32 rounded bg-[#C5A66A]/20" /><div className="h-12 w-72 max-w-full rounded bg-white/10" /><div className="h-3 w-full max-w-lg rounded bg-white/5" /></div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((item) => <div key={item} className="h-36 rounded-xl border border-[#E3E8F0] bg-white/[0.025]" />)}</div>
+          <div className="mt-12 space-y-4"><div className="h-2 w-32 rounded bg-[#C5A66A]/20" /><div className="h-12 w-72 max-w-full rounded bg-[#E8EDF5]" /><div className="h-3 w-full max-w-lg rounded bg-[#EDF1F7]" /></div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((item) => <div key={item} className="h-36 rounded-xl border border-[#E3E8F0] bg-white" />)}</div>
         </div>
       </main>
     );
@@ -196,13 +196,13 @@ export default function CustomerAccountPage() {
           UNABLE TO LOAD YOUR ACCOUNT
         </p>
 
-        <p className="max-w-md text-sm text-white/60">
+        <p className="max-w-md text-sm text-[#657087]">
           {errorMessage || "Your account information could not be retrieved."}
         </p>
 
         <button
           onClick={loadAccount}
-          className="border border-[#C5A66A] px-6 py-3 text-xs tracking-widest text-[#A77B2E] transition hover:bg-[#C5A66A] hover:text-[#252D28]"
+          className="border border-[#D8E2F6] px-6 py-3 text-xs tracking-widest text-[#2457C5] transition hover:bg-[#2457C5] hover:text-white"
         >
           TRY AGAIN
         </button>
@@ -217,7 +217,7 @@ export default function CustomerAccountPage() {
       title: "NOT REGISTERED",
       description: "You have not registered as an auction participant.",
       action: "REGISTER AS BIDDER",
-      color: "text-white/70",
+      color: "text-[#526078]",
     },
     pending: {
       title: "PENDING REVIEW",
