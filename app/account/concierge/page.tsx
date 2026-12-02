@@ -129,20 +129,20 @@ function StatusBadge({
           pending: "Menunggu konfirmasi",
           processing: "Disetujui",
           replied: "Jadwal diperbarui",
-          completed: "Selesai",
-          cancelled: "Dibatalkan",
+          completed: "Completed",
+          cancelled: "Cancelled",
         }
       : {
-          pending: "Menunggu",
-          processing: "Diproses",
-          replied: "Dibalas",
-          completed: "Selesai",
-          cancelled: "Dibatalkan",
-          open: "Terbuka",
-          in_progress: "Diproses",
-          approved: "Disetujui",
-          rejected: "Ditolak",
-          closed: "Ditutup",
+          pending: "Pending",
+          processing: "Processing",
+          replied: "Replied",
+          completed: "Completed",
+          cancelled: "Cancelled",
+          open: "Open",
+          in_progress: "In progress",
+          approved: "Approved",
+          rejected: "Rejected",
+          closed: "Closed",
         };
 
   return (
@@ -365,7 +365,7 @@ const loadData = useCallback(async (silent = false) => {
       setError(
         err instanceof Error
           ? err.message
-          : "Pesan belum dapat dikirim."
+          : "Unable to send the message."
       );
     } finally {
       setSending(false);
@@ -429,7 +429,7 @@ const loadData = useCallback(async (silent = false) => {
     href="/account"
     className="rounded-full border border-[#F1E8D7] px-5 py-3 text-[10px] tracking-[0.2em] text-[#A77B2E] transition hover:bg-[#8B6828] hover:text-[#202527]"
   >
-    AKUN SAYA
+    MY ACCOUNT
   </Link>
 
             ) : null}
@@ -634,7 +634,7 @@ const loadData = useCallback(async (silent = false) => {
                               REQUEST TYPE
                             </p>
                             <p className="mt-2 text-xs capitalize text-[#4B3A20]">
-                              {(item.enquiry_type || "Umum").replaceAll(
+                              {(item.enquiry_type || "General").replaceAll(
                                 "_",
                                 " "
                               )}
@@ -799,7 +799,7 @@ const loadData = useCallback(async (silent = false) => {
                   DIRECT COMMUNICATION
                 </p>
                 <h2 className="mt-2 text-2xl font-light">
-                  Pesan Concierge
+                  Concierge Messages
                 </h2>
                 <p className="mt-2 text-sm text-[#8490A3]">
                   Your conversations with the showroom team.
@@ -872,7 +872,7 @@ const loadData = useCallback(async (silent = false) => {
                           <p className="mt-2 line-clamp-1 text-[10px] text-[#8490A3]">
                             {conversation.messages?.[
                               conversation.messages.length - 1
-                            ]?.message || "Belum ada pesan"}
+                            ]?.message || "No messages yet"}
                           </p>
 
                           <p className="mt-3 text-[9px] text-[#9AA4B5]">
@@ -974,7 +974,7 @@ const loadData = useCallback(async (silent = false) => {
                             onChange={(event) =>
                               setMessage(event.target.value)
                             }
-                            placeholder="Tulis pesan..."
+                            placeholder="Write a message..."
                             maxLength={3000}
                             rows={2}
                             className="min-h-[55px] flex-1 resize-none rounded-xl border border-[#E3E0D8] bg-[#F8FAFD] px-4 py-3 text-sm text-[#202527] outline-none transition placeholder:text-[#9AA4B5] focus:border-[#C5A66A]/50"
