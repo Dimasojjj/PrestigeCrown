@@ -71,7 +71,7 @@ function BrandLogo({ dark = false }: { dark?: boolean }) {
     <a
       href="#home"
       aria-label="Prestige Crown Home"
-      className={`flex items-center gap-3 ${dark ? "text-[#202326]" : "text-white"}`}
+      className={`flex items-center gap-3 ${dark ? "text-[#202723]" : "text-white"}`}
     >
       <span className="flex h-10 w-10 items-center justify-center border border-[#D7B76A] text-[#D7B76A]">
         <CrownMark />
@@ -289,7 +289,7 @@ export default function Home() {
               </h2>
             </div>
 
-            <p className="max-w-xs text-xs leading-6 text-[#777A78] sm:text-sm sm:leading-7">
+            <p className="max-w-xs text-xs leading-6 text-[#68716B] sm:text-sm sm:leading-7">
               Pilihan unit dengan perhatian pada desain, kondisi, dan spesifikasi kendaraan.
             </p>
           </motion.div>
@@ -489,31 +489,44 @@ export default function Home() {
       </section>
 
 
-      {/* SHORTCUTS TO DEDICATED PAGES */}
-      <section className="bg-[#F4F2EC] px-5 py-10 sm:px-8 sm:py-14 lg:px-20">
+      {/* THE COLLECTOR'S INDEX */}
+      <section className="bg-[#EEEAE0] px-5 py-10 sm:px-8 sm:py-14 lg:px-20">
         <div className="mx-auto max-w-[1400px]">
-          <div className="flex flex-col justify-between gap-5 border-b border-[#D8D3C7] pb-6 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-5 border-b border-[#D1CCBF] pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[9px] font-semibold tracking-[.24em] text-[#B99A55]">EXPLORE PRESTIGE CROWN</p>
-              <h2 className="mt-3 max-w-2xl text-3xl font-light tracking-[-.05em] text-[#202326] sm:text-5xl">Lebih dekat dengan dunia Prestige Crown.</h2>
+              <SectionLabel>THE COLLECTOR'S INDEX</SectionLabel>
+              <h2 className="mt-3 max-w-2xl text-3xl font-light tracking-[-.05em] text-[#202723] sm:text-5xl">
+                Explore beyond the collection.
+              </h2>
             </div>
-            <p className="max-w-sm text-sm leading-6 text-[#777A78]">Informasi lengkap kami susun dalam halaman tersendiri agar lebih mudah dijelajahi.</p>
+            <p className="max-w-sm text-sm leading-6 text-[#68716B]">
+              Setiap bagian memiliki ruang tersendiri. Temukan informasi yang ingin Anda jelajahi.
+            </p>
           </div>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { number: "01", title: "Collection", description: "Jelajahi seluruh kendaraan pilihan.", href: "/shop" },
-              { number: "02", title: "Experience", description: "Kenali layanan dan pendampingan kami.", href: "/services" },
-              { number: "03", title: "About Us", description: "Cerita, prinsip, dan identitas showroom.", href: "/about" },
-              { number: "04", title: "Auction", description: "Lihat agenda dan informasi lelang.", href: "/auctions" },
+              { number: "01", title: "Collection", description: "Seluruh kendaraan dan detail setiap unit.", href: "/shop", label: "EXPLORE VEHICLES" },
+              { number: "02", title: "Experience", description: "Perjalanan dari eksplorasi hingga pendampingan.", href: "/services", label: "DISCOVER THE JOURNEY" },
+              { number: "03", title: "About Us", description: "Prinsip dan identitas di balik Prestige Crown.", href: "/about", label: "OUR PERSPECTIVE" },
+              { number: "04", title: "Auction", description: "Agenda dan informasi seputar lelang kendaraan.", href: "/auctions", label: "VIEW AUCTION" },
+              { number: "05", title: "Concierge", description: "Mulai percakapan dan sampaikan kebutuhan Anda.", href: "/contact", label: "CONNECT WITH US" },
             ].map((item) => (
-              <Link key={item.number} href={item.href} className="group flex min-h-[170px] flex-col justify-between border border-[#D8D3C7] bg-white p-5 transition-colors duration-300 hover:border-[#B99A55] sm:p-6">
+              <Link
+                key={item.number}
+                href={item.href}
+                className="group flex min-h-[174px] flex-col justify-between border border-[#D1CCBF] bg-[#F5F2E9] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#A68B57] sm:p-6"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="text-[9px] tracking-[.2em] text-[#B99A55]">{item.number} / PRESTIGE CROWN</span>
-                  <ArrowIcon diagonal />
+                  <span className="text-[9px] tracking-[.2em] text-[#A68B57]">{item.number} / PRESTIGE CROWN</span>
+                  <span className="text-[#68716B] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#A68B57]">
+                    <ArrowIcon diagonal />
+                  </span>
                 </div>
                 <div>
-                  <h3 className="text-2xl font-light tracking-[-.04em] text-[#202326] transition-colors group-hover:text-[#9B7B3D]">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-5 text-[#777A78]">{item.description}</p>
+                  <h3 className="text-2xl font-light tracking-[-.04em] text-[#202723]">{item.title}</h3>
+                  <p className="mt-2 text-xs leading-5 text-[#68716B]">{item.description}</p>
+                  <p className="mt-5 text-[8px] font-semibold tracking-[.16em] text-[#A68B57]">{item.label}</p>
                 </div>
               </Link>
             ))}
@@ -521,7 +534,7 @@ export default function Home() {
         </div>
       </section>
       {/* FOOTER */}
-      <footer className="bg-[#101315] px-5 pb-6 pt-12 text-white sm:px-6 sm:pt-16 md:px-12 lg:px-20">
+      <footer className="bg-[#171C19] px-5 pb-6 pt-12 text-white sm:px-6 sm:pt-16 md:px-12 lg:px-20">
         <div className="mx-auto max-w-[1400px]">
           <div className="grid gap-8 border-b border-white/10 pb-10 sm:gap-12 sm:pb-14 md:grid-cols-2 lg:grid-cols-4">
             <div className="lg:col-span-2">
@@ -533,13 +546,14 @@ export default function Home() {
             </div>
 
             <div>
-              <p className="pc-footer-heading">JELAJAHI</p>
+              <p className="pc-footer-heading">THE INDEX</p>
               <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
                 <a href="#home" className="pc-footer-link">Home</a>
                 <Link href="/shop" className="pc-footer-link">Collection</Link>
                 <Link href="/auctions" className="pc-footer-link">Auctions</Link>
-                <Link href="/services" className="pc-footer-link">Services</Link>
-                <Link href="/about" className="pc-footer-link">Our Story</Link>
+                <Link href="/services" className="pc-footer-link">Experience</Link>
+                <Link href="/about" className="pc-footer-link">About Us</Link>
+                <Link href="/contact" className="pc-footer-link">Concierge</Link>
                 <Link href="/auctions/terms" className="pc-footer-link">Auction Terms</Link>
               </div>
             </div>
