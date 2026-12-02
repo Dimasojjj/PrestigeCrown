@@ -16,6 +16,11 @@ const allowedCategories = [
   "enquiry",
 ] as const;
 
+const allowedEnquiryTypes = [
+  "availability", "pricing", "specifications", "financing", "other",
+  "vehicle_inspection", "test_drive", "purchase_intention",
+] as const;
+
 export async function PATCH(request: Request) {
   try {
     // 1. Verifikasi sesi pengguna melalui Supabase Auth.
@@ -103,6 +108,18 @@ const { id, category, status, workflow } = body;
     const updatePayload: Record<string, unknown> = { status };
     if (category === "enquiry" && workflow && typeof workflow === "object" && !Array.isArray(workflow)) {
       const input = workflow as Record<string, unknown>;
+      if (input.enquiry_type !== undefined) {
+        if (typeof input.enquiry_type !== "string" || !allowedEnquiryTypes.includes(input.enquiry_type as (typeof allowedEnquiryTypes)[number])) {
+          return NextResponse.json({ success: false, message: "Invalid Concierge destination." }, { status: 400 });
+        }
+        updatePayload.enquiry_type = input.enquiry_type;
+      }
+      for (const field of ["driver_eligibility_confirmed", "driver_license_confirmed"] as const) {
+        if (input[field] !== undefined) {
+          if (typeof input[field] !== "boolean") return NextResponse.json({ success: false, message: "Driver confirmations must be true or false." }, { status: 400 });
+          updatePayload[field] = input[field];
+        }
+      }
       if (input.approval_status !== undefined) {
         if (!["pending", "approved", "rejected", "schedule_requested"].includes(String(input.approval_status))) return NextResponse.json({ success: false, message: "Invalid approval status." }, { status: 400 });
         updatePayload.approval_status = input.approval_status;
@@ -163,28 +180,56 @@ const { id, category, status, workflow } = body;
     const { data: previous, error: previousError } = await supabase.from(table).select("*").eq("id", id).maybeSingle();
     if (previousError) throw previousError;
     if (!previous) return NextResponse.json({ success: false, message: "Request not found." }, { status: 404 });
-    if (category === "enquiry" && previous.enquiry_type === "test_drive") {
+    const nextEnquiryType = String(updatePayload.enquiry_type ?? previous.enquiry_type ?? "");
+    if (
+      category === "enquiry" &&
+      ["test_drive", "purchase_intention"].includes(String(previous.enquiry_type)) &&
+      nextEnquiryType !== previous.enquiry_type
+    ) {
+      return NextResponse.json(
+        { success: false, message: "A request already in a dedicated workflow cannot be moved to another workflow." },
+        { status: 409 }
+      );
+    }
+
+    if (category === "enquiry" && nextEnquiryType === "test_drive") {
       const nextApprovalStatus = String(updatePayload.approval_status ?? previous.approval_status ?? "pending");
       const nextAppointment = updatePayload.scheduled_at === undefined
         ? previous.scheduled_at
         : updatePayload.scheduled_at;
-      if (nextApprovalStatus === "approved" && previous.driver_eligibility_confirmed !== true) {
+      const ageConfirmed = updatePayload.driver_eligibility_confirmed ?? previous.driver_eligibility_confirmed;
+      const licenceConfirmed = updatePayload.driver_license_confirmed ?? previous.driver_license_confirmed;
+      if (ageConfirmed !== true || licenceConfirmed !== true) {
         return NextResponse.json(
-          { success: false, message: "The intended driver has not confirmed the legal age requirement." },
+          { success: false, message: "Confirm the customer's legal driving eligibility and valid licence before moving this conversation to Test Drive." },
           { status: 409 }
         );
       }
-      if (nextApprovalStatus === "approved" && previous.driver_license_confirmed !== true) {
+      if (!nextAppointment) {
         return NextResponse.json(
-          { success: false, message: "The intended driver has not confirmed a valid driving licence." },
-          { status: 409 }
+          { success: false, message: "Set the proposed Test Drive date and time before moving this conversation." },
+          { status: 400 }
         );
       }
       if (nextApprovalStatus === "approved" && !nextAppointment) {
         return NextResponse.json(
-          { success: false, message: "Set the test-drive appointment date and time before approving this request." },
+          { success: false, message: "Set the Test Drive date and time before approving this request." },
           { status: 400 }
         );
+      }
+    }
+
+    if (category === "enquiry" && nextEnquiryType === "purchase_intention" && previous.enquiry_type !== "purchase_intention") {
+      const nextApprovalStatus = String(updatePayload.approval_status ?? previous.approval_status ?? "pending");
+      const nextDpAmount = updatePayload.dp_amount === undefined ? previous.dp_amount : updatePayload.dp_amount;
+      if (nextApprovalStatus !== "approved" || !Number.isSafeInteger(Number(nextDpAmount)) || Number(nextDpAmount) <= 0) {
+        return NextResponse.json(
+          { success: false, message: "Approve the agreed purchase and set a valid down payment amount before moving this conversation to Vehicle Purchase & DP." },
+          { status: 400 }
+        );
+      }
+      if (updatePayload.dp_payment_status === undefined || updatePayload.dp_payment_status === "not_required") {
+        updatePayload.dp_payment_status = "pending";
       }
     }
     if (
