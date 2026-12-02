@@ -151,7 +151,9 @@ export default function Home() {
               presentationMode: vehicle.presentation_mode === "3d" ? "3d" : "photo",
             };
           })
-          .filter((vehicle: HomeVehicle) => Boolean(vehicle.slug && vehicle.image))
+          // Homepage's interactive vehicle feature is reserved for vehicles with an actual 3D asset.
+          // Photo-only vehicles remain available in the full 2D Shop collection.
+          .filter((vehicle: HomeVehicle) => Boolean(vehicle.slug && vehicle.image && vehicle.model3dUrl))
           .slice(0, 8);
 
         if (active) {
