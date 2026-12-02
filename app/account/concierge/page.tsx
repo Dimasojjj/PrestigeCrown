@@ -290,10 +290,24 @@ const loadData = useCallback(async (silent = false) => {
     });
   }, [data.conversations, data.enquiries, conversationFilter, workflowFilter]);
 
+  useEffect(() => {
+    if (visibleConversations.length === 0) {
+      if (selectedId) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- keep selection inside the active workflow filter.
+        setSelectedId("");
+      }
+      return;
+    }
+
+    if (!visibleConversations.some((item) => item.id === selectedId)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- select the first conversation in the active workflow.
+      setSelectedId(visibleConversations[0].id);
+    }
+  }, [visibleConversations, selectedId]);
+
   const selectedConversation = useMemo(
-    () =>
-      data.conversations.find((item) => item.id === selectedId) || null,
-    [data.conversations, selectedId]
+    () => visibleConversations.find((item) => item.id === selectedId) || null,
+    [visibleConversations, selectedId]
   );
 
   const visibleEnquiries = workflowFilter === "all"
