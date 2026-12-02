@@ -247,7 +247,7 @@ export default function CustomerAccountPage() {
       title: "ACCESS SUSPENDED",
       description: "Your auction participation access is currently suspended.",
       action: "CONTACT CONCIERGE",
-      color: "text-red-400",
+      color: "text-[#B42318]",
     },
   }[auctionStatus];
 
@@ -319,7 +319,7 @@ export default function CustomerAccountPage() {
                 className={`mt-5 text-2xl font-light ${
                   account.emailVerified
                     ? "text-[#A77B2E]"
-                    : "text-amber-400"
+                     : "text-[#946200]"
                 }`}
               >
                 {account.emailVerified ? "VERIFIED" : "UNVERIFIED"}
