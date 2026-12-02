@@ -61,43 +61,46 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
   const [vehicleFilter, setVehicleFilter] = useState("all");
   const [page, setPage] = useState(1);
   const pageSize = 10;
+  const scopedRequests = initialEnquiryType
+    ? scopedRequests.filter((item) => item.category === "enquiry" && item.enquiryType === initialEnquiryType)
+    : requests;
 
-  const activeTotal = requests.filter((item) =>
+  const activeTotal = scopedRequests.filter((item) =>
     activeStatuses.includes(item.status)
   ).length;
 
-  const pendingTotal = requests.filter(
+  const pendingTotal = scopedRequests.filter(
     (item) => item.status === "pending"
   ).length;
 
-  const processingTotal = requests.filter(
+  const processingTotal = scopedRequests.filter(
     (item) => item.status === "processing"
   ).length;
 
-  const repliedTotal = requests.filter(
+  const repliedTotal = scopedRequests.filter(
     (item) => item.status === "replied"
   ).length;
 
-  const completedTotal = requests.filter(
+  const completedTotal = scopedRequests.filter(
     (item) => item.status === "completed"
   ).length;
 
-  const cancelledTotal = requests.filter(
+  const cancelledTotal = scopedRequests.filter(
     (item) => item.status === "cancelled"
   ).length;
 
-  const configurationTotal = requests.filter(
+  const configurationTotal = scopedRequests.filter(
     (item) => item.category === "configuration"
   ).length;
 
-  const enquiryTotal = requests.filter(
+  const enquiryTotal = scopedRequests.filter(
     (item) => item.category === "enquiry"
   ).length;
 
   const filteredRequests = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
-    return requests
+    return scopedRequests
       .filter((item) => {
         const isCorrectTab =
           activeTab === "active"
@@ -309,7 +312,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           </div>
 
           <p className="text-xs text-white/35">
-            {requests.length} total records
+            {scopedRequests.length} total records
           </p>
         </div>
 
