@@ -32,7 +32,7 @@ export default function ModelUrlCopyButton({ url }: { url: string }) {
         onClick={copyUrl}
         className="shrink-0 border border-[#C5A66A] bg-[#F8F4EA] px-3 py-2 text-[8px] font-semibold tracking-[.12em] text-[#8B6828] transition hover:bg-[#202527] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
       >
-        {copied ? "COPIED" : "COPY URL"}
+        {copied ? "COPIED" : failed ? "SELECT URL" : "COPY URL"}
       </button>
       {failed && (
         <span role="status" className="sr-only">
