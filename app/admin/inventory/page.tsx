@@ -118,7 +118,7 @@ function AdminSidebar() {
 async function AdminInventoryContent({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; q?: string }>;
 }) {
   await connection();
 
@@ -162,6 +162,7 @@ async function AdminInventoryContent({
 
   const vehicleList = vehicles ?? [];
   const requestedStatus = params.status || "all";
+  const searchQuery = (params.q || "").trim();
 
   const activeStatus = statusOptions.some(
     (item) => item.value === requestedStatus
@@ -169,10 +170,21 @@ async function AdminInventoryContent({
     ? requestedStatus
     : "all";
 
-  const filteredVehicles =
+  const statusFilteredVehicles =
     activeStatus === "all"
       ? vehicleList
       : vehicleList.filter((vehicle) => vehicle.status === activeStatus);
+
+  const normalizedQuery = searchQuery.toLocaleLowerCase("id-ID");
+  const filteredVehicles = normalizedQuery
+    ? statusFilteredVehicles.filter((vehicle) =>
+        [vehicle.name, vehicle.brand, vehicle.slug, vehicle.category]
+          .filter(Boolean)
+          .some((value) =>
+            String(value).toLocaleLowerCase("id-ID").includes(normalizedQuery)
+          )
+      )
+    : statusFilteredVehicles;
 
   const totalVehicles = vehicleList.length;
 
@@ -241,7 +253,7 @@ async function AdminInventoryContent({
               .map((item) => (
                 <Link
                   key={item.value}
-                  href={`/admin/inventory?status=${item.value}`}
+                  href={searchQuery ? `/admin/inventory?status=${item.value}&q=${encodeURIComponent(searchQuery)}` : `/admin/inventory?status=${item.value}`}
                   className={`border p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#A68B57] ${
                     activeStatus === item.value
                       ? "border-[#A68B57] bg-[#F5F2E9]"
@@ -258,6 +270,43 @@ async function AdminInventoryContent({
               ))}
           </div>
 
+          <form
+            action="/admin/inventory"
+            method="get"
+            className="mb-5 flex flex-col gap-3 border border-[#D1CCBF] bg-[#F5F2E9] p-4 sm:flex-row"
+          >
+            {activeStatus !== "all" && (
+              <input type="hidden" name="status" value={activeStatus} />
+            )}
+            <label className="flex min-w-0 flex-1 items-center gap-3 border border-[#D1CCBF] bg-[#F4F2EC] px-4">
+              <span className="text-[#A68B57]" aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                name="q"
+                defaultValue={searchQuery}
+                placeholder="Search vehicle, brand, category, or slug..."
+                aria-label="Search inventory"
+                className="min-h-12 w-full bg-transparent text-xs text-[#202723] outline-none placeholder:text-[#92958D]"
+              />
+            </label>
+            <div className="flex gap-2">
+              <button
+                type="submit"
+                className="min-h-12 bg-[#171C19] px-6 text-[9px] font-semibold tracking-[.14em] text-white transition hover:bg-[#263B32]"
+              >
+                SEARCH INVENTORY
+              </button>
+              {searchQuery && (
+                <Link
+                  href={activeStatus === "all" ? "/admin/inventory" : `/admin/inventory?status=${activeStatus}`}
+                  className="flex min-h-12 items-center border border-[#D1CCBF] px-5 text-[9px] font-semibold tracking-[.12em] text-[#68716B] transition hover:border-[#A68B57] hover:text-[#202723]"
+                >
+                  CLEAR
+                </Link>
+              )}
+            </div>
+          </form>
+
           <div className="mb-5 flex gap-2 overflow-x-auto pb-2">
             {statusOptions.map((item) => {
               const isActive = activeStatus === item.value;
@@ -267,8 +316,8 @@ async function AdminInventoryContent({
                   key={item.value}
                   href={
                     item.value === "all"
-                      ? "/admin/inventory"
-                      : `/admin/inventory?status=${item.value}`
+                      ? (searchQuery ? `/admin/inventory?q=${encodeURIComponent(searchQuery)}` : "/admin/inventory")
+                      : (searchQuery ? `/admin/inventory?status=${item.value}&q=${encodeURIComponent(searchQuery)}` : `/admin/inventory?status=${item.value}`)
                   }
                   aria-current={isActive ? "page" : undefined}
                   className={`shrink-0 border px-4 py-3 text-[8px] font-semibold tracking-[.12em] transition duration-300 ${
@@ -501,7 +550,7 @@ function InventoryLoading() {
 export default function AdminInventoryPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string }>;
+  searchParams: Promise<{ status?: string; q?: string }>;
 }) {
   return (
     <Suspense fallback={<InventoryLoading />}>
