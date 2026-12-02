@@ -2874,3 +2874,77 @@ a:hover .pc-brand-submark {
   color: #737B7E;
   opacity: 1;
 }
+
+
+/* CUSTOMER + ADMIN OPERATE SURFACES — readable status, labels and controls. */
+.pc-customer-workspace {
+  background: #101416;
+  color: #FCFAF5;
+}
+.pc-customer-workspace [class*="text-white/35"],
+.pc-customer-workspace [class*="text-white/40"],
+.pc-customer-workspace [class*="text-white/45"] {
+  color: #B8C0C2 !important;
+}
+.pc-customer-workspace [class*="text-white/50"],
+.pc-customer-workspace [class*="text-white/55"] {
+  color: #C8CECF !important;
+}
+.pc-customer-workspace [class*="text-white/60"],
+.pc-customer-workspace [class*="text-white/65"],
+.pc-customer-workspace [class*="text-white/70"] {
+  color: #D7DEDF !important;
+}
+.pc-customer-workspace [class*="text-[9px]"] {
+  font-size: 10px !important;
+}
+.pc-customer-workspace [class*="text-[10px]"] {
+  font-size: 11px !important;
+}
+.pc-customer-workspace :where(button, a, input, select) {
+  -webkit-tap-highlight-color: transparent;
+}
+.pc-customer-workspace :where(input, select, textarea) {
+  color-scheme: dark;
+}
+.pc-customer-workspace :where(input, select, textarea):focus-visible {
+  outline-color: #E0CCA0;
+  border-color: #C5A66A !important;
+}
+.pc-customer-workspace article {
+  border-color: rgb(224 204 160 / 15%);
+}
+.pc-customer-workspace article:hover {
+  border-color: rgb(197 166 106 / 42%);
+}
+.pc-admin [class*="text-white/30"],
+.pc-admin [class*="text-white/35"],
+.pc-admin [class*="text-white/40"],
+.pc-admin [class*="text-white/45"] {
+  color: #B8C0C2 !important;
+}
+.pc-admin [class*="text-white/50"],
+.pc-admin [class*="text-white/55"] {
+  color: #C8CECF !important;
+}
+.pc-admin [class*="text-[9px]"] {
+  font-size: 10px !important;
+}
+.pc-admin [class*="text-[10px]"] {
+  font-size: 11px !important;
+}
+.pc-admin :where(input, select, textarea) {
+  color-scheme: dark;
+}
+.pc-admin :where(input, select, textarea):focus-visible {
+  outline-color: #E0CCA0;
+  border-color: #C5A66A !important;
+}
+@media (max-width: 640px) {
+  .pc-customer-workspace > div {
+    padding-inline: 18px;
+  }
+  .pc-customer-workspace article {
+    padding: 18px;
+  }
+}
