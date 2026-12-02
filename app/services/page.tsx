@@ -54,7 +54,7 @@ const journey = [
     title: "Connect",
     statement: "A conversation, shaped around you.",
     description:
-      "Speak with the Concierge team about availability, a private viewing, vehicle sourcing, or the details you would like clarified before your next step.",
+      "Start with Concierge to discuss a vehicle, request a viewing, or arrange a test drive. When you are ready, the team can move the conversation into the relevant purchase and down-payment or test-drive workflow.",
     detail: "PERSONAL CONCIERGE",
     image:
       "https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1800&q=88",
@@ -307,15 +307,14 @@ export default function ServicesPage() {
               <span className="block">starts with a conversation.</span>
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-7 text-[#626B70]">
-              Browse the collection or speak with our Concierge team about the
-              vehicle and experience you have in mind.
+              Explore the collection, then continue in Concierge. Once you and the team agree on the next step, your purchase and down-payment details or test-drive appointment are managed in the relevant workflow.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:min-w-[230px]">
             <Link href="/shop" className="pc-experience-cta pc-experience-cta--primary">
               EXPLORE COLLECTION <span aria-hidden="true"><MotionArrow /></span>
             </Link>
-            <Link href="/contact" className="pc-experience-cta pc-experience-cta--secondary">
+            <Link href="/account/concierge" className="pc-experience-cta pc-experience-cta--secondary">
               CONTACT CONCIERGE <span aria-hidden="true">↗</span>
             </Link>
           </div>
