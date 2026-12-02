@@ -137,7 +137,7 @@ export default function ServicesPage() {
             </a>
           </motion.div>
         </div>
-        <div className="pointer-events-none absolute bottom-7 right-5 hidden text-[9px] tracking-[.2em] text-white/30 md:block lg:right-14">
+        <div className="pointer-events-none absolute bottom-7 right-5 hidden text-[11px] tracking-[.2em] text-white/30 md:block lg:right-14">
           A MORE PERSONAL WAY TO DISCOVER
         </div>
       </section>
@@ -173,7 +173,7 @@ export default function ServicesPage() {
                 onClick={() => setActiveStep(index)}
                 className={`pc-experience-tab group relative min-h-[94px] overflow-hidden border p-4 text-left transition-colors duration-300 sm:min-h-[116px] sm:p-5 ${activeStep === index ? "is-active border-[#202527] bg-[#202527] text-[#FCFAF5]" : "border-[#202527]/15 bg-transparent text-[#202527] hover:border-[#C5A66A]"}`}
               >
-                <span className={`block text-[10px] tracking-[.16em] ${activeStep === index ? "text-[#C5A66A]" : "text-[#8B7652]"}`}>
+                <span className={`block text-[10px] tracking-[.16em] ${activeStep === index ? "text-[#C5A66A]" : "text-[#C5A66A]"}`}>
                   {step.number}
                 </span>
                 <span className="mt-3 block text-xl font-light tracking-[-.03em] sm:text-2xl">
@@ -209,10 +209,10 @@ export default function ServicesPage() {
                 />
               </AnimatePresence>
               <div className="absolute inset-0 bg-gradient-to-t from-[#101416]/60 via-transparent to-transparent" />
-              <span className="absolute bottom-5 left-5 text-[9px] tracking-[.2em] text-white/80 sm:bottom-7 sm:left-7">
+              <span className="absolute bottom-5 left-5 text-[11px] tracking-[.2em] text-white/80 sm:bottom-7 sm:left-7">
                 {active.detail}
               </span>
-              <span className="absolute right-5 top-5 border border-white/35 bg-[#101416]/25 px-3 py-2 text-[9px] tracking-[.16em] text-white backdrop-blur-sm">
+              <span className="absolute right-5 top-5 border border-white/35 bg-[#101416]/25 px-3 py-2 text-[11px] tracking-[.16em] text-white backdrop-blur-sm">
                 {active.number} / 04
               </span>
             </div>
@@ -239,7 +239,7 @@ export default function ServicesPage() {
               </div>
 
               <div className="flex items-center justify-between gap-4 border-t border-white/15 pt-5">
-                <span className="text-[9px] tracking-[.16em] text-white/40">SELECT A STAGE TO EXPLORE</span>
+                <span className="text-[11px] tracking-[.16em] text-white/40">SELECT A STAGE TO EXPLORE</span>
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -320,7 +320,7 @@ export default function ServicesPage() {
             </Link>
           </div>
         </div>
-        <div className="mx-auto mt-6 flex max-w-[1320px] flex-col gap-3 text-[9px] tracking-[.14em] text-[#626B70] sm:flex-row sm:justify-between">
+        <div className="mx-auto mt-6 flex max-w-[1320px] flex-col gap-3 text-[11px] tracking-[.14em] text-[#626B70] sm:flex-row sm:justify-between">
           <span>© 2026 PRESTIGE CROWN</span>
           <span>DRIVE YOUR PRESTIGE.</span>
         </div>
