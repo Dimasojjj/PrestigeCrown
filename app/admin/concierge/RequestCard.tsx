@@ -1,7 +1,7 @@
 
-  "use client";
+"use client";
 
-  import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
   import PaymentProofReview from "./PaymentProofReview";
 
@@ -322,7 +322,7 @@ useEffect(() => {
 
     async function saveWorkflow() {
       if (category !== "enquiry" || savingWorkflow) return;
-      const isWorkflowTransfer = workflowType !== enquiryType;
+      const isWorkflowTransfer = workflowType !== (enquiryType || "other");
       if (isWorkflowTransfer && workflowType === "test_drive") {
         if (!driverAgeConfirmed || !driverLicenceConfirmed) {
           setError("Confirm the customer's legal driving eligibility and valid licence from the Concierge conversation first.");
@@ -524,7 +524,7 @@ useEffect(() => {
                 onChange={(event) => setWorkflowType(event.target.value)}
                 className="mt-2 min-h-11 w-full border border-white/20 bg-[#101416] px-3 py-2.5 text-sm text-white"
               >
-                <option value={enquiryType}>{(enquiryType || "other").replaceAll("_", " ")}</option>
+                <option value={enquiryType || "other"}>{(enquiryType || "other").replaceAll("_", " ")}</option>
                 <option value="test_drive">Test Drive</option>
                 <option value="purchase_intention">Vehicle Purchase & DP</option>
               </select>
@@ -553,14 +553,14 @@ useEffect(() => {
               )}
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="text-xs text-white/55">Approval
-                <select value={approvalStatus} onChange={(event) => setApprovalStatus(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white">
+              <label className="text-xs text-white/70">{workflowType === "purchase_intention" ? "Purchase agreement" : "Request approval"}
+                <select value={approvalStatus} onChange={(event) => setApprovalStatus(event.target.value)} className="mt-2 w-full rounded-lg border border-white/20 bg-[#202527] px-3 py-3 text-sm text-white">
                   <option value="pending">Pending review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="schedule_requested">Schedule requested</option>
                 </select>
               </label>
-              <label className="text-xs text-white/55">Appointment date & time
-                <input type="datetime-local" value={appointment} onChange={(event) => setAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" />
-              </label>
+              {workflowType !== "purchase_intention" && <label className="text-xs text-white/70">Appointment date & time
+                <input type="datetime-local" value={appointment} onChange={(event) => setAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/20 bg-[#202527] px-3 py-3 text-sm text-white" />
+              </label>}
               {workflowType === "vehicle_inspection" && <label className="text-xs text-white/55">Inspection fee (IDR)
                 <input type="number" min="0" step="1" value={inspectionFee} onChange={(event) => setInspectionFee(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set inspection fee" />
               </label>}
@@ -580,7 +580,7 @@ useEffect(() => {
                   <input type="number" min="0" step="1" value={finalPaymentValue} onChange={(event) => setFinalPaymentValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set final payment amount" />
                 </label>
                 <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
-                  <p className="text-xs text-white/45">Final payment status</p>
+                  <p className="text-xs text-white/60">Remaining balance status</p>
                   <p className="mt-2 text-sm text-white">{finalPayment.replaceAll("_", " ")}</p>
                   {dpPayment !== "verified" && <p className="mt-1 text-[10px] text-amber-200/70">Available after down payment verification.</p>}
                 </div>
@@ -596,10 +596,10 @@ useEffect(() => {
               <div className="mt-4 grid gap-3 lg:grid-cols-2">
                 {workflowType === "vehicle_inspection" && <PaymentProofReview enquiryId={id} paymentType="inspection_fee" onReviewed={setInspectionPayment} />}
                 {workflowType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" onReviewed={(next) => { setDpPayment(next); if (next === "verified" && Number(finalPaymentValue) > 0) setFinalPayment("pending"); }} />}
-                {workflowType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="final_payment" onReviewed={setFinalPayment} />}
+                
               </div>
             )}
-            {workflowType === "purchase_intention" && <div className="mt-4 rounded-lg border border-white/10 bg-[#202527] p-4">
+            {workflowType === "purchase_intention" && finalPayment === "verified" && <div className="mt-4 rounded-lg border border-white/10 bg-[#202527] p-4">
               <p className="text-[10px] tracking-[0.16em] text-[#C5A66A]">VEHICLE HANDOVER</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <label className="text-xs text-white/55">Handover status
@@ -619,7 +619,7 @@ useEffect(() => {
               </div>
             </div>}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[10px] leading-5 text-white/35">Inspection fees, down payments, and final payments are tracked separately. Payment status changes only after proof review.</p>
+              <p className="text-[10px] leading-5 text-white/35">The next purchase step appears after the current payment has been verified.</p>
               <button type="button" onClick={saveWorkflow} disabled={savingWorkflow} className="rounded-lg bg-[#C5A66A] px-5 py-2.5 text-xs font-semibold text-[#101416] transition hover:bg-[#D8C49A] disabled:opacity-50">{savingWorkflow ? "Saving..." : "Save Workflow"}</button>
             </div>
           </section>
