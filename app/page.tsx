@@ -210,7 +210,7 @@ export default function Home() {
   const activeVehicle = cars[activeCar];
 
   return (
-    <main className="overflow-hidden bg-[#F3F0E8] text-[#202527]">
+    <main className="pc-home-page overflow-hidden bg-[#F3F0E8] text-[#202527]">
       <SiteHeader />
 
       {/* HERO */}
