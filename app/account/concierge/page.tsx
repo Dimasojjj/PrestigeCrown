@@ -442,7 +442,7 @@ const loadData = useCallback(async (silent = false) => {
         {/* INTRO */}
         <div className="mb-10">
           <p className="text-[10px] tracking-[0.35em] text-[#A77B2E]">
-            BANTUAN PERSONAL
+            PERSONAL ASSISTANCE
           </p>
 
           <h2 className="mt-3 text-2xl font-light md:text-3xl">
@@ -456,7 +456,7 @@ const loadData = useCallback(async (silent = false) => {
 
         {/* ERROR */}
         {error && (
-          <div className="mb-6 rounded-xl border border-red-500/20 bg-red-500/5 p-4 text-sm text-red-300">
+          <div className="mb-6 rounded-xl border border-red-700/20 bg-red-50 p-4 text-sm text-red-800">
             {error}
             <button
               onClick={() => loadData()}
@@ -777,7 +777,7 @@ const loadData = useCallback(async (silent = false) => {
                                   });
                               } else {
                                 setError(
-                                  "Percakapan untuk permintaan ini belum tersedia."
+                                  "The conversation for this request is not available yet."
                                 );
                               }
                             }}
@@ -796,13 +796,13 @@ const loadData = useCallback(async (silent = false) => {
             <section id="concierge-chat">
               <div className="mb-6">
                 <p className="text-[10px] tracking-[0.3em] text-[#A77B2E]">
-                  KOMUNIKASI LANGSUNG
+                  DIRECT COMMUNICATION
                 </p>
                 <h2 className="mt-2 text-2xl font-light">
                   Pesan Concierge
                 </h2>
                 <p className="mt-2 text-sm text-[#8490A3]">
-                  Percakapan Anda dengan tim showroom.
+                  Your conversations with the showroom team.
                 </p>
               </div>
 
@@ -811,15 +811,15 @@ const loadData = useCallback(async (silent = false) => {
                 <aside className="border-b border-[#E3E0D8] lg:border-b-0 lg:border-r">
                   <div className="border-b border-[#E3E0D8] p-5">
                     <p className="text-[10px] tracking-[0.25em] text-[#8490A3]">
-                      PERCAKAPAN ANDA
+                      YOUR CONVERSATIONS
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {[
-                        ["all", "Semua"],
-                        ["vehicle", "Kendaraan"],
-                        ["auction_support", "Lelang"],
-                        ["account_support", "Akun"],
-                        ["general_support", "Umum"],
+                        ["all", "All"],
+                        ["vehicle", "Vehicles"],
+                        ["auction_support", "Auctions"],
+                        ["account_support", "Account"],
+                        ["general_support", "General"],
                       ].map(([value, label]) => (
                         <button
                           key={value}
@@ -844,7 +844,7 @@ const loadData = useCallback(async (silent = false) => {
                     {visibleConversations.length === 0 ? (
                       <div className="p-8 text-center">
                         <p className="text-sm text-[#8490A3]">
-                          Belum ada percakapan.
+                          No conversations yet.
                         </p>
                       </div>
                     ) : (
@@ -1001,7 +1001,7 @@ const loadData = useCallback(async (silent = false) => {
                         Your Concierge Awaits
                       </h3>
                       <p className="mt-3 max-w-sm text-sm leading-6 text-[#8490A3]">
-                        Pilih percakapan untuk melihat pesan,
+                        Select a conversation to view messages,
                         or submit a vehicle request to start a new one.
                       </p>
                     </div>
