@@ -42,7 +42,7 @@ async function CustomerAuctionCenterContent() {
 
         <section className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 xl:gap-4">
           {sections.map((item, index) => (
-            <Link key={item.href} href={item.href} className={`group relative flex min-h-[220px] min-w-0 flex-col overflow-hidden border border-[#E3E8F0] bg-white p-5 transition duration-500 hover:-translate-y-1 hover:border-[#D7B76A]/45 hover:bg-[#1e2527] sm:p-6 ${index === 0 ? "xl:col-span-2 xl:min-h-[250px]" : ""}`}>
+            <Link key={item.href} href={item.href} className={`group relative flex min-h-[220px] min-w-0 flex-col overflow-hidden border border-[#E3E8F0] bg-white p-5 transition duration-500 hover:-translate-y-1 hover:border-[#2457C5]/50 hover:bg-[#F8FAFD] sm:p-6 ${index === 0 ? "xl:col-span-2 xl:min-h-[250px]" : ""}`}>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[8px] font-semibold tracking-[0.2em] text-[#946B24]">{item.eyebrow}</span>
                 <span className="flex h-9 w-9 items-center justify-center border border-[#E3E8F0] text-sm text-[#946B24] transition duration-300 group-hover:border-[#2457C5]/50 group-hover:bg-[#2457C5] group-hover:text-white">{item.mark}</span>
@@ -59,7 +59,7 @@ async function CustomerAuctionCenterContent() {
 
         <footer className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E3E8F0] pt-6">
           <p className="max-w-xl text-[10px] leading-5 text-[#8A94A7]">For questions about your records or status, contact Crown Concierge so our team can review the relevant details.</p>
-          <Link href="/account" className="inline-flex min-h-10 items-center border border-white/15 px-5 py-3 text-[8px] font-semibold tracking-[0.15em] text-[#526078] transition hover:border-white/40 hover:text-[#172033]">ACCOUNT PROFILE ↗</Link>
+          <Link href="/account" className="inline-flex min-h-10 items-center border border-[#DCE2EC] px-5 py-3 text-[8px] font-semibold tracking-[0.15em] text-[#526078] transition hover:border-[#2457C5]/60 hover:text-[#172033]">ACCOUNT PROFILE ↗</Link>
         </footer>
       </div>
     </main>
