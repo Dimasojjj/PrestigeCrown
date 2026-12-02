@@ -64,11 +64,11 @@ import { useRouter } from "next/navigation";
   };
 
   const statusStyles: Record<string, string> = {
-    pending: "border-amber-400/30 bg-amber-400/10 text-amber-300",
-    processing: "border-sky-400/30 bg-sky-400/10 text-sky-300",
-    replied: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
-    completed: "border-white/15 bg-white/5 text-white/70",
-    cancelled: "border-red-400/30 bg-red-400/10 text-red-300",
+    pending: "border-amber-200 bg-amber-50 text-amber-700",
+    processing: "border-sky-200 bg-sky-50 text-sky-700",
+    replied: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    completed: "border-[#DCE2EC] bg-[#F4F6FA] text-[#526078]",
+    cancelled: "border-red-200 bg-red-50 text-red-700",
   };
 
   function formatDate(value: string) {
@@ -422,32 +422,32 @@ useEffect(() => {
       status === "completed" || status === "cancelled";
 
     return (
-      <article className="overflow-hidden rounded-xl border border-white/[0.06] bg-[#202527] p-5">
+      <article className="overflow-hidden rounded-xl border border-white/[0.06] bg-white p-5">
         {/* HEADER */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-semibold tracking-[0.18em] text-[#C5A66A]">
+              <span className="text-[10px] font-semibold tracking-[0.18em] text-[#A77B2E]">
                 {isConfiguration ? "CONFIGURATION REQUEST" : "VEHICLE ENQUIRY"}
               </span>
-              <span className="text-white/20">/</span>
-              <span className="text-[10px] text-white/40">
+              <span className="text-[#172033]/20">/</span>
+              <span className="text-[10px] text-[#8490A3]">
                 {id.slice(0, 8).toUpperCase()}
               </span>
             </div>
 
-            <h3 className="text-lg font-semibold text-white">
+            <h3 className="text-lg font-semibold text-[#172033]">
               {vehicleName}
             </h3>
 
-            <p className="mt-2 text-xs text-white/40">
+            <p className="mt-2 text-xs text-[#8490A3]">
               Submitted {formatDate(createdAt)}
             </p>
           </div>
 
           <span
             className={`rounded-full border px-3 py-1.5 text-[11px] font-medium ${
-              statusStyles[status] || "border-white/10 bg-white/5 text-white/60"
+              statusStyles[status] || "border-[#E3E8F0] bg-[#F4F6FA] text-[#657087]"
             }`}
           >
             {displayStatusLabels[status] || status}
@@ -459,7 +459,7 @@ useEffect(() => {
           <button
             type="button"
             onClick={() => setExpanded((current) => !current)}
-            className="rounded-lg border border-white/15 px-4 py-2.5 text-sm text-white/75 transition hover:border-[#C5A66A]/60 hover:text-[#C5A66A]"
+            className="rounded-lg border border-[#DCE2EC] px-4 py-2.5 text-sm text-[#172033]/75 transition hover:border-[#C5A66A]/60 hover:text-[#A77B2E]"
           >
             {expanded ? "Hide Details" : "View Details"}
           </button>
@@ -473,19 +473,19 @@ useEffect(() => {
                 openConversation();
               }
             }}
-            className="rounded-lg border border-[#C5A66A]/40 px-4 py-2.5 text-sm text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#101416]"
+            className="rounded-lg border border-[#C5A66A]/40 px-4 py-2.5 text-sm text-[#A77B2E] transition hover:bg-[#2457C5] hover:text-white"
           >
             {chatOpen ? "Close Conversation" : "Open Conversation"}
           </button>
 
           <div className="flex items-center gap-2 sm:ml-auto">
-            <span className="text-xs text-white/35">Update status</span>
+            <span className="text-xs text-[#8490A3]">Update status</span>
 
             <select
               value={status}
               disabled={saving}
               onChange={(event) => updateStatus(event.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white outline-none focus:border-[#C5A66A] disabled:opacity-50 sm:flex-none"
+              className="min-w-0 flex-1 rounded-lg border border-[#DCE2EC] bg-[#101416] px-3 py-2.5 text-sm text-[#172033] outline-none focus:border-[#C5A66A] disabled:opacity-50 sm:flex-none"
             >
               {statuses.map((item) => (
                 <option key={item} value={item}>
@@ -497,7 +497,7 @@ useEffect(() => {
         </div>
 
         {saving && (
-          <p className="mt-3 text-xs text-white/40">Updating status...</p>
+          <p className="mt-3 text-xs text-[#8490A3]">Updating status...</p>
         )}
 
         {error && (
@@ -511,20 +511,20 @@ useEffect(() => {
         )}
 
         {!isConfiguration && !["vehicle_inspection", "test_drive", "purchase_intention"].includes(enquiryType || "") && (
-          <section className="mt-5 grid gap-4 border border-white/10 bg-[#171D20] p-4 sm:grid-cols-[minmax(0,1fr)_minmax(220px,280px)] sm:items-end">
+          <section className="mt-5 grid gap-4 border border-[#E3E8F0] bg-[#F4F6FA] p-4 sm:grid-cols-[minmax(0,1fr)_minmax(220px,280px)] sm:items-end">
             <div>
               <p className="text-[10px] font-semibold tracking-[0.16em] text-[#E0CCA0]">CONCIERGE HANDOFF</p>
-              <h4 className="mt-1 text-sm font-semibold text-white">Move this conversation into a workflow</h4>
-              <p className="mt-1 max-w-xl text-xs leading-5 text-white/65">
+              <h4 className="mt-1 text-sm font-semibold text-[#172033]">Move this conversation into a workflow</h4>
+              <p className="mt-1 max-w-xl text-xs leading-5 text-[#526078]">
                 After the customer agrees in Concierge, move the same conversation to Test Drive or Vehicle Purchase & DP. The conversation history stays attached.
               </p>
             </div>
-            <label className="block text-xs text-white/75">
+            <label className="block text-xs text-[#172033]/75">
               Workflow destination
               <select
                 value={workflowType}
                 onChange={(event) => setWorkflowType(event.target.value)}
-                className="mt-2 min-h-11 w-full border border-white/20 bg-[#101416] px-3 py-2.5 text-sm text-white"
+                className="mt-2 min-h-11 w-full border border-white/20 bg-[#101416] px-3 py-2.5 text-sm text-[#172033]"
               >
                 <option value={enquiryType || "other"}>{(enquiryType || "other").replaceAll("_", " ")}</option>
                 <option value="test_drive">Test Drive</option>
@@ -535,10 +535,10 @@ useEffect(() => {
         )}
 
         {!isConfiguration && ["vehicle_inspection", "test_drive", "purchase_intention"].includes(workflowType || "") && (
-          <section className="mt-5 rounded-xl border border-[#C5A66A]/20 bg-[#101416] p-4 sm:p-5">
+          <section className="mt-5 rounded-xl border border-[#D8E2F6] bg-[#101416] p-4 sm:p-5">
             <div className="mb-4">
-              <p className="text-[10px] tracking-[0.18em] text-[#C5A66A]">REQUEST WORKFLOW</p>
-              <h4 className="mt-1 text-sm font-semibold text-white">
+              <p className="text-[10px] tracking-[0.18em] text-[#A77B2E]">REQUEST WORKFLOW</p>
+              <h4 className="mt-1 text-sm font-semibold text-[#172033]">
                 {workflowType === "vehicle_inspection" ? "Vehicle Inspection" : workflowType === "test_drive" ? "Test Drive Appointment" : "Vehicle Purchase & DP"}
               </h4>
               <p className="mt-2 max-w-2xl text-xs leading-5 text-[#B8C0C2]">
@@ -550,11 +550,11 @@ useEffect(() => {
               </p>
               {workflowType === "test_drive" && (
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <label className="flex items-start gap-2 border border-white/10 bg-[#202527] p-3 text-xs leading-5 text-white/80">
+                  <label className="flex items-start gap-2 border border-[#E3E8F0] bg-white p-3 text-xs leading-5 text-[#26344D]">
                     <input type="checkbox" checked={driverAgeConfirmed} onChange={(event) => setDriverAgeConfirmed(event.target.checked)} className="mt-1 accent-[#C5A66A]" />
                     <span>Customer confirmed they meet the legal age requirement for driving.</span>
                   </label>
-                  <label className="flex items-start gap-2 border border-white/10 bg-[#202527] p-3 text-xs leading-5 text-white/80">
+                  <label className="flex items-start gap-2 border border-[#E3E8F0] bg-white p-3 text-xs leading-5 text-[#26344D]">
                     <input type="checkbox" checked={driverLicenceConfirmed} onChange={(event) => setDriverLicenceConfirmed(event.target.checked)} className="mt-1 accent-[#C5A66A]" />
                     <span>Customer confirmed they hold a valid driving licence.</span>
                   </label>
@@ -562,43 +562,43 @@ useEffect(() => {
               )}
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="text-xs text-white/70">{workflowType === "purchase_intention" ? "Purchase agreement" : "Request approval"}
-                <select value={approvalStatus} onChange={(event) => setApprovalStatus(event.target.value)} className="mt-2 w-full rounded-lg border border-white/20 bg-[#202527] px-3 py-3 text-sm text-white">
+              <label className="text-xs text-[#526078]">{workflowType === "purchase_intention" ? "Purchase agreement" : "Request approval"}
+                <select value={approvalStatus} onChange={(event) => setApprovalStatus(event.target.value)} className="mt-2 w-full rounded-lg border border-white/20 bg-white px-3 py-3 text-sm text-[#172033]">
                   <option value="pending">Pending review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="schedule_requested">Schedule requested</option>
                 </select>
               </label>
-              {workflowType !== "purchase_intention" && <label className="text-xs text-white/70">Appointment date & time
-                <input type="datetime-local" value={appointment} onChange={(event) => setAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/20 bg-[#202527] px-3 py-3 text-sm text-white" />
+              {workflowType !== "purchase_intention" && <label className="text-xs text-[#526078]">Appointment date & time
+                <input type="datetime-local" value={appointment} onChange={(event) => setAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/20 bg-white px-3 py-3 text-sm text-[#172033]" />
               </label>}
-              {workflowType === "vehicle_inspection" && <label className="text-xs text-white/55">Inspection fee (IDR)
-                <input type="number" min="0" step="1" value={inspectionFee} onChange={(event) => setInspectionFee(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set inspection fee" />
+              {workflowType === "vehicle_inspection" && <label className="text-xs text-[#657087]">Inspection fee (IDR)
+                <input type="number" min="0" step="1" value={inspectionFee} onChange={(event) => setInspectionFee(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033]" placeholder="Set inspection fee" />
               </label>}
-              {workflowType === "vehicle_inspection" && <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
-                <p className="text-xs text-white/45">Inspection payment status</p>
-                <p className="mt-2 text-sm text-white">{inspectionPayment.replaceAll("_", " ")}</p>
+              {workflowType === "vehicle_inspection" && <div className="rounded-lg border border-[#E3E8F0] bg-white p-3">
+                <p className="text-xs text-[#778399]">Inspection payment status</p>
+                <p className="mt-2 text-sm text-[#172033]">{inspectionPayment.replaceAll("_", " ")}</p>
               </div>}
-              {workflowType === "purchase_intention" && <label className="text-xs text-white/55">Down payment (IDR)
-                <input type="number" min="0" step="1" value={dpValue} onChange={(event) => setDpValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set DP amount" />
+              {workflowType === "purchase_intention" && <label className="text-xs text-[#657087]">Down payment (IDR)
+                <input type="number" min="0" step="1" value={dpValue} onChange={(event) => setDpValue(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033]" placeholder="Set DP amount" />
               </label>}
-              {workflowType === "purchase_intention" && <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
-                <p className="text-xs text-white/45">Down payment status</p>
-                <p className="mt-2 text-sm text-white">{dpPayment.replaceAll("_", " ")}</p>
+              {workflowType === "purchase_intention" && <div className="rounded-lg border border-[#E3E8F0] bg-white p-3">
+                <p className="text-xs text-[#778399]">Down payment status</p>
+                <p className="mt-2 text-sm text-[#172033]">{dpPayment.replaceAll("_", " ")}</p>
               </div>}
               {workflowType === "purchase_intention" && dpPayment === "verified" && <>
-                <label className="text-xs text-white/70">Remaining balance (IDR)
-                  <input type="number" min="0" step="1" value={finalPaymentValue} onChange={(event) => setFinalPaymentValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set final payment amount" />
+                <label className="text-xs text-[#526078]">Remaining balance (IDR)
+                  <input type="number" min="0" step="1" value={finalPaymentValue} onChange={(event) => setFinalPaymentValue(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033]" placeholder="Set final payment amount" />
                 </label>
-                <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
-                  <p className="text-xs text-white/60">Remaining balance status</p>
-                  <p className="mt-2 text-sm text-white">{finalPayment.replaceAll("_", " ")}</p>
+                <div className="rounded-lg border border-[#E3E8F0] bg-white p-3">
+                  <p className="text-xs text-[#657087]">Remaining balance status</p>
+                  <p className="mt-2 text-sm text-[#172033]">{finalPayment.replaceAll("_", " ")}</p>
                   {dpPayment !== "verified" && <p className="mt-1 text-[10px] text-amber-200/70">Available after down payment verification.</p>}
                 </div>
-                <label className="text-xs text-white/55">Final payment due date
-                  <input type="datetime-local" value={finalPaymentDue} onChange={(event) => setFinalPaymentDue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" />
+                <label className="text-xs text-[#657087]">Final payment due date
+                  <input type="datetime-local" value={finalPaymentDue} onChange={(event) => setFinalPaymentDue(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033]" />
                 </label>
               </>}
-              <label className="text-xs text-white/55 sm:col-span-2">Internal note / requirements
-                <textarea rows={3} maxLength={2000} value={adminNote} onChange={(event) => setAdminNote(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Add requirements or customer follow-up notes..." />
+              <label className="text-xs text-[#657087] sm:col-span-2">Internal note / requirements
+                <textarea rows={3} maxLength={2000} value={adminNote} onChange={(event) => setAdminNote(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033]" placeholder="Add requirements or customer follow-up notes..." />
               </label>
             </div>
             {(workflowType === "vehicle_inspection" || workflowType === "purchase_intention") && (
@@ -609,40 +609,40 @@ useEffect(() => {
                 
               </div>
             )}
-            {workflowType === "purchase_intention" && finalPayment === "verified" && <div className="mt-4 rounded-lg border border-white/10 bg-[#202527] p-4">
-              <p className="text-[10px] tracking-[0.16em] text-[#C5A66A]">VEHICLE HANDOVER</p>
+            {workflowType === "purchase_intention" && finalPayment === "verified" && <div className="mt-4 rounded-lg border border-[#E3E8F0] bg-white p-4">
+              <p className="text-[10px] tracking-[0.16em] text-[#A77B2E]">VEHICLE HANDOVER</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <label className="text-xs text-white/55">Handover status
-                  <select value={handover} onChange={(event) => setHandover(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white">
+                <label className="text-xs text-[#657087]">Handover status
+                  <select value={handover} onChange={(event) => setHandover(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-[#101416] px-3 py-2.5 text-sm text-[#172033]">
                     <option value="not_scheduled">Not scheduled</option><option value="scheduled">Scheduled</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
                   </select>
                 </label>
-                <label className="text-xs text-white/55">Handover date & time
-                  <input type="datetime-local" value={handoverAppointment} onChange={(event) => setHandoverAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white" />
+                <label className="text-xs text-[#657087]">Handover date & time
+                  <input type="datetime-local" value={handoverAppointment} onChange={(event) => setHandoverAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-[#101416] px-3 py-2.5 text-sm text-[#172033]" />
                 </label>
-                <label className="text-xs text-white/55 sm:col-span-2">Handover location
-                  <input type="text" maxLength={250} value={handoverPlace} onChange={(event) => setHandoverPlace(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white" placeholder="Set handover location" />
+                <label className="text-xs text-[#657087] sm:col-span-2">Handover location
+                  <input type="text" maxLength={250} value={handoverPlace} onChange={(event) => setHandoverPlace(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-[#101416] px-3 py-2.5 text-sm text-[#172033]" placeholder="Set handover location" />
                 </label>
-                <label className="text-xs text-white/55 sm:col-span-2">Customer instructions
-                  <textarea rows={2} maxLength={1000} value={handoverNote} onChange={(event) => setHandoverNote(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#101416] px-3 py-2.5 text-sm text-white" placeholder="Add handover instructions..." />
+                <label className="text-xs text-[#657087] sm:col-span-2">Customer instructions
+                  <textarea rows={2} maxLength={1000} value={handoverNote} onChange={(event) => setHandoverNote(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-[#101416] px-3 py-2.5 text-sm text-[#172033]" placeholder="Add handover instructions..." />
                 </label>
               </div>
             </div>}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[10px] leading-5 text-white/35">The next purchase step appears after the current payment has been verified.</p>
-              <button type="button" onClick={saveWorkflow} disabled={savingWorkflow} className="rounded-lg bg-[#C5A66A] px-5 py-2.5 text-xs font-semibold text-[#101416] transition hover:bg-[#D8C49A] disabled:opacity-50">{savingWorkflow ? "Saving..." : workflowType !== (enquiryType || "other") ? workflowType === "test_drive" ? "Move to Test Drive" : "Move to Vehicle Purchase & DP" : workflowType === "test_drive" ? "Save Test Drive" : workflowType === "purchase_intention" ? "Save Purchase Workflow" : "Save Workflow"}</button>
+              <p className="text-[10px] leading-5 text-[#8490A3]">The next purchase step appears after the current payment has been verified.</p>
+              <button type="button" onClick={saveWorkflow} disabled={savingWorkflow} className="rounded-lg bg-[#2457C5] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#D8C49A] disabled:opacity-50">{savingWorkflow ? "Saving..." : workflowType !== (enquiryType || "other") ? workflowType === "test_drive" ? "Move to Test Drive" : "Move to Vehicle Purchase & DP" : workflowType === "test_drive" ? "Save Test Drive" : workflowType === "purchase_intention" ? "Save Purchase Workflow" : "Save Workflow"}</button>
             </div>
           </section>
         )}
 
         {/* DETAILS */}
         {expanded && (
-          <section className="mt-5 space-y-6 border-t border-white/10 pt-5">
+          <section className="mt-5 space-y-6 border-t border-[#E3E8F0] pt-5">
             <div>
-              <p className="text-[10px] tracking-[0.2em] text-[#C5A66A]">
+              <p className="text-[10px] tracking-[0.2em] text-[#A77B2E]">
                 CUSTOMER PROFILE
               </p>
-              <h4 className="mb-4 mt-1 text-sm font-semibold text-white">
+              <h4 className="mb-4 mt-1 text-sm font-semibold text-[#172033]">
                 Customer Information
               </h4>
 
@@ -656,8 +656,8 @@ useEffect(() => {
                     key={item.label}
                     className="rounded-lg border border-white/[0.06] bg-[#101416] p-4"
                   >
-                    <p className="text-[10px] text-white/35">{item.label}</p>
-                    <p className="mt-2 break-words text-sm text-white">
+                    <p className="text-[10px] text-[#8490A3]">{item.label}</p>
+                    <p className="mt-2 break-words text-sm text-[#172033]">
                       {item.value || "Not available"}
                     </p>
                   </div>
@@ -666,10 +666,10 @@ useEffect(() => {
             </div>
 
             <div>
-              <p className="text-[10px] tracking-[0.2em] text-[#C5A66A]">
+              <p className="text-[10px] tracking-[0.2em] text-[#A77B2E]">
                 VEHICLE INTEREST
               </p>
-              <h4 className="mb-4 mt-1 text-sm font-semibold text-white">
+              <h4 className="mb-4 mt-1 text-sm font-semibold text-[#172033]">
                 {isConfiguration ? "Vehicle Configuration" : "Enquiry Information"}
               </h4>
 
@@ -684,8 +684,8 @@ useEffect(() => {
                       key={item.label}
                       className="rounded-lg border border-white/[0.06] bg-[#101416] p-4"
                     >
-                      <p className="text-[10px] text-white/35">{item.label}</p>
-                      <p className="mt-2 text-sm text-white">
+                      <p className="text-[10px] text-[#8490A3]">{item.label}</p>
+                      <p className="mt-2 text-sm text-[#172033]">
                         {item.value || "Not specified"}
                       </p>
                     </div>
@@ -693,8 +693,8 @@ useEffect(() => {
                 </div>
               ) : (
                 <div className="rounded-lg border border-white/[0.06] bg-[#101416] p-4">
-                  <p className="text-[10px] text-white/35">ENQUIRY TYPE</p>
-                  <p className="mt-2 text-sm capitalize text-white">
+                  <p className="text-[10px] text-[#8490A3]">ENQUIRY TYPE</p>
+                  <p className="mt-2 text-sm capitalize text-[#172033]">
                     {workflowType === "test_drive" ? "Test drive schedule" : workflowType?.replaceAll("_", " ") || "Not specified"}
                   </p>
                 </div>
@@ -702,21 +702,21 @@ useEffect(() => {
             </div>
 
             <div>
-              <p className="mb-3 text-[10px] tracking-[0.2em] text-[#C5A66A]">
+              <p className="mb-3 text-[10px] tracking-[0.2em] text-[#A77B2E]">
                 CUSTOMER MESSAGE
               </p>
               <div className="rounded-lg border border-white/[0.06] bg-[#101416] p-4">
-                <p className="whitespace-pre-wrap text-sm leading-relaxed text-white/70">
+                <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#526078]">
                   {note || "No additional message."}
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4">
-              <span className="text-[10px] tracking-wider text-white/30">
+              <span className="text-[10px] tracking-wider text-[#9AA4B5]">
                 REQUEST REFERENCE
               </span>
-              <span className="break-all font-mono text-xs text-white/50">
+              <span className="break-all font-mono text-xs text-[#778399]">
                 {id}
               </span>
             </div>
@@ -725,16 +725,16 @@ useEffect(() => {
 
         {/* CONVERSATION */}
         {chatOpen && (
-          <section className="mt-5 border-t border-white/10 pt-5">
+          <section className="mt-5 border-t border-[#E3E8F0] pt-5">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] tracking-[0.2em] text-[#C5A66A]">
+                <p className="text-[10px] tracking-[0.2em] text-[#A77B2E]">
                   CROWN CONCIERGE
                 </p>
-                <h4 className="mt-1 text-lg font-semibold text-white">
+                <h4 className="mt-1 text-lg font-semibold text-[#172033]">
                   Conversation
                 </h4>
-                <p className="mt-1 text-xs text-white/40">
+                <p className="mt-1 text-xs text-[#8490A3]">
                   {customerName || "Customer"} · {vehicleName}
                 </p>
               </div>
@@ -743,7 +743,7 @@ useEffect(() => {
                 type="button"
                 onClick={refreshConversation}
                 disabled={!conversationId || loadingMessages || refreshingMessages}
-                className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/65 transition hover:border-[#C5A66A]/40 hover:text-[#C5A66A] disabled:opacity-40"
+                className="rounded-lg border border-[#E3E8F0] px-3 py-2 text-xs text-[#526078] transition hover:border-[#2457C5]/40 hover:text-[#A77B2E] disabled:opacity-40"
               >
                 {refreshingMessages ? "Refreshing..." : "↻ Refresh Messages"}
               </button>
@@ -754,23 +754,23 @@ useEffect(() => {
                 <p className="text-sm text-amber-200">
                   Conversation not connected
                 </p>
-                <p className="mt-2 text-xs text-white/45">
+                <p className="mt-2 text-xs text-[#778399]">
                   This request does not have a linked conversation. Older
                   requests may need to be linked separately.
                 </p>
               </div>
             ) : (
               <>
-                <div className="max-h-[420px] min-h-[220px] space-y-4 overflow-y-auto rounded-xl border border-white/10 bg-[#101416] p-4">
+                <div className="max-h-[420px] min-h-[220px] space-y-4 overflow-y-auto rounded-xl border border-[#E3E8F0] bg-[#101416] p-4">
                   {loadingMessages ? (
                     <div className="flex min-h-[180px] items-center justify-center">
-                      <p className="text-sm text-white/40">
+                      <p className="text-sm text-[#8490A3]">
                         Loading conversation...
                       </p>
                     </div>
                   ) : messages.length === 0 ? (
                     <div className="flex min-h-[180px] items-center justify-center">
-                      <p className="text-sm text-white/40">
+                      <p className="text-sm text-[#8490A3]">
                         No messages in this conversation yet.
                       </p>
                     </div>
@@ -788,8 +788,8 @@ useEffect(() => {
                           <div
                             className={`max-w-[90%] rounded-xl px-4 py-3 sm:max-w-[80%] ${
                               isAdmin
-                                ? "bg-[#C5A66A] text-[#101416]"
-                                : "border border-white/10 bg-[#252D30] text-white"
+                                ? "bg-[#2457C5] text-white"
+                                : "border border-[#E3E8F0] bg-[#252D30] text-[#172033]"
                             }`}
                           >
                             <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider opacity-60">
@@ -831,7 +831,7 @@ useEffect(() => {
                   >
                     <label
                       htmlFor={`reply-${id}`}
-                      className="mb-2 block text-[10px] tracking-[0.15em] text-white/40"
+                      className="mb-2 block text-[10px] tracking-[0.15em] text-[#8490A3]"
                     >
                       REPLY TO CUSTOMER
                     </label>
@@ -856,33 +856,33 @@ useEffect(() => {
                         rows={3}
                         maxLength={5000}
                         disabled={sending || loadingMessages}
-                        className="min-h-[90px] flex-1 resize-y rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#C5A66A]/60 disabled:opacity-50"
+                        className="min-h-[90px] flex-1 resize-y rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#9AA4B5] focus:border-[#C5A66A]/60 disabled:opacity-50"
                       />
 
                       <button
                         type="submit"
                         disabled={!reply.trim() || sending || loadingMessages}
-                        className="rounded-xl bg-[#C5A66A] px-6 py-3 text-sm font-semibold text-[#101416] transition hover:bg-[#D8C49A] disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-[140px]"
+                        className="rounded-xl bg-[#2457C5] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#D8C49A] disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-[140px]"
                       >
                         {sending ? "Sending..." : "Send Reply"}
                       </button>
                     </div>
 
                     <div className="mt-2 flex flex-wrap justify-between gap-2">
-                      <p className="text-[10px] text-white/30">
+                      <p className="text-[10px] text-[#9AA4B5]">
                         Enter to send · Shift + Enter for a new line
                       </p>
-                      <p className="text-[10px] text-white/30">
+                      <p className="text-[10px] text-[#9AA4B5]">
                         {reply.length}/5000
                       </p>
                     </div>
                   </form>
                 ) : (
-                  <div className="mt-4 rounded-lg border border-white/10 bg-white/[0.03] p-4">
-                    <p className="text-sm text-white/65">
+                  <div className="mt-4 rounded-lg border border-[#E3E8F0] bg-[#F8FAFD] p-4">
+                    <p className="text-sm text-[#526078]">
                       This request is {status}. Replying is disabled.
                     </p>
-                    <p className="mt-1 text-xs text-white/35">
+                    <p className="mt-1 text-xs text-[#8490A3]">
                       Change the request status if further communication is needed.
                     </p>
                   </div>
