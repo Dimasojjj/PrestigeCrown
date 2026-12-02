@@ -363,7 +363,7 @@ export default function WishlistPage() {
 
                       <button
                         onClick={() => removeFavorite(car.slug)}
-                        className="text-[9px] tracking-[0.15em] text-white/40 transition hover:text-white"
+                        className="text-[9px] tracking-[0.15em] text-white/75 transition hover:text-white"
                       >
                         REMOVE
                       </button>
