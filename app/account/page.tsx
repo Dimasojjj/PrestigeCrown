@@ -268,7 +268,7 @@ export default function CustomerAccountPage() {
                 PRESTIGE CROWN
               </p>
               <p className="mt-1 text-[8px] tracking-[0.35em] text-[#A77B2E]">
-                PILIHAN KENDARAAN PRESTIGE CROWN.
+                A CURATED AUTOMOTIVE EXPERIENCE.
               </p>
             </Link>
 
@@ -285,7 +285,7 @@ export default function CustomerAccountPage() {
                 disabled={loggingOut}
                 className="border border-[#DCE2EC] px-4 py-2 text-[9px] tracking-[0.2em] text-[#526078] transition hover:border-[#2457C5] hover:text-[#2457C5]"
               >
-                {loggingOut ? "KELUAR..." : "KELUAR"}
+                {loggingOut ? "SIGNING OUT..." : "SIGN OUT"}
               </button>
             </div>
           </div>
@@ -294,7 +294,7 @@ export default function CustomerAccountPage() {
         <section className="mx-auto max-w-7xl px-5 py-9 sm:px-6 sm:py-14 lg:py-16">
           <div className="mb-9 border-b border-[#E3E8F0] pb-8 sm:mb-12 sm:pb-10">
             <p className="mb-4 text-[10px] tracking-[0.4em] text-[#A77B2E]">
-              PORTAL PELANGGAN
+              CUSTOMER PORTAL
             </p>
 
             <h1 className="text-[clamp(2rem,5vw,3.8rem)] font-light tracking-[-0.045em]">
@@ -306,14 +306,14 @@ export default function CustomerAccountPage() {
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-[#778399]">
-              Kelola profil, kendaraan tersimpan, dan percakapan Anda dengan tim PRESTIGE CROWN.
+              Manage your profile, saved vehicles, and conversations with the PRESTIGE CROWN team.
             </p>
           </div>
 
           <div className="pc-bento-grid mb-12">
             <div className="pc-bento-card-dark pc-card-interactive border border-[#E3E8F0] bg-white text-[#172033] shadow-sm col-span-12 p-7 md:col-span-4">
               <p className="text-[9px] tracking-[0.25em] text-[#778399]">
-                STATUS AKUN
+                ACCOUNT STATUS
               </p>
               <p
                 className={`mt-5 text-2xl font-light ${
@@ -322,36 +322,36 @@ export default function CustomerAccountPage() {
                     : "text-amber-400"
                 }`}
               >
-                {account.emailVerified ? "TERVERIFIKASI" : "UNTERVERIFIKASI"}
+                {account.emailVerified ? "VERIFIED" : "UNVERIFIED"}
               </p>
               <p className="mt-2 text-xs text-[#8A94A7]">
                 {account.emailVerified
                   ? "Email telah diverifikasi"
-                  : "Silakan verifikasi alamat email Anda"}
+                  : "Please verify your email address"}
               </p>
             </div>
 
             <div className="pc-bento-card-dark pc-card-interactive border border-[#E3E8F0] bg-white text-[#172033] shadow-sm col-span-12 p-7 md:col-span-4">
               <p className="text-[9px] tracking-[0.25em] text-[#778399]">
-                KENDARAAN TERSIMPAN
+                SAVED VEHICLES
               </p>
               <p className="mt-5 text-2xl font-light">
                 {wishlistCount}
               </p>
               <p className="mt-2 text-xs text-[#8A94A7]">
-                Unit dalam daftar favorit
+                Vehicles in your wishlist
               </p>
             </div>
 
             <div className="pc-bento-card-dark pc-card-interactive border border-[#E3E8F0] bg-white text-[#172033] shadow-sm col-span-12 p-7 md:col-span-4">
               <p className="text-[9px] tracking-[0.25em] text-[#778399]">
-                ANGGOTA SEJAK
+                MEMBER SINCE
               </p>
               <p className="mt-5 text-lg font-light text-[#A77B2E]">
                 {account.joinedAt}
               </p>
               <p className="mt-2 text-xs text-[#8A94A7]">
-                Pelanggan Prestige Crown
+                Prestige Crown customer
               </p>
             </div>
           </div>
@@ -361,10 +361,10 @@ export default function CustomerAccountPage() {
               <div className="mb-8 flex items-center justify-between">
                 <div>
                   <p className="text-[9px] tracking-[0.3em] text-[#A77B2E]">
-                    INFORMASI PRIBADI
+                    PERSONAL INFORMATION
                   </p>
                   <h2 className="mt-3 text-xl font-light tracking-wider">
-                    Profil Akun
+                    Account Profile
                   </h2>
                 </div>
 
@@ -376,14 +376,14 @@ export default function CustomerAccountPage() {
               <div className="space-y-6">
                 <div>
                   <p className="mb-2 text-[9px] tracking-[0.2em] text-[#8A94A7]">
-                    NAMA LENGKAP
+                    FULL NAME
                   </p>
                   <p className="text-sm">{profile.full_name}</p>
                 </div>
 
                 <div>
                   <p className="mb-2 text-[9px] tracking-[0.2em] text-[#8A94A7]">
-                    ALAMAT EMAIL
+                    EMAIL ADDRESS
                   </p>
                   <p className="break-all text-sm">
                     {profile.email}
@@ -392,16 +392,16 @@ export default function CustomerAccountPage() {
 
                 <div>
                   <p className="mb-2 text-[9px] tracking-[0.2em] text-[#8A94A7]">
-                    NOMOR TELEPON
+                    PHONE NUMBER
                   </p>
                   <p className="text-sm">
-                    {profile.phone || "Belum diisi"}
+                    {profile.phone || "Not provided"}
                   </p>
                 </div>
 
                 <div className="border-t border-[#E3E8F0] pt-5">
                   <p className="text-[9px] tracking-[0.15em] text-[#9AA4B5]">
-                    ID PELANGGAN
+                    CUSTOMER ID
                   </p>
                   <p className="mt-2 break-all font-mono text-[10px] text-[#778399]">
                     {profile.id}
@@ -412,7 +412,7 @@ export default function CustomerAccountPage() {
 
             <section>
               <p className="mb-5 text-[9px] tracking-[0.3em] text-[#A77B2E]">
-                MENU PELANGGAN
+                CUSTOMER SERVICES
               </p>
 
               <div className="space-y-4">
@@ -421,9 +421,9 @@ export default function CustomerAccountPage() {
                   className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#2457C5]/60"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">Daftar Favorit</p>
+                    <p className="text-sm tracking-wider">Wishlist</p>
                     <p className="mt-2 text-xs text-[#778399]">
-                      Lihat kendaraan yang disimpan
+                      View your saved vehicles
                     </p>
                   </div>
                   <span className="text-xl text-[#A77B2E] transition group-hover:translate-x-1">
@@ -437,10 +437,10 @@ export default function CustomerAccountPage() {
                 >
                   <div>
                     <p className="text-sm tracking-wider">
-                      Jelajahi Showroom
+                      Explore Showroom
                     </p>
                     <p className="mt-2 text-xs text-[#778399]">
-                      Lihat kendaraan yang tersedia
+                      Browse available vehicles
                     </p>
                   </div>
                   <span className="text-xl text-[#A77B2E] transition group-hover:translate-x-1">
@@ -481,7 +481,7 @@ export default function CustomerAccountPage() {
                   <div>
                     <p className="text-sm tracking-wider">Test Drive</p>
                     <p className="mt-2 text-xs text-[#778399]">
-                      Lihat permintaan, persetujuan, dan jadwal test drive.
+                      Review your requests, approvals, and test drive appointments.
                     </p>
                   </div>
                   <span className="text-xl text-[#A77B2E] transition group-hover:translate-x-1">→</span>
@@ -494,7 +494,7 @@ export default function CustomerAccountPage() {
                   <div>
                     <p className="text-sm tracking-wider">Vehicle Purchase & DP</p>
                     <p className="mt-2 text-xs text-[#778399]">
-                      Pantau uang muka, bukti pembayaran, dan proses pembelian kendaraan.
+                      Track your down payment, payment proof, and vehicle purchase progress.
                     </p>
                   </div>
                   <span className="text-xl text-[#A77B2E] transition group-hover:translate-x-1">→</span>
@@ -507,7 +507,7 @@ export default function CustomerAccountPage() {
                   <div>
                     <p className="text-sm tracking-wider">Concierge & Support</p>
                     <p className="mt-2 text-xs text-[#778399]">
-                      Hubungi tim Prestige Crown untuk bantuan dan pertanyaan.
+                      Contact the Prestige Crown team for assistance and enquiries.
                     </p>
                   </div>
                   <span className="text-xl text-[#A77B2E] transition group-hover:translate-x-1">→</span>
@@ -524,7 +524,7 @@ export default function CustomerAccountPage() {
 
         <footer className="border-t border-[#E3E8F0] px-6 py-8 text-center">
           <p className="text-[9px] tracking-[0.3em] text-[#9AA4B5]">
-            PRESTIGE CROWN · PILIHAN KENDARAAN PRESTIGE CROWN.
+            PRESTIGE CROWN · A CURATED AUTOMOTIVE EXPERIENCE.
           </p>
         </footer>
       </main>
