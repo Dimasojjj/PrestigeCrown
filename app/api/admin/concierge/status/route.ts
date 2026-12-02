@@ -163,6 +163,18 @@ const { id, category, status, workflow } = body;
     const { data: previous, error: previousError } = await supabase.from(table).select("*").eq("id", id).maybeSingle();
     if (previousError) throw previousError;
     if (!previous) return NextResponse.json({ success: false, message: "Request not found." }, { status: 404 });
+    if (category === "enquiry" && previous.enquiry_type === "test_drive") {
+      const nextApprovalStatus = String(updatePayload.approval_status ?? previous.approval_status ?? "pending");
+      const nextAppointment = updatePayload.scheduled_at === undefined
+        ? previous.scheduled_at
+        : updatePayload.scheduled_at;
+      if (nextApprovalStatus === "approved" && !nextAppointment) {
+        return NextResponse.json(
+          { success: false, message: "Set the test-drive appointment date and time before approving this request." },
+          { status: 400 }
+        );
+      }
+    }
     if (
       category === "enquiry" &&
       previous.enquiry_type === "purchase_intention" &&
