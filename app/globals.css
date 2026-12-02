@@ -2575,9 +2575,9 @@ a:hover .pc-brand-submark {
   color: #FCFAF5 !important;
 }
 
-.pc-admin :where(button, a, [role="button"])[class*="bg-[#C5A66A]"],
-.pc-admin :where(button, a, [role="button"])[class*="bg-[#D8C49A]"],
-.pc-admin :where(button, a, [role="button"])[class*="bg-white"],
+.pc-admin :where(button, a, [role="button"])[class~="bg-[#C5A66A]"],
+.pc-admin :where(button, a, [role="button"])[class~="bg-[#D8C49A]"],
+.pc-admin :where(button, a, [role="button"])[class~="bg-white"],
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#FCFAF5]"],
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#F3F0E8]"],
 .pc-admin :where(button, a, [role="button"])[class*="bg-gray-50"],
@@ -2585,15 +2585,15 @@ a:hover .pc-brand-submark {
   color: #202527 !important;
 }
 
-.pc-admin :where(button, a, [role="button"])[class*="bg-white"] :where(span, svg),
+.pc-admin :where(button, a, [role="button"])[class~="bg-white"] :where(span, svg),
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#FCFAF5]"] :where(span, svg),
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#F3F0E8]"] :where(span, svg),
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#101416]"] :where(span, svg),
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#171D20]"] :where(span, svg),
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#252D30]"] :where(span, svg),
 .pc-admin :where(button, a, [role="button"])[class*="bg-black"] :where(span, svg),
-.pc-admin :where(button, a, [role="button"])[class*="bg-[#C5A66A]"] :where(span, svg),
-.pc-admin :where(button, a, [role="button"])[class*="bg-[#D8C49A]"] :where(span, svg) {
+.pc-admin :where(button, a, [role="button"])[class~="bg-[#C5A66A]"] :where(span, svg),
+.pc-admin :where(button, a, [role="button"])[class~="bg-[#D8C49A]"] :where(span, svg) {
   color: inherit !important;
 }
 
