@@ -473,7 +473,7 @@ useEffect(() => {
                 openConversation();
               }
             }}
-            className="rounded-lg border border-[#C5A66A]/40 px-4 py-2.5 text-sm text-[#A77B2E] transition hover:bg-[#2457C5] hover:text-white"
+            className="rounded-lg border border-[#C5A66A]/40 px-4 py-2.5 text-sm text-[#A77B2E] transition hover:bg-[#8B6828] hover:text-white"
           >
             {chatOpen ? "Close Conversation" : "Open Conversation"}
           </button>
@@ -485,7 +485,7 @@ useEffect(() => {
               value={status}
               disabled={saving}
               onChange={(event) => updateStatus(event.target.value)}
-              className="min-w-0 flex-1 rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033] outline-none focus:border-[#2457C5] disabled:opacity-50 sm:flex-none"
+              className="min-w-0 flex-1 rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033] outline-none focus:border-[#8B6828] disabled:opacity-50 sm:flex-none"
             >
               {statuses.map((item) => (
                 <option key={item} value={item}>
@@ -535,7 +535,7 @@ useEffect(() => {
         )}
 
         {!isConfiguration && ["vehicle_inspection", "test_drive", "purchase_intention"].includes(workflowType || "") && (
-          <section className="mt-5 rounded-xl border border-[#D8E2F6] bg-white p-4 sm:p-5">
+          <section className="mt-5 rounded-xl border border-[#F1E8D7] bg-white p-4 sm:p-5">
             <div className="mb-4">
               <p className="text-[10px] tracking-[0.18em] text-[#A77B2E]">REQUEST WORKFLOW</p>
               <h4 className="mt-1 text-sm font-semibold text-[#172033]">
@@ -630,7 +630,7 @@ useEffect(() => {
             </div>}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-[10px] leading-5 text-[#8490A3]">The next purchase step appears after the current payment has been verified.</p>
-              <button type="button" onClick={saveWorkflow} disabled={savingWorkflow} className="rounded-lg bg-[#2457C5] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1D469F] disabled:opacity-50">{savingWorkflow ? "Saving..." : workflowType !== (enquiryType || "other") ? workflowType === "test_drive" ? "Move to Test Drive" : "Move to Vehicle Purchase & DP" : workflowType === "test_drive" ? "Save Test Drive" : workflowType === "purchase_intention" ? "Save Purchase Workflow" : "Save Workflow"}</button>
+              <button type="button" onClick={saveWorkflow} disabled={savingWorkflow} className="rounded-lg bg-[#8B6828] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#73551F] disabled:opacity-50">{savingWorkflow ? "Saving..." : workflowType !== (enquiryType || "other") ? workflowType === "test_drive" ? "Move to Test Drive" : "Move to Vehicle Purchase & DP" : workflowType === "test_drive" ? "Save Test Drive" : workflowType === "purchase_intention" ? "Save Purchase Workflow" : "Save Workflow"}</button>
             </div>
           </section>
         )}
@@ -743,7 +743,7 @@ useEffect(() => {
                 type="button"
                 onClick={refreshConversation}
                 disabled={!conversationId || loadingMessages || refreshingMessages}
-                className="rounded-lg border border-[#E3E8F0] px-3 py-2 text-xs text-[#526078] transition hover:border-[#2457C5]/40 hover:text-[#A77B2E] disabled:opacity-40"
+                className="rounded-lg border border-[#E3E8F0] px-3 py-2 text-xs text-[#526078] transition hover:border-[#8B6828]/40 hover:text-[#A77B2E] disabled:opacity-40"
               >
                 {refreshingMessages ? "Refreshing..." : "↻ Refresh Messages"}
               </button>
@@ -788,7 +788,7 @@ useEffect(() => {
                           <div
                             className={`max-w-[90%] rounded-xl px-4 py-3 sm:max-w-[80%] ${
                               isAdmin
-                                ? "bg-[#2457C5] text-white"
+                                ? "bg-[#8B6828] text-white"
                                 : "border border-[#E3E8F0] bg-[#252D30] text-[#172033]"
                             }`}
                           >
@@ -856,13 +856,13 @@ useEffect(() => {
                         rows={3}
                         maxLength={5000}
                         disabled={sending || loadingMessages}
-                        className="min-h-[90px] flex-1 resize-y rounded-xl border border-[#E3E8F0] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#9AA4B5] focus:border-[#2457C5]/60 disabled:opacity-50"
+                        className="min-h-[90px] flex-1 resize-y rounded-xl border border-[#E3E8F0] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#9AA4B5] focus:border-[#8B6828]/60 disabled:opacity-50"
                       />
 
                       <button
                         type="submit"
                         disabled={!reply.trim() || sending || loadingMessages}
-                        className="rounded-xl bg-[#2457C5] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1D469F] disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-[140px]"
+                        className="rounded-xl bg-[#8B6828] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#73551F] disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-[140px]"
                       >
                         {sending ? "Sending..." : "Send Reply"}
                       </button>
