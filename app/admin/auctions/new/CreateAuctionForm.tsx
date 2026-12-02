@@ -573,7 +573,7 @@ console.log("AUCTION FORM DEBUG", {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="group flex w-full items-center justify-center gap-3 bg-[#171714] px-6 py-4 text-[10px] tracking-[0.25em] text-white transition-all duration-300 hover:bg-[#a48754] hover:shadow-lg hover:shadow-[#a48754]/15 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#171714] disabled:hover:shadow-none"
+            className="group flex w-full items-center justify-center gap-3 bg-[#171714] px-6 py-4 text-[10px] tracking-[0.25em] text-white transition-all duration-300 hover:bg-[#a48754] hover:text-[#101416] hover:shadow-lg hover:shadow-[#a48754]/15 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#171714] disabled:hover:shadow-none"
           >
             {saving && (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
