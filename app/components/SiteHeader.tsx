@@ -328,7 +328,7 @@ export default function SiteHeader() {
             <Link href="/shop" className="pc-nav-link">
               COLLECTION
             </Link>
-            <Link href="/#experience" className="pc-nav-link">
+            <Link href="/services" className="pc-nav-link">
               EXPERIENCE
             </Link>
             <Link href="/about" className="pc-nav-link">
