@@ -214,7 +214,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             <div>
               <p
                 className={`text-[10px] font-semibold tracking-[0.2em] ${
-                  isConfiguration ? "text-[#2457C5]" : "text-sky-700"
+                  isConfiguration ? "text-[#8B6828]" : "text-sky-700"
                 }`}
               >
                 {isConfiguration
@@ -278,8 +278,8 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
       label: "ACTIVE REQUESTS",
       value: activeTotal,
       description: "All ongoing requests",
-      accent: "text-[#2457C5]",
-      border: "border-[#D8E2F6]",
+      accent: "text-[#8B6828]",
+      border: "border-[#F1E8D7]",
     },
     {
       label: "AWAITING RESPONSE",
@@ -310,7 +310,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
       <section>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] tracking-[0.25em] text-[#2457C5]">
+            <p className="text-[10px] tracking-[0.25em] text-[#8B6828]">
               OVERVIEW
             </p>
             <h2 className="mt-2 text-xl font-semibold text-[#172033]">
@@ -347,11 +347,11 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
 
       {/* Categories and history summary */}
       <section className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-[#D8E2F6] bg-white p-4">
+        <div className="rounded-xl border border-[#F1E8D7] bg-white p-4">
           <p className="text-[10px] tracking-wider text-[#8490A3]">
             CONFIGURATION
           </p>
-          <p className="mt-2 text-2xl font-semibold text-[#2457C5]">
+          <p className="mt-2 text-2xl font-semibold text-[#8B6828]">
             {configurationTotal}
           </p>
           <p className="mt-1 text-xs text-[#8490A3]">
@@ -392,7 +392,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             onClick={() => changeTab("active")}
             className={`rounded-xl px-5 py-3 text-sm transition ${
               activeTab === "active"
-                ? "bg-[#2457C5] font-semibold text-white"
+                ? "bg-[#8B6828] font-semibold text-white"
                 : "border border-[#E3E8F0] text-[#657087] hover:bg-white/5 hover:text-[#172033]"
             }`}
           >
@@ -405,7 +405,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             onClick={() => changeTab("history")}
             className={`rounded-xl px-5 py-3 text-sm transition ${
               activeTab === "history"
-                ? "bg-[#2457C5] font-semibold text-white"
+                ? "bg-[#8B6828] font-semibold text-white"
                 : "border border-[#E3E8F0] text-[#657087] hover:bg-white/5 hover:text-[#172033]"
             }`}
           >
@@ -432,7 +432,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs text-[#2457C5] transition hover:text-[#172033]"
+            className="text-xs text-[#8B6828] transition hover:text-[#172033]"
           >
             Reset filters
           </button>
@@ -521,7 +521,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
       <section>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] tracking-[0.25em] text-[#2457C5]">
+            <p className="text-[10px] tracking-[0.25em] text-[#8B6828]">
               CUSTOMER MANAGEMENT
             </p>
 
@@ -567,7 +567,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-5 rounded-lg border border-[#C5A66A]/30 px-4 py-2 text-xs text-[#2457C5] transition hover:bg-[#EAF0FF]"
+                className="mt-5 rounded-lg border border-[#C5A66A]/30 px-4 py-2 text-xs text-[#8B6828] transition hover:bg-[#EAF0FF]"
               >
                 Clear filters
               </button>
