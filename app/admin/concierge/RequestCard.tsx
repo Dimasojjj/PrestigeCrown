@@ -510,7 +510,7 @@ useEffect(() => {
           <p className="mt-3 text-xs text-emerald-300">{successMessage}</p>
         )}
 
-        {!isConfiguration && !["test_drive", "purchase_intention"].includes(enquiryType || "") && (
+        {!isConfiguration && !["vehicle_inspection", "test_drive", "purchase_intention"].includes(enquiryType || "") && (
           <section className="mt-5 grid gap-4 border border-white/10 bg-[#171D20] p-4 sm:grid-cols-[minmax(0,1fr)_minmax(220px,280px)] sm:items-end">
             <div>
               <p className="text-[10px] font-semibold tracking-[0.16em] text-[#E0CCA0]">CONCIERGE HANDOFF</p>
