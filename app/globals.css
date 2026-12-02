@@ -2981,3 +2981,33 @@ a:hover .pc-brand-submark {
 .pc-collection-page [class*="text-[10px]"] {
   font-size: 11px !important;
 }
+
+/* Legacy palette bridge — remove the remaining green/salmon drift across older routes. */
+[class*="text-[#D18A75]"],
+[class*="text-[#D7B76A]"],
+[class*="text-[#C8A96E]"],
+[class*="text-[#A98D5C]"],
+[class*="text-[#8B7652]"] {
+  color: #C5A66A !important;
+}
+[class*="border-[#D18A75]"],
+[class*="border-[#D7B76A]"],
+[class*="border-[#C8A96E]"],
+[class*="border-[#A98D5C]"],
+[class*="border-[#8B7652]"] {
+  border-color: #C5A66A !important;
+}
+[class*="bg-[#D18A75]"],
+[class*="bg-[#D7B76A]"],
+[class*="bg-[#C8A96E]"] {
+  background-color: #C5A66A !important;
+}
+[class*="bg-[#263B32]"],
+[class*="bg-[#171C19]"],
+[class*="bg-[#252D28]"],
+[class*="bg-[#111416]"] {
+  background-color: #171D20 !important;
+}
+[class*="text-[#252D28]"] {
+  color: #202527 !important;
+}
