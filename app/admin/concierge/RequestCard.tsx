@@ -541,6 +541,13 @@ useEffect(() => {
               <h4 className="mt-1 text-sm font-semibold text-white">
                 {workflowType === "vehicle_inspection" ? "Vehicle Inspection" : workflowType === "test_drive" ? "Test Drive Appointment" : "Vehicle Purchase & DP"}
               </h4>
+              <p className="mt-2 max-w-2xl text-xs leading-5 text-[#B8C0C2]">
+                {workflowType === "test_drive"
+                  ? "Set the proposed date and time. Confirm the customer's eligibility from the conversation before approving the appointment."
+                  : workflowType === "purchase_intention"
+                    ? "Enter the agreed DP amount and approve the purchase. The customer can then upload DP proof from the Vehicle Purchase & DP menu."
+                    : "Set the inspection appointment and fee, then review the submitted proof here."}
+              </p>
               {workflowType === "test_drive" && (
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   <label className="flex items-start gap-2 border border-white/10 bg-[#202527] p-3 text-xs leading-5 text-white/80">
