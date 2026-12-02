@@ -337,14 +337,14 @@ export default function SiteHeader() {
         transition={{ duration: reduceMotion ? 0.01 : 0.48, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
         className={`pc-site-header pc-glass fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
           menuOpen
-            ? "border-white/10 bg-[#101416]"
-            : "border-white/10 bg-[#101416]/80 backdrop-blur-xl"
+            ? "border-[#C5A66A]/30 bg-[#101416]"
+            : "border-[#C5A66A]/30 bg-[#101416]/80 backdrop-blur-xl"
         }`}
       >
-        <div className="mx-auto flex h-[68px] sm:h-[72px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
+        <div className="mx-auto flex h-[76px] sm:h-[84px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
           <BrandLogo />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
             <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
             <Link href="/compare" aria-current={pathname === "/compare" ? "page" : undefined} className="pc-nav-link whitespace-nowrap">Compare{compareCount > 0 ? <span className="ml-1.5 text-[10px] text-[#C5A66A]">{compareCount}/{MAX_COMPARE_VEHICLES}</span> : null}</Link>
@@ -546,9 +546,9 @@ export default function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#101416] pt-[68px] sm:pt-[72px] text-white"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#101416] pt-[76px] sm:pt-[84px] text-white"
           >
-            <div className="mx-auto grid min-h-[calc(100vh-68px)] sm:min-h-[calc(100vh-72px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="mx-auto grid min-h-[calc(100vh-76px)] sm:min-h-[calc(100vh-84px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
               <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
                 <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#C5A66A]">
                   <span className="h-px w-8 bg-[#C5A66A]" />
