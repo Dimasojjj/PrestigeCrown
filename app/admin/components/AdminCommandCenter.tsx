@@ -222,9 +222,9 @@ export default function AdminCommandCenter({
                       <p className="mt-1 text-sm font-semibold text-white">{operations.connected ? formatPrice(operations.inventoryValue) : "—"}</p>
                     </div>
                     {inventory.recentVehicles[0] ? (
-                      <Link href={`/admin/inventory/${inventory.recentVehicles[0].id}`} className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#2457C5] hover:underline">Open record <Icon name="arrow" size={15} /></Link>
+                      <Link href={`/admin/inventory/${inventory.recentVehicles[0].id}`} className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:text-white hover:underline">Open record <Icon name="arrow" size={15} /></Link>
                     ) : (
-                      <Link href="/admin/inventory/new" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#2457C5] hover:underline">Add first vehicle <Icon name="arrow" size={15} /></Link>
+                      <Link href="/admin/inventory/new" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:text-white hover:underline">Add first vehicle <Icon name="arrow" size={15} /></Link>
                     )}
                   </div>
                 </div>
@@ -318,6 +318,34 @@ export default function AdminCommandCenter({
                 </section>
               </div>
             </div>
+              <section className="mt-6">
+                <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-bold tracking-[.16em] text-[#9AA4B5]">WORKFLOW ACCESS</p>
+                    <h3 className="mt-1 text-lg font-semibold text-[#172033]">Daily operations</h3>
+                  </div>
+                  <p className="text-xs text-[#7A8496]">Open the workspace for the next customer or inventory action.</p>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {[
+                    { title: "Test Drive", detail: "Review requests and manage appointment schedules.", href: "/admin/concierge?type=test_drive", code: "01" },
+                    { title: "Vehicle Purchase & DP", detail: "Continue agreed purchase workflows and down-payment review.", href: "/admin/concierge?type=purchase_intention", code: "02" },
+                    { title: "Selected Collection", detail: "Choose which vehicles appear in the homepage feature.", href: "/admin/selected-collection", code: "03" },
+                    { title: "Auction Deposits", detail: "Review participant deposits and verification status.", href: "/admin/auction-deposits", code: "04" },
+                  ].map((item) => (
+                    <Link key={item.code} href={item.href} className="group flex min-h-[148px] flex-col justify-between border border-[#E6EAF1] bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#2457C5] hover:shadow-[0_12px_30px_rgba(23,32,51,.06)]">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-bold tracking-[.15em] text-[#A77B2E]">{item.code} / WORKSPACE</span>
+                        <span className="text-[#2457C5] transition-transform group-hover:translate-x-1"><Icon name="arrow" size={17} /></span>
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-semibold text-[#172033]">{item.title}</h4>
+                        <p className="mt-2 text-xs leading-5 text-[#7A8496]">{item.detail}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </section>
           )}
 
           {activeView === "inventory" && (
