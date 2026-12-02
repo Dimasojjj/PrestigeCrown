@@ -23,6 +23,19 @@ type ModelRecord = {
   updated_at: string;
 };
 
+function getModelStatusStyle(status: string) {
+  switch (status) {
+    case "published":
+      return "border-[#D8E8DE] bg-[#EFF6F1] text-[#47765A]";
+    case "reserved":
+      return "border-[#E8DFC9] bg-[#F8F4EA] text-[#8B6828]";
+    case "sold":
+      return "border-[#E8D7D3] bg-[#F9F1EF] text-[#985B50]";
+    default:
+      return "border-[#DDD8CC] bg-[#F3F0E8] text-[#687074]";
+  }
+}
+
 export default async function Admin3DModelLibraryPage() {
   await connection();
 
@@ -91,7 +104,12 @@ export default async function Admin3DModelLibraryPage() {
                     alt={`${model.brand} ${model.name} vehicle preview`}
                   />
                   <div className="p-5">
-                    <p className="text-[8px] font-semibold tracking-[.18em] text-[#C5A66A]">{model.brand} / {model.status.toUpperCase()}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[8px] font-semibold tracking-[.18em] text-[#C5A66A]">{model.brand}</p>
+                      <span className={`inline-flex items-center border px-2.5 py-1 text-[7px] font-semibold tracking-[.12em] ${getModelStatusStyle(model.status)}`}>
+                        {model.status.replaceAll("_", " ").toUpperCase()}
+                      </span>
+                    </div>
                     <h2 className="mt-2 text-xl font-light">{model.name}</h2>
                     <p className="mt-2 truncate text-[10px] text-[#626B70]">{model.model_3d_file_name || "GLB model assigned"}</p>
                     <ModelUrlCopyButton url={model.model_3d_url} />
