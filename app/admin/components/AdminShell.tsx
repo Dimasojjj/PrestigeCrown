@@ -144,7 +144,7 @@ export default function AdminShell({
             )}
           </div>
           <div className="shrink-0 lg:hidden">
-            <AdminLogoutButton />
+            <AdminLogoutButton variant="light" />
           </div>
         </header>
 
