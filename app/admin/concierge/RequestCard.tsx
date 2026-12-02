@@ -317,6 +317,13 @@ useEffect(() => {
 
     async function saveWorkflow() {
       if (category !== "enquiry" || savingWorkflow) return;
+      const nextRequestStatus = enquiryType === "test_drive"
+        ? approvalStatus === "rejected"
+          ? "cancelled"
+          : approvalStatus === "approved"
+            ? appointment ? "replied" : "processing"
+            : status
+        : status;
       setSavingWorkflow(true);
       setError("");
       setSuccessMessage("");
@@ -327,7 +334,7 @@ useEffect(() => {
           body: JSON.stringify({
             id,
             category,
-            status,
+            status: nextRequestStatus,
             workflow: {
               approval_status: approvalStatus,
               scheduled_at: appointment ? new Date(appointment).toISOString() : null,
@@ -352,6 +359,7 @@ useEffect(() => {
         } else if (!Number(finalPaymentValue)) {
           setFinalPayment("not_required");
         }
+        if (nextRequestStatus !== status) setStatus(nextRequestStatus);
         setSuccessMessage("Concierge workflow saved.");
       } catch (err) {
         setError(err instanceof Error ? err.message : "Unable to save workflow.");
