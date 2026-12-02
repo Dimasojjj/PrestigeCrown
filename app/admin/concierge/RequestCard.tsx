@@ -521,7 +521,7 @@ useEffect(() => {
                 <textarea rows={3} maxLength={2000} value={adminNote} onChange={(event) => setAdminNote(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Add requirements or customer follow-up notes..." />
               </label>
             </div>
-            {enquiryType === "vehicle_inspection" || enquiryType === "purchase_intention" ? (
+            {(enquiryType === "vehicle_inspection" || enquiryType === "purchase_intention") && (
               <div className="mt-4 grid gap-3 lg:grid-cols-2">
                 {enquiryType === "vehicle_inspection" && <PaymentProofReview enquiryId={id} paymentType="inspection_fee" onReviewed={setInspectionPayment} />}
                 {enquiryType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" onReviewed={(next) => { setDpPayment(next); if (next === "verified" && Number(finalPaymentValue) > 0) setFinalPayment("pending"); }} />}
