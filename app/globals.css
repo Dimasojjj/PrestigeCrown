@@ -2947,3 +2947,24 @@ a:hover .pc-brand-submark {
     padding: 18px;
   }
 }
+
+@media (max-width: 380px) {
+  .pc-site-header > div:first-child {
+    column-gap: 8px !important;
+    padding-inline: 12px !important;
+  }
+  .pc-site-header > div:first-child > div:last-child {
+    column-gap: 8px !important;
+  }
+  .pc-site-header a[aria-label^="Wishlist"],
+  .pc-site-header a[aria-label^="Compare"],
+  .pc-site-header button[aria-label^="Notifications"] {
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 38px !important;
+  }
+  .pc-site-header button[aria-label*="navigation"] {
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
