@@ -2564,3 +2564,68 @@ a:hover .pc-brand-submark {
     transition-duration: .01ms !important;
   }
 }
+
+/* SESSION 31 — CONTRAST GUARDRAILS FOR HEADER AND ADMIN ACTIONS */
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#101416]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#171D20]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#252D30]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-black"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-slate-900"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-gray-900"] {
+  color: #FCFAF5 !important;
+}
+
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#C5A66A]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#D8C49A]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-white"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#FCFAF5]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#F3F0E8]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-gray-50"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-slate-50"] {
+  color: #202527 !important;
+}
+
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#101416]"] :where(span, svg),
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#171D20]"] :where(span, svg),
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#252D30]"] :where(span, svg),
+.pc-admin :where(button, a, [role="button"])[class*="bg-black"] :where(span, svg),
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#C5A66A]"] :where(span, svg),
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#D8C49A]"] :where(span, svg) {
+  color: inherit !important;
+}
+
+.pc-admin :where(button, a[role="button"], [role="button"]) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.pc-admin :where(button, a, [role="button"]):focus-visible {
+  outline: 2px solid #A17D43;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px rgb(161 125 67 / 16%);
+}
+
+.pc-admin :where(button, a[role="button"], [role="button"]):active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.pc-admin :where(button, a[role="button"], [role="button"]):disabled,
+.pc-admin :where(button, a[aria-disabled="true"], [role="button"][aria-disabled="true"]) {
+  filter: saturate(.55);
+}
+
+.pc-site-header :where(button, a):focus-visible {
+  outline: 2px solid #D8C49A;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px rgb(197 166 106 / 18%);
+}
+
+.pc-site-header :where(button, a):active {
+  transform: translateY(1px);
+}
+
+.pc-site-header :where(button):disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
