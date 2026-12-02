@@ -258,11 +258,19 @@ const loadData = useCallback(async (silent = false) => {
 }, []);
 
   useEffect(() => {
-    const requestedWorkflow = new URLSearchParams(window.location.search).get("type");
-    if (requestedWorkflow === "test_drive" || requestedWorkflow === "purchase_intention") {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- workflow view is derived from the URL after mount.
-      setWorkflowFilter(requestedWorkflow);
-    }
+    const syncWorkflowFilter = () => {
+      const requestedWorkflow = new URLSearchParams(window.location.search).get("type");
+      const nextFilter =
+        requestedWorkflow === "test_drive" || requestedWorkflow === "purchase_intention"
+          ? requestedWorkflow
+          : "all";
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize the selected request view with browser navigation.
+      setWorkflowFilter(nextFilter);
+    };
+
+    syncWorkflowFilter();
+    window.addEventListener("popstate", syncWorkflowFilter);
+    return () => window.removeEventListener("popstate", syncWorkflowFilter);
   }, []);
 
   useEffect(() => {
@@ -529,7 +537,7 @@ const loadData = useCallback(async (silent = false) => {
                     Explore Collection →
                   </Link>
                 ) : (
-                  <Link href="/account/concierge" className="text-xs text-[#D18A75] transition hover:text-white">
+                  <Link href="/account/concierge" onClick={() => setWorkflowFilter("all")} className="text-xs text-[#D18A75] transition hover:text-white">
                     All Concierge Requests →
                   </Link>
                 )}
