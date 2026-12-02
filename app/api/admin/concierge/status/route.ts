@@ -168,6 +168,18 @@ const { id, category, status, workflow } = body;
       const nextAppointment = updatePayload.scheduled_at === undefined
         ? previous.scheduled_at
         : updatePayload.scheduled_at;
+      if (nextApprovalStatus === "approved" && previous.driver_eligibility_confirmed !== true) {
+        return NextResponse.json(
+          { success: false, message: "The intended driver has not confirmed the legal age requirement." },
+          { status: 409 }
+        );
+      }
+      if (nextApprovalStatus === "approved" && previous.driver_license_confirmed !== true) {
+        return NextResponse.json(
+          { success: false, message: "The intended driver has not confirmed a valid driving licence." },
+          { status: 409 }
+        );
+      }
       if (nextApprovalStatus === "approved" && !nextAppointment) {
         return NextResponse.json(
           { success: false, message: "Set the test-drive appointment date and time before approving this request." },
