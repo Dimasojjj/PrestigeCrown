@@ -114,6 +114,17 @@ export default function VirtualShowroomPage() {
           <p className="text-xs text-white/50">{loading ? "Loading models…" : vehicles.length + " 3D models available"}</p>
         </div>
 
+        {!loading && !error && vehicles.length > 0 && (
+          <div className="mb-7 flex flex-wrap gap-2" role="group" aria-label="Filter 3D models by category">
+            {categories.map((category) => {
+              const count = category === "ALL MODELS" ? vehicles.length : vehicles.filter((vehicle) => vehicle.category.toUpperCase() === category).length;
+              return <button key={category} type="button" onClick={() => { setActiveCategory(category); const first = category === "ALL MODELS" ? vehicles[0] : vehicles.find((vehicle) => vehicle.category.toUpperCase() === category); if (first) setActiveSlug(first.slug); }} aria-pressed={activeCategory === category} className={"inline-flex min-h-10 items-center gap-3 border px-4 text-[9px] font-semibold tracking-[.12em] transition " + (activeCategory === category ? "border-[#C5A66A] bg-[#C5A66A] text-[#101416]" : "border-white/15 text-white/65 hover:border-white/45 hover:text-white")}>
+                {category}<span className={activeCategory === category ? "text-[#101416]/65" : "text-white/35"}>{String(count).padStart(2, "0")}</span>
+              </button>;
+            })}
+          </div>
+        )}
+
         {loading ? (
           <div className="grid min-h-[460px] place-items-center border border-white/10 bg-[#171D20]"><div className="text-center"><span className="mx-auto block h-8 w-8 animate-spin rounded-full border border-white/20 border-t-[#C5A66A]" /><p className="mt-5 text-[10px] tracking-[.18em] text-white/55">PREPARING THE GALLERY</p></div></div>
         ) : error ? (
