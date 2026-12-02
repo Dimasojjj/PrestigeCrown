@@ -6,11 +6,19 @@ import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import AdminShell from "../components/AdminShell";
 import ConciergeBoard from "./ConciergeBoard";
 
-async function ConciergeInboxContent({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+type ConciergeSearchParams = Promise<{ type?: string | string[] }>;
+
+async function ConciergeInboxContent({ searchParams }: { searchParams: ConciergeSearchParams }) {
   await connection();
   const params = await searchParams;
-  const initialEnquiryType = params.type === "test_drive" || params.type === "purchase_intention" ? params.type : undefined;
-  const activeHref = initialEnquiryType ? `/admin/concierge?type=${initialEnquiryType}` : "/admin/concierge";
+  const requestedType = typeof params.type === "string" ? params.type : undefined;
+  const initialEnquiryType =
+    requestedType === "test_drive" || requestedType === "purchase_intention"
+      ? requestedType
+      : undefined;
+  const activeHref = initialEnquiryType
+    ? `/admin/concierge?type=${initialEnquiryType}`
+    : "/admin/concierge";
 
   const authSupabase = await createSupabaseAuthServer();
 
@@ -262,7 +270,7 @@ function ConciergeLoading() {
   );
 }
 
-export default function ConciergeInboxPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+export default function ConciergeInboxPage({ searchParams }: { searchParams: ConciergeSearchParams }) {
   return (
     <Suspense fallback={<ConciergeLoading />}>
       <ConciergeInboxContent searchParams={searchParams} />
