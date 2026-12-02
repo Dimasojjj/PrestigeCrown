@@ -183,7 +183,7 @@ const { id, category, status, workflow } = body;
     const nextEnquiryType = String(updatePayload.enquiry_type ?? previous.enquiry_type ?? "");
     if (
       category === "enquiry" &&
-      ["test_drive", "purchase_intention"].includes(String(previous.enquiry_type)) &&
+      ["vehicle_inspection", "test_drive", "purchase_intention"].includes(String(previous.enquiry_type)) &&
       nextEnquiryType !== previous.enquiry_type
     ) {
       return NextResponse.json(
