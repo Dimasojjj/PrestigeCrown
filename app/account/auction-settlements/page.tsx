@@ -66,7 +66,7 @@ export default function AuctionSettlementsPage() {
   }, [loadSettlements]);
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#F4F6FA] px-5 py-8 text-white sm:px-7 sm:py-10 lg:px-10 lg:py-12">
+    <main className="min-h-screen overflow-x-clip bg-[#F4F6FA] px-5 py-8 text-[#172033] sm:px-7 sm:py-10 lg:px-10 lg:py-12">
       <div className="mx-auto max-w-6xl">
         <Link href="/auctions/account" className="mb-8 inline-flex text-[9px] tracking-[0.2em] text-[#946B24] transition hover:text-[#172033]">← MY ACCOUNT</Link>
         <header className="mb-10">
