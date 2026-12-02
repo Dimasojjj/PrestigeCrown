@@ -814,12 +814,13 @@ export default function Home() {
             </div>
             <p className="max-w-sm text-sm leading-6 text-[#626B70]">Explore each part of the Prestige Crown experience in its dedicated section.</p>
           </div>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
-              { number: "01", title: "Collection", description: "Explore the full collection.", href: "/shop" },
-              { number: "02", title: "Experience", description: "Discover our services and personal assistance.", href: "/services" },
-              { number: "03", title: "About Us", description: "Cerita, prinsip, dan identitas showroom.", href: "/about" },
-              { number: "04", title: "Auction", description: "Explore auction information and upcoming sessions.", href: "/auctions" },
+              { number: "01", title: "2D Collection", description: "Browse every listed vehicle and its photography.", href: "/shop" },
+              { number: "02", title: "3D Showroom", description: "Explore vehicles with available interactive 3D models.", href: "/shop/showroom" },
+              { number: "03", title: "Experience", description: "Discover our services and personal assistance.", href: "/services" },
+              { number: "04", title: "About Us", description: "Our story, principles, and showroom identity.", href: "/about" },
+              { number: "05", title: "Auction", description: "Explore auction information and upcoming sessions.", href: "/auctions" },
             ].map((item) => (
               <Link key={item.number} href={item.href} className="pc-route-card group flex min-h-[170px] flex-col justify-between border border-[#D9D5CA] bg-white p-5 transition-colors duration-300 hover:border-[#C5A66A] sm:p-6">
                 <div className="flex items-center justify-between">
@@ -851,7 +852,8 @@ export default function Home() {
               <p className="pc-footer-heading">EXPLORE</p>
               <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
                 <a href="#home" className="pc-footer-link">Home</a>
-                <Link href="/shop" className="pc-footer-link">Collection</Link>
+                <Link href="/shop" className="pc-footer-link">2D Collection</Link>
+                <Link href="/shop/showroom" className="pc-footer-link">3D Showroom</Link>
                 <Link href="/auctions" className="pc-footer-link">Auctions</Link>
                 <Link href="/services" className="pc-footer-link">Services</Link>
                 <Link href="/about" className="pc-footer-link">Our Story</Link>
