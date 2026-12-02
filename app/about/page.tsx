@@ -64,7 +64,7 @@ export default function AboutPage() {
             animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
             transition={{ duration: reduceMotion ? 0.01 : 0.8, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#D8C49A]">PRESTIGE CROWN / ABOUT US</p>
+            <p className="text-[11px] font-semibold tracking-[.24em] text-[#D8C49A]">PRESTIGE CROWN / ABOUT US</p>
             <h1 className="pc-about-display mt-6 max-w-5xl text-[clamp(3rem,8vw,7.6rem)] font-light leading-[.88] tracking-[-.07em]">
               A world shaped by <span className="font-serif italic text-[#D8C49A]">automotive character.</span>
             </h1>
@@ -78,7 +78,7 @@ export default function AboutPage() {
             <p className="text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
               Prestige Crown is a considered automotive showroom built around the appreciation of distinctive vehicles, clear information, and a more personal way to explore a collection.
             </p>
-            <p className="mt-7 border-t border-white/20 pt-4 text-[9px] font-semibold tracking-[.2em] text-white/45">
+            <p className="mt-7 border-t border-white/20 pt-4 text-[11px] font-semibold tracking-[.2em] text-white/45">
               OUR STORY / OUR POINT OF VIEW
             </p>
           </motion.div>
@@ -94,7 +94,7 @@ export default function AboutPage() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
           >
-            <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">01 / WHO WE ARE</p>
+            <p className="text-[11px] font-semibold tracking-[.22em] text-[#C5A66A]">01 / WHO WE ARE</p>
             <p className="mt-5 max-w-xs font-serif text-3xl italic leading-tight text-[#101416]">A showroom with a collector's point of view.</p>
           </motion.div>
           <motion.div
@@ -118,7 +118,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col justify-between gap-5 border-b border-[#202527]/20 pb-7 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">02 / OUR PRINCIPLES</p>
+              <p className="text-[11px] font-semibold tracking-[.22em] text-[#C5A66A]">02 / OUR PRINCIPLES</p>
               <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">What defines the way we work.</h2>
             </div>
             <p className="max-w-sm text-xs leading-6 text-[#626B70]">A consistent standard across the collection, the information, and the people who help you explore it.</p>
@@ -156,7 +156,7 @@ export default function AboutPage() {
             transition={{ duration: reduceMotion ? 0.01 : 0.6 }}
             className="max-w-3xl"
           >
-            <p className="text-[9px] font-semibold tracking-[.22em] text-[#D8C49A]">03 / BRAND IDENTITY</p>
+            <p className="text-[11px] font-semibold tracking-[.22em] text-[#D8C49A]">03 / BRAND IDENTITY</p>
             <h2 className="pc-about-display mt-4 text-3xl font-light tracking-[-.05em] sm:text-5xl">The meaning behind the Crown.</h2>
           </motion.div>
           <motion.div
@@ -173,7 +173,7 @@ export default function AboutPage() {
                 transition={{ duration: reduceMotion ? 0.01 : 0.55 }}
                 className="pc-about-identity-card py-7 md:px-7 md:first:pl-0 md:last:pr-0"
               >
-                <p className="text-[9px] font-semibold tracking-[.2em] text-[#D8C49A]">{item.code}</p>
+                <p className="text-[11px] font-semibold tracking-[.2em] text-[#D8C49A]">{item.code}</p>
                 <h3 className="mt-5 text-2xl font-light">{item.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-white/60">{item.text}</p>
               </motion.article>
@@ -192,7 +192,7 @@ export default function AboutPage() {
           transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
         >
           <div>
-            <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">CONTINUE EXPLORING</p>
+            <p className="text-[11px] font-semibold tracking-[.22em] text-[#C5A66A]">CONTINUE EXPLORING</p>
             <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">Discover the collection. Experience the difference.</h2>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -203,7 +203,7 @@ export default function AboutPage() {
       </section>
 
       <footer className="bg-[#101416] px-5 py-8 text-white/45 sm:px-8 lg:px-20">
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-3 text-[9px] tracking-[.14em] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-3 text-[11px] tracking-[.14em] sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 PRESTIGE CROWN</span>
           <span>DRIVE YOUR PRESTIGE</span>
         </div>
