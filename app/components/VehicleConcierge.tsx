@@ -141,7 +141,7 @@ export default function VehicleConcierge({
   };
 
   const buttonClass =
-    "flex min-h-12 items-center justify-center gap-3 px-5 text-[9px] font-semibold tracking-[.15em] transition";
+    "flex min-h-12 items-center justify-center gap-3 px-5 text-[11px] font-semibold tracking-[.15em] transition";
 
   return (
     <>
@@ -154,7 +154,7 @@ export default function VehicleConcierge({
               event.stopPropagation();
               openForm("configuration");
             }}
-            className={`${buttonClass} bg-[#17191b] text-white hover:bg-[#C8A96E]`}
+            className={`${buttonClass} bg-[#101416] text-white hover:bg-[#C5A66A]`}
           >
             SEND CONFIGURATION
             <span aria-hidden="true">↗</span>
@@ -169,7 +169,7 @@ export default function VehicleConcierge({
               event.stopPropagation();
               openForm("enquiry");
             }}
-            className={`${buttonClass} border border-[#d7d6d0] text-[#17191b] hover:border-[#C8A96E] hover:text-[#C8A96E]`}
+            className={`${buttonClass} border border-[#d7d6d0] text-[#101416] hover:border-[#C5A66A] hover:text-[#C5A66A]`}
           >
             SEND ENQUIRY
             <span aria-hidden="true">↗</span>
@@ -196,15 +196,15 @@ export default function VehicleConcierge({
               role="dialog"
               aria-modal="true"
               aria-labelledby="concierge-title"
-              className="relative my-auto w-full max-w-2xl overflow-hidden bg-white text-[#17191b] shadow-2xl"
+              className="relative my-auto w-full max-w-3xl overflow-hidden bg-white text-[#101416] shadow-2xl"
             >
-              <div className="relative overflow-hidden bg-[#17191b] px-6 py-8 text-white md:px-10 md:py-10">
+              <div className="relative overflow-hidden bg-[#101416] px-6 py-8 text-white md:px-10 md:py-10">
                 <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border border-white/10" />
                 <div className="pointer-events-none absolute -right-8 -top-12 h-44 w-44 rounded-full border border-white/10" />
 
                 <div className="relative flex items-start justify-between gap-5">
                   <div>
-                    <p className="text-[9px] font-semibold tracking-[.25em] text-[#C8A96E]">
+                    <p className="text-[9px] font-semibold tracking-[.25em] text-[#C5A66A]">
                       PRESTIGE CROWN / CROWN CONCIERGE
                     </p>
 
@@ -219,7 +219,7 @@ export default function VehicleConcierge({
                           : "How can we assist you?"}
                     </h2>
 
-                    <p className="mt-3 max-w-md text-xs leading-6 text-white/55">
+                    <p className="mt-3 max-w-md text-sm leading-6 text-white/55">
                       {success
                         ? "Thank you for contacting PRESTIGE CROWN. Our team will review your request."
                         : "Start with a question here. If you decide to book a Test Drive or proceed with a purchase, our Concierge team can move this conversation into the right workflow."}
@@ -231,14 +231,14 @@ export default function VehicleConcierge({
                     onClick={closeForm}
                     disabled={loading}
                     aria-label="Close form"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 text-xl text-white/80 transition hover:border-[#C8A96E] hover:text-white disabled:opacity-40"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/20 text-xl text-white/80 transition hover:border-[#C5A66A] hover:text-white disabled:opacity-40"
                   >
                     ×
                   </button>
                 </div>
 
                 <div className="relative mt-7 border-t border-white/15 pt-5">
-                  <p className="text-[8px] tracking-[.2em] text-white/40">
+                  <p className="text-[10px] tracking-[.2em] text-white/40">
                     SELECTED VEHICLE
                   </p>
                   <p className="mt-2 text-sm font-medium">{vehicle.name}</p>
@@ -248,7 +248,7 @@ export default function VehicleConcierge({
               <div className="px-6 py-7 md:px-10 md:py-9">
                 {success ? (
                   <div className="py-5">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C8A96E] text-2xl text-[#C8A96E]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C5A66A] text-2xl text-[#C5A66A]">
                       ✓
                     </div>
 
@@ -256,14 +256,14 @@ export default function VehicleConcierge({
                       Thank you for your interest.
                     </h3>
 
-                    <p className="mt-3 max-w-md text-xs leading-7 text-[#777873]">
+                    <p className="mt-3 max-w-md text-sm leading-7 text-[#777873]">
                       Your request has been recorded. Our Concierge team will contact you using the details provided.
                     </p>
 
                     <button
                       type="button"
                       onClick={() => setIsOpen(false)}
-                      className="mt-8 flex min-h-12 items-center justify-center bg-[#17191b] px-8 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C8A96E]"
+                      className="mt-8 flex min-h-12 items-center justify-center bg-[#101416] px-8 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C5A66A]"
                     >
                       CLOSE
                     </button>
@@ -277,10 +277,10 @@ export default function VehicleConcierge({
                           setFormType("configuration");
                           setError("");
                         }}
-                        className={`min-h-12 border px-3 text-[8px] font-semibold tracking-[.12em] transition ${
+                        className={`min-h-12 border px-3 text-[10px] font-semibold tracking-[.12em] transition ${
                           formType === "configuration"
-                            ? "border-[#17191b] bg-[#17191b] text-white"
-                            : "border-[#e2e1dc] text-[#777873] hover:border-[#C8A96E]"
+                            ? "border-[#101416] bg-[#101416] text-white"
+                            : "border-[#e2e1dc] text-[#777873] hover:border-[#C5A66A]"
                         }`}
                       >
                         CONFIGURATION REQUEST
@@ -292,10 +292,10 @@ export default function VehicleConcierge({
                           setFormType("enquiry");
                           setError("");
                         }}
-                        className={`min-h-12 border px-3 text-[8px] font-semibold tracking-[.12em] transition ${
+                        className={`min-h-12 border px-3 text-[10px] font-semibold tracking-[.12em] transition ${
                           formType === "enquiry"
-                            ? "border-[#17191b] bg-[#17191b] text-white"
-                            : "border-[#e2e1dc] text-[#777873] hover:border-[#C8A96E]"
+                            ? "border-[#101416] bg-[#101416] text-white"
+                            : "border-[#e2e1dc] text-[#777873] hover:border-[#C5A66A]"
                         }`}
                       >
                         VEHICLE ENQUIRY
@@ -304,27 +304,27 @@ export default function VehicleConcierge({
 
                     {formType === "configuration" && (
                       <div className="mb-7 border border-[#e6e5df] bg-[#f8f8f6] p-5">
-                        <p className="text-[8px] font-semibold tracking-[.18em] text-[#C8A96E]">
+                        <p className="text-[10px] font-semibold tracking-[.18em] text-[#C5A66A]">
                           CURRENT CONFIGURATION
                         </p>
 
                         <div className="mt-4 grid gap-4 sm:grid-cols-3">
                           <div>
-                            <p className="text-[8px] text-[#92928c]">EKSTERIOR</p>
+                            <p className="text-[10px] text-[#92928c]">EKSTERIOR</p>
                             <p className="mt-1 text-[10px] font-medium">
                               {configuration.paint}
                             </p>
                           </div>
 
                           <div>
-                            <p className="text-[8px] text-[#92928c]">RODA</p>
+                            <p className="text-[10px] text-[#92928c]">RODA</p>
                             <p className="mt-1 text-[10px] font-medium">
                               {configuration.wheel}
                             </p>
                           </div>
 
                           <div>
-                            <p className="text-[8px] text-[#92928c]">INTERIOR</p>
+                            <p className="text-[10px] text-[#92928c]">INTERIOR</p>
                             <p className="mt-1 text-[10px] font-medium">
                               {configuration.interior}
                             </p>
@@ -344,7 +344,7 @@ export default function VehicleConcierge({
                           value={fullName}
                           onChange={(event) => setFullName(event.target.value)}
                           placeholder="Enter your full name"
-                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
+                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-sm outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C5A66A]"
                         />
                       </label>
 
@@ -359,7 +359,7 @@ export default function VehicleConcierge({
                           value={email}
                           onChange={(event) => setEmail(event.target.value)}
                           placeholder="name@example.com"
-                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
+                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-sm outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C5A66A]"
                         />
                       </label>
 
@@ -374,7 +374,7 @@ export default function VehicleConcierge({
                           value={phone}
                           onChange={(event) => setPhone(event.target.value)}
                           placeholder="Enter your phone number"
-                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
+                          className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-sm outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C5A66A]"
                         />
                       </label>
 
@@ -387,7 +387,7 @@ export default function VehicleConcierge({
                             required
                             value={enquiryType}
                             onChange={(event) => setEnquiryType(event.target.value)}
-                            className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition focus:border-[#C8A96E]"
+                            className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-sm outline-none transition focus:border-[#C5A66A]"
                           >
                             {enquiryOptions.map((option) => (
                               <option key={option.value} value={option.value}>
@@ -396,6 +396,9 @@ export default function VehicleConcierge({
                             ))}
                           </select>
                         </label>
+                        <p className="sm:col-span-2 text-sm leading-6 text-[#626B70]">
+                          Keep the conversation here first. Once you agree with the Concierge team, they can move the same request to Test Drive or Vehicle Purchase & DP. Your schedule or down-payment steps will then appear in their own account menus.
+                        </p>
                       )}
 
                       <label className="block sm:col-span-2">
@@ -416,7 +419,7 @@ export default function VehicleConcierge({
                               ? "Describe the configuration you would like to discuss..."
                               : "Write your question or message..."
                           }
-                          className="mt-2 w-full resize-y border border-[#e2e1dc] bg-white px-4 py-3 text-xs leading-6 outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C8A96E]"
+                          className="mt-2 w-full resize-y border border-[#e2e1dc] bg-white px-4 py-3 text-sm leading-6 outline-none transition placeholder:text-[#b2b1aa] focus:border-[#C5A66A]"
                         />
                       </label>
                     </div>
@@ -424,7 +427,7 @@ export default function VehicleConcierge({
                     {error && (
                       <p
                         role="alert"
-                        className="mt-5 border border-red-200 bg-red-50 px-4 py-3 text-xs leading-5 text-red-700"
+                        className="mt-5 border border-red-200 bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
                       >
                         {error}
                       </p>
@@ -439,7 +442,7 @@ export default function VehicleConcierge({
                       <button
                         type="submit"
                         disabled={loading}
-                        className="flex min-h-14 shrink-0 items-center justify-center gap-4 bg-[#17191b] px-7 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C8A96E] disabled:cursor-not-allowed disabled:opacity-60"
+                        className="flex min-h-14 shrink-0 items-center justify-center gap-4 bg-[#101416] px-7 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#C5A66A] disabled:cursor-not-allowed disabled:opacity-60"
                       >
                         {loading ? "SENDING..." : "SUBMIT REQUEST"}
                         {!loading && <span aria-hidden="true">↗</span>}
