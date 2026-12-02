@@ -2753,3 +2753,124 @@ a:hover .pc-brand-submark {
 .pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#75613d]"] {
   color: #FCFAF5 !important;
 }
+
+
+/* =========================================================
+   HEADER CLARITY PASS — stronger hierarchy and readable contrast
+   ========================================================= */
+:root {
+  --pc-header-height: 84px;
+}
+.pc-site-header {
+  min-height: 84px;
+  border-bottom-color: rgb(197 166 106 / 34%) !important;
+  background: #101416 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 18%);
+}
+.pc-site-header > div:first-child {
+  height: 84px !important;
+  min-height: 84px;
+}
+.pc-site-header .pc-brand-mark {
+  width: 44px;
+  height: 44px;
+  border-color: #C5A66A;
+  color: #E0CCA0;
+}
+.pc-site-header .pc-brand-mark svg {
+  width: 32px;
+  height: 32px;
+}
+.pc-site-header .pc-brand-wordmark {
+  color: #FCFAF5;
+  font-size: 15px;
+  letter-spacing: .2em;
+}
+.pc-site-header .pc-brand-submark {
+  color: #E0CCA0;
+  font-size: 10px;
+  letter-spacing: .42em;
+}
+.pc-site-header .pc-nav-link {
+  padding-block: 14px;
+  color: #F3F0E8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+.pc-site-header .pc-nav-link:hover,
+.pc-site-header .pc-nav-link[aria-current="page"] {
+  color: #E0CCA0;
+}
+.pc-site-header :where(button, a)[title],
+.pc-site-header :where(button, a)[aria-label] {
+  color: #FCFAF5;
+}
+.pc-site-header :where(button, a)[title]:hover,
+.pc-site-header :where(button, a)[aria-label]:hover {
+  color: #E0CCA0;
+}
+.pc-site-header :where(a, button).border-[#C5A66A]\/70,
+.pc-site-header :where(a, button)[class*="border-[#C5A66A]/70"] {
+  border-color: #C5A66A !important;
+  color: #E0CCA0;
+}
+.pc-site-header :where(a, button)[class*="border-[#C5A66A]/70"]:hover {
+  background: #C5A66A !important;
+  color: #101416 !important;
+}
+.pc-site-header > div:first-child > div:last-child > button[aria-label*="navigation"] {
+  width: 46px;
+  height: 46px;
+  border-color: rgb(224 204 160 / 55%);
+  background: rgb(255 255 255 / 3%);
+}
+.pc-site-header > div:first-child > div:last-child > button[aria-label*="navigation"]:hover {
+  border-color: #E0CCA0;
+  background: rgb(197 166 106 / 12%);
+}
+@media (max-width: 1023px) {
+  :root { --pc-header-height: 76px; }
+  .pc-site-header,
+  .pc-site-header > div:first-child {
+    min-height: 76px;
+    height: 76px !important;
+  }
+}
+@media (max-width: 640px) {
+  .pc-site-header .pc-brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+  .pc-site-header .pc-brand-mark svg {
+    width: 29px;
+    height: 29px;
+  }
+  .pc-site-header .pc-brand-wordmark {
+    font-size: 13px;
+    letter-spacing: .18em;
+  }
+  .pc-site-header .pc-brand-submark {
+    font-size: 9px;
+    letter-spacing: .36em;
+  }
+}
+@media (max-width: 380px) {
+  .pc-site-header .pc-brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .pc-site-header .pc-brand-wordmark { font-size: 11px; }
+  .pc-site-header .pc-brand-submark { font-size: 8px; }
+}
+
+/* Shared form controls: consistent contrast and comfortable reading size. */
+:where(input, select, textarea) {
+  accent-color: #C5A66A;
+}
+:where(input, select, textarea)::placeholder {
+  color: #737B7E;
+  opacity: 1;
+}
