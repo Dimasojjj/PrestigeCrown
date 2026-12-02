@@ -335,7 +335,7 @@ export default function SiteHeader() {
         initial={reduceMotion ? false : { y: -18, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: reduceMotion ? 0.01 : 0.48, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
-        className={`pc-glass fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
+        className={`pc-site-header pc-glass fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
           menuOpen
             ? "border-white/10 bg-[#101416]"
             : "border-white/10 bg-[#101416]/80 backdrop-blur-xl"
