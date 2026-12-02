@@ -377,7 +377,7 @@ async function AdminDashboardContent() {
               aria-current={item.active ? "page" : undefined}
               className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
                 item.active
-                  ? "bg-[#D18A75] text-[#171C19]"
+                  ? "bg-[#A68B57] text-[#171C19]"
                   : "text-white/60 hover:bg-white/5 hover:text-white"
               }`}
             >
@@ -387,7 +387,7 @@ async function AdminDashboardContent() {
               {item.label === "PESAN PELANGGAN" &&
                 concierge.connected &&
                 concierge.pending > 0 && (
-                  <span className="ml-auto rounded-full bg-[#D18A75] px-2 py-1 text-[8px] text-[#171C19]">
+                  <span className="ml-auto rounded-full bg-[#A68B57] px-2 py-1 text-[8px] text-[#171C19]">
                     {concierge.pending}
                   </span>
                 )}
@@ -407,7 +407,7 @@ async function AdminDashboardContent() {
 
           <Link
             href="/"
-            className="mt-6 block text-[9px] tracking-[.15em] text-[#D18A75] transition hover:text-white"
+            className="mt-6 block text-[9px] tracking-[.15em] text-[#A68B57] transition hover:text-white"
           >
             ← KEMBALI KE WEBSITE
           </Link>
@@ -424,7 +424,7 @@ async function AdminDashboardContent() {
               PRESTIGE CROWN / COMMAND CENTER
             </p>
             <h1 className="mt-2 text-2xl font-light tracking-[-.04em]">
-              Ringkasan
+              Command Center
             </h1>
           </div>
 
@@ -432,7 +432,7 @@ async function AdminDashboardContent() {
             <span className="hidden text-[9px] tracking-[.12em] text-[#68716B] sm:inline">
               RUANG KERJA ADMIN
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C9C5BA] text-xs">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D1CCBF] text-xs">
               PC
             </span>
           </div>
@@ -440,9 +440,9 @@ async function AdminDashboardContent() {
 
         <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-12 lg:py-10">
           {/* INTRO */}
-          <div className="flex flex-col justify-between gap-5 border-b border-[#C9C5BA] pb-7 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-5 border-b border-[#D1CCBF] pb-7 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
+              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A68B57]">
                 SELAMAT DATANG, ADMIN
               </p>
 
@@ -458,13 +458,13 @@ async function AdminDashboardContent() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/admin/inventory/new"
-                className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#A64F3D] hover:shadow-lg"
+                className="pc-button-motion inline-flex w-fit items-center gap-3 bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#A68B57] hover:shadow-lg"
               >
                 ＋ TAMBAH KENDARAAN
               </Link>
               <Link
                 href="/admin/3d-models"
-                className="pc-button-motion inline-flex w-fit items-center gap-3 border border-[#A9AEA8] bg-white px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-[#171C19] transition duration-300 hover:border-[#A64F3D] hover:bg-[#F5F2E9]"
+                className="pc-button-motion inline-flex w-fit items-center gap-3 border border-[#A9AEA8] bg-white px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-[#171C19] transition duration-300 hover:border-[#A68B57] hover:bg-[#F5F2E9]"
               >
                 ◈ PUSTAKA MODEL 3D
               </Link>
@@ -476,7 +476,7 @@ async function AdminDashboardContent() {
             {stats.map((item) => (
               <div
                 key={item.label}
-                className="pc-card-interactive col-span-12 border border-[#C9C5BA] bg-white p-5 sm:col-span-6 xl:col-span-3 md:p-6"
+                className="pc-card-interactive col-span-12 border border-[#D1CCBF] bg-[#F5F2E9] p-5 transition-colors duration-300 hover:border-[#A68B57] sm:col-span-6 xl:col-span-3 md:p-6"
               >
                 <p className="text-[8px] font-semibold tracking-[.18em] text-[#68716B]">
                   {item.label}
@@ -500,10 +500,10 @@ async function AdminDashboardContent() {
           </div>
 
           {/* OPERATION SNAPSHOT */}
-          <section className="mt-8 border border-[#C9C5BA] bg-white p-5 sm:p-7">
-            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#C9C5BA] pb-5">
+          <section className="mt-8 border border-[#D1CCBF] bg-[#F5F2E9] p-5 sm:p-7">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#D1CCBF] pb-5">
               <div>
-                <p className="text-[8px] font-semibold tracking-[.2em] text-[#A64F3D]">RINGKASAN OPERASIONAL</p>
+                <p className="text-[8px] font-semibold tracking-[.2em] text-[#A68B57]">RINGKASAN OPERASIONAL</p>
                 <h3 className="mt-2 text-xl font-light">Aktivitas showroom</h3>
               </div>
               <p className="text-[9px] text-[#68716B]">Berdasarkan catatan inventaris dan lelang</p>
@@ -517,7 +517,7 @@ async function AdminDashboardContent() {
                   </div>
                   <div className="h-2 overflow-hidden bg-[#EEEAE0]">
                     <div
-                      className="h-full bg-[#D18A75] transition-[width] duration-500"
+                      className="h-full bg-[#A68B57] transition-[width] duration-500"
                       style={{ width: operations.connected ? (item.value / activityMaximum) * 100 + "%" : "0%" }}
                     />
                   </div>
@@ -529,10 +529,10 @@ async function AdminDashboardContent() {
           {/* DASHBOARD CONTENT */}
           <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,.8fr)]">
             {/* RECENT VEHICLES */}
-            <div className="border border-[#C9C5BA] bg-white">
-              <div className="flex items-center justify-between gap-3 border-b border-[#C9C5BA] px-5 py-5 md:px-7">
+            <div className="border border-[#D1CCBF] bg-[#F5F2E9]">
+              <div className="flex items-center justify-between gap-3 border-b border-[#D1CCBF] px-5 py-5 md:px-7">
                 <div>
-                  <p className="text-[8px] font-semibold tracking-[.2em] text-[#A64F3D]">
+                  <p className="text-[8px] font-semibold tracking-[.2em] text-[#A68B57]">
                     INVENTARIS SHOWROOM
                   </p>
                   <h3 className="mt-2 text-lg font-light">
@@ -542,7 +542,7 @@ async function AdminDashboardContent() {
 
                 <Link
                   href="/admin/inventory"
-                  className="text-[8px] font-semibold tracking-[.14em] text-[#A64F3D] transition hover:underline"
+                  className="text-[8px] font-semibold tracking-[.14em] text-[#A68B57] transition hover:underline"
                 >
                   LIHAT INVENTARIS ↗
                 </Link>
@@ -571,7 +571,7 @@ async function AdminDashboardContent() {
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="text-[8px] tracking-[.16em] text-[#A64F3D]">
+                        <p className="text-[8px] tracking-[.16em] text-[#A68B57]">
                           {car.brand}
                         </p>
                         <p className="mt-1 truncate text-xs font-medium tracking-[.04em]">
@@ -586,7 +586,7 @@ async function AdminDashboardContent() {
                         <p className="hidden text-[10px] text-[#424A45] sm:block">
                           {formatPrice(car.price)}
                         </p>
-                        <p className="mt-1 text-[8px] tracking-wider text-[#A64F3D]">
+                        <p className="mt-1 text-[8px] tracking-wider text-[#A68B57]">
                           {car.status.replace("_", " ").toUpperCase()}
                         </p>
                       </div>
@@ -601,7 +601,7 @@ async function AdminDashboardContent() {
                     </p>
                     <Link
                       href="/admin/inventory/new"
-                      className="mt-4 inline-block text-[9px] font-semibold tracking-wider text-[#A64F3D] hover:underline"
+                      className="mt-4 inline-block text-[9px] font-semibold tracking-wider text-[#A68B57] hover:underline"
                     >
                       TAMBAHKAN KENDARAAN PERTAMA →
                     </Link>
@@ -612,8 +612,8 @@ async function AdminDashboardContent() {
 
             {/* AKSES CEPAT */}
             <div className="space-y-4">
-              <div className="border border-[#C9C5BA] bg-[#263B32] p-6 text-white md:p-7">
-                <p className="text-[8px] font-semibold tracking-[.2em] text-[#D18A75]">
+              <div className="border border-[#D1CCBF] bg-[#263B32] p-6 text-white md:p-7">
+                <p className="text-[8px] font-semibold tracking-[.2em] text-[#A68B57]">
                   AKSES CEPAT
                 </p>
 
@@ -628,7 +628,7 @@ async function AdminDashboardContent() {
                 <div className="mt-7 grid gap-2">
                   <Link
                     href="/admin/concierge"
-                    className="flex items-center justify-between border border-[#D18A75]/50 px-4 py-3 text-[9px] tracking-[.14em] text-[#D18A75] transition hover:bg-[#D18A75] hover:text-[#171C19]"
+                    className="flex items-center justify-between border border-[#A68B57]/50 px-4 py-3 text-[9px] tracking-[.14em] text-[#A68B57] transition hover:bg-[#A68B57] hover:text-[#171C19]"
                   >
                     <span>BUKA PESAN PELANGGAN</span>
                     <span>↗</span>
@@ -636,7 +636,7 @@ async function AdminDashboardContent() {
 
                   <Link
                     href="/admin/inventory"
-                    className="flex items-center justify-between border border-white/20 px-4 py-3 text-[9px] tracking-[.14em] transition hover:border-[#D18A75] hover:text-[#D18A75]"
+                    className="flex items-center justify-between border border-white/20 px-4 py-3 text-[9px] tracking-[.14em] transition hover:border-[#A68B57] hover:text-[#A68B57]"
                   >
                     <span>KELOLA INVENTARIS</span>
                     <span>↗</span>
@@ -644,7 +644,7 @@ async function AdminDashboardContent() {
 
                   <Link
                     href="/admin/inventory/new"
-                    className="flex items-center justify-between bg-[#D18A75] px-4 py-3 text-[9px] font-semibold tracking-[.14em] text-[#171C19] transition hover:bg-white"
+                    className="flex items-center justify-between bg-[#A68B57] px-4 py-3 text-[9px] font-semibold tracking-[.14em] text-[#171C19] transition hover:bg-white"
                   >
                     <span>TAMBAH KENDARAAN</span>
                     <span>＋</span>
@@ -653,8 +653,8 @@ async function AdminDashboardContent() {
               </div>
 
               {/* AUCTION SHORTCUTS */}
-              <div className="border border-[#C9C5BA] bg-white p-6">
-                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A64F3D]">
+              <div className="border border-[#D1CCBF] bg-[#F5F2E9] p-6">
+                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A68B57]">
                   PENGELOLAAN LELANG
                 </p>
 
@@ -668,7 +668,7 @@ async function AdminDashboardContent() {
                     { label: "Pemantauan Penawaran", description: "Riwayat dan pemantauan penawaran per lelang.", href: "/admin/auctions/bids", mark: "↗" },
                     { label: "Status Peserta", description: "Pemeriksaan status akses peserta.", href: "/admin/auction-approval", mark: "✓" },
                     { label: "Catatan Status Deposit", description: "Pemeriksaan catatan pengajuan deposit.", href: "/admin/auction-deposits", mark: "◈" },
-                    { label: "Hasil Lelang", description: "Ringkasan hasil dan status pemenang.", href: "/admin/auction-results", mark: "◎" },
+                    { label: "Hasil Lelang", description: "Command Center hasil dan status pemenang.", href: "/admin/auction-results", mark: "◎" },
                     { label: "Catatan Penyelesaian", description: "Catatan tindak lanjut pemenang.", href: "/admin/auction-settlements", mark: "▤" },
                     { label: "Tindak Lanjut Pascapenjualan", description: "Kelola tahapan peserta, catatan, dan percakapan.", href: "/admin/post-sale", mark: "⇢" },
                   ].map((item) => (
@@ -677,7 +677,7 @@ async function AdminDashboardContent() {
                       href={item.href}
                       className="group flex items-center gap-3 py-4 transition hover:pl-2"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#C9C5BA] text-base text-[#A64F3D] transition group-hover:border-[#A64F3D] group-hover:bg-[#F5F2E9]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#D1CCBF] text-base text-[#A68B57] transition group-hover:border-[#A68B57] group-hover:bg-[#F5F2E9]">
                         {item.mark}
                       </span>
 
@@ -690,7 +690,7 @@ async function AdminDashboardContent() {
                         </span>
                       </span>
 
-                      <span className="text-xs text-[#A64F3D] transition group-hover:translate-x-1">
+                      <span className="text-xs text-[#A68B57] transition group-hover:translate-x-1">
                         →
                       </span>
                     </Link>
@@ -699,15 +699,15 @@ async function AdminDashboardContent() {
               </div>
 
               {/* CONCIERGE STATUS */}
-              <div className="border border-[#C9C5BA] bg-white p-6">
+              <div className="border border-[#D1CCBF] bg-[#F5F2E9] p-6">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[8px] font-semibold tracking-[.18em] text-[#A64F3D]">
+                  <p className="text-[8px] font-semibold tracking-[.18em] text-[#A68B57]">
                     CROWN CONCIERGE STATUS
                   </p>
 
                   <span
                     className={`h-2 w-2 rounded-full ${
-                      concierge.connected ? "bg-[#A9AEA8]" : "bg-[#A64F3D]"
+                      concierge.connected ? "bg-[#A9AEA8]" : "bg-[#A68B57]"
                     }`}
                   />
                 </div>
@@ -720,15 +720,15 @@ async function AdminDashboardContent() {
 
                 <Link
                   href="/admin/concierge"
-                  className="mt-4 inline-block text-[9px] font-semibold tracking-[.14em] text-[#A64F3D] hover:underline"
+                  className="mt-4 inline-block text-[9px] font-semibold tracking-[.14em] text-[#A68B57] hover:underline"
                 >
                   MANAGE CUSTOMER REQUESTS →
                 </Link>
               </div>
 
               {/* SYSTEM NOTE */}
-              <div className="border border-[#C9C5BA] bg-white p-6">
-                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A64F3D]">
+              <div className="border border-[#D1CCBF] bg-[#F5F2E9] p-6">
+                <p className="text-[8px] font-semibold tracking-[.18em] text-[#A68B57]">
                   SYSTEM NOTE
                 </p>
                 <p className="mt-3 text-xs leading-6 text-[#68716B]">
