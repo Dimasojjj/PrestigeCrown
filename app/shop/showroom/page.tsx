@@ -119,7 +119,7 @@ export default function VirtualShowroomPage() {
               </div>
               <div className="flex flex-col gap-4 border-b border-white/15 py-6 sm:flex-row sm:items-end sm:justify-between">
                 <div><p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">{activeVehicle.brand} · {activeVehicle.category}</p><h2 className="mt-2 text-3xl font-medium tracking-[-.05em] sm:text-4xl">{activeVehicle.name}</h2><p className="mt-2 text-xs text-white/50">{activeVehicle.year} · {activeVehicle.price}</p></div>
-                <Link href={"/shop?vehicle=" + encodeURIComponent(activeVehicle.slug)} className="inline-flex min-h-11 items-center justify-center gap-3 border border-white/25 px-5 text-[9px] font-semibold tracking-[.14em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">VEHICLE DETAILS <span aria-hidden="true">↗</span></Link>
+                <Link href={"/shop/" + activeVehicle.slug} className="inline-flex min-h-11 items-center justify-center gap-3 border border-white/25 px-5 text-[9px] font-semibold tracking-[.14em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">VEHICLE DETAILS <span aria-hidden="true">↗</span></Link>
               </div>
             </motion.div>
             <aside className="min-w-0">
