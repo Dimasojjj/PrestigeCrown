@@ -36,6 +36,14 @@ const menuItems = [
   },
   {
     number: "02",
+    title: "3D Showroom",
+    subtitle: "Explore vehicles in an interactive 3D space",
+    href: "/shop/showroom",
+    image:
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "03",
     title: "Experience",
     subtitle: "Personal assistance and showroom experiences",
     href: "/services",
@@ -43,7 +51,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "03",
+    number: "04",
     title: "Auction",
     subtitle: "Auction events and information",
     href: "/auctions",
@@ -51,7 +59,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "04",
+    number: "05",
     title: "About Us",
     subtitle: "Discover Prestige Crown",
     href: "/about",
@@ -346,7 +354,8 @@ export default function SiteHeader() {
 
           <nav aria-label="Main navigation" className="hidden items-center gap-7 xl:flex">
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
-            <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
+            <Link href="/shop" aria-current={pathname === "/shop" ? "page" : undefined} className="pc-nav-link">Collection</Link>
+            <Link href="/shop/showroom" aria-current={pathname === "/shop/showroom" ? "page" : undefined} className="pc-nav-link whitespace-nowrap">3D Showroom</Link>
             <Link href="/compare" aria-current={pathname === "/compare" ? "page" : undefined} className="pc-nav-link whitespace-nowrap">Compare{compareCount > 0 ? <span className="ml-1.5 text-[10px] text-[#C5A66A]">{compareCount}/{MAX_COMPARE_VEHICLES}</span> : null}</Link>
             <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="pc-nav-link">Experience</Link>
             <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className="pc-nav-link">About</Link>
