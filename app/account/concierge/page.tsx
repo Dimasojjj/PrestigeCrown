@@ -658,7 +658,7 @@ const loadData = useCallback(async (silent = false) => {
                                     {new Date(item.scheduled_at).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
                                   </p>
                                   <p className="mt-1 text-sm text-[#D7DEDF]">
-                                    {new Date(item.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB
+                                    {new Date(item.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}
                                   </p>
                                   <p className="mt-2 text-xs leading-5 text-[#B8C0C2]">
                                     {item.approval_status === "approved" ? "Your appointment is confirmed by the Concierge team." : "The Concierge team has proposed this time. Check your conversation for updates."}
