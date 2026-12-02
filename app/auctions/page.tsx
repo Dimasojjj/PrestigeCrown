@@ -184,8 +184,9 @@ async function AuctionContent() {
       <SiteHeader />
       <main className="min-h-screen bg-[#0D0E11] text-[#F3F0E8]">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#16181D] px-5 pb-12 pt-28 text-white sm:px-8 sm:pb-16 sm:pt-32 lg:px-14 lg:pb-20 lg:pt-36">
-
+      <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_at_78%_18%,rgba(200,169,110,.13),transparent_34%),linear-gradient(135deg,#16181D_0%,#101416_72%)] px-5 pb-12 pt-28 text-white sm:px-8 sm:pb-16 sm:pt-32 lg:px-14 lg:pb-20 lg:pt-36">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-[420px] w-[420px] rounded-full border border-[#C8A96E]/10 sm:-right-12 sm:-top-36 sm:h-[560px] sm:w-[560px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-12 h-[280px] w-[280px] rounded-full border border-[#C8A96E]/10 sm:right-12 sm:top-0 sm:h-[360px] sm:w-[360px]" />
         <div className="relative mx-auto grid max-w-[1440px] items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(260px,.75fr)] lg:gap-16">
           <div className="min-w-0">
             <p className="text-[8px] font-semibold tracking-[0.32em] text-[#C8A96E] sm:text-[9px]">
