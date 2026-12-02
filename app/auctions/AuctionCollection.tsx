@@ -117,7 +117,7 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
         <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[8px] tracking-[0.15em] text-[#A8ADB7]">
-              {auction.status === "ended" ? "ENDED PADA" : auction.status === "live" ? "BIDDING BERAKHIR" : "BIDDING DIBUKA"}
+              {auction.status === "ended" ? "ENDED AT" : auction.status === "live" ? "BIDDING ENDS" : "BIDDING OPENS"}
             </p>
             <p className="mt-1.5 text-[11px] text-white/70">{formatDate(eventDate)}</p>
           </div>
