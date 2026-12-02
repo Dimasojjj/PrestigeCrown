@@ -823,7 +823,7 @@ export default function ShopPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#E7E3D9] text-[#202527]">
+    <main className="pc-collection-page min-h-screen overflow-x-hidden bg-[#E7E3D9] text-[#202527]">
       <SiteHeader />
 
       {/* EDITORIAL HERO */}
