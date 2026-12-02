@@ -2,7 +2,6 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 
 type VehicleConciergeProps = {
@@ -24,9 +23,7 @@ const enquiryOptions = [
   { value: "availability", label: "Vehicle availability" },
   { value: "pricing", label: "Pricing information" },
   { value: "specifications", label: "Vehicle specifications" },
-  { value: "test_drive", label: "Request a test-drive appointment" },
   { value: "vehicle_inspection", label: "Request a vehicle inspection" },
-  { value: "purchase_intention", label: "Vehicle purchase & down payment" },
   { value: "financing", label: "Financing information" },
   { value: "other", label: "Other questions" },
 ];
@@ -36,7 +33,6 @@ export default function VehicleConcierge({
   configuration,
   mode = "both",
 }: VehicleConciergeProps) {
-  const router = useRouter();
   const [formType, setFormType] = useState<FormType>("enquiry");
   const [isOpen, setIsOpen] = useState(false);
 
@@ -44,10 +40,6 @@ export default function VehicleConcierge({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [enquiryType, setEnquiryType] = useState("availability");
-  const [preferredDate, setPreferredDate] = useState("");
-  const [preferredTime, setPreferredTime] = useState("");
-  const [driverEligibilityConfirmed, setDriverEligibilityConfirmed] = useState(false);
-  const [driverLicenseConfirmed, setDriverLicenseConfirmed] = useState(false);
   const [note, setNote] = useState("");
 
   const [loading, setLoading] = useState(false);
@@ -77,8 +69,6 @@ export default function VehicleConcierge({
     setSuccess(false);
     setError("");
     setNote("");
-    setPreferredDate("");
-    setPreferredTime("");
     setIsOpen(true);
   };
 
@@ -91,11 +81,6 @@ export default function VehicleConcierge({
     event.preventDefault();
 
     if (loading) return;
-
-    if (formType === "enquiry" && enquiryType === "test_drive" && (!preferredDate || !preferredTime)) {
-      setError("Please select your preferred test-drive date and time.");
-      return;
-    }
 
     setLoading(true);
     setError("");
@@ -122,14 +107,6 @@ export default function VehicleConcierge({
             ...commonPayload,
             type: "enquiry",
             enquiry_type: enquiryType,
-            ...(enquiryType === "test_drive"
-              ? {
-                  preferred_date: preferredDate,
-                  preferred_time: preferredTime,
-                  driver_eligibility_confirmed: driverEligibilityConfirmed,
-                  driver_license_confirmed: driverLicenseConfirmed,
-                }
-              : {}),
           };
 
     try {
@@ -245,7 +222,7 @@ export default function VehicleConcierge({
                     <p className="mt-3 max-w-md text-xs leading-6 text-white/55">
                       {success
                         ? "Thank you for contacting PRESTIGE CROWN. Our team will review your request."
-                        : "Our team is ready to help with the vehicle information you need."}
+                        : "Start with a question here. If you decide to book a Test Drive or proceed with a purchase, our Concierge team can move this conversation into the right workflow."}
                     </p>
                   </div>
 
@@ -401,74 +378,15 @@ export default function VehicleConcierge({
                         />
                       </label>
 
-                      {formType === "enquiry" && enquiryType === "test_drive" && (
-                        <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2">
-                          <label className="block">
-                            <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">PREFERRED DATE *</span>
-                            <input
-                              type="date"
-                              required
-                              value={preferredDate}
-                              onChange={(event) => setPreferredDate(event.target.value)}
-                              className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none focus:border-[#C8A96E]"
-                            />
-                          </label>
-                          <label className="block">
-                            <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">PREFERRED TIME *</span>
-                            <input
-                              type="time"
-                              required
-                              value={preferredTime}
-                              onChange={(event) => setPreferredTime(event.target.value)}
-                              className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none focus:border-[#C8A96E]"
-                            />
-                          </label>
-                        </div>
-                      )}
-
-                      {formType === "enquiry" && enquiryType === "test_drive" && (
-                        <div className="space-y-3 sm:col-span-2">
-                          <p className="text-xs leading-5 text-[#777873]">A test drive can only be conducted by a legally eligible adult with a valid driving licence. The appointment remains subject to Concierge approval.</p>
-                          <label className="flex items-start gap-3 text-xs leading-5 text-[#555]">
-                            <input type="checkbox" required checked={driverEligibilityConfirmed} onChange={(event) => setDriverEligibilityConfirmed(event.target.checked)} className="mt-1 accent-[#C8A96E]" />
-                            <span>I confirm the intended driver meets the applicable legal age requirement.</span>
-                          </label>
-                          <label className="flex items-start gap-3 text-xs leading-5 text-[#555]">
-                            <input type="checkbox" required checked={driverLicenseConfirmed} onChange={(event) => setDriverLicenseConfirmed(event.target.checked)} className="mt-1 accent-[#C8A96E]" />
-                            <span>I confirm the intended driver holds a valid driving licence for this vehicle.</span>
-                          </label>
-                        </div>
-                      )}
                       {formType === "enquiry" && (
                         <label className="block sm:col-span-2">
                           <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
-                            ENQUIRY TYPE *
+                            WHAT WOULD YOU LIKE TO DISCUSS? *
                           </span>
                           <select
                             required
                             value={enquiryType}
-                            onChange={async (event) => {
-                              const nextType = event.target.value;
-                              if (nextType === "test_drive") {
-                                try {
-                                  const response = await fetch("/api/auth/redirect", { cache: "no-store" });
-                                  if (!response.ok) {
-                                    router.push("/login");
-                                    return;
-                                  }
-                                  const session = await response.json();
-                                  if (session.destination !== "/account") {
-                                    setError("Test-drive appointments can be requested through your customer account.");
-                                    return;
-                                  }
-                                } catch {
-                                  setError("Your account session could not be verified. Please sign in first.");
-                                  router.push("/login");
-                                  return;
-                                }
-                              }
-                              setEnquiryType(nextType);
-                            }}
+                            onChange={(event) => setEnquiryType(event.target.value)}
                             className="mt-2 min-h-12 w-full border border-[#e2e1dc] bg-white px-4 text-xs outline-none transition focus:border-[#C8A96E]"
                           >
                             {enquiryOptions.map((option) => (
