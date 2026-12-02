@@ -34,11 +34,11 @@ function getStatusStyle(status: string) {
     case "unpublished":
       return "border-gray-200 bg-gray-100 text-gray-600";
     case "reserved":
-      return "border-blue-200 bg-blue-50 text-blue-700";
+      return "border-[#E8DFC9] bg-[#F8F4EA] text-[#8B6828]";
     case "sold":
-      return "border-red-200 bg-red-50 text-red-700";
+      return "border-[#E8D7D3] bg-[#F9F1EF] text-[#985B50]";
     case "coming_soon":
-      return "border-purple-200 bg-purple-50 text-purple-700";
+      return "border-[#DDD8CC] bg-[#F3F0E8] text-[#687074]";
     default:
       return "border-gray-200 bg-gray-100 text-gray-600";
   }
@@ -86,7 +86,6 @@ async function AdminInventoryContent({
     supabase
       .from("vehicles")
       .select("*")
-      .eq("condition", "Pre-Owned")
       .order("created_at", { ascending: false }),
     searchParams,
   ]);
@@ -115,7 +114,7 @@ async function AdminInventoryContent({
       activeHref="/admin/inventory"
       eyebrow="WORKSPACE"
       title="Vehicle Inventory"
-      description="Manage pre-owned vehicles, monitor publication status, and maintain the showroom collection."
+      description="Manage every vehicle, monitor publication status, and maintain the showroom collection."
     >
       <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#D9D5CA] pb-7 sm:flex-row sm:items-end">
         <div>
@@ -126,7 +125,7 @@ async function AdminInventoryContent({
             Inventory Overview
           </h2>
           <p className="mt-3 max-w-xl text-xs leading-6 text-[#73766F]">
-            All pre-owned vehicles managed through the Prestige Crown administration workspace.
+            All vehicles managed through the Prestige Crown administration workspace, including new and pre-owned stock.
           </p>
         </div>
 
