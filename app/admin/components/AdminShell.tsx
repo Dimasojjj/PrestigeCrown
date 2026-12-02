@@ -71,21 +71,21 @@ export default function AdminShell({
   }));
 
   return (
-    <main className="pc-admin min-h-screen overflow-x-clip bg-[#F4F6FA] text-[#172033] lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh min-h-0 flex-col border-r border-[#E6EAF1] bg-white text-[#172033] lg:flex">
-        <div className="border-b border-[#EDF0F5] px-7 py-7">
+    <main className="pc-admin min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#202527] lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh min-h-0 flex-col border-r border-[#DDD8CC] bg-white text-[#202527] lg:flex">
+        <div className="border-b border-[#E5E1D8] px-7 py-7">
           <Link href="/" className="flex items-center gap-3" aria-label="Prestige Crown website">
             <span className="flex h-11 w-11 items-center justify-center border border-[#D7B66B] text-[#A77B2E]">
               <CrownMark />
             </span>
             <span className="leading-none">
-              <span className="block text-sm font-bold tracking-[.18em] text-[#172033]">PRESTIGE</span>
+              <span className="block text-sm font-bold tracking-[.18em] text-[#202527]">PRESTIGE</span>
               <span className="mt-1.5 block text-[10px] tracking-[.38em] text-[#A77B2E]">CROWN</span>
             </span>
           </Link>
-          <div className="mt-7 flex items-center gap-2 rounded-lg bg-[#F4F6FA] px-3 py-2.5">
+          <div className="mt-7 flex items-center gap-2 rounded-lg bg-[#F3F0E8] px-3 py-2.5">
             <span className="h-2 w-2 rounded-full bg-[#2F9B72]" />
-            <p className="text-[11px] font-medium text-[#657087]">Showroom administration</p>
+            <p className="text-[11px] font-medium text-[#687074]">Showroom administration</p>
           </div>
         </div>
 
@@ -107,11 +107,11 @@ export default function AdminShell({
                       className={`group flex min-h-11 items-center gap-3 rounded-lg px-3 text-[12px] font-semibold transition-colors duration-200 ${
                         active
                           ? "bg-[#F1E8D7] text-[#8B6828]"
-                          : "text-[#647087] hover:bg-[#F4F6FA] hover:text-[#172033]"
+                          : "text-[#687074] hover:bg-[#F3F0E8] hover:text-[#202527]"
                       }`}
                     >
                       <span className={`h-1.5 w-1.5 rounded-full ${
-                        active ? "bg-[#8B6828]" : "bg-[#C5CCD7] group-hover:bg-[#8B6828]"
+                        active ? "bg-[#8B6828]" : "bg-[#B8B4AA] group-hover:bg-[#8B6828]"
                       }`} />
                       <span>{item.label}</span>
                     </Link>
@@ -122,10 +122,10 @@ export default function AdminShell({
           ))}
         </nav>
 
-        <div className="border-t border-[#EDF0F5] px-6 py-5">
+        <div className="border-t border-[#E5E1D8] px-6 py-5">
           <Link
             href="/"
-            className="flex min-h-10 items-center text-xs font-medium text-[#657087] transition-colors hover:text-[#8B6828]"
+            className="flex min-h-10 items-center text-xs font-medium text-[#687074] transition-colors hover:text-[#8B6828]"
           >
             ← View showroom
           </Link>
@@ -136,20 +136,20 @@ export default function AdminShell({
       </aside>
 
       <section className="min-w-0">
-        <div className="border-b border-[#E6EAF1] bg-white lg:hidden">
+        <div className="border-b border-[#DDD8CC] bg-white lg:hidden">
           <AdminMobileNavigation items={mobileItems} />
         </div>
 
-        <header className="sticky top-0 z-40 flex min-h-[88px] items-center justify-between gap-4 border-b border-[#E6EAF1] bg-white/95 px-5 backdrop-blur-md sm:px-8 lg:px-10">
+        <header className="sticky top-0 z-40 flex min-h-[88px] items-center justify-between gap-4 border-b border-[#DDD8CC] bg-white/95 px-5 backdrop-blur-md sm:px-8 lg:px-10">
           <div className="min-w-0">
-            <p className="text-[9px] font-bold tracking-[.19em] text-[#7E8AA0]">
+            <p className="text-[9px] font-bold tracking-[.19em] text-[#687074]">
               PRESTIGE CROWN <span className="px-1 text-[#8B6828]">/</span> {eyebrow}
             </p>
-            <h1 className="mt-2 truncate text-xl font-bold tracking-[-.035em] text-[#172033] sm:text-2xl">
+            <h1 className="mt-2 truncate text-xl font-bold tracking-[-.035em] text-[#202527] sm:text-2xl">
               {title}
             </h1>
             {description && (
-              <p className="mt-1 max-w-2xl text-xs leading-5 text-[#7A8496]">
+              <p className="mt-1 max-w-2xl text-xs leading-5 text-[#687074]">
                 {description}
               </p>
             )}
