@@ -92,7 +92,7 @@ export default function PaymentProofReview({ enquiryId, paymentType, onReviewed 
                   <p className="break-all text-xs text-[#172033]">{proof.original_filename}</p>
                   <p className="mt-1 text-[10px] text-[#8490A3]">{new Date(proof.submitted_at).toLocaleString("id-ID")} · {(proof.file_size / 1024).toFixed(0)} KB</p>
                 </div>
-                <span className={`rounded-full border px-2.5 py-1 text-[9px] ${proof.status === "verified" ? "border-emerald-400/30 text-emerald-300" : proof.status === "rejected" ? "border-red-400/30 text-red-300" : "border-sky-400/30 text-sky-300"}`}>
+                <span className={`rounded-full border px-2.5 py-1 text-[9px] ${proof.status === "verified" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : proof.status === "rejected" ? "border-red-200 bg-red-50 text-red-700" : "border-sky-200 bg-sky-50 text-sky-700"}`}>
                   {proof.status.replaceAll("_", " ")}
                 </span>
               </div>
@@ -105,7 +105,7 @@ export default function PaymentProofReview({ enquiryId, paymentType, onReviewed 
                   </label>
                   <div className="flex flex-wrap gap-2">
                     <button type="button" onClick={() => review(proof.id, "verified")} disabled={!!busyId} className="rounded-md bg-emerald-700/80 px-3 py-2 text-[10px] font-semibold text-white hover:bg-emerald-600 disabled:opacity-50">{busyId === proof.id ? "Saving..." : "Verify proof"}</button>
-                    <button type="button" onClick={() => review(proof.id, "rejected")} disabled={!!busyId} className="rounded-md border border-red-400/30 px-3 py-2 text-[10px] text-red-300 hover:bg-red-400/10 disabled:opacity-50">Reject proof</button>
+                    <button type="button" onClick={() => review(proof.id, "rejected")} disabled={!!busyId} className="rounded-md border border-red-400/30 px-3 py-2 text-[10px] text-red-700 hover:bg-red-400/10 disabled:opacity-50">Reject proof</button>
                   </div>
                 </div>
               )}
@@ -113,8 +113,8 @@ export default function PaymentProofReview({ enquiryId, paymentType, onReviewed 
           ))}
         </div>
       )}
-      {error && <p role="alert" className="mt-3 text-xs text-red-300">{error}</p>}
-      {success && <p role="status" className="mt-3 text-xs text-emerald-300">{success}</p>}
+      {error && <p role="alert" className="mt-3 text-xs text-red-700">{error}</p>}
+      {success && <p role="status" className="mt-3 text-xs text-emerald-700">{success}</p>}
     </section>
   );
 }
