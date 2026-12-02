@@ -126,9 +126,9 @@ function StatusBadge({
   const labels: Record<string, string> =
     enquiryType === "test_drive"
       ? {
-          pending: "Menunggu konfirmasi",
-          processing: "Disetujui",
-          replied: "Jadwal diperbarui",
+          pending: "Awaiting confirmation",
+          processing: "Approved",
+          replied: "Schedule updated",
           completed: "Completed",
           cancelled: "Cancelled",
         }
