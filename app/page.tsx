@@ -116,7 +116,6 @@ export default function Home() {
   const [quickViewOpen, setQuickViewOpen] = useState(false);
   const collectionThumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const heroRef = useRef<HTMLElement | null>(null);
-  const storyRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -182,13 +181,6 @@ export default function Home() {
   // The hero photograph simply recedes into the page while scrolling.
   const heroImageY = useTransform(scrollYProgress, [0, 1], ["0%", "7%"]);
   const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
-
-  const { scrollYProgress: storyProgress } = useScroll({
-    target: storyRef,
-    offset: ["start end", "end start"],
-  });
-  const storyImageY = useTransform(storyProgress, [0, 1], ["-5%", "5%"]);
-  const storyImageScale = useTransform(storyProgress, [0, 1], [1.08, 1]);
 
   const selectCar = (index: number) => {
     const nextVehicle = cars[index];
@@ -611,150 +603,44 @@ export default function Home() {
 
 
 
-      {/* CINEMATIC VEHICLE STORY — editorial vehicle feature */}
-      <section
-        ref={storyRef}
-        className="pc-vehicle-story relative overflow-hidden bg-[#101416] text-[#F3F0E8]"
-        aria-labelledby="vehicle-story-title"
-      >
-        <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-32">
-          {activeVehicle ? (
-            <>
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: reduceMotion ? 0.12 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-white/15 pb-6 sm:mb-14 sm:pb-8">
-                <div>
-                  <p className="pc-section-index !text-[#D8C49A]">A CLOSER LOOK / SELECTED COLLECTION</p>
-                  <h2 id="vehicle-story-title" className="pc-editorial-title mt-5 max-w-3xl text-white">
-                    Every detail has <span className="font-light italic text-[#D8C49A]">a story.</span>
-                  </h2>
-                </div>
-                <p className="max-w-xs text-xs leading-6 text-white/55 sm:text-sm sm:leading-7">
-                  Explore each vehicle through its recorded catalogue information. Get to know the details before deciding what comes next.
-                </p>
-              </motion.div>
-
-              <div className="grid items-start gap-8 lg:grid-cols-[1.12fr_.88fr] lg:gap-14">
-                <div className="lg:sticky lg:top-24">
-                  <motion.div
-                    initial={reduceMotion ? false : { opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: reduceMotion ? 0.12 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative aspect-[5/4] max-h-[720px] overflow-hidden bg-[#171D20] sm:aspect-[16/10] lg:aspect-[4/3]">
-                    <motion.div
-                      className="absolute inset-0"
-                      style={reduceMotion ? undefined : { y: storyImageY, scale: storyImageScale }}
-                    >
-                      <img
-                        src={activeVehicle.image}
-                        alt={activeVehicle.brand + " " + activeVehicle.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                      />
-                    </motion.div>
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101416]/85 via-transparent to-[#101416]/10" />
-                    <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8">
-                      <p className="text-[9px] font-semibold tracking-[.22em] text-[#D8C49A]">THE SELECTED SUBJECT</p>
-                      <p className="mt-2 font-[family-name:var(--font-cormorant)] text-4xl font-medium leading-none tracking-[-.025em] text-white sm:text-6xl">
-                        {activeVehicle.name}
-                      </p>
-                      <p className="mt-3 text-[9px] tracking-[.18em] text-white/70 sm:text-[10px]">
-                        {activeVehicle.brand} <span className="mx-2 text-[#D8C49A]">/</span> {activeVehicle.year}
-                      </p>
-                    </div>
-                    <div className="absolute right-4 top-4 border border-white/25 bg-[#101416]/70 px-3 py-2 text-[8px] font-semibold tracking-[.2em] text-white sm:right-6 sm:top-6">
-                      PRESTIGE / {String(activeCar + 1).padStart(2, "0")}
-                    </div>
-                  </motion.div>
-
-                  <div className="mt-5 flex items-center justify-between gap-4">
-                    <p className="text-[8px] tracking-[.18em] text-white/45">SCROLL TO EXPLORE</p>
-                    <div className="h-px w-24 overflow-hidden bg-white/20 sm:w-36" aria-hidden="true">
-                      <motion.div
-                        className="h-full origin-left bg-[#C5A66A]"
-                        style={{ scaleX: reduceMotion ? 1 : storyProgress }}
-                      />
-                    </div>
-                    <span className="text-[8px] tabular-nums tracking-[.16em] text-[#D8C49A]">
-                      {String(activeCar + 1).padStart(2, "0")} / {String(cars.length).padStart(2, "0")}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="min-w-0 lg:pt-5">
-                  <motion.div
-                    initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: reduceMotion ? 0.12 : 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="mb-10 sm:mb-14"
-                  >
-                    <p className="text-[9px] font-semibold tracking-[.2em] text-[#D8C49A]">{activeVehicle.brand} / VEHICLE PROFILE</p>
-                    <h3 className="mt-4 font-[family-name:var(--font-cormorant)] text-4xl font-medium leading-[.98] tracking-[-.035em] text-white sm:text-6xl">
-                      {activeVehicle.name}
-                    </h3>
-                    <p className="mt-5 max-w-lg text-sm leading-7 text-white/60">
-                      {activeVehicle.brand} {activeVehicle.name} is presented through the vehicle details recorded in the Prestige Crown catalogue. Use this information as a starting point to explore the vehicle.
-                    </p>
-                  </motion.div>
-
-                  <div className="grid grid-cols-1 border-t border-white/15 sm:grid-cols-2 sm:gap-x-7">
-                    {[
-                      { number: "01", label: "MODEL YEAR", value: activeVehicle.year, note: "Model year as recorded in the catalogue." },
-                      { number: "02", label: "POWER OUTPUT", value: activeVehicle.power, note: "Engine output as recorded in the vehicle data." },
-                      { number: "03", label: "TRANSMISSION", value: activeVehicle.transmission, note: "Transmission configuration listed in the catalogue." },
-                      { number: "04", label: "ODOMETER", value: activeVehicle.mileage && activeVehicle.mileage !== "—" ? activeVehicle.mileage + " km" : "—", note: "Jarak tempuh yang tercatat untuk unit ini." },
-                    ].filter((fact) => Boolean(fact.value && fact.value !== "—")).map((fact) => (
-                      <motion.article
-                        key={fact.number}
-                        initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: reduceMotion ? 0.12 : 0.55, delay: reduceMotion ? 0 : Number(fact.number) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                        className="grid grid-cols-[30px_1fr] gap-3 border-b border-white/15 py-5 sm:grid-cols-[38px_1fr] sm:gap-3 sm:py-6"
-                      >
-                        <span className="pt-1 text-[9px] tabular-nums tracking-[.18em] text-[#D8C49A]">{fact.number}</span>
-                        <div className="grid gap-2">
-                          <div>
-                            <p className="text-[9px] font-semibold tracking-[.18em] text-white/45">{fact.label}</p>
-                            <p className="mt-2 text-xl font-medium tracking-[-.025em] text-white sm:text-2xl">{fact.value}</p>
-                          </div>
-                          <p className="max-w-xs text-xs leading-6 text-white/50 sm:pt-4">{fact.note}</p>
-                        </div>
-                      </motion.article>
-                    ))}
-                  </div>
-
-                  <div className="mt-8 flex flex-col gap-5 border-b border-white/15 pb-8 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <p className="text-[9px] font-semibold tracking-[.18em] text-[#D8C49A]">LISTED PRICE</p>
-                      <p className="mt-2 text-2xl font-semibold tracking-[-.035em] text-white sm:text-3xl">{activeVehicle.price}</p>
-                      <p className="mt-2 max-w-sm text-[11px] leading-5 text-white/45">Confirm pricing and availability with our Concierge team.</p>
-                    </div>
-                    <Link href={"/shop/" + activeVehicle.slug} className="pc-gold-button w-fit">
-                      VIEW VEHICLE DETAILS <ArrowIcon diagonal />
-                    </Link>
-                  </div>
-                </div>
+      {/* A CLOSER LOOK — a concise bridge to the dedicated 3D showroom */}
+      <section className="relative overflow-hidden bg-[#101416] text-[#F3F0E8]">
+        <div className="mx-auto grid max-w-[1440px] lg:min-h-[520px] lg:grid-cols-[1.05fr_.95fr]">
+          <div className="relative min-h-[280px] overflow-hidden bg-[#171D20] sm:min-h-[390px] lg:min-h-full">
+            {activeVehicle?.image ? (
+              <img
+                src={activeVehicle.image}
+                alt={activeVehicle.brand + " " + activeVehicle.name}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            ) : (
+              <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_center,rgba(197,166,106,.16),transparent_60%)]">
+                <span className="font-[family-name:var(--font-cormorant)] text-8xl text-white/15">PC</span>
               </div>
-            </>
-          ) : (
-            <div className="grid min-h-[360px] content-center gap-5 py-12">
-              <p className="pc-section-index !text-[#D8C49A]">A CLOSER LOOK / SELECTED COLLECTION</p>
-              <h2 id="vehicle-story-title" className="pc-editorial-title max-w-3xl text-white">
-                Vehicle stories begin with <span className="font-light italic text-[#D8C49A]">the details.</span>
-              </h2>
-              <p className="max-w-lg text-sm leading-7 text-white/55">
-                The collection is loading or currently unavailable. Visit the Collection page to view the vehicles currently listed.
+            )}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101416]/65 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-[#101416]/20" />
+            <p className="absolute bottom-5 left-5 text-[9px] font-semibold tracking-[.22em] text-white/75 sm:bottom-8 sm:left-8">PRESTIGE CROWN / A CLOSER LOOK</p>
+          </div>
+          <div className="flex flex-col justify-center px-5 py-12 sm:px-9 sm:py-16 lg:px-14 lg:py-20">
+            <p className="text-[9px] font-semibold tracking-[.24em] text-[#D8C49A]">ENGINEERING MEETS CHARACTER</p>
+            <h2 className="mt-5 max-w-xl font-[family-name:var(--font-cormorant)] text-4xl font-medium leading-[.98] tracking-[-.04em] sm:text-6xl">
+              Look closer. <span className="font-light italic text-[#D8C49A]">Discover more.</span>
+            </h2>
+            <p className="mt-5 max-w-lg text-sm leading-7 text-white/55">
+              Explore the vehicles in our collection, inspect available interactive 3D models, and open each vehicle dossier for its recorded specifications and details.
+            </p>
+            {activeVehicle ? (
+              <p className="mt-7 border-l border-[#C5A66A] pl-4 text-[10px] font-semibold tracking-[.16em] text-white/70">
+                CURRENT FEATURE / {activeVehicle.brand.toUpperCase()} {activeVehicle.name.toUpperCase()}
               </p>
-              <Link href="/shop" className="pc-gold-button w-fit">EXPLORE COLLECTION <ArrowIcon diagonal /></Link>
+            ) : null}
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/shop/showroom" className="pc-gold-button">ENTER 3D SHOWROOM <ArrowIcon diagonal /></Link>
+              <Link href="/services" className="pc-outline-button !border-white/25 !text-white hover:!border-[#C5A66A] hover:!text-[#D8C49A]">DISCOVER OUR SERVICES <ArrowIcon diagonal /></Link>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
