@@ -99,41 +99,41 @@ export default function PaymentProofUpload({
   }
 
   return (
-    <div className="mt-3 rounded-lg border border-white/[0.08] bg-[#101416]/70 p-3">
+    <div className="mt-3 rounded-lg border border-[#E3E8F0] bg-white p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[10px] text-white/40">
+        <span className="text-[10px] text-[#657087]">
           {paymentType === "inspection_fee" ? "INSPECTION PAYMENT PROOF" : paymentType === "final_payment" ? "FINAL PAYMENT PROOF" : "DOWN PAYMENT PROOF"}
         </span>
-        <span className={`rounded-full border px-2.5 py-1 text-[9px] ${status === "verified" ? "border-emerald-400/30 text-emerald-300" : status === "rejected" ? "border-red-400/30 text-red-300" : status === "submitted" ? "border-sky-400/30 text-sky-300" : "border-white/10 text-white/45"}`}>
+        <span className={`rounded-full border px-2.5 py-1 text-[9px] ${status === "verified" ? "border-emerald-400/30 text-emerald-300" : status === "rejected" ? "border-red-400/30 text-red-300" : status === "submitted" ? "border-sky-400/30 text-sky-300" : "border-white/10 text-[#657087]"}`}>
           {labels[status] || status.replaceAll("_", " ")}
         </span>
       </div>
 
       {canUpload ? (
         <form onSubmit={submit} className="mt-3 space-y-3">
-          <label className="block text-[11px] text-white/55">
+          <label className="block text-[11px] text-[#526078]">
             {status === "rejected" ? "Replace payment proof" : "Upload payment proof"}
             <input
               type="file"
               accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
               onChange={(event) => setFile(event.target.files?.[0] || null)}
               disabled={busy}
-              className="mt-2 block w-full text-xs text-white/65 file:mr-3 file:rounded-md file:border-0 file:bg-white/10 file:px-3 file:py-2 file:text-xs file:text-white hover:file:bg-white/15"
+              className="mt-2 block w-full text-xs text-[#526078] file:mr-3 file:rounded-md file:border-0 file:bg-[#EDF1F7] file:px-3 file:py-2 file:text-xs file:text-[#172033] hover:file:bg-[#DCE2EC]"
             />
           </label>
-          <p className="text-[10px] leading-5 text-white/35">JPG, PNG, WEBP, or PDF · Maximum 5 MB</p>
+          <p className="text-[10px] leading-5 text-[#8490A3]">JPG, PNG, WEBP, or PDF · Maximum 5 MB</p>
           {error && <p role="alert" className="text-xs text-red-300">{error}</p>}
           {success && <p role="status" className="text-xs text-emerald-300">{success}</p>}
           <button
             type="submit"
             disabled={!file || busy}
-            className="rounded-lg bg-[#C5A66A] px-4 py-2.5 text-[10px] font-semibold tracking-wider text-[#101416] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-lg bg-[#C5A66A] px-4 py-2.5 text-[10px] font-semibold tracking-wider text-white transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             {busy ? "SUBMITTING..." : "SUBMIT PROOF"}
           </button>
         </form>
       ) : (
-        <p className="mt-2 text-[10px] leading-5 text-white/40">
+        <p className="mt-2 text-[10px] leading-5 text-[#657087]">
           {status === "verified"
             ? "Your payment proof has been verified."
             : status === "submitted"
