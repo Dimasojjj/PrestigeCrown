@@ -2682,7 +2682,7 @@ a:hover .pc-brand-submark {
 .pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#C5A66A]"],
 .pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#D8C49A]"],
 .pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b3975c]"],
-.pc-admin :where(button, a, [role="hover"]):is(:hover, :focus-visible)[class*="hover:bg-[#b49768]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b49768]"],
 .pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b49a62]"],
 .pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#9b8055]"],
 .pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#a48754]"],
