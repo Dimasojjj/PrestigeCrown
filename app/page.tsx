@@ -256,30 +256,10 @@ export default function Home() {
 
 
       </section>
-      {/* EDITORIAL INTRO — copy sits below the photograph, never over it */}
-      <section className="border-b border-[#D8D3C7] bg-[#F4F2EC] px-5 py-10 text-[#202326] sm:px-8 sm:py-14 lg:px-20">
-        <div className="mx-auto grid max-w-[1400px] gap-6 md:grid-cols-[1fr_auto] md:items-end">
-          <div>
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#9B8355]">PRESTIGE CROWN / AUTOMOTIVE COLLECTION</p>
-            <h1 className="pc-display mt-3 max-w-3xl text-3xl leading-[1.02] tracking-[-.045em] sm:text-4xl md:text-5xl">
-              Temukan kendaraan <span className="italic text-[#9B8355]">pilihan Anda.</span>
-            </h1>
-            <p className="mt-3 max-w-xl text-xs leading-6 text-[#68716B] sm:text-sm">
-              Jelajahi koleksi terkurasi, lihat detail kendaraan, dan temukan informasi yang Anda perlukan.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2 md:justify-end">
-            <Link href="/shop" className="pc-dark-button">JELAJAHI KOLEKSI <ArrowIcon diagonal /></Link>
-            <Link href="/about" className="inline-flex min-h-12 items-center gap-3 border border-[#C9C5BA] px-5 py-3 text-[10px] font-semibold tracking-[.12em] transition hover:border-[#9B8355] hover:text-[#9B8355]">TENTANG KAMI <ArrowIcon diagonal /></Link>
-          </div>
-        </div>
-      </section>
-
-
       {/* CURATED COLLECTION */}
       <section
         id="collection"
-        className="bg-white px-4 py-12 sm:px-6 sm:py-20 md:px-12 md:py-32 lg:px-20"
+        className="bg-white px-4 py-10 sm:px-6 sm:py-14 md:px-12 md:py-16 lg:px-20"
       >
         <div className="mx-auto max-w-[1400px]">
           <motion.div
@@ -310,7 +290,7 @@ export default function Home() {
               viewport={{ once: true }}
               whileHover={reduceMotion ? undefined : { y: -3 }}
               transition={{ duration: reduceMotion ? 0.01 : 0.62, ease: [0.22, 1, 0.36, 1] }}
-              className="pc-card-interactive relative min-h-[300px] overflow-hidden bg-[#E2DED3] sm:min-h-[400px] md:min-h-[560px]"
+              className="pc-card-interactive relative min-h-[280px] overflow-hidden bg-[#E2DED3] sm:min-h-[340px] md:min-h-[460px]"
             >
               <AnimatePresence mode="wait" initial={false}>
                 {activeVehicle.model3dUrl ? (
@@ -498,7 +478,7 @@ export default function Home() {
 
 
       {/* SHORTCUTS TO DEDICATED PAGES */}
-      <section className="bg-[#F4F2EC] px-5 py-14 sm:px-8 sm:py-20 lg:px-20">
+      <section className="bg-[#F4F2EC] px-5 py-10 sm:px-8 sm:py-14 lg:px-20">
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col justify-between gap-5 border-b border-[#D8D3C7] pb-6 sm:flex-row sm:items-end">
             <div>
