@@ -127,7 +127,7 @@ export default function PaymentProofUpload({
           <button
             type="submit"
             disabled={!file || busy}
-            className="rounded-lg bg-[#D18A75] px-4 py-2.5 text-[10px] font-semibold tracking-wider text-[#171C19] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-lg bg-[#C5A66A] px-4 py-2.5 text-[10px] font-semibold tracking-wider text-[#101416] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             {busy ? "SUBMITTING..." : "SUBMIT PROOF"}
           </button>
