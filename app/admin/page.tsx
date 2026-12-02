@@ -401,7 +401,7 @@ function DashboardLoading() {
       activeHref="/admin"
       title="Command Center"
       eyebrow="SHOWROOM OPERATIONS"
-      description="Memuat ringkasan operasional showroom."
+      description="Loading your showroom operations overview."
     >
       <div className="space-y-8">
         <div className="pc-skeleton pc-skeleton--light h-48" />
