@@ -104,7 +104,7 @@ export default function PaymentProofUpload({
         <span className="text-[10px] text-[#657087]">
           {paymentType === "inspection_fee" ? "INSPECTION PAYMENT PROOF" : paymentType === "final_payment" ? "FINAL PAYMENT PROOF" : "DOWN PAYMENT PROOF"}
         </span>
-        <span className={`rounded-full border px-2.5 py-1 text-[9px] ${status === "verified" ? "border-emerald-400/30 text-emerald-300" : status === "rejected" ? "border-red-400/30 text-red-300" : status === "submitted" ? "border-sky-400/30 text-sky-300" : "border-white/10 text-[#657087]"}`}>
+        <span className={`rounded-full border px-2.5 py-1 text-[9px] ${status === "verified" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : status === "rejected" ? "border-red-200 bg-red-50 text-red-700" : status === "submitted" ? "border-sky-200 bg-sky-50 text-sky-700" : "border-white/10 text-[#657087]"}`}>
           {labels[status] || status.replaceAll("_", " ")}
         </span>
       </div>
@@ -122,12 +122,12 @@ export default function PaymentProofUpload({
             />
           </label>
           <p className="text-[10px] leading-5 text-[#8490A3]">JPG, PNG, WEBP, or PDF · Maximum 5 MB</p>
-          {error && <p role="alert" className="text-xs text-red-300">{error}</p>}
-          {success && <p role="status" className="text-xs text-emerald-300">{success}</p>}
+          {error && <p role="alert" className="text-xs text-red-700">{error}</p>}
+          {success && <p role="status" className="text-xs text-emerald-700">{success}</p>}
           <button
             type="submit"
             disabled={!file || busy}
-            className="rounded-lg bg-[#C5A66A] px-4 py-2.5 text-[10px] font-semibold tracking-wider text-white transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-lg bg-[#2457C5] px-4 py-2.5 text-[10px] font-semibold tracking-wider text-white transition hover:bg-[#1D469F] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {busy ? "SUBMITTING..." : "SUBMIT PROOF"}
           </button>
