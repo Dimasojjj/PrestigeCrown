@@ -582,10 +582,10 @@ export default function NewVehicleAdminPage() {
               <div className="border border-[#D9D5CA] bg-white p-5 md:p-7">
                 <div className="mb-6 border-b border-[#D9D5CA] pb-4">
                   <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
-                    02 / VEHICLE SPECIFICATIONS
+                    OPTIONAL DETAILS
                   </p>
                   <h3 className="mt-2 text-lg font-medium">
-                    Technical details
+                    Specifications
                   </h3>
                 </div>
 
@@ -715,11 +715,10 @@ export default function NewVehicleAdminPage() {
                     04 / VEHICLE GALLERY
                   </p>
                   <h3 className="mt-2 text-lg font-medium">
-                    Four image slots
+                    Vehicle photography
                   </h3>
                   <p className="mt-2 max-w-2xl text-xs leading-5 text-[#626B70]">
-                    Each image can be uploaded or replaced individually. The
-                    first slot is the vehicle's primary image.
+                    Add the cover photo first. The remaining three gallery images are optional and can be added whenever they are ready.
                   </p>
                 </div>
 
@@ -748,7 +747,7 @@ export default function NewVehicleAdminPage() {
               <div className="border border-[#D9D5CA] bg-white p-5 md:p-7">
                 <div className="mb-6 border-b border-[#D9D5CA] pb-4">
                   <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
-                    05 / INVENTORY MANAGEMENT
+                    PUBLISHING
                   </p>
                   <h3 className="mt-2 text-lg font-medium">
                     Vehicle availability
