@@ -6,8 +6,11 @@ import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import AdminShell from "../components/AdminShell";
 import ConciergeBoard from "./ConciergeBoard";
 
-async function ConciergeInboxContent() {
+async function ConciergeInboxContent({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   await connection();
+  const params = await searchParams;
+  const initialEnquiryType = params.type === "test_drive" || params.type === "purchase_intention" ? params.type : undefined;
+  const activeHref = initialEnquiryType ? `/admin/concierge?type=${initialEnquiryType}` : "/admin/concierge";
 
   const authSupabase = await createSupabaseAuthServer();
 
@@ -172,10 +175,10 @@ async function ConciergeInboxContent() {
 
   return (
     <AdminShell
-      activeHref="/admin/concierge"
-      title="Vehicle Concierge"
+      activeHref={activeHref}
+      title={initialEnquiryType === "test_drive" ? "Test Drive Management" : initialEnquiryType === "purchase_intention" ? "Vehicle Purchase & DP" : "Vehicle Concierge"}
       eyebrow="CUSTOMER RELATIONS"
-      description="Manage vehicle configuration requests and customer enquiries in one dedicated inbox."
+      description={initialEnquiryType === "test_drive" ? "Review test drive requests, confirm driver eligibility and manage appointment schedules." : initialEnquiryType === "purchase_intention" ? "Manage regular vehicle purchase requests, down payment proof and payment completion." : "Manage vehicle configuration requests and customer enquiries in one dedicated inbox."}
     >
       {(configurationError ||
         enquiryError ||
@@ -214,6 +217,7 @@ async function ConciergeInboxContent() {
           name: vehicle.name,
           brand: vehicle.brand,
         }))}
+        initialEnquiryType={initialEnquiryType}
       />
     </AdminShell>
   );
@@ -256,10 +260,10 @@ function ConciergeLoading() {
   );
 }
 
-export default function ConciergeInboxPage() {
+export default function ConciergeInboxPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   return (
     <Suspense fallback={<ConciergeLoading />}>
-      <ConciergeInboxContent />
+      <ConciergeInboxContent searchParams={searchParams} />
     </Suspense>
   );
 }
