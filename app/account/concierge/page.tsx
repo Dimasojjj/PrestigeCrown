@@ -111,16 +111,16 @@ function StatusBadge({
   const normalized = status?.toLowerCase() || "pending";
 
   const styles: Record<string, string> = {
-    pending: "border-yellow-500/30 bg-yellow-500/10 text-yellow-400",
-    processing: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-    replied: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-    open: "border-blue-500/30 bg-blue-500/10 text-blue-400",
-    in_progress: "border-blue-500/30 bg-blue-500/10 text-blue-400",
-    completed: "border-green-500/30 bg-green-500/10 text-green-400",
-    approved: "border-green-500/30 bg-green-500/10 text-green-400",
-    rejected: "border-red-500/30 bg-red-500/10 text-red-400",
-    cancelled: "border-red-500/30 bg-red-500/10 text-red-400",
-    closed: "border-white/15 bg-white/5 text-white/50",
+    pending: "border-amber-200 bg-amber-50 text-amber-700",
+    processing: "border-sky-200 bg-sky-50 text-sky-700",
+    replied: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    open: "border-blue-200 bg-blue-50 text-blue-700",
+    in_progress: "border-blue-200 bg-blue-50 text-blue-700",
+    completed: "border-green-200 bg-green-50 text-green-700",
+    approved: "border-green-200 bg-green-50 text-green-700",
+    rejected: "border-red-200 bg-red-50 text-red-700",
+    cancelled: "border-red-200 bg-red-50 text-red-700",
+    closed: "border-[#DCE2EC] bg-[#F4F6FA] text-[#778399]",
   };
 
   const labels: Record<string, string> =
@@ -373,20 +373,20 @@ const loadData = useCallback(async (silent = false) => {
   }
 
   return (
-    <main className="pc-customer-workspace min-h-screen overflow-x-clip bg-[#101416] text-white">
+    <main className="pc-customer-workspace min-h-screen overflow-x-clip bg-[#F4F6FA] text-[#172033]">
 
       {/* HEADER */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#101416]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-[#E3E8F0] bg-[#F4F6FA]/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6 md:px-10">
           <div>
             <Link
               href="/account"
-              className="text-[10px] tracking-[0.3em] text-white/40 transition hover:text-[#C5A66A]"
+              className="text-[10px] tracking-[0.3em] text-[#8490A3] transition hover:text-[#A77B2E]"
             >
               ← BACK TO AKUN SAYA
             </Link>
 
-            <p className="mt-4 text-xs tracking-[0.4em] text-[#C5A66A]">
+            <p className="mt-4 text-xs tracking-[0.4em] text-[#A77B2E]">
               PRESTIGE CROWN
             </p>
 
@@ -394,7 +394,7 @@ const loadData = useCallback(async (silent = false) => {
               Customer Concierge
             </h1>
 
-            <p className="mt-2 text-sm text-white/40">
+            <p className="mt-2 text-sm text-[#8490A3]">
               Your personal automotive assistance.
             </p>
           </div>
@@ -403,7 +403,7 @@ const loadData = useCallback(async (silent = false) => {
             <button
               onClick={() => loadData(true)}
               disabled={refreshing}
-              className="rounded-full border border-white/15 px-4 py-3 text-[10px] tracking-wider text-white/70 transition hover:border-[#C5A66A] hover:text-[#C5A66A] disabled:opacity-40"
+              className="rounded-full border border-[#DCE2EC] px-4 py-3 text-[10px] tracking-wider text-[#526078] transition hover:border-[#2457C5] hover:text-[#A77B2E] disabled:opacity-40"
             >
               {refreshing ? "MEMUAT ULANG..." : "↻ MUAT ULANG"}
             </button>
@@ -412,14 +412,14 @@ const loadData = useCallback(async (silent = false) => {
   <>
     <Link
       href="/account/login"
-      className="rounded-full border border-white/15 px-5 py-3 text-[10px] tracking-[0.2em] text-white/75 transition hover:border-[#C5A66A] hover:text-[#C5A66A]"
+      className="rounded-full border border-[#DCE2EC] px-5 py-3 text-[10px] tracking-[0.2em] text-[#526078] transition hover:border-[#2457C5] hover:text-[#A77B2E]"
     >
       MASUK
     </Link>
 
     <Link
       href="/account/register"
-      className="rounded-full bg-[#C5A66A] px-5 py-3 text-[10px] tracking-[0.2em] text-[#101416] transition hover:bg-white"
+      className="rounded-full bg-[#2457C5] px-5 py-3 text-[10px] tracking-[0.2em] text-white transition hover:bg-white"
     >
       DAFTAR
     </Link>
@@ -427,7 +427,7 @@ const loadData = useCallback(async (silent = false) => {
 ) : authStatus === "authenticated" ? (
   <Link
     href="/account"
-    className="rounded-full border border-[#C5A66A]/40 px-5 py-3 text-[10px] tracking-[0.2em] text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#101416]"
+    className="rounded-full border border-[#D8E2F6] px-5 py-3 text-[10px] tracking-[0.2em] text-[#A77B2E] transition hover:bg-[#2457C5] hover:text-[#172033]"
   >
     AKUN SAYA
   </Link>
@@ -441,7 +441,7 @@ const loadData = useCallback(async (silent = false) => {
 
         {/* INTRO */}
         <div className="mb-10">
-          <p className="text-[10px] tracking-[0.35em] text-[#C5A66A]">
+          <p className="text-[10px] tracking-[0.35em] text-[#A77B2E]">
             BANTUAN PERSONAL
           </p>
 
@@ -449,7 +449,7 @@ const loadData = useCallback(async (silent = false) => {
             Welcome to your Concierge.
           </h2>
 
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#778399]">
             Follow your vehicle requests and keep every conversation in one place. When you agree on a Test Drive or purchase, the Concierge team moves the same request into its dedicated workflow.
           </p>
         </div>
@@ -470,9 +470,9 @@ const loadData = useCallback(async (silent = false) => {
         {/* LOADING */}
         {loading ? (
           <div aria-busy="true" aria-label="Loading Concierge" className="animate-pulse space-y-5">
-            <div className="grid gap-3 sm:grid-cols-3">{[1,2,3].map((item) => <div key={item} className="h-28 rounded-xl border border-white/10 bg-white/[0.035]" />)}</div>
-            <div className="grid gap-4 lg:grid-cols-2">{[1,2,3,4].map((item) => <div key={item} className="h-36 rounded-xl border border-white/10 bg-white/[0.035]" />)}</div>
-            <div className="h-[420px] rounded-xl border border-white/10 bg-white/[0.035]" />
+            <div className="grid gap-3 sm:grid-cols-3">{[1,2,3].map((item) => <div key={item} className="h-28 rounded-xl border border-[#E3E8F0] bg-[#EDF1F7]" />)}</div>
+            <div className="grid gap-4 lg:grid-cols-2">{[1,2,3,4].map((item) => <div key={item} className="h-36 rounded-xl border border-[#E3E8F0] bg-[#EDF1F7]" />)}</div>
+            <div className="h-[420px] rounded-xl border border-[#E3E8F0] bg-[#EDF1F7]" />
           </div>
         ) : (
           <>
@@ -501,13 +501,13 @@ const loadData = useCallback(async (silent = false) => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-white/[0.08] bg-[#171D20] p-6 transition hover:border-[#C5A66A]/30"
+                  className="rounded-2xl border border-[#E3E8F0] bg-white p-6 transition hover:border-[#D8E2F6]"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-[10px] tracking-[0.25em] text-white/40">
+                    <p className="text-[10px] tracking-[0.25em] text-[#8490A3]">
                       {stat.label}
                     </p>
-                    <span className="text-xl text-[#C5A66A]">
+                    <span className="text-xl text-[#A77B2E]">
                       {stat.icon}
                     </span>
                   </div>
@@ -523,7 +523,7 @@ const loadData = useCallback(async (silent = false) => {
             <section className="mb-12">
               <div className="mb-6 flex items-end justify-between">
                 <div>
-                  <p className="text-[10px] tracking-[0.3em] text-[#C5A66A]">
+                  <p className="text-[10px] tracking-[0.3em] text-[#A77B2E]">
                     {workflowFilter === "test_drive" ? "TEST DRIVE" : workflowFilter === "purchase_intention" ? "VEHICLE PURCHASE" : "YOUR VEHICLES"}
                   </p>
                   <h2 className="mt-2 text-2xl font-light">
@@ -532,23 +532,23 @@ const loadData = useCallback(async (silent = false) => {
                 </div>
 
                 {workflowFilter === "all" ? (
-                  <Link href="/shop" className="text-xs text-[#C5A66A] transition hover:text-white">
+                  <Link href="/shop" className="text-xs text-[#A77B2E] transition hover:text-[#172033]">
                     Explore Collection →
                   </Link>
                 ) : (
-                  <Link href="/account/concierge" onClick={() => setWorkflowFilter("all")} className="text-xs text-[#C5A66A] transition hover:text-white">
+                  <Link href="/account/concierge" onClick={() => setWorkflowFilter("all")} className="text-xs text-[#A77B2E] transition hover:text-[#172033]">
                     All Concierge Requests →
                   </Link>
                 )}
               </div>
 
               {totalRequests === 0 ? (
-                <div className="rounded-2xl border border-dashed border-white/15 bg-[#171D20] px-6 py-14 text-center">
-                  <p className="text-3xl text-[#C5A66A]">◇</p>
+                <div className="rounded-2xl border border-dashed border-[#DCE2EC] bg-white px-6 py-14 text-center">
+                  <p className="text-3xl text-[#A77B2E]">◇</p>
                   <h3 className="mt-4 text-lg font-light">
                     No requests yet
                   </h3>
-                  <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/40">
+                  <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#8490A3]">
                     {workflowFilter === "test_drive"
                       ? "Your test-drive requests, approval updates and appointment schedules will appear here."
                       : workflowFilter === "purchase_intention"
@@ -557,7 +557,7 @@ const loadData = useCallback(async (silent = false) => {
                   </p>
                   <Link
                     href="/shop"
-                    className="mt-6 inline-flex rounded-full bg-[#C5A66A] px-6 py-3 text-xs font-medium tracking-wider text-black transition hover:bg-white"
+                    className="mt-6 inline-flex rounded-full bg-[#2457C5] px-6 py-3 text-xs font-medium tracking-wider text-black transition hover:bg-white"
                   >
                     EXPLORE VEHICLES
                   </Link>
@@ -583,11 +583,11 @@ const loadData = useCallback(async (silent = false) => {
                     .map((item) => (
                       <article
                         key={`${item.category}-${item.id}`}
-                        className="rounded-2xl border border-white/[0.08] bg-[#171D20] p-6 transition hover:border-[#C5A66A]/30"
+                        className="rounded-2xl border border-[#E3E8F0] bg-white p-6 transition hover:border-[#D8E2F6]"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
-                            <p className="text-[9px] tracking-[0.25em] text-[#C5A66A]">
+                            <p className="text-[9px] tracking-[0.25em] text-[#A77B2E]">
                               {item.category === "configuration"
                                 ? "CONFIGURATION REQUEST"
                                 : "PERTANYAAN KENDARAAN"}
@@ -602,38 +602,38 @@ const loadData = useCallback(async (silent = false) => {
                         </div>
 
                         {item.category === "configuration" ? (
-                          <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/[0.08] pt-5">
+                          <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[#E3E8F0] pt-5">
                             <div>
-                              <p className="text-[9px] text-white/35">
+                              <p className="text-[9px] text-[#8490A3]">
                                 PAINT
                               </p>
-                              <p className="mt-2 text-xs text-white/80">
+                              <p className="mt-2 text-xs text-[#26344D]">
                                 {item.paint || "—"}
                               </p>
                             </div>
                             <div>
-                              <p className="text-[9px] text-white/35">
+                              <p className="text-[9px] text-[#8490A3]">
                                 WHEELS
                               </p>
-                              <p className="mt-2 text-xs text-white/80">
+                              <p className="mt-2 text-xs text-[#26344D]">
                                 {item.wheel || "—"}
                               </p>
                             </div>
                             <div>
-                              <p className="text-[9px] text-white/35">
+                              <p className="text-[9px] text-[#8490A3]">
                                 INTERIOR
                               </p>
-                              <p className="mt-2 text-xs text-white/80">
+                              <p className="mt-2 text-xs text-[#26344D]">
                                 {item.interior || "—"}
                               </p>
                             </div>
                           </div>
                         ) : (
-                          <div className="mt-6 border-t border-white/[0.08] pt-5">
-                            <p className="text-[9px] text-white/35">
+                          <div className="mt-6 border-t border-[#E3E8F0] pt-5">
+                            <p className="text-[9px] text-[#8490A3]">
                               JENIS PERMINTAAN
                             </p>
-                            <p className="mt-2 text-xs capitalize text-white/80">
+                            <p className="mt-2 text-xs capitalize text-[#26344D]">
                               {(item.enquiry_type || "Umum").replaceAll(
                                 "_",
                                 " "
@@ -643,18 +643,18 @@ const loadData = useCallback(async (silent = false) => {
                         )}
 
                         {item.category === "enquiry" && ["vehicle_inspection", "test_drive", "purchase_intention"].includes(item.enquiry_type || "") && (
-                          <div className="mt-5 space-y-3 border-t border-white/[0.08] pt-4">
+                          <div className="mt-5 space-y-3 border-t border-[#E3E8F0] pt-4">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="text-[9px] tracking-wider text-white/40">ADMIN DECISION</span>
+                              <span className="text-[9px] tracking-wider text-[#8490A3]">ADMIN DECISION</span>
                               <StatusBadge status={item.approval_status || "pending"} />
                             </div>
                             {item.scheduled_at && (
                               item.enquiry_type === "test_drive" ? (
-                                <div className="rounded-lg border border-[#C5A66A]/25 bg-[#202527] p-4">
+                                <div className="rounded-lg border border-[#D8E2F6] bg-[#F8FAFD] p-4">
                                   <p className="text-[10px] font-semibold tracking-[0.12em] text-[#E0CCA0]">
                                     {item.approval_status === "approved" ? "CONFIRMED TEST DRIVE" : "PROPOSED TEST DRIVE"}
                                   </p>
-                                  <p className="mt-2 text-base font-semibold text-white">
+                                  <p className="mt-2 text-base font-semibold text-[#172033]">
                                     {new Date(item.scheduled_at).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
                                   </p>
                                   <p className="mt-1 text-sm text-[#D7DEDF]">
@@ -665,14 +665,14 @@ const loadData = useCallback(async (silent = false) => {
                                   </p>
                                 </div>
                               ) : (
-                                <p className="text-xs text-white/75">Appointment: {new Date(item.scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>
+                                <p className="text-xs text-[#526078]">Appointment: {new Date(item.scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>
                               )
                             )}
                             {(item.enquiry_type === "vehicle_inspection" || item.enquiry_type === "purchase_intention") && (
                               <div className="grid gap-2 sm:grid-cols-2">
-                                {item.enquiry_type === "vehicle_inspection" && <div className="rounded-lg bg-[#202527] p-3">
-                                  <p className="text-[9px] text-white/35">INSPECTION FEE</p>
-                                  <p className="mt-1 text-xs text-white/75">
+                                {item.enquiry_type === "vehicle_inspection" && <div className="rounded-lg bg-[#F8FAFD] p-3">
+                                  <p className="text-[9px] text-[#8490A3]">INSPECTION FEE</p>
+                                  <p className="mt-1 text-xs text-[#526078]">
                                     {item.inspection_fee_amount == null ? "To be confirmed" : "IDR " + item.inspection_fee_amount.toLocaleString("id-ID")} · {(item.inspection_payment_status || "not_required").replaceAll("_", " ")}
                                   </p>
                                   {item.inspection_payment_review_note && (
@@ -688,9 +688,9 @@ const loadData = useCallback(async (silent = false) => {
                                   />
                                 </div>}
                                 {item.enquiry_type === "purchase_intention" && (
-                                  <div className="rounded-lg bg-[#202527] p-3">
-                                    <p className="text-[9px] text-white/35">DOWN PAYMENT</p>
-                                    <p className="mt-1 text-xs text-white/75">
+                                  <div className="rounded-lg bg-[#F8FAFD] p-3">
+                                    <p className="text-[9px] text-[#8490A3]">DOWN PAYMENT</p>
+                                    <p className="mt-1 text-xs text-[#526078]">
                                       {item.dp_amount == null ? "To be confirmed" : "IDR " + item.dp_amount.toLocaleString("id-ID")} · {(item.dp_payment_status || "not_required").replaceAll("_", " ")}
                                     </p>
                                     {item.dp_payment_review_note && (
@@ -707,12 +707,12 @@ const loadData = useCallback(async (silent = false) => {
                                   </div>
                                 )}
                                 {item.enquiry_type === "purchase_intention" && item.dp_payment_status === "verified" && (
-                                  <div className="rounded-lg bg-[#202527] p-3">
-                                    <p className="text-[9px] text-white/60">REMAINING BALANCE</p>
-                                    <p className="mt-1 text-xs text-white/75">
+                                  <div className="rounded-lg bg-[#F8FAFD] p-3">
+                                    <p className="text-[9px] text-[#657087]">REMAINING BALANCE</p>
+                                    <p className="mt-1 text-xs text-[#526078]">
                                       {item.final_payment_amount == null ? "To be confirmed" : "IDR " + item.final_payment_amount.toLocaleString("id-ID")} · {(item.final_payment_status || "not_required").replaceAll("_", " ")}
                                     </p>
-                                    {item.final_payment_due_at && <p className="mt-1 text-[10px] text-white/45">Due: {new Date(item.final_payment_due_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
+                                    {item.final_payment_due_at && <p className="mt-1 text-[10px] text-[#778399]">Due: {new Date(item.final_payment_due_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
                                     {item.final_payment_review_note && <p className="mt-2 text-[10px] text-amber-200/80">{item.final_payment_review_note}</p>}
                                     <PaymentProofUpload
                                       enquiryId={item.id}
@@ -727,25 +727,25 @@ const loadData = useCallback(async (silent = false) => {
                               </div>
                             )}
                             {item.enquiry_type === "purchase_intention" && item.final_payment_status === "verified" && (
-                                <div className="mt-3 rounded-lg border border-white/[0.08] bg-[#171D20] p-3">
-                                  <p className="text-[9px] tracking-wider text-white/60">VEHICLE HANDOVER</p>
-                                  <p className="mt-2 text-xs text-white/80">{(item.handover_status || "not_scheduled").replaceAll("_", " ")}</p>
-                                  {item.handover_scheduled_at && <p className="mt-1 text-xs text-white/65">{new Date(item.handover_scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
-                                  {item.handover_location && <p className="mt-1 text-xs text-white/65">{item.handover_location}</p>}
-                                  {item.handover_note && <p className="mt-2 text-xs leading-5 text-white/55">{item.handover_note}</p>}
-                                  {item.handover_completed_at && <p className="mt-2 text-[10px] text-emerald-300">Handover completed · {new Date(item.handover_completed_at).toLocaleString("id-ID")}</p>}
+                                <div className="mt-3 rounded-lg border border-[#E3E8F0] bg-white p-3">
+                                  <p className="text-[9px] tracking-wider text-[#657087]">VEHICLE HANDOVER</p>
+                                  <p className="mt-2 text-xs text-[#26344D]">{(item.handover_status || "not_scheduled").replaceAll("_", " ")}</p>
+                                  {item.handover_scheduled_at && <p className="mt-1 text-xs text-[#657087]">{new Date(item.handover_scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
+                                  {item.handover_location && <p className="mt-1 text-xs text-[#657087]">{item.handover_location}</p>}
+                                  {item.handover_note && <p className="mt-2 text-xs leading-5 text-[#657087]">{item.handover_note}</p>}
+                                  {item.handover_completed_at && <p className="mt-2 text-[10px] text-emerald-700">Handover completed · {new Date(item.handover_completed_at).toLocaleString("id-ID")}</p>}
                                 </div>
                               )}
                               {item.enquiry_type === "purchase_intention" && !!item.status_history?.length && (
-                                <div className="mt-3 rounded-lg border border-white/[0.08] bg-[#171D20] p-3">
-                                  <p className="text-[9px] tracking-wider text-white/40">PURCHASE TIMELINE</p>
+                                <div className="mt-3 rounded-lg border border-[#E3E8F0] bg-white p-3">
+                                  <p className="text-[9px] tracking-wider text-[#8490A3]">PURCHASE TIMELINE</p>
                                   <ol className="mt-3 space-y-3">
                                     {item.status_history.map((entry) => (
                                       <li key={entry.id} className="flex gap-3 text-xs">
-                                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C5A66A]" />
+                                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2457C5]" />
                                         <span className="min-w-0">
-                                          <span className="block text-white/75">{entry.field_name.replaceAll("_", " ")}: {(entry.new_value || "updated").replaceAll("_", " ")}</span>
-                                          <span className="mt-1 block text-[10px] text-white/35">{new Date(entry.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</span>
+                                          <span className="block text-[#526078]">{entry.field_name.replaceAll("_", " ")}: {(entry.new_value || "updated").replaceAll("_", " ")}</span>
+                                          <span className="mt-1 block text-[10px] text-[#8490A3]">{new Date(entry.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</span>
                                         </span>
                                       </li>
                                     ))}
@@ -754,8 +754,8 @@ const loadData = useCallback(async (silent = false) => {
                               )}
                           </div>
                         )}
-                        <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
-                          <p className="text-[10px] text-white/35">
+                        <div className="mt-5 flex items-center justify-between border-t border-[#E3E8F0] pt-4">
+                          <p className="text-[10px] text-[#8490A3]">
                             {formatDate(item.created_at)}
                           </p>
 
@@ -781,7 +781,7 @@ const loadData = useCallback(async (silent = false) => {
                                 );
                               }
                             }}
-                            className="text-[10px] tracking-wider text-[#C5A66A] hover:text-white"
+                            className="text-[10px] tracking-wider text-[#A77B2E] hover:text-[#172033]"
                           >
                             VIEW CONVERSATION →
                           </button>
@@ -795,22 +795,22 @@ const loadData = useCallback(async (silent = false) => {
             {/* CONVERSATION */}
             <section id="concierge-chat">
               <div className="mb-6">
-                <p className="text-[10px] tracking-[0.3em] text-[#C5A66A]">
+                <p className="text-[10px] tracking-[0.3em] text-[#A77B2E]">
                   KOMUNIKASI LANGSUNG
                 </p>
                 <h2 className="mt-2 text-2xl font-light">
                   Pesan Concierge
                 </h2>
-                <p className="mt-2 text-sm text-white/40">
+                <p className="mt-2 text-sm text-[#8490A3]">
                   Percakapan Anda dengan tim showroom.
                 </p>
               </div>
 
-              <div className="grid min-h-[480px] grid-cols-1 overflow-hidden rounded-xl border border-white/[0.08] bg-[#171D20] lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)]">
+              <div className="grid min-h-[480px] grid-cols-1 overflow-hidden rounded-xl border border-[#E3E8F0] bg-white lg:grid-cols-[minmax(260px,320px)_minmax(0,1fr)]">
                 {/* CONVERSATION LIST */}
-                <aside className="border-b border-white/[0.08] lg:border-b-0 lg:border-r">
-                  <div className="border-b border-white/[0.08] p-5">
-                    <p className="text-[10px] tracking-[0.25em] text-white/40">
+                <aside className="border-b border-[#E3E8F0] lg:border-b-0 lg:border-r">
+                  <div className="border-b border-[#E3E8F0] p-5">
+                    <p className="text-[10px] tracking-[0.25em] text-[#8490A3]">
                       PERCAKAPAN ANDA
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
@@ -830,8 +830,8 @@ const loadData = useCallback(async (silent = false) => {
                           }}
                           className={`rounded-full px-3 py-2 text-[9px] transition ${
                             conversationFilter === value
-                              ? "bg-[#C5A66A] text-[#101416]"
-                              : "border border-white/10 text-white/50 hover:text-white"
+                              ? "bg-[#2457C5] text-white"
+                              : "border border-[#E3E8F0] text-[#778399] hover:text-[#172033]"
                           }`}
                         >
                           {label}
@@ -843,7 +843,7 @@ const loadData = useCallback(async (silent = false) => {
                   <div className="max-h-[500px] overflow-y-auto">
                     {visibleConversations.length === 0 ? (
                       <div className="p-8 text-center">
-                        <p className="text-sm text-white/40">
+                        <p className="text-sm text-[#8490A3]">
                           Belum ada percakapan.
                         </p>
                       </div>
@@ -852,30 +852,30 @@ const loadData = useCallback(async (silent = false) => {
                         <button
                           key={conversation.id}
                           onClick={() => setSelectedId(conversation.id)}
-                          className={`w-full border-b border-white/[0.06] p-5 text-left transition ${
+                          className={`w-full border-b border-[#E3E8F0] p-5 text-left transition ${
                             selectedId === conversation.id
                               ? "border-l-2 border-l-[#C5A66A] bg-white/[0.05]"
-                              : "hover:bg-[#171D20]"
+                              : "hover:bg-white"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[9px] uppercase tracking-[0.2em] text-[#C5A66A]">
+                            <span className="text-[9px] uppercase tracking-[0.2em] text-[#A77B2E]">
                               {conversation.request_category}
                             </span>
                             <StatusBadge status={conversation.status} />
                           </div>
 
-                          <p className="mt-3 text-sm text-white/90">
+                          <p className="mt-3 text-sm text-[#172033]">
                             {conversation.subject}
                           </p>
 
-                          <p className="mt-2 line-clamp-1 text-[10px] text-white/35">
+                          <p className="mt-2 line-clamp-1 text-[10px] text-[#8490A3]">
                             {conversation.messages?.[
                               conversation.messages.length - 1
                             ]?.message || "Belum ada pesan"}
                           </p>
 
-                          <p className="mt-3 text-[9px] text-white/30">
+                          <p className="mt-3 text-[9px] text-[#9AA4B5]">
                             {formatDate(conversation.created_at)}
                           </p>
                         </button>
@@ -888,13 +888,13 @@ const loadData = useCallback(async (silent = false) => {
                 <div className="flex min-h-[550px] flex-col">
                   {selectedConversation ? (
                     <>
-                      <div className="border-b border-white/[0.08] p-5 md:p-6">
+                      <div className="border-b border-[#E3E8F0] p-5 md:p-6">
                         <div className="flex items-center justify-between gap-3">
                           <div>
                             <h3 className="text-sm font-medium">
                               {selectedConversation.subject}
                             </h3>
-                            <p className="mt-2 text-[10px] text-white/35">
+                            <p className="mt-2 text-[10px] text-[#8490A3]">
                               PRESTIGE CROWN CONCIERGE
                             </p>
                           </div>
@@ -922,15 +922,15 @@ const loadData = useCallback(async (silent = false) => {
                                 <div
                                   className={`max-w-[85%] rounded-2xl p-4 ${
                                     isCustomer
-                                      ? "rounded-br-sm bg-[#C5A66A] text-[#101416]"
-                                      : "rounded-bl-sm border border-white/[0.08] bg-[#202527] text-white"
+                                      ? "rounded-br-sm bg-[#2457C5] text-white"
+                                      : "rounded-bl-sm border border-[#E3E8F0] bg-[#F8FAFD] text-[#172033]"
                                   }`}
                                 >
                                   <p
                                     className={`mb-2 text-[9px] uppercase tracking-wider ${
                                       isCustomer
                                         ? "text-black/50"
-                                        : "text-[#C5A66A]"
+                                        : "text-[#A77B2E]"
                                     }`}
                                   >
                                     {isCustomer
@@ -946,7 +946,7 @@ const loadData = useCallback(async (silent = false) => {
                                     className={`mt-3 text-right text-[9px] ${
                                       isCustomer
                                         ? "text-black/45"
-                                        : "text-white/30"
+                                        : "text-[#9AA4B5]"
                                     }`}
                                   >
                                     {formatTime(msg.created_at)}
@@ -957,7 +957,7 @@ const loadData = useCallback(async (silent = false) => {
                           })
                         ) : (
                           <div className="flex h-full items-center justify-center text-center">
-                            <p className="text-sm text-white/35">
+                            <p className="text-sm text-[#8490A3]">
                               Start your conversation with our team.
                             </p>
                           </div>
@@ -966,7 +966,7 @@ const loadData = useCallback(async (silent = false) => {
 
                       <form
                         onSubmit={sendMessage}
-                        className="border-t border-white/[0.08] p-4 md:p-5"
+                        className="border-t border-[#E3E8F0] p-4 md:p-5"
                       >
                         <div className="flex items-end gap-3">
                           <textarea
@@ -977,30 +977,30 @@ const loadData = useCallback(async (silent = false) => {
                             placeholder="Tulis pesan..."
                             maxLength={3000}
                             rows={2}
-                            className="min-h-[55px] flex-1 resize-none rounded-xl border border-white/10 bg-[#202527] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#C5A66A]/50"
+                            className="min-h-[55px] flex-1 resize-none rounded-xl border border-[#E3E8F0] bg-[#F8FAFD] px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#9AA4B5] focus:border-[#C5A66A]/50"
                           />
 
                           <button
                             type="submit"
                             disabled={!message.trim() || sending}
-                            className="rounded-xl bg-[#C5A66A] px-5 py-4 text-xs font-semibold tracking-wider text-[#101416] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                            className="rounded-xl bg-[#2457C5] px-5 py-4 text-xs font-semibold tracking-wider text-white transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             {sending ? "..." : "SEND"}
                           </button>
                         </div>
 
-                        <p className="mt-3 text-right text-[9px] text-white/25">
+                        <p className="mt-3 text-right text-[9px] text-[#9AA4B5]">
                           {message.length}/3000 KARAKTER
                         </p>
                       </form>
                     </>
                   ) : (
                     <div className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-                      <div className="text-4xl text-[#C5A66A]">✉</div>
+                      <div className="text-4xl text-[#A77B2E]">✉</div>
                       <h3 className="mt-5 text-xl font-light">
                         Your Concierge Awaits
                       </h3>
-                      <p className="mt-3 max-w-sm text-sm leading-6 text-white/40">
+                      <p className="mt-3 max-w-sm text-sm leading-6 text-[#8490A3]">
                         Pilih percakapan untuk melihat pesan,
                         or submit a vehicle request to start a new one.
                       </p>
@@ -1014,8 +1014,8 @@ const loadData = useCallback(async (silent = false) => {
       </div>
 
       {/* FOOTER */}
-      <footer className="mt-16 border-t border-white/[0.08] px-6 py-8 text-center">
-        <p className="text-[9px] tracking-[0.3em] text-white/25">
+      <footer className="mt-16 border-t border-[#E3E8F0] px-6 py-8 text-center">
+        <p className="text-[9px] tracking-[0.3em] text-[#9AA4B5]">
           PRESTIGE CROWN · DRIVE YOUR PRESTIGE
         </p>
       </footer>
