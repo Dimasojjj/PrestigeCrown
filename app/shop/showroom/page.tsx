@@ -100,7 +100,7 @@ export default function VirtualShowroomPage() {
         </div>
         <div className="relative mx-auto w-full max-w-[1500px]">
           <p className="text-[10px] font-semibold tracking-[.24em] text-[#C5A66A]">PRESTIGE CROWN · INTERACTIVE GALLERY</p>
-          <h1 className="mt-5 max-w-4xl text-[clamp(3rem,8vw,7.5rem)] font-medium leading-[.86] tracking-[-.075em]">THE VIRTUAL<br /><span className="font-light italic text-[#C5A66A]">SHOWROOM.</span></h1>
+          <h1 className="mt-5 max-w-4xl text-[clamp(3rem,8vw,7.5rem)] font-medium leading-[.86] tracking-[-.075em]">THE 3D<br /><span className="font-light italic text-[#C5A66A]">SHOWROOM.</span></h1>
           <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <p className="max-w-lg text-sm leading-7 text-white/65">Explore selected vehicles as interactive 3D models. Rotate each vehicle, inspect its proportions, and move between available models.</p>
             <Link href="/shop" className="inline-flex min-h-12 w-fit items-center gap-4 border border-white/30 px-5 text-[10px] font-semibold tracking-[.15em] transition hover:border-[#C5A66A] hover:bg-[#C5A66A] hover:text-[#101416]">VIEW 2D COLLECTION <span aria-hidden="true">↗</span></Link>
@@ -110,7 +110,7 @@ export default function VirtualShowroomPage() {
 
       <section className="mx-auto max-w-[1500px] px-5 py-10 sm:px-8 sm:py-14 lg:px-14">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-5">
-          <div><p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">MODEL GALLERY</p><h2 className="mt-2 text-2xl font-medium tracking-[-.04em] sm:text-3xl">Explore in three dimensions</h2></div>
+          <div><p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">INTERACTIVE VEHICLE GALLERY</p><h2 className="mt-2 text-2xl font-medium tracking-[-.04em] sm:text-3xl">Explore in three dimensions</h2></div>
           <p className="text-xs text-white/50">{loading ? "Loading models…" : vehicles.length + " 3D models available"}</p>
         </div>
 
