@@ -62,13 +62,13 @@ export default function AuctionActivityPage() {
       }
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Gagal memuat aktivitas lelang.");
+        throw new Error(result.message || "Unable to load auction activity.");
       }
 
       setBids(result.bids ?? []);
       setAuctions(result.auctions ?? []);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -87,53 +87,53 @@ export default function AuctionActivityPage() {
   }, [auctions, bids]);
 
   return (
-    <main className="relative min-h-screen overflow-x-clip bg-[#101416] px-5 pb-16 pt-8 text-[#F4F2EC] sm:px-8 sm:pb-20 sm:pt-10 lg:px-14">
+    <main className="relative min-h-screen overflow-x-clip bg-[#F4F6FA] px-5 pb-16 pt-8 text-[#172033] sm:px-8 sm:pb-20 sm:pt-10 lg:px-14">
       <div className="pointer-events-none absolute -right-28 -top-20 h-80 w-80 rounded-full border border-[#D7B76A]/10" />
       <div className="relative mx-auto max-w-[1200px]">
-        <Link href="/auctions/account" className="text-[10px] tracking-[0.2em] text-[#D7B76A] transition hover:text-white">
+        <Link href="/auctions/account" className="text-[10px] tracking-[0.2em] text-[#946B24] transition hover:text-[#172033]">
           ← BACK TO AUCTION CENTER
         </Link>
 
-        <header className="mt-8 grid gap-8 border-b border-white/10 pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <p className="text-[9px] tracking-[0.35em] text-[#D7B76A]">
+        <header className="mt-8 grid gap-8 border-b border-[#E3E8F0] pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <p className="text-[9px] tracking-[0.35em] text-[#946B24]">
             CUSTOMER AUCTION RECORD
           </p>
           <h1 className="mt-4 text-[clamp(2rem,5vw,4rem)] font-light leading-[1.02] tracking-[-0.045em]">
             MY AUCTION HISTORY
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/45">
-            Catatan historis penawaran dan hasil lelang yang terkait dengan akun Anda.
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#657087]">
+            A record of bids and auction results associated with your account.
           </p>
           <div className="mt-6 flex flex-wrap gap-6 lg:mt-0">
             <div>
-              <p className="text-[9px] tracking-[0.2em] text-white/35">PENAWARAN TERCATAT</p>
-              <p className="mt-2 text-2xl font-light text-[#D7B76A]">{bids.length}</p>
+              <p className="text-[9px] tracking-[0.2em] text-[#8A94A7]">RECORDED BIDS</p>
+              <p className="mt-2 text-2xl font-light text-[#946B24]">{bids.length}</p>
             </div>
             <div>
-              <p className="text-[9px] tracking-[0.2em] text-white/35">LELANG DALAM RIWAYAT</p>
-              <p className="mt-2 text-2xl font-light text-[#D7B76A]">{auctions.length}</p>
+              <p className="text-[9px] tracking-[0.2em] text-[#8A94A7]">AUCTIONS IN HISTORY</p>
+              <p className="mt-2 text-2xl font-light text-[#946B24]">{auctions.length}</p>
             </div>
           </div>
         </header>
 
-        <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/[0.045] p-4 sm:p-5">
-          <p className="text-[9px] font-semibold tracking-[0.2em] text-[#D7B76A]">READ-ONLY AUCTION HISTORY</p>
-          <p className="mt-2 text-xs leading-6 text-white/50">
-            Catatan ini merupakan riwayat yang sudah tersimpan. Pratinjau penawaran saat ini tidak dikirim, tidak disimpan, dan tidak mengikat.
+        <div className="mt-6 border border-[#E3D5B7] bg-[#FBF8F0] p-4 sm:p-5">
+          <p className="text-[9px] font-semibold tracking-[0.2em] text-[#946B24]">RECORDED AUCTION ACTIVITY</p>
+          <p className="mt-2 text-xs leading-6 text-[#657087]">
+            This page displays recorded bidding activity and published auction outcomes associated with your account.
           </p>
         </div>
 
         {error && (
-          <div className="mt-7 border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-300">
+          <div className="mt-7 border border-[#F2C8C5] bg-[#FFF3F2] p-4 text-sm text-[#B42318]">
             {error}
-            <button onClick={() => void loadActivity()} className="ml-3 underline">Coba lagi</button>
+            <button onClick={() => void loadActivity()} className="ml-3 underline">Try again</button>
           </div>
         )}
 
         {loading ? (
-          <div className="mt-8 space-y-5" aria-label="Memuat aktivitas lelang">
+          <div className="mt-8 space-y-5" aria-label="Loading auction activity">
             {[1, 2, 3].map((item) => (
-              <div key={item} className="animate-pulse border border-white/10 bg-[#202326] p-7">
+              <div key={item} className="animate-pulse border border-[#E3E8F0] bg-white p-7">
                 <div className="h-3 w-36 rounded bg-white/10" />
                 <div className="mt-5 h-6 w-2/3 rounded bg-white/10" />
                 <div className="mt-6 h-20 rounded bg-white/5" />
@@ -141,12 +141,12 @@ export default function AuctionActivityPage() {
             ))}
           </div>
         ) : grouped.length === 0 ? (
-          <div className="mt-8 border border-white/10 bg-[#202326] px-6 py-16 text-center">
-            <p className="text-lg font-light tracking-wider">BELUM ADA AKTIVITAS LELANG</p>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-white/40">
-              Catatan lelang historis yang terkait dengan akun Anda akan tampil di halaman ini jika tersedia.
+          <div className="mt-8 border border-[#E3E8F0] bg-white px-6 py-16 text-center">
+            <p className="text-lg font-light tracking-wider">NO AUCTION ACTIVITY YET</p>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#778399]">
+              Your recorded auction activity will appear here when available.
             </p>
-            <Link href="/auctions" className="mt-7 inline-flex border border-[#D7B76A] px-7 py-4 text-[9px] tracking-[0.2em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">
+            <Link href="/auctions" className="mt-7 inline-flex border border-[#D7B76A] px-7 py-4 text-[9px] tracking-[0.2em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-white">
               EXPLORE AUCTIONS
             </Link>
           </div>
@@ -163,82 +163,82 @@ export default function AuctionActivityPage() {
               const reserveNotMet = auction.status === "ended" && auction.result_status === "reserve_not_met";
 
               return (
-                <article key={auction.id} className="group border border-white/10 bg-[#191f21] p-5 transition duration-300 hover:border-[#D7B76A]/30 sm:p-7 lg:p-8">
-                  <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 sm:flex-row sm:items-start">
+                <article key={auction.id} className="group border border-[#E3E8F0] bg-white p-5 transition duration-300 hover:border-[#D7B76A]/30 sm:p-7 lg:p-8">
+                  <div className="flex flex-col justify-between gap-4 border-b border-[#E3E8F0] pb-5 sm:flex-row sm:items-start">
                     <div>
-                      <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
+                      <p className="text-[9px] tracking-[0.25em] text-[#946B24]">
                         {auction.vehicle?.brand || "PRESTIGE CROWN"}
                       </p>
                       <h2 className="mt-2 text-xl font-light tracking-wider">
                         {auction.vehicle?.name || "Vehicle auction"}
                       </h2>
-                      <p className="mt-2 text-[10px] text-white/35">
+                      <p className="mt-2 text-[10px] text-[#8A94A7]">
                         Auction ID: {auction.id}
                       </p>
                     </div>
-                    <span className={`w-fit border px-3 py-2 text-[9px] tracking-wider ${won ? "border-[#D7B76A]/40 bg-[#D7B76A]/10 text-[#D7B76A]" : lost ? "border-red-400/30 bg-red-400/10 text-red-300" : reserveNotMet ? "border-white/15 text-white/50" : auction.status === "ended" ? "border-white/15 text-white/45" : "border-emerald-400/20 text-emerald-300"}`}>
-                      {won ? "THE WINNER" : lost ? "YOU DID NOT WIN" : reserveNotMet ? "HARGA CADANGAN BELUM TERCAPAI" : auction.status === "ended" ? "SELESAI" : auction.status.toUpperCase()}
+                    <span className={`w-fit border px-3 py-2 text-[9px] tracking-wider ${won ? "border-[#D7B76A]/40 bg-[#FBF8F0] text-[#946B24]" : lost ? "border-[#F2C8C5] bg-[#FFF3F2] text-[#B42318]" : reserveNotMet ? "border-white/15 text-[#657087]" : auction.status === "ended" ? "border-white/15 text-[#657087]" : "border-[#B9DCCB] bg-[#EFFAF4] text-[#176B45]"}`}>
+                      {won ? "THE WINNER" : lost ? "YOU DID NOT WIN" : reserveNotMet ? "RESERVE NOT MET" : auction.status === "ended" ? "ENDED" : auction.status.toUpperCase()}
                     </span>
                   </div>
 
                   <div className="grid gap-5 py-6 sm:grid-cols-2 lg:grid-cols-3">
                     <div>
-                      <p className="text-[9px] tracking-[0.2em] text-white/35">TOTAL PENAWARAN</p>
+                      <p className="text-[9px] tracking-[0.2em] text-[#8A94A7]">TOTAL BIDS</p>
                       <p className="mt-2 text-xl font-light">{auctionBids.length}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] tracking-[0.2em] text-white/35">PENAWARAN TERTINGGI ANDA</p>
-                      <p className="mt-2 text-lg font-light text-[#D7B76A]">{rupiah(highestOwnBid)}</p>
+                      <p className="text-[9px] tracking-[0.2em] text-[#8A94A7]">YOUR HIGHEST BID</p>
+                      <p className="mt-2 text-lg font-light text-[#946B24]">{rupiah(highestOwnBid)}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] tracking-[0.2em] text-white/35">PERIODE LELANG</p>
-                      <p className="mt-2 text-xs text-white/65">{date(auction.start_at)}</p>
-                      <p className="mt-1 text-xs text-white/40">s.d. {date(auction.end_at)}</p>
+                      <p className="text-[9px] tracking-[0.2em] text-[#8A94A7]">AUCTION PERIOD</p>
+                      <p className="mt-2 text-xs text-[#526078]">{date(auction.start_at)}</p>
+                      <p className="mt-1 text-xs text-[#778399]">to {date(auction.end_at)}</p>
                     </div>
                   </div>
 
                   {won ? (
-                    <div className="border-t border-[#D7B76A]/20 bg-[#D7B76A]/[0.07] px-5 py-5">
-                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium text-white">Lanjut ke menu pelunasan</p>
-                      <p className="mt-2 text-xs leading-6 text-white/45">Buka halaman Pelunasan untuk melihat catatan hasil dan status tahap berikutnya.</p>
+                    <div className="border-t border-[#E3D5B7] bg-[#FBF8F0] px-5 py-5">
+                      <p className="text-[9px] tracking-[0.2em] text-[#946B24]">NEXT STEP</p>
+                      <p className="mt-2 text-sm font-medium text-[#172033]">Proceed to settlement</p>
+                      <p className="mt-2 text-xs leading-6 text-[#657087]">Open Settlement to review the result record and the status of the next steps.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <Link href={`/auctions/${auction.id}`} className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">LIHAT HASIL LELANG →</Link>
-                        <Link href="/auctions/settlement" className="inline-flex border border-[#D7B76A] bg-[#D7B76A] px-4 py-3 text-[9px] tracking-[0.15em] text-[#151719] transition hover:bg-transparent hover:text-[#D7B76A]">BUKA MENU PELUNASAN →</Link>
+                        <Link href={`/auctions/${auction.id}`} className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-white">VIEW AUCTION RESULT →</Link>
+                        <Link href="/auctions/settlement" className="inline-flex border border-[#D7B76A] bg-[#D7B76A] px-4 py-3 text-[9px] tracking-[0.15em] text-[#151719] transition hover:bg-transparent hover:text-[#946B24]">OPEN SETTLEMENT →</Link>
                       </div>
                     </div>
                   ) : lost ? (
-                    <div className="border-t border-red-400/15 bg-red-400/[0.04] px-5 py-5">
-                      <p className="text-[9px] tracking-[0.2em] text-red-300">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium text-white">Lihat status deposit dan riwayat lelang</p>
-                      <p className="mt-2 text-xs leading-6 text-white/45">Riwayat penawaran tetap tersimpan. Buka riwayat deposit untuk melihat catatan status pengembalian yang tersedia.</p>
+                    <div className="border-t border-[#F2C8C5] bg-[#FFF3F2] px-5 py-5">
+                      <p className="text-[9px] tracking-[0.2em] text-[#B42318]">NEXT STEP</p>
+                      <p className="mt-2 text-sm font-medium text-[#172033]">Review deposit status and auction history</p>
+                      <p className="mt-2 text-xs leading-6 text-[#657087]">Your bid history remains available. Open deposit history to review any recorded return-status updates.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <Link href={`/auctions/${auction.id}`} className="inline-flex border border-white/20 px-4 py-3 text-[9px] tracking-[0.15em] text-white/70 transition hover:border-[#D7B76A] hover:text-[#D7B76A]">LIHAT HASIL LELANG</Link>
-                        <Link href="/auctions/deposits#deposit-history" className="inline-flex border border-red-300/40 px-4 py-3 text-[9px] tracking-[0.15em] text-red-300 transition hover:bg-red-300 hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link><Link href="/auctions" className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">JELAJAHI LELANG</Link>
+                        <Link href={`/auctions/${auction.id}`} className="inline-flex border border-white/20 px-4 py-3 text-[9px] tracking-[0.15em] text-[#526078] transition hover:border-[#D7B76A] hover:text-[#946B24]">LIHAT HASIL LELANG</Link>
+                        <Link href="/auctions/deposits#deposit-history" className="inline-flex border border-red-300/40 px-4 py-3 text-[9px] tracking-[0.15em] text-[#B42318] transition hover:bg-red-300 hover:text-white">VIEW DEPOSIT HISTORY →</Link><Link href="/auctions" className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-white">EXPLORE AUCTIONS</Link>
                       </div>
                     </div>
                   ) : reserveNotMet ? (
-                    <div className="border-t border-white/10 px-5 py-5">
-                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium text-white">Menunggu pembaruan hasil</p>
-                      <p className="mt-2 text-xs leading-6 text-white/45">Harga cadangan belum tercapai sehingga belum ada pemenang. Lihat riwayat deposit untuk memeriksa catatan status akun.</p>
-                      <Link href="/auctions/deposits#deposit-history" className="mt-4 inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link>
+                    <div className="border-t border-[#E3E8F0] px-5 py-5">
+                      <p className="text-[9px] tracking-[0.2em] text-[#946B24]">NEXT STEP</p>
+                      <p className="mt-2 text-sm font-medium text-[#172033]">Awaiting result update</p>
+                      <p className="mt-2 text-xs leading-6 text-[#657087]">The reserve price was not met, so no winner has been recorded. Check deposit history for the latest account status.</p>
+                      <Link href="/auctions/deposits#deposit-history" className="mt-4 inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-white">VIEW DEPOSIT HISTORY →</Link>
                     </div>
                   ) : null}
 
-                  <div className="border-t border-white/10 pt-5">
-                    <p className="mb-4 text-[9px] tracking-[0.2em] text-white/35">RIWAYAT PENAWARAN ANDA</p>
+                  <div className="border-t border-[#E3E8F0] pt-5">
+                    <p className="mb-4 text-[9px] tracking-[0.2em] text-[#8A94A7]">YOUR BID HISTORY</p>
                     <div className="space-y-3">
                       {auctionBids.map((bid) => (
-                        <div key={bid.id} className="flex flex-col justify-between gap-1 border-b border-white/5 pb-3 last:border-0 sm:flex-row sm:items-center">
+                        <div key={bid.id} className="flex flex-col justify-between gap-1 border-b border-[#EDF0F5] pb-3 last:border-0 sm:flex-row sm:items-center">
                           <span className="text-sm font-medium">{rupiah(bid.amount)}</span>
-                          <span className="text-[10px] text-white/40">{date(bid.created_at)}</span>
+                          <span className="text-[10px] text-[#778399]">{date(bid.created_at)}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <Link href={`/auctions/${auction.id}`} className="mt-5 inline-flex text-[9px] tracking-[0.2em] text-[#D7B76A] transition hover:text-white">
+                  <Link href={`/auctions/${auction.id}`} className="mt-5 inline-flex text-[9px] tracking-[0.2em] text-[#946B24] transition hover:text-[#172033]">
                     VIEW AUCTION DETAILS →
                   </Link>
                 </article>
