@@ -1400,7 +1400,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setCompareOpen(true)}
-                    className="min-h-11 bg-[#8B6828] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-white transition hover:bg-[#1D469F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6828]"
+                    className="min-h-11 bg-[#8B6828] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-white transition hover:bg-[#73551F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6828]"
                   >
                     COMPARE VEHICLES
                   </button>
