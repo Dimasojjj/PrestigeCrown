@@ -2,6 +2,7 @@
   "use client";
 
   import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
   import PaymentProofReview from "./PaymentProofReview";
 
   type Message = {
@@ -119,6 +120,10 @@
     adminNote: initialAdminNote,
   }: RequestCardProps) {
     const [status, setStatus] = useState(initialStatus || "pending");
+    const router = useRouter();
+    const [workflowType, setWorkflowType] = useState(enquiryType || "other");
+    const [driverAgeConfirmed, setDriverAgeConfirmed] = useState(driverEligibilityConfirmed === true);
+    const [driverLicenceConfirmed, setDriverLicenceConfirmed] = useState(driverLicenseConfirmed === true);
     const [approvalStatus, setApprovalStatus] = useState(initialApprovalStatus || "pending");
     const [appointment, setAppointment] = useState(scheduledAt?.slice(0, 16) || "");
     const [inspectionFee, setInspectionFee] = useState(inspectionFeeAmount == null ? "" : String(inspectionFeeAmount));
@@ -135,7 +140,7 @@
     const [adminNote, setAdminNote] = useState(initialAdminNote || "");
     const [savingWorkflow, setSavingWorkflow] = useState(false);
     const displayStatusLabels: Record<string, string> =
-      enquiryType === "test_drive"
+      workflowType === "test_drive"
         ? {
             pending: "Awaiting confirmation",
             processing: "Approved",
@@ -317,25 +322,48 @@ useEffect(() => {
 
     async function saveWorkflow() {
       if (category !== "enquiry" || savingWorkflow) return;
-      if (enquiryType === "test_drive" && approvalStatus === "approved") {
-        if (driverEligibilityConfirmed !== true || driverLicenseConfirmed !== true) {
-          setError("The intended driver must meet the legal age requirement and hold a valid driving licence.");
+      const isWorkflowTransfer = workflowType !== enquiryType;
+      if (isWorkflowTransfer && workflowType === "test_drive") {
+        if (!driverAgeConfirmed || !driverLicenceConfirmed) {
+          setError("Confirm the customer's legal driving eligibility and valid licence from the Concierge conversation first.");
           return;
         }
         if (!appointment) {
-          setError("Set the test-drive appointment date and time before approving this request.");
+          setError("Set the proposed Test Drive date and time before moving this conversation.");
           return;
         }
       }
-      const nextRequestStatus = enquiryType === "test_drive"
+      if (isWorkflowTransfer && workflowType === "purchase_intention") {
+        if (approvalStatus !== "approved" || !Number.isSafeInteger(Number(dpValue)) || Number(dpValue) <= 0) {
+          setError("Approve the agreed purchase and enter the down payment amount before moving this conversation.");
+          return;
+        }
+      }
+      if (workflowType === "test_drive" && approvalStatus === "approved") {
+        if (!driverAgeConfirmed || !driverLicenceConfirmed) {
+          setError("The customer must confirm legal driving eligibility and a valid driving licence.");
+          return;
+        }
+        if (!appointment) {
+          setError("Set the Test Drive date and time before approving this request.");
+          return;
+        }
+      }
+      const nextRequestStatus = workflowType === "test_drive"
         ? status === "completed" || status === "cancelled"
           ? status
           : approvalStatus === "rejected"
             ? "cancelled"
             : approvalStatus === "approved"
-              ? appointment ? "replied" : "processing"
+              ? "replied"
               : "pending"
         : status;
+      const nextDpPaymentStatus =
+        workflowType === "purchase_intention" &&
+        Number(dpValue) > 0 &&
+        ["not_required", "rejected"].includes(dpPayment)
+          ? "pending"
+          : dpPayment;
       setSavingWorkflow(true);
       setError("");
       setSuccessMessage("");
@@ -348,12 +376,17 @@ useEffect(() => {
             category,
             status: nextRequestStatus,
             workflow: {
+              ...(isWorkflowTransfer ? { enquiry_type: workflowType } : {}),
+              ...(workflowType === "test_drive" ? {
+                driver_eligibility_confirmed: driverAgeConfirmed,
+                driver_license_confirmed: driverLicenceConfirmed,
+              } : {}),
               approval_status: approvalStatus,
               scheduled_at: appointment ? new Date(appointment).toISOString() : null,
               inspection_fee_amount: inspectionFee === "" ? null : Number(inspectionFee),
               inspection_payment_status: inspectionPayment,
               dp_amount: dpValue === "" ? null : Number(dpValue),
-              dp_payment_status: dpPayment,
+              dp_payment_status: nextDpPaymentStatus,
               final_payment_amount: finalPaymentValue === "" ? null : Number(finalPaymentValue),
               final_payment_due_at: finalPaymentDue ? new Date(finalPaymentDue).toISOString() : null,
               handover_scheduled_at: handoverAppointment ? new Date(handoverAppointment).toISOString() : null,
@@ -372,7 +405,9 @@ useEffect(() => {
           setFinalPayment("not_required");
         }
         if (nextRequestStatus !== status) setStatus(nextRequestStatus);
-        setSuccessMessage("Concierge workflow saved.");
+        setDpPayment(nextDpPaymentStatus);
+        setSuccessMessage(isWorkflowTransfer ? "Conversation moved to the selected workflow." : "Concierge workflow saved.");
+        router.refresh();
       } catch (err) {
         setError(err instanceof Error ? err.message : "Unable to save workflow.");
       } finally {
@@ -473,21 +508,47 @@ useEffect(() => {
           <p className="mt-3 text-xs text-emerald-300">{successMessage}</p>
         )}
 
-        {!isConfiguration && ["vehicle_inspection", "test_drive", "purchase_intention"].includes(enquiryType || "") && (
+        {!isConfiguration && !["test_drive", "purchase_intention"].includes(enquiryType || "") && (
+          <section className="mt-5 grid gap-4 border border-white/10 bg-[#171D20] p-4 sm:grid-cols-[minmax(0,1fr)_minmax(220px,280px)] sm:items-end">
+            <div>
+              <p className="text-[10px] font-semibold tracking-[0.16em] text-[#E0CCA0]">CONCIERGE HANDOFF</p>
+              <h4 className="mt-1 text-sm font-semibold text-white">Move this conversation into a workflow</h4>
+              <p className="mt-1 max-w-xl text-xs leading-5 text-white/65">
+                After the customer agrees in Concierge, move the same conversation to Test Drive or Vehicle Purchase & DP. The conversation history stays attached.
+              </p>
+            </div>
+            <label className="block text-xs text-white/75">
+              Workflow destination
+              <select
+                value={workflowType}
+                onChange={(event) => setWorkflowType(event.target.value)}
+                className="mt-2 min-h-11 w-full border border-white/20 bg-[#101416] px-3 py-2.5 text-sm text-white"
+              >
+                <option value={enquiryType}>{(enquiryType || "other").replaceAll("_", " ")}</option>
+                <option value="test_drive">Test Drive</option>
+                <option value="purchase_intention">Vehicle Purchase & DP</option>
+              </select>
+            </label>
+          </section>
+        )}
+
+        {!isConfiguration && ["vehicle_inspection", "test_drive", "purchase_intention"].includes(workflowType || "") && (
           <section className="mt-5 rounded-xl border border-[#C5A66A]/20 bg-[#101416] p-4 sm:p-5">
             <div className="mb-4">
               <p className="text-[10px] tracking-[0.18em] text-[#C5A66A]">REQUEST WORKFLOW</p>
               <h4 className="mt-1 text-sm font-semibold text-white">
-                {enquiryType === "vehicle_inspection" ? "Vehicle Inspection" : enquiryType === "test_drive" ? "Test Drive Appointment" : "Vehicle Purchase & DP"}
+                {workflowType === "vehicle_inspection" ? "Vehicle Inspection" : workflowType === "test_drive" ? "Test Drive Appointment" : "Vehicle Purchase & DP"}
               </h4>
-              {enquiryType === "test_drive" && (
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  <p className="rounded-lg border border-white/10 bg-[#202527] px-3 py-2 text-xs text-white/70">
-                    Legal age requirement: <span className={driverEligibilityConfirmed ? "text-emerald-300" : "text-amber-200"}>{driverEligibilityConfirmed ? "Confirmed" : "Not confirmed"}</span>
-                  </p>
-                  <p className="rounded-lg border border-white/10 bg-[#202527] px-3 py-2 text-xs text-white/70">
-                    Valid driving licence: <span className={driverLicenseConfirmed ? "text-emerald-300" : "text-amber-200"}>{driverLicenseConfirmed ? "Confirmed" : "Not confirmed"}</span>
-                  </p>
+              {workflowType === "test_drive" && (
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <label className="flex items-start gap-2 border border-white/10 bg-[#202527] p-3 text-xs leading-5 text-white/80">
+                    <input type="checkbox" checked={driverAgeConfirmed} onChange={(event) => setDriverAgeConfirmed(event.target.checked)} className="mt-1 accent-[#C5A66A]" />
+                    <span>Customer confirmed they meet the legal age requirement for driving.</span>
+                  </label>
+                  <label className="flex items-start gap-2 border border-white/10 bg-[#202527] p-3 text-xs leading-5 text-white/80">
+                    <input type="checkbox" checked={driverLicenceConfirmed} onChange={(event) => setDriverLicenceConfirmed(event.target.checked)} className="mt-1 accent-[#C5A66A]" />
+                    <span>Customer confirmed they hold a valid driving licence.</span>
+                  </label>
                 </div>
               )}
             </div>
@@ -500,21 +561,21 @@ useEffect(() => {
               <label className="text-xs text-white/55">Appointment date & time
                 <input type="datetime-local" value={appointment} onChange={(event) => setAppointment(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" />
               </label>
-              {enquiryType === "vehicle_inspection" && <label className="text-xs text-white/55">Inspection fee (IDR)
+              {workflowType === "vehicle_inspection" && <label className="text-xs text-white/55">Inspection fee (IDR)
                 <input type="number" min="0" step="1" value={inspectionFee} onChange={(event) => setInspectionFee(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set inspection fee" />
               </label>}
-              {enquiryType === "vehicle_inspection" && <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
+              {workflowType === "vehicle_inspection" && <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
                 <p className="text-xs text-white/45">Inspection payment status</p>
                 <p className="mt-2 text-sm text-white">{inspectionPayment.replaceAll("_", " ")}</p>
               </div>}
-              {enquiryType === "purchase_intention" && <label className="text-xs text-white/55">Down payment (IDR)
+              {workflowType === "purchase_intention" && <label className="text-xs text-white/55">Down payment (IDR)
                 <input type="number" min="0" step="1" value={dpValue} onChange={(event) => setDpValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set DP amount" />
               </label>}
-              {enquiryType === "purchase_intention" && <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
+              {workflowType === "purchase_intention" && <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
                 <p className="text-xs text-white/45">Down payment status</p>
                 <p className="mt-2 text-sm text-white">{dpPayment.replaceAll("_", " ")}</p>
               </div>}
-              {enquiryType === "purchase_intention" && <>
+              {workflowType === "purchase_intention" && <>
                 <label className="text-xs text-white/55">Final payment (IDR)
                   <input type="number" min="0" step="1" value={finalPaymentValue} onChange={(event) => setFinalPaymentValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set final payment amount" />
                 </label>
@@ -531,14 +592,14 @@ useEffect(() => {
                 <textarea rows={3} maxLength={2000} value={adminNote} onChange={(event) => setAdminNote(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Add requirements or customer follow-up notes..." />
               </label>
             </div>
-            {(enquiryType === "vehicle_inspection" || enquiryType === "purchase_intention") && (
+            {(workflowType === "vehicle_inspection" || workflowType === "purchase_intention") && (
               <div className="mt-4 grid gap-3 lg:grid-cols-2">
-                {enquiryType === "vehicle_inspection" && <PaymentProofReview enquiryId={id} paymentType="inspection_fee" onReviewed={setInspectionPayment} />}
-                {enquiryType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" onReviewed={(next) => { setDpPayment(next); if (next === "verified" && Number(finalPaymentValue) > 0) setFinalPayment("pending"); }} />}
-                {enquiryType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="final_payment" onReviewed={setFinalPayment} />}
+                {workflowType === "vehicle_inspection" && <PaymentProofReview enquiryId={id} paymentType="inspection_fee" onReviewed={setInspectionPayment} />}
+                {workflowType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" onReviewed={(next) => { setDpPayment(next); if (next === "verified" && Number(finalPaymentValue) > 0) setFinalPayment("pending"); }} />}
+                {workflowType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="final_payment" onReviewed={setFinalPayment} />}
               </div>
             )}
-            {enquiryType === "purchase_intention" && <div className="mt-4 rounded-lg border border-white/10 bg-[#202527] p-4">
+            {workflowType === "purchase_intention" && <div className="mt-4 rounded-lg border border-white/10 bg-[#202527] p-4">
               <p className="text-[10px] tracking-[0.16em] text-[#C5A66A]">VEHICLE HANDOVER</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <label className="text-xs text-white/55">Handover status
@@ -624,7 +685,7 @@ useEffect(() => {
                 <div className="rounded-lg border border-white/[0.06] bg-[#101416] p-4">
                   <p className="text-[10px] text-white/35">ENQUIRY TYPE</p>
                   <p className="mt-2 text-sm capitalize text-white">
-                    {enquiryType === "test_drive" ? "Test drive schedule" : enquiryType?.replaceAll("_", " ") || "Not specified"}
+                    {workflowType === "test_drive" ? "Test drive schedule" : workflowType?.replaceAll("_", " ") || "Not specified"}
                   </p>
                 </div>
               )}
