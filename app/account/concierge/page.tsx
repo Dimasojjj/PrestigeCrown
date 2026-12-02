@@ -260,6 +260,7 @@ const loadData = useCallback(async (silent = false) => {
   useEffect(() => {
     const requestedWorkflow = new URLSearchParams(window.location.search).get("type");
     if (requestedWorkflow === "test_drive" || requestedWorkflow === "purchase_intention") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- workflow view is derived from the URL after mount.
       setWorkflowFilter(requestedWorkflow);
     }
   }, []);
