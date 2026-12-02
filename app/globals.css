@@ -2700,3 +2700,39 @@ a:hover .pc-brand-submark {
   outline: 2px solid #D8C49A;
   outline-offset: 3px;
 }
+
+
+/* GLOBAL ACTION CONTRAST — also covers standalone admin routes outside .pc-admin */
+:where(button, a, [role="button"])[class*="bg-[#101416]"],
+:where(button, a, [role="button"])[class*="bg-[#171817]"],
+:where(button, a, [role="button"])[class*="bg-[#17191b]"],
+:where(button, a, [role="button"])[class*="bg-[#171D20]"],
+:where(button, a, [role="button"])[class*="bg-[#202527]"],
+:where(button, a, [role="button"])[class*="bg-[#252D30]"],
+:where(button, a, [role="button"])[class*="bg-[#0d0d0d]"],
+:where(button, a, [role="button"])[class*="bg-[#080808]"],
+:where(button, a, [role="button"])[class*="bg-black"] {
+  color: #FCFAF5 !important;
+}
+
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#C5A66A]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#D8C49A]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b3975c]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b49768]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b49a62]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#9b8055]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#a48754]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#a18a5c]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#c5a46d]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#dec18e]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#e7ca82]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#E8D09A]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#F0D69B]"] {
+  color: #101416 !important;
+}
+
+/* Deep bronze hover surfaces retain a light label for readable contrast. */
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#806a3d]"],
+:where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#75613d]"] {
+  color: #FCFAF5 !important;
+}
