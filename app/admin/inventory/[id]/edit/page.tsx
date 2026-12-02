@@ -160,7 +160,7 @@ function UploadSlot({
       >
         <div>
           <p className="text-[9px] font-semibold tracking-[.18em]">
-            GAMBAR {index + 1}
+            IMAGE {index + 1}
           </p>
           <p
             className={`mt-1 text-[10px] ${
@@ -168,7 +168,7 @@ function UploadSlot({
             }`}
           >
             {index === 0
-              ? "FOTO UTAMA — SHOP COVER"
+              ? "PRIMARY IMAGE — SHOP COVER"
               : "VEHICLE GALLERY"}
           </p>
         </div>
@@ -1034,8 +1034,8 @@ function EditVehicleAdminContent() {
               role="status"
               className={`mb-5 border px-4 py-3 text-sm leading-6 ${
                 feedback.type === "success"
-                  ? "border-[#a8bba6] bg-[#f1f6ef] text-[#355a36]"
-                  : "border-[#d8aaa3] bg-[#fbf1ef] text-[#963f35]"
+                  ? "border-[#D8E8DE] bg-[#EFF6F1] text-[#47765A]"
+                  : "border-[#E8D7D3] bg-[#F9F1EF] text-[#985B50]"
               }`}
             >
               {feedback.message}
