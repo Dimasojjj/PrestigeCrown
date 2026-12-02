@@ -114,12 +114,12 @@ function VehicleRows({ vehicles }: { vehicles: DashboardVehicle[] }) {
   }
 
   return (
-    <div className="divide-y divide-[#E1DED5]">
+    <div className="divide-y divide-[#EDF0F5]">
       {vehicles.map((vehicle) => (
         <Link
           key={vehicle.id}
           href={`/admin/inventory/${vehicle.id}`}
-          className="group grid grid-cols-[88px_minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 transition-colors hover:bg-[#F7F5EF] sm:grid-cols-[104px_minmax(0,1fr)_auto]"
+          className="group grid grid-cols-[88px_minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 transition-colors hover:bg-[#F4F7FF] sm:grid-cols-[104px_minmax(0,1fr)_auto]"
         >
           <div className="aspect-[4/3] overflow-hidden bg-[#E5E1D8]">
             {vehicle.image ? (
@@ -181,7 +181,7 @@ export default function AdminCommandCenter({
     >
         <div className="px-4 pb-12 pt-5 sm:px-7 lg:px-10 lg:pt-8">
 
-          <section className="relative isolate overflow-hidden border border-[#E6EAF1] bg-white px-5 py-7 text-[#172033] sm:px-8 sm:py-9 lg:px-10">
+          <section className="relative isolate overflow-hidden border border-[#E6EAF1] bg-white px-5 py-7 text-[#172033] shadow-[0_18px_55px_rgba(23,32,51,.05)] sm:px-8 sm:py-9 lg:px-10">
             <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-[#2457C5]/12" />
             <div className="pointer-events-none absolute -right-5 -top-12 h-52 w-52 rounded-full border border-[#2457C5]/10" />
             <div className="relative grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(250px,.62fr)] lg:items-end">
@@ -190,8 +190,8 @@ export default function AdminCommandCenter({
                 <h2 className="mt-3 max-w-2xl text-3xl font-medium leading-[1.08] tracking-[-.04em] sm:text-4xl lg:text-5xl">Good vehicles deserve<br className="hidden sm:block" /> a considered experience.</h2>
                 <p className="mt-4 max-w-xl text-sm leading-6 text-[#7A8496]">Monitor the collection, respond to customers, and oversee showroom activity from one workspace.</p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/admin/inventory/new" className="inline-flex min-h-12 items-center gap-3 bg-[#2457C5] px-5 text-xs font-semibold text-[#101416] transition-colors hover:bg-[#D8C49A]">Add vehicle <Icon name="plus" size={16} /></Link>
-                  <Link href="/admin/3d-models" className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-medium text-white transition-colors hover:border-[#2457C5] hover:text-[#2457C5]">Manage 3D models <Icon name="cube" size={16} /></Link>
+                  <Link href="/admin/inventory/new" className="inline-flex min-h-12 items-center gap-3 bg-[#2457C5] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#1D49A8]">Add vehicle <Icon name="plus" size={16} /></Link>
+                  <Link href="/admin/3d-models" className="inline-flex min-h-12 items-center gap-3 border border-[#D9E1F0] px-5 text-xs font-medium text-[#34415A] transition-colors hover:border-[#2457C5] hover:bg-[#F4F7FF] hover:text-[#2457C5]">Manage 3D models <Icon name="cube" size={16} /></Link>
                 </div>
               </div>
               <div className="relative min-h-[230px] overflow-hidden border border-[#E6EAF1] bg-[#EAF0FF] lg:min-h-[260px]">
@@ -203,11 +203,11 @@ export default function AdminCommandCenter({
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center text-white/30"><Icon name="inventory" size={42} /></div>
+                  <div className="absolute inset-0 flex items-center justify-center text-[#A7B4CC]"><Icon name="inventory" size={42} /></div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#101416] via-[#101416]/45 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101416]/95 via-[#101416]/35 to-transparent" />
                 <div className="absolute inset-x-5 bottom-5">
-                  <div className="flex items-center justify-between gap-3 text-[10px] text-[#7A8496]">
+                  <div className="flex items-center justify-between gap-3 text-[10px] text-white/75">
                     <span>Latest addition</span>
                     <span>{inventory.recentVehicles[0] ? statusLabel(inventory.recentVehicles[0].status) : "Inventory preview"}</span>
                   </div>
@@ -216,10 +216,10 @@ export default function AdminCommandCenter({
                       ? `${inventory.recentVehicles[0].brand} ${inventory.recentVehicles[0].name}`
                       : "Your collection starts here"}
                   </h3>
-                  <div className="mt-3 flex flex-wrap items-end justify-between gap-3 border-t border-[#E6EAF1] pt-3">
+                  <div className="mt-3 flex flex-wrap items-end justify-between gap-3 border-t border-white/20 pt-3">
                     <div>
-                      <p className="text-[10px] text-[#7A8496]">Inventory value</p>
-                      <p className="mt-1 text-sm font-semibold text-[#F3F0E8]">{operations.connected ? formatPrice(operations.inventoryValue) : "—"}</p>
+                      <p className="text-[10px] text-white/65">Inventory value</p>
+                      <p className="mt-1 text-sm font-semibold text-white">{operations.connected ? formatPrice(operations.inventoryValue) : "—"}</p>
                     </div>
                     {inventory.recentVehicles[0] ? (
                       <Link href={`/admin/inventory/${inventory.recentVehicles[0].id}`} className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#2457C5] hover:underline">Open record <Icon name="arrow" size={15} /></Link>
@@ -239,7 +239,7 @@ export default function AdminCommandCenter({
                 ["inventory", "Inventory"],
                 ["customers", "Customer activity"],
               ] as const).map(([key, label]) => (
-                <button key={key} id={`dashboard-tab-${key}`} type="button" role="tab" aria-controls="dashboard-panel" aria-selected={activeView === key} onClick={() => setActiveView(key)} className={`min-h-11 border px-4 text-xs font-semibold transition-colors ${activeView === key ? "border-[#171D20] bg-[#2457C5] text-white" : "border-[#E6EAF1] bg-white text-[#7A8496] hover:border-[#2457C5] hover:text-[#172033]"}`}>
+                <button key={key} id={`dashboard-tab-${key}`} type="button" role="tab" aria-controls="dashboard-panel" aria-selected={activeView === key} onClick={() => setActiveView(key)} className={`min-h-11 border px-4 text-xs font-semibold transition-colors ${activeView === key ? "border-[#2457C5] bg-[#2457C5] text-white" : "border-[#E6EAF1] bg-white text-[#7A8496] hover:border-[#2457C5] hover:text-[#172033]"}`}>
                   {label}
                 </button>
               ))}
@@ -249,10 +249,10 @@ export default function AdminCommandCenter({
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {metrics.map((metric) => (
-              <article key={metric.label} className="pc-card-interactive group bg-white p-5 transition-colors hover:border-[#8B6E3F]">
+              <article key={metric.label} className="pc-card-interactive group bg-white p-5 transition-colors hover:border-[#2457C5]">
                 <div className="flex items-center justify-between">
                   <p className="text-xs text-[#7A8496]">{metric.label}</p>
-                  <span className="text-[#9B7B43]"><Icon name={metric.icon} size={18} /></span>
+                  <span className="text-[#2457C5]"><Icon name={metric.icon} size={18} /></span>
                 </div>
                 <p className="mt-5 text-3xl font-semibold tracking-[-.04em] tabular-nums transition-transform duration-300 group-hover:translate-x-1">{metric.value}</p>
                 <p className="mt-2 text-xs leading-5 text-[#7A8496]">{metric.note}</p>
@@ -309,11 +309,11 @@ export default function AdminCommandCenter({
                   <Link href="/admin/concierge" className="mt-4 inline-flex min-h-11 w-full items-center justify-between border border-[#E6EAF1] px-4 text-xs font-semibold transition-colors hover:border-[#2457C5] hover:bg-[#F4F6FA]">Open Concierge <Icon name="arrow" size={16} /></Link>
                 </section>
 
-                <section className="bg-[#EAF0FF] p-5 text-[#FCFAF5] sm:p-6">
-                  <p className="text-xs text-[#2457C5]">Auction Management</p>
+                <section className="border border-[#D9E4FA] bg-[#F4F7FF] p-5 text-[#172033] sm:p-6">
+                  <p className="text-xs font-semibold text-[#2457C5]">Auction Management</p>
                   <h3 className="mt-2 text-xl font-medium">Session overview</h3>
                   <div className="mt-5 flex items-end justify-between border-b border-[#E6EAF1] pb-4"><span className="text-xs text-[#7A8496]">Live sessions</span><strong className="text-3xl tabular-nums">{operations.connected ? operations.liveAuctions : "—"}</strong></div>
-                  <div className="mt-4 flex items-center justify-between text-xs"><span className="text-[#7A8496]">Recorded bids</span><strong className="tabular-nums">{operations.connected ? operations.totalBids : "—"}</strong></div>
+                  <div className="mt-4 flex items-center justify-between text-xs"><span className="text-[#647087]">Recorded bids</span><strong className="tabular-nums">{operations.connected ? operations.totalBids : "—"}</strong></div>
                   <Link href="/admin/auctions" className="mt-5 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#2457C5] hover:underline">Manage auction sessions <Icon name="arrow" size={15} /></Link>
                 </section>
               </div>
