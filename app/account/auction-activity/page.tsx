@@ -177,7 +177,7 @@ export default function AuctionActivityPage() {
                       </p>
                     </div>
                     <span className={`w-fit border px-3 py-2 text-[9px] tracking-wider ${won ? "border-[#D7B76A]/40 bg-[#FBF8F0] text-[#946B24]" : lost ? "border-[#F2C8C5] bg-[#FFF3F2] text-[#B42318]" : reserveNotMet ? "border-[#DCE2EC] text-[#657087]" : auction.status === "ended" ? "border-[#DCE2EC] text-[#657087]" : "border-[#B9DCCB] bg-[#EFFAF4] text-[#176B45]"}`}>
-                      {won ? "THE WINNER" : lost ? "YOU DID NOT WIN" : reserveNotMet ? "RESERVE NOT MET" : auction.status === "ended" ? "ENDED" : auction.status.replaceAll("_", " ").toUpperCase()}
+                      {won ? "THE WINNER" : lost ? "YOU DID NOT WIN" : reserveNotMet ? "RESERVE NOT MET" : auction.status === "ended" ? "ENDED" : auction.status.replace(/_/g, " ").toUpperCase()}
                     </span>
                   </div>
 
