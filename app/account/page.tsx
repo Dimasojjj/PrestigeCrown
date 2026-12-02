@@ -202,7 +202,7 @@ export default function CustomerAccountPage() {
 
         <button
           onClick={loadAccount}
-          className="border border-[#D8E2F6] px-6 py-3 text-xs tracking-widest text-[#2457C5] transition hover:bg-[#2457C5] hover:text-white"
+          className="border border-[#F1E8D7] px-6 py-3 text-xs tracking-widest text-[#8B6828] transition hover:bg-[#8B6828] hover:text-white"
         >
           TRY AGAIN
         </button>
@@ -275,7 +275,7 @@ export default function CustomerAccountPage() {
             <div className="flex items-center gap-5">
               <Link
                 href="/shop"
-                className="hidden text-[10px] tracking-[0.2em] text-[#657087] transition hover:text-[#2457C5] sm:block"
+                className="hidden text-[10px] tracking-[0.2em] text-[#657087] transition hover:text-[#8B6828] sm:block"
               >
                 SHOWROOM
               </Link>
@@ -283,7 +283,7 @@ export default function CustomerAccountPage() {
               <button
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="border border-[#DCE2EC] px-4 py-2 text-[9px] tracking-[0.2em] text-[#526078] transition hover:border-[#2457C5] hover:text-[#2457C5]"
+                className="border border-[#DCE2EC] px-4 py-2 text-[9px] tracking-[0.2em] text-[#526078] transition hover:border-[#8B6828] hover:text-[#8B6828]"
               >
                 {loggingOut ? "SIGNING OUT..." : "SIGN OUT"}
               </button>
@@ -418,7 +418,7 @@ export default function CustomerAccountPage() {
               <div className="space-y-4">
                 <Link
                   href="/wishlist"
-                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#2457C5]/60"
+                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#8B6828]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Wishlist</p>
@@ -433,7 +433,7 @@ export default function CustomerAccountPage() {
 
                 <Link
                   href="/shop"
-                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#2457C5]/60"
+                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#8B6828]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">
@@ -450,7 +450,7 @@ export default function CustomerAccountPage() {
 
                 <Link
                   href="/auctions/account"
-                  className="group flex items-center justify-between border border-[#E3D5B7] bg-[#FBF8F0] p-6 transition hover:border-[#2457C5]/70"
+                  className="group flex items-center justify-between border border-[#E3D5B7] bg-[#FBF8F0] p-6 transition hover:border-[#8B6828]/70"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Auction Center</p>
@@ -463,7 +463,7 @@ export default function CustomerAccountPage() {
 
                 <Link
                   href="/account/auction-activity"
-                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#2457C5]/60"
+                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#8B6828]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Auction Activity</p>
@@ -476,7 +476,7 @@ export default function CustomerAccountPage() {
 
                 <Link
                   href="/account/concierge?type=test_drive"
-                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#2457C5]/60"
+                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#8B6828]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Test Drive</p>
@@ -489,7 +489,7 @@ export default function CustomerAccountPage() {
 
                 <Link
                   href="/account/concierge?type=purchase_intention"
-                  className="group flex items-center justify-between border border-[#E3D5B7] bg-[#FBF8F0] p-6 transition hover:border-[#2457C5]/70"
+                  className="group flex items-center justify-between border border-[#E3D5B7] bg-[#FBF8F0] p-6 transition hover:border-[#8B6828]/70"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Vehicle Purchase & DP</p>
@@ -502,7 +502,7 @@ export default function CustomerAccountPage() {
 
                 <Link
                   href="/account/concierge"
-                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#2457C5]/60"
+                  className="group flex items-center justify-between border border-[#E3E8F0] bg-white p-6 transition hover:border-[#8B6828]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Concierge & Support</p>
