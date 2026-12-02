@@ -167,7 +167,7 @@ export default function DepositVerificationClient() {
           placeholder="Search participants or vehicles..."
           className="min-w-0 flex-1 border border-black/10 bg-white px-4 py-3 text-xs outline-none focus:border-[#b49768]" />
         <button onClick={() => loadDeposits(true)} disabled={refreshing}
-          className="border border-[#171817] bg-[#171817] px-5 py-3 text-[9px] tracking-[0.15em] text-white transition hover:border-[#b49768] hover:bg-[#b49768] disabled:opacity-50">
+          className="border border-[#171817] bg-[#171817] px-5 py-3 text-[9px] tracking-[0.15em] text-white transition hover:border-[#b49768] hover:bg-[#b49768] hover:text-[#101416] disabled:opacity-50">
           {refreshing ? "LOADING..." : "REFRESH"}
         </button>
       </div>
@@ -226,14 +226,14 @@ export default function DepositVerificationClient() {
                   <div className="flex flex-wrap gap-2 lg:justify-end">
                     {deposit.proof_url ? (
                       <a href={deposit.proof_url} target="_blank" rel="noreferrer"
-                        className="border border-black/15 px-4 py-3 text-[9px] tracking-wider transition hover:border-[#b49768] hover:bg-[#b49768] hover:text-white">
+                        className="border border-black/15 px-4 py-3 text-[9px] tracking-wider transition hover:border-[#b49768] hover:bg-[#b49768] hover:text-[#101416]">
                         VIEW PAYMENT PROOF
                       </a>
                     ) : <span className="self-center text-[9px] text-black/35">NO ATTACHMENT</span>}
                     {waiting && (
                       <>
                         <button onClick={() => review(deposit.id, "approve")} disabled={workingId === deposit.id}
-                          className="border border-[#9a8050] bg-[#9a8050] px-4 py-3 text-[9px] tracking-wider text-white transition hover:bg-[#75613d] disabled:opacity-50">
+                          className="border border-[#9a8050] bg-[#9a8050] px-4 py-3 text-[9px] font-semibold tracking-wider text-[#101416] transition hover:bg-[#75613d] hover:text-white disabled:opacity-50">
                           {workingId === deposit.id ? "PROCESSING..." : "APPROVE"}
                         </button>
                         <button onClick={() => review(deposit.id, "reject")} disabled={workingId === deposit.id}
