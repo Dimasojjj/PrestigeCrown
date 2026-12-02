@@ -71,7 +71,7 @@ export default function AdminMobileNavigation({
         aria-expanded={open}
         aria-controls="admin-mobile-navigation"
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-11 w-full items-center justify-between border border-white/15 px-4 text-[9px] font-semibold tracking-[0.18em] text-white/85 transition-colors hover:border-[#C5A66A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
+        className="flex min-h-11 w-full items-center justify-between border border-[#DDD8CC] bg-white px-4 text-[9px] font-semibold tracking-[0.18em] text-[#202527] transition-colors hover:border-[#C5A66A] hover:bg-[#FBF8F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6828]"
       >
         <span>Admin navigation</span>
         <span className="text-[#C5A66A]">{open ? "Close" : "Open"}</span>
@@ -134,7 +134,7 @@ export default function AdminMobileNavigation({
               />
             </label>
 
-            <nav aria-label="Tautan administrasi" className="mt-4 grid gap-1">
+            <nav aria-label="Administration links" className="mt-4 grid gap-1">
               {filteredItems.map((item) => (
                 <Link
                   key={item.href}
