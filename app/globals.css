@@ -2664,3 +2664,39 @@ a:hover .pc-brand-submark {
 .pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#a48754]"] {
   color: #101416 !important;
 }
+
+
+/* BUTTON CONTRAST AUDIT — legacy admin action palettes */
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#101416]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#171D20]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#171714]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#171817]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#17191b]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#252D30]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#202527]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#806a3d]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#75613d]"] {
+  color: #FCFAF5 !important;
+}
+
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#C5A66A]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#D8C49A]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b3975c]"],
+.pc-admin :where(button, a, [role="hover"]):is(:hover, :focus-visible)[class*="hover:bg-[#b49768]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b49a62]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#9b8055]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#a48754]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#806a3d]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#75613d]"] {
+  color: #101416 !important;
+}
+
+.pc-admin :where(button, a, [role="button"]):disabled,
+.pc-admin :where(button, a[aria-disabled="true"], [role="button"][aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+
+.pc-site-header :where(button, a):focus-visible {
+  outline: 2px solid #D8C49A;
+  outline-offset: 3px;
+}
