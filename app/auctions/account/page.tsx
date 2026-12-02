@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createSupabaseAuthServer } from "@/lib/supabase/auth-server";
@@ -12,7 +13,7 @@ const sections = [
   { title: "Crown Concierge", eyebrow: "06 / ASSISTANCE", description: "Hubungi tim PRESTIGE CROWN untuk bantuan dan pertanyaan seputar showroom.", href: "/account/concierge", action: "CONTACT CONCIERGE", mark: "✳" },
 ];
 
-export default async function CustomerAuctionCenterPage() {
+async function CustomerAuctionCenterContent() {
   await connection();
   const supabase = await createSupabaseAuthServer();
   const { data: { user }, error } = await supabase.auth.getUser();
@@ -62,5 +63,36 @@ export default async function CustomerAuctionCenterPage() {
         </footer>
       </div>
     </main>
+  );
+}
+
+
+function CustomerAuctionCenterSkeleton() {
+  return (
+    <main className="min-h-screen bg-[#101416] px-5 pb-14 pt-8 text-[#F4F2EC] sm:px-8 sm:pt-12 lg:px-14">
+      <div className="mx-auto max-w-[1440px] animate-pulse">
+        <div className="h-3 w-32 bg-white/10" />
+        <div className="mt-12 h-14 max-w-xl bg-white/10" />
+        <div className="mt-5 h-4 max-w-2xl bg-white/5" />
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {[1, 2, 3, 4, 5, 6].map((item) => (
+            <div key={item} className="min-h-[220px] border border-white/10 bg-[#191f21] p-6">
+              <div className="h-3 w-24 bg-white/10" />
+              <div className="mt-12 h-6 w-2/3 bg-white/10" />
+              <div className="mt-5 h-3 w-full bg-white/5" />
+              <div className="mt-3 h-3 w-4/5 bg-white/5" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
+
+export default function CustomerAuctionCenterPage() {
+  return (
+    <Suspense fallback={<CustomerAuctionCenterSkeleton />}>
+      <CustomerAuctionCenterContent />
+    </Suspense>
   );
 }
