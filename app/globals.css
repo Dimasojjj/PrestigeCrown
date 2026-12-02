@@ -2585,6 +2585,9 @@ a:hover .pc-brand-submark {
   color: #202527 !important;
 }
 
+.pc-admin :where(button, a, [role="button"])[class*="bg-white"] :where(span, svg),
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#FCFAF5]"] :where(span, svg),
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#F3F0E8]"] :where(span, svg),
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#101416]"] :where(span, svg),
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#171D20]"] :where(span, svg),
 .pc-admin :where(button, a, [role="button"])[class*="bg-[#252D30]"] :where(span, svg),
