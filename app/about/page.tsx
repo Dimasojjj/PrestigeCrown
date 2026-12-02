@@ -42,14 +42,14 @@ const identity = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#F4F2EC] text-[#151719]">
+    <main className="min-h-screen bg-[#F4F2EC] text-[#202723]">
       <SiteHeader />
 
-      <section className="relative overflow-hidden bg-[#101315] px-5 pb-12 pt-28 text-[#F4F2EC] sm:px-8 sm:pb-16 sm:pt-32 lg:px-20 lg:pb-20">
+      <section className="relative overflow-hidden bg-[#171C19] px-5 pb-12 pt-28 text-[#F4F2EC] sm:px-8 sm:pb-16 sm:pt-32 lg:px-20 lg:pb-20">
         <div className="pointer-events-none absolute -right-20 -top-24 select-none font-serif text-[22rem] leading-none text-white/[.035] sm:text-[32rem]">C</div>
         <div className="relative mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#D7B76A]">PRESTIGE CROWN / ABOUT US</p>
+            <p className="text-[9px] font-semibold tracking-[.24em] text-[#A68B57]">PRESTIGE CROWN / ABOUT US</p>
             <h1 className="mt-6 max-w-5xl text-[clamp(2.65rem,6.2vw,6rem)] font-light leading-[.88] tracking-[-.07em]">
               A world shaped by <span className="font-serif italic text-[#D7B76A]">automotive character.</span>
             </h1>
@@ -75,25 +75,25 @@ export default function AboutPage() {
             <h2 className="max-w-5xl text-3xl font-light leading-[1.08] tracking-[-.05em] sm:text-4xl lg:text-6xl">
               We believe the right vehicle is more than a specification sheet. It is a combination of design, engineering, condition, and the feeling it creates.
             </h2>
-            <p className="mt-8 max-w-3xl text-sm leading-7 text-[#777A78] sm:text-base sm:leading-8">
+            <p className="mt-8 max-w-3xl text-sm leading-7 text-[#68716B] sm:text-base sm:leading-8">
               That belief shapes how Prestige Crown presents its collection. We bring the important details forward, make room for a closer look, and give every enquiry a clear path to a real conversation. We do not claim a vehicle is perfect; we aim to present the information available so each visitor can ask better questions.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#F4F2EC] px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-28">
+      <section className="bg-[#EEEAE0] px-5 py-12 sm:px-8 sm:py-16 lg:px-20 lg:py-20">
         <div className="mx-auto max-w-[1400px]">
-          <div className="flex flex-col justify-between gap-5 border-b border-[#151719]/20 pb-7 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-5 border-b border-[#BDB8AC] pb-7 sm:flex-row sm:items-end">
             <div>
               <p className="text-[9px] font-semibold tracking-[.22em] text-[#D7B76A]">02 / OUR PRINCIPLES</p>
               <h2 className="mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">What defines the way we work.</h2>
             </div>
             <p className="max-w-sm text-xs leading-6 text-[#777A78]">A consistent standard across the collection, the information, and the people who help you explore it.</p>
           </div>
-          <div className="grid gap-8 pt-8 md:grid-cols-3 md:gap-10">
+          <div className="grid gap-4 pt-8 md:grid-cols-3 md:gap-5">
             {principles.map((item) => (
-              <article key={item.number} className="border-t border-[#151719]/20 pt-5">
+              <article key={item.number} className="border border-[#D6D1C5] bg-[#F5F2E9] p-5 sm:p-6">
                 <p className="text-[10px] font-semibold tracking-[.18em] text-[#D7B76A]">{item.number}</p>
                 <h3 className="mt-5 text-2xl font-light tracking-[-.04em]">{item.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-[#777A78]">{item.description}</p>
@@ -103,15 +103,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#1B2022] px-5 py-12 text-[#F4F2EC] sm:px-8 sm:py-16 lg:px-20 lg:py-20">
+      <section className="bg-[#263B32] px-5 py-12 text-[#F4F2EC] sm:px-8 sm:py-16 lg:px-20 lg:py-20">
         <div className="mx-auto max-w-[1400px]">
           <div className="max-w-3xl">
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#D7B76A]">03 / BRAND IDENTITY</p>
             <h2 className="mt-4 text-3xl font-light tracking-[-.05em] sm:text-5xl">The meaning behind the Crown.</h2>
           </div>
-          <div className="mt-10 grid gap-0 border-y border-white/20 md:grid-cols-3 md:divide-x md:divide-white/20">
+          <div className="mt-10 grid gap-3 md:grid-cols-3">
             {identity.map((item) => (
-              <article key={item.code} className="py-7 md:px-7 md:first:pl-0 md:last:pr-0">
+              <article key={item.code} className="border border-white/15 bg-white/[.04] p-5 sm:p-6">
                 <p className="text-[9px] font-semibold tracking-[.2em] text-[#D7B76A]">{item.code}</p>
                 <h3 className="mt-5 text-2xl font-light">{item.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-white/60">{item.text}</p>
@@ -121,7 +121,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-20">
+      <section className="px-5 py-12 sm:px-8 sm:py-16 lg:px-20">
         <div className="mx-auto flex max-w-[1400px] flex-col justify-between gap-7 border-b border-[#151719]/20 pb-8 sm:flex-row sm:items-end">
           <div>
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#D7B76A]">CONTINUE EXPLORING</p>
