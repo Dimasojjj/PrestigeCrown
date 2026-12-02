@@ -16,6 +16,7 @@ type ShowroomVehicle = {
   price: string;
   image: string;
   modelUrl: string;
+  condition: string;
 };
 
 const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=85";
@@ -29,6 +30,7 @@ function formatPrice(value: unknown) {
 export default function VirtualShowroomPage() {
   const [vehicles, setVehicles] = useState<ShowroomVehicle[]>([]);
   const [activeSlug, setActiveSlug] = useState("");
+  const [activeCategory, setActiveCategory] = useState("ALL MODELS");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const reduceMotion = useReducedMotion();
@@ -57,6 +59,7 @@ export default function VirtualShowroomPage() {
             price: formatPrice(vehicle.price),
             image: typeof vehicle.image === "string" && vehicle.image.trim() ? vehicle.image : FALLBACK_IMAGE,
             modelUrl: String(vehicle.model_3d_url),
+            condition: String(vehicle.condition || "Pre-Owned"),
           }));
         if (!active) return;
         setVehicles(models);
@@ -71,9 +74,17 @@ export default function VirtualShowroomPage() {
     return () => { active = false; };
   }, []);
 
+  const categories = useMemo(
+    () => ["ALL MODELS", ...Array.from(new Set(vehicles.map((vehicle) => vehicle.category.toUpperCase()))).sort()],
+    [vehicles]
+  );
+  const filteredVehicles = useMemo(
+    () => activeCategory === "ALL MODELS" ? vehicles : vehicles.filter((vehicle) => vehicle.category.toUpperCase() === activeCategory),
+    [vehicles, activeCategory]
+  );
   const activeVehicle = useMemo(
-    () => vehicles.find((vehicle) => vehicle.slug === activeSlug) || vehicles[0] || null,
-    [vehicles, activeSlug]
+    () => filteredVehicles.find((vehicle) => vehicle.slug === activeSlug) || filteredVehicles[0] || null,
+    [filteredVehicles, activeSlug]
   );
 
   return (
@@ -118,17 +129,17 @@ export default function VirtualShowroomPage() {
                 <VehicleModelViewer modelUrl={activeVehicle.modelUrl} imageUrl={activeVehicle.image} alt={activeVehicle.brand + " " + activeVehicle.name + " interactive 3D model"} />
               </div>
               <div className="flex flex-col gap-4 border-b border-white/15 py-6 sm:flex-row sm:items-end sm:justify-between">
-                <div><p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">{activeVehicle.brand} · {activeVehicle.category}</p><h2 className="mt-2 text-3xl font-medium tracking-[-.05em] sm:text-4xl">{activeVehicle.name}</h2><p className="mt-2 text-xs text-white/50">{activeVehicle.year} · {activeVehicle.price}</p></div>
+                <div><p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">{activeVehicle.brand} · {activeVehicle.category}</p><h2 className="mt-2 text-3xl font-medium tracking-[-.05em] sm:text-4xl">{activeVehicle.name}</h2><p className="mt-2 text-xs text-white/50">{activeVehicle.year} · {activeVehicle.condition} · {activeVehicle.price}</p></div>
                 <Link href={"/shop/" + activeVehicle.slug} className="inline-flex min-h-11 items-center justify-center gap-3 border border-white/25 px-5 text-[9px] font-semibold tracking-[.14em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">VEHICLE DETAILS <span aria-hidden="true">↗</span></Link>
               </div>
             </motion.div>
             <aside className="min-w-0">
-              <p className="text-[9px] font-semibold tracking-[.18em] text-white/45">AVAILABLE 3D MODELS</p>
+              <p className="text-[9px] font-semibold tracking-[.18em] text-white/45">AVAILABLE 3D MODELS <span className="ml-2 text-[#C5A66A]">{filteredVehicles.length}</span></p>
               <div className="mt-4 space-y-2">
-                {vehicles.map((vehicle) => (
+                {filteredVehicles.map((vehicle) => (
                   <button type="button" key={vehicle.slug} onClick={() => setActiveSlug(vehicle.slug)} aria-pressed={activeVehicle.slug === vehicle.slug} className={"flex w-full items-center gap-3 border p-3 text-left transition " + (activeVehicle.slug === vehicle.slug ? "border-[#C5A66A] bg-white/[.07]" : "border-white/10 hover:border-white/35")}>
                     <img src={vehicle.image} alt="" className="h-16 w-24 shrink-0 object-cover" />
-                    <span className="min-w-0"><span className="block truncate text-[9px] font-semibold tracking-[.13em] text-[#C5A66A]">{vehicle.brand}</span><span className="mt-1 block truncate text-sm text-white">{vehicle.name}</span><span className="mt-1 block text-[10px] text-white/45">{vehicle.year}</span></span>
+                    <span className="min-w-0"><span className="block truncate text-[9px] font-semibold tracking-[.13em] text-[#C5A66A]">{vehicle.brand}</span><span className="mt-1 block truncate text-sm text-white">{vehicle.name}</span><span className="mt-1 block text-[10px] text-white/45">{vehicle.year} · {vehicle.condition}</span></span>
                     <span className="ml-auto text-white/45" aria-hidden="true">↗</span>
                   </button>
                 ))}
