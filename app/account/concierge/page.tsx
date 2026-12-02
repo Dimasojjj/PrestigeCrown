@@ -542,8 +542,11 @@ const loadData = useCallback(async (silent = false) => {
                     No requests yet
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/40">
-                    Your vehicle configuration requests and enquiries
-                    will appear here.
+                    {workflowFilter === "test_drive"
+                      ? "Your test-drive requests, approval updates and appointment schedules will appear here."
+                      : workflowFilter === "purchase_intention"
+                        ? "Your vehicle purchase requests, down payment verification and payment updates will appear here."
+                        : "Your vehicle configuration requests and enquiries will appear here."}
                   </p>
                   <Link
                     href="/shop"
