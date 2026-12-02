@@ -207,14 +207,14 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           <div className="flex items-center gap-3">
             <span
               className={`h-2.5 w-2.5 rounded-full ${
-                isConfiguration ? "bg-[#C5A66A]" : "bg-sky-400"
+                isConfiguration ? "bg-[#C5A66A]" : "bg-[#B69A60]"
               }`}
             />
 
             <div>
               <p
                 className={`text-[10px] font-semibold tracking-[0.2em] ${
-                  isConfiguration ? "text-[#8B6828]" : "text-sky-700"
+                  isConfiguration ? "text-[#8B6828]" : "text-[#8B6828]"
                 }`}
               >
                 {isConfiguration
@@ -292,15 +292,15 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
       label: "IN PROGRESS",
       value: processingTotal,
       description: "Currently being handled",
-      accent: "text-sky-700",
-      border: "border-sky-200",
+      accent: "text-[#8B6828]",
+      border: "border-[#E8DFC9]",
     },
     {
       label: "REPLIED",
       value: repliedTotal,
       description: "Waiting for customer",
-      accent: "text-emerald-700",
-      border: "border-emerald-200",
+      accent: "text-[#54745C]",
+      border: "border-[#D8E5DA]",
     },
   ];
 
@@ -359,11 +359,11 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           </p>
         </div>
 
-        <div className="rounded-xl border border-sky-200 bg-white p-4">
+        <div className="rounded-xl border border-[#E8DFC9] bg-white p-4">
           <p className="text-[10px] tracking-wider text-[#8490A3]">
             VEHICLE ENQUIRY
           </p>
-          <p className="mt-2 text-2xl font-semibold text-sky-700">
+          <p className="mt-2 text-2xl font-semibold text-[#8B6828]">
             {enquiryTotal}
           </p>
           <p className="mt-1 text-xs text-[#8490A3]">
@@ -393,7 +393,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             className={`rounded-xl px-5 py-3 text-sm transition ${
               activeTab === "active"
                 ? "bg-[#8B6828] font-semibold text-white"
-                : "border border-[#E3E8F0] text-[#657087] hover:bg-white/5 hover:text-[#172033]"
+                : "border border-[#E3E8F0] text-[#657087] hover:bg-[#F3F0E8] hover:text-[#202527]"
             }`}
           >
             Active Requests
@@ -406,7 +406,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             className={`rounded-xl px-5 py-3 text-sm transition ${
               activeTab === "history"
                 ? "bg-[#8B6828] font-semibold text-white"
-                : "border border-[#E3E8F0] text-[#657087] hover:bg-white/5 hover:text-[#172033]"
+                : "border border-[#E3E8F0] text-[#657087] hover:bg-[#F3F0E8] hover:text-[#202527]"
             }`}
           >
             Request History
@@ -444,13 +444,13 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             value={search}
             onChange={(event) => { setSearch(event.target.value); setPage(1); }}
             placeholder="Search customer, vehicle, email..."
-            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#172033]/30 focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-white px-4 py-3 text-sm text-[#202527] outline-none transition placeholder:text-[#687074]/70 focus:border-[#C5A66A]/60"
           />
 
           <select
             value={categoryFilter}
             onChange={(event) => { setCategoryFilter(event.target.value); setPage(1); }}
-            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-white px-4 py-3 text-sm text-[#202527] outline-none focus:border-[#C5A66A]/60"
           >
             <option value="all">All Categories</option>
             <option value="configuration">Configuration Request</option>
@@ -460,7 +460,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           <select
             value={statusFilter}
             onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }}
-            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-white px-4 py-3 text-sm text-[#202527] outline-none focus:border-[#C5A66A]/60"
           >
             <option value="all">All Statuses</option>
 
@@ -480,7 +480,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           <select
             value={vehicleFilter}
             onChange={(event) => { setVehicleFilter(event.target.value); setPage(1); }}
-            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-white px-4 py-3 text-sm text-[#202527] outline-none focus:border-[#C5A66A]/60"
           >
             <option value="all">All Vehicles</option>
             {vehicleOptions.map((vehicle) => (
@@ -493,7 +493,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           <select
             value={sortOrder}
             onChange={(event) => { setSortOrder(event.target.value as "priority" | "newest" | "oldest"); setPage(1); }}
-            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-white px-4 py-3 text-sm text-[#202527] outline-none focus:border-[#C5A66A]/60"
           >
             <option value="priority">Needs Reply First</option>
             <option value="newest">Newest First</option>
