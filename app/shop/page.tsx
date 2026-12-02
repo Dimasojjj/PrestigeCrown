@@ -273,12 +273,12 @@ function SectionEyebrow({
   return (
     <div
       className={`flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] ${
-        light ? "text-[#A64F3D]" : "text-[#A64F3D]"
+        light ? "text-[#A68B57]" : "text-[#A68B57]"
       }`}
     >
       <span
         className={`h-px w-8 ${
-          light ? "bg-[#A64F3D]" : "bg-[#A64F3D]"
+          light ? "bg-[#A68B57]" : "bg-[#A68B57]"
         }`}
       />
       {children}
@@ -859,7 +859,7 @@ export default function ShopPage() {
             <h1 className="mt-6 max-w-4xl text-[clamp(2.7rem,6.5vw,6rem)] font-medium leading-[.9] tracking-[-.07em] sm:mt-7">
               KOLEKSI YANG
               <br />
-              <span className="font-light italic text-[#A64F3D]">DIPILIH DENGAN CERMAT.</span>
+              <span className="font-light italic text-[#A68B57]">DIPILIH DENGAN CERMAT.</span>
             </h1>
 
             <div className="mt-6 flex flex-col gap-5 sm:mt-7 md:flex-row md:items-end md:justify-between">
@@ -869,7 +869,7 @@ export default function ShopPage() {
 
               <a
                 href="#vehicle-collection"
-                className="group inline-flex w-fit items-center gap-5 border-b border-[#A64F3D] pb-3 text-[9px] font-semibold tracking-[.2em] transition-all hover:gap-9"
+                className="group inline-flex w-fit items-center gap-5 border-b border-[#A68B57] pb-3 text-[9px] font-semibold tracking-[.2em] transition-all hover:gap-9"
               >
                 JELAJAHI KOLEKSI
                 <Arrow />
@@ -903,7 +903,7 @@ export default function ShopPage() {
             <h2 className="mt-4 text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
               Pilihan yang
               <br />
-              <span className="font-light italic text-[#A64F3D]">
+              <span className="font-light italic text-[#A68B57]">
                 tepat.
               </span>
             </h2>
@@ -936,7 +936,7 @@ export default function ShopPage() {
               onClick={() => setActiveCategory(category)}
               className={`relative shrink-0 pb-1 text-[9px] font-semibold tracking-[.16em] transition ${
                 activeCategory === category
-                  ? "text-[#A64F3D]"
+                  ? "text-[#A68B57]"
                   : "text-[#68716B] hover:text-[#202723]"
               }`}
             >
@@ -945,7 +945,7 @@ export default function ShopPage() {
               {activeCategory === category && (
                 <motion.span
                   layoutId="active-category"
-                  className="absolute -bottom-[17px] left-0 h-px w-full bg-[#A64F3D]"
+                  className="absolute -bottom-[17px] left-0 h-px w-full bg-[#A68B57]"
                 />
               )}
             </button>
@@ -957,7 +957,7 @@ export default function ShopPage() {
           <div className="flex min-h-11 items-center border-b border-[#C9C5BA] md:border-b-0">
             <svg
               viewBox="0 0 24 24"
-              className="mr-3 h-4 w-4 shrink-0 text-[#A64F3D]"
+              className="mr-3 h-4 w-4 shrink-0 text-[#A68B57]"
               fill="none"
             >
               <circle
@@ -987,7 +987,7 @@ export default function ShopPage() {
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="ml-2 text-lg text-[#A64F3D]"
+                className="ml-2 text-lg text-[#A68B57]"
                 aria-label="Clear search"
               >
                 ×
@@ -1026,11 +1026,11 @@ export default function ShopPage() {
           <button
             type="button"
             onClick={() => setWishlistOpen(true)}
-            className="flex h-11 items-center justify-center gap-3 border border-[#C9C5BA] px-5 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#A64F3D] hover:bg-[#202723] hover:text-white"
+            className="flex h-11 items-center justify-center gap-3 border border-[#C9C5BA] px-5 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#A68B57] hover:bg-[#202723] hover:text-white"
           >
             <span className="text-base">♡</span>
             TERSIMPAN
-            <span className="text-[#A64F3D]">
+            <span className="text-[#A68B57]">
               {favorites.length}
             </span>
           </button>
@@ -1123,7 +1123,7 @@ export default function ShopPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-[8px] font-semibold tracking-[.15em] text-[#A64F3D] transition hover:text-[#202723]"
+              className="text-[8px] font-semibold tracking-[.15em] text-[#A68B57] transition hover:text-[#202723]"
             >
               HAPUS FILTER ×
             </button>
@@ -1158,7 +1158,7 @@ export default function ShopPage() {
           </div>
         ) : filteredCars.length === 0 ? (
           <div className="border-y border-[#C9C5BA] py-28 text-center">
-            <p className="text-[9px] tracking-[.2em] text-[#A64F3D]">
+            <p className="text-[9px] tracking-[.2em] text-[#A68B57]">
               KENDARAAN TIDAK DITEMUKAN
             </p>
             <h3 className="mt-4 text-3xl font-medium tracking-[-.05em]">
@@ -1170,7 +1170,7 @@ export default function ShopPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-7 border-b border-[#A64F3D] pb-2 text-[9px] font-semibold tracking-[.16em]"
+              className="mt-7 border-b border-[#A68B57] pb-2 text-[9px] font-semibold tracking-[.16em]"
             >
               HAPUS PILIHAN
             </button>
@@ -1255,13 +1255,13 @@ export default function ShopPage() {
                         {car.model3dUrl ? "TAMPILAN 3D" : "GALERI FOTO 2D"}
                       </span>
                       {featured && (
-                        <span className="bg-[#A64F3D] px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-[#171C19]">
+                        <span className="bg-[#A68B57] px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-[#171C19]">
                           PILIHAN EDITOR
                         </span>
                       )}
                     </div>
 
-                    <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#E8E3D7] text-[#202723] transition-all duration-300 group-hover:bg-[#A64F3D] md:bottom-5 md:right-5">
+                    <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#E8E3D7] text-[#202723] transition-all duration-300 group-hover:bg-[#A68B57] md:bottom-5 md:right-5">
                       <Arrow diagonal />
                     </span>
 
@@ -1279,7 +1279,7 @@ export default function ShopPage() {
                       aria-pressed={favorites.includes(car.slug)}
                       className={`text-[8px] font-semibold tracking-[.14em] transition ${
                         favorites.includes(car.slug)
-                          ? "text-[#A64F3D]"
+                          ? "text-[#A68B57]"
                           : "text-[#68716B] hover:text-[#202723]"
                       }`}
                     >
@@ -1294,7 +1294,7 @@ export default function ShopPage() {
                       aria-pressed={compareCars.includes(car.slug)}
                       className={`text-[8px] font-semibold tracking-[.14em] transition ${
                         compareCars.includes(car.slug)
-                          ? "text-[#A64F3D]"
+                          ? "text-[#A68B57]"
                           : "text-[#68716B] hover:text-[#202723]"
                       }`}
                     >
@@ -1306,7 +1306,7 @@ export default function ShopPage() {
 
                   <div className="flex items-start justify-between gap-4 pt-5">
                     <div className="min-w-0">
-                      <p className="text-[9px] font-semibold tracking-[.2em] text-[#A64F3D]">
+                      <p className="text-[9px] font-semibold tracking-[.2em] text-[#A68B57]">
                         {car.brand}
                       </p>
 
@@ -1342,7 +1342,7 @@ export default function ShopPage() {
                     <button
                       type="button"
                       onClick={() => openCar(car)}
-                      className="inline-flex items-center gap-2 text-[8px] font-semibold tracking-[.16em] text-[#A64F3D] transition-all hover:gap-4 hover:text-[#202723]"
+                      className="inline-flex items-center gap-2 text-[8px] font-semibold tracking-[.16em] text-[#A68B57] transition-all hover:gap-4 hover:text-[#202723]"
                     >
                       LIHAT DETAIL
                       <Arrow diagonal />
@@ -1361,11 +1361,11 @@ export default function ShopPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 30 }}
-              className="sticky bottom-4 z-30 mt-12 border border-[#A64F3D]/50 bg-[#202723] p-5 text-white shadow-2xl"
+              className="sticky bottom-4 z-30 mt-12 border border-[#A68B57]/50 bg-[#202723] p-5 text-white shadow-2xl"
             >
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <p className="text-[9px] font-semibold tracking-[.18em] text-[#A64F3D]">
+                  <p className="text-[9px] font-semibold tracking-[.18em] text-[#A68B57]">
                     PERBANDINGAN KENDARAAN
                   </p>
                   <p className="mt-2 text-xs text-white/65">
@@ -1384,7 +1384,7 @@ export default function ShopPage() {
                         type="button"
                         key={slug}
                         onClick={() => toggleCompare(slug)}
-                        className="border border-white/20 px-3 py-2 text-[8px] tracking-wider transition hover:border-[#A64F3D]"
+                        className="border border-white/20 px-3 py-2 text-[8px] tracking-wider transition hover:border-[#A68B57]"
                       >
                         {car.name} ×
                       </button>
@@ -1396,7 +1396,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={clearCompare}
-                    className="border border-white/25 px-4 py-3 text-[9px] tracking-[.12em] transition hover:border-[#A64F3D]"
+                    className="border border-white/25 px-4 py-3 text-[9px] tracking-[.12em] transition hover:border-[#A68B57]"
                   >
                     HAPUS
                   </button>
@@ -1405,7 +1405,7 @@ export default function ShopPage() {
                     type="button"
                     onClick={() => setCompareOpen(true)}
                     disabled={compareCars.length < 2}
-                    className="bg-[#A64F3D] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-[#202723] transition hover:bg-[#A64F3D] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="bg-[#A68B57] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-[#202723] transition hover:bg-[#A68B57] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     BANDINGKAN KENDARAAN
                   </button>
@@ -1431,7 +1431,7 @@ export default function ShopPage() {
             <h2 className="mt-5 max-w-3xl text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
               Bukan sekadar kendaraan.
               <br />
-              <span className="font-light italic text-[#A64F3D]">
+              <span className="font-light italic text-[#A68B57]">
                 Cara untuk bergerak.
               </span>
             </h2>
@@ -1446,7 +1446,7 @@ export default function ShopPage() {
 
           <a
             href="/contact"
-            className="inline-flex w-fit items-center gap-5 border-b border-[#A64F3D] pb-3 text-[9px] font-semibold tracking-[.17em] transition-all hover:gap-8"
+            className="inline-flex w-fit items-center gap-5 border-b border-[#A68B57] pb-3 text-[9px] font-semibold tracking-[.17em] transition-all hover:gap-8"
           >
             HUBUNGI TIM KAMI
             <Arrow />
@@ -1473,7 +1473,7 @@ export default function ShopPage() {
             >
               <div className="flex items-start justify-between gap-4 border-b border-[#C9C5BA] pb-6">
                 <div>
-                  <p className="text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
+                  <p className="text-[9px] font-semibold tracking-[.22em] text-[#A68B57]">
                     PRESTIGE CROWN
                   </p>
                   <h2 className="mt-3 text-3xl font-medium tracking-[-.06em]">
@@ -1488,7 +1488,7 @@ export default function ShopPage() {
                   type="button"
                   onClick={() => setWishlistOpen(false)}
                   aria-label="Close wishlist"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#202723] text-xl text-white transition hover:bg-[#A64F3D]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#202723] text-xl text-white transition hover:bg-[#A68B57]"
                 >
                   ×
                 </button>
@@ -1496,7 +1496,7 @@ export default function ShopPage() {
 
               {wishlistVehicles.length === 0 ? (
                 <div className="py-20 text-center">
-                  <p className="text-4xl text-[#A64F3D]">
+                  <p className="text-4xl text-[#A68B57]">
                     ♡
                   </p>
                   <h3 className="mt-5 text-xl font-medium">
@@ -1508,7 +1508,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setWishlistOpen(false)}
-                    className="mt-7 bg-[#202723] px-7 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#A64F3D]"
+                    className="mt-7 bg-[#202723] px-7 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#A68B57]"
                   >
                     JELAJAHI KOLEKSI
                   </button>
@@ -1519,7 +1519,7 @@ export default function ShopPage() {
                     <p className="text-[9px] font-semibold tracking-[.16em]">
                       KENDARAAN TERSIMPAN
                     </p>
-                    <span className="text-[9px] tracking-wider text-[#A64F3D]">
+                    <span className="text-[9px] tracking-wider text-[#A68B57]">
                       {wishlistVehicles.length} VEHICLES
                     </span>
                   </div>
@@ -1545,7 +1545,7 @@ export default function ShopPage() {
                       </button>
 
                       <div className="min-w-0">
-                        <p className="text-[9px] font-semibold tracking-[.18em] text-[#A64F3D]">
+                        <p className="text-[9px] font-semibold tracking-[.18em] text-[#A68B57]">
                           {car.brand}
                         </p>
                         <h3 className="mt-2 text-xl font-medium tracking-tight">
@@ -1557,7 +1557,7 @@ export default function ShopPage() {
                         <p className="mt-3 text-sm font-semibold">
                           {car.price}
                         </p>
-                        <p className="mt-2 text-[8px] font-semibold tracking-[.14em] text-[#A64F3D]">
+                        <p className="mt-2 text-[8px] font-semibold tracking-[.14em] text-[#A68B57]">
                           {getStatusLabel(car.status)}
                         </p>
                       </div>
@@ -1578,7 +1578,7 @@ export default function ShopPage() {
                           onClick={() =>
                             toggleFavorite(car.slug)
                           }
-                          className="flex-1 border border-[#C9C5BA] px-4 py-3 text-[8px] font-semibold tracking-[.13em] text-[#A64F3D] transition hover:border-red-400 hover:text-red-600"
+                          className="flex-1 border border-[#C9C5BA] px-4 py-3 text-[8px] font-semibold tracking-[.13em] text-[#A68B57] transition hover:border-red-400 hover:text-red-600"
                         >
                           REMOVE ×
                         </button>
@@ -1595,7 +1595,7 @@ export default function ShopPage() {
                 <button
                   type="button"
                   onClick={() => setWishlistOpen(false)}
-                  className="text-[9px] font-semibold tracking-[.15em] text-[#A64F3D]"
+                  className="text-[9px] font-semibold tracking-[.15em] text-[#A68B57]"
                 >
                   TUTUP
                 </button>
@@ -1647,7 +1647,7 @@ export default function ShopPage() {
                 type="button"
                 onClick={closeCar}
                 aria-label="Close vehicle details"
-                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#202723] text-white transition hover:bg-[#A64F3D] sm:right-6 sm:top-6"
+                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#202723] text-white transition hover:bg-[#A68B57] sm:right-6 sm:top-6"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -1701,7 +1701,7 @@ export default function ShopPage() {
                           }
                           className={`aspect-[4/3] overflow-hidden border-2 transition ${
                             activeImage === index
-                              ? "border-[#A64F3D]"
+                              ? "border-[#A68B57]"
                               : "border-transparent opacity-65 hover:opacity-100"
                           }`}
                         >
@@ -1718,7 +1718,7 @@ export default function ShopPage() {
 
                 {/* VEHICLE INFORMATION */}
                 <div className="px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-16">
-                  <p className="text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
+                  <p className="text-[9px] font-semibold tracking-[.22em] text-[#A68B57]">
                     {selectedCar.brand}
                     <span className="mx-2">/</span>
                     MOBIL BEKAS
@@ -1738,7 +1738,7 @@ export default function ShopPage() {
                     <span
                       className={`h-2 w-2 rounded-full ${
                         selectedCar.status === "published"
-                          ? "bg-[#A64F3D]"
+                          ? "bg-[#A68B57]"
                           : selectedCar.status === "coming_soon"
                             ? "bg-[#263B32]"
                             : selectedCar.status === "reserved"
@@ -1816,14 +1816,14 @@ export default function ShopPage() {
                     <button
                       type="button"
                       onClick={() => openRequest("enquiry")}
-                      className="flex items-center justify-center border border-[#A9AEA8] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#A64F3D]"
+                      className="flex items-center justify-center border border-[#A9AEA8] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#A68B57]"
                     >
                       TANYAKAN
                     </button>
 
                     <a
                       href={`/shop/${selectedCar.slug}`}
-                      className="pc-button-motion flex items-center justify-center border border-[#A9AEA8] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#A64F3D]"
+                      className="pc-button-motion flex items-center justify-center border border-[#A9AEA8] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#A68B57]"
                     >
                       {selectedCar.model3dUrl ? "EXPLORE 3D VIEW" : "FULL VEHICLE DETAILS"}
                     </a>
@@ -1874,7 +1874,7 @@ export default function ShopPage() {
                             onClick={() =>
                               openRequest("configuration")
                             }
-                            className="pc-button-motion mt-4 flex w-full items-center justify-center gap-3 bg-[#A64F3D] px-5 py-4 text-[9px] font-bold tracking-[.16em] text-[#202723] transition hover:bg-[#A64F3D]"
+                            className="pc-button-motion mt-4 flex w-full items-center justify-center gap-3 bg-[#A68B57] px-5 py-4 text-[9px] font-bold tracking-[.16em] text-[#202723] transition hover:bg-[#A68B57]"
                           >
                             TANYAKAN SPESIFIKASI INI
                             <Arrow />
@@ -1904,7 +1904,7 @@ export default function ShopPage() {
                               className="h-14 w-20 object-cover"
                             />
                             <span className="min-w-0 flex-1">
-                              <span className="block text-[8px] tracking-[.15em] text-[#A64F3D]">
+                              <span className="block text-[8px] tracking-[.15em] text-[#A68B57]">
                                 {car.brand}
                               </span>
                               <span className="mt-1 block truncate text-xs font-semibold">
@@ -1914,7 +1914,7 @@ export default function ShopPage() {
                                 {car.price}
                               </span>
                             </span>
-                            <span className="text-[#A64F3D] transition group-hover:translate-x-1">
+                            <span className="text-[#A68B57] transition group-hover:translate-x-1">
                               <Arrow />
                             </span>
                           </button>
@@ -2003,7 +2003,7 @@ export default function ShopPage() {
             >
               <div className="flex items-center justify-between gap-4 border-b border-[#C9C5BA] pb-5">
                 <div>
-                  <p className="text-[9px] tracking-[.2em] text-[#A64F3D]">
+                  <p className="text-[9px] tracking-[.2em] text-[#A68B57]">
                     PRESTIGE CROWN
                   </p>
                   <h2 className="mt-2 text-2xl font-medium tracking-[-.05em] sm:text-4xl">
@@ -2036,7 +2036,7 @@ export default function ShopPage() {
                         className="aspect-[16/9] w-full object-cover"
                       />
                       <div className="p-4">
-                        <p className="text-[8px] tracking-[.17em] text-[#A64F3D]">
+                        <p className="text-[8px] tracking-[.17em] text-[#A68B57]">
                           {car.brand}
                         </p>
                         <h3 className="mt-2 text-lg font-medium">
@@ -2138,12 +2138,12 @@ export default function ShopPage() {
                 }
                 disabled={submitting}
                 aria-label="Close request form"
-                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center bg-[#202723] text-xl text-white transition hover:bg-[#A64F3D] disabled:opacity-50"
+                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center bg-[#202723] text-xl text-white transition hover:bg-[#A68B57] disabled:opacity-50"
               >
                 ×
               </button>
 
-              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
+              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A68B57]">
                 PRESTIGE CROWN CONCIERGE
               </p>
 
@@ -2160,7 +2160,7 @@ export default function ShopPage() {
               </p>
 
               <div className="mt-6 border-y border-[#C9C5BA] py-4">
-                <p className="text-[8px] tracking-[.18em] text-[#A64F3D]">
+                <p className="text-[8px] tracking-[.18em] text-[#A68B57]">
                   KENDARAAN DIPILIH
                 </p>
                 <p className="mt-2 text-sm font-semibold">
@@ -2217,7 +2217,7 @@ export default function ShopPage() {
                       }
                       placeholder="Your full name"
                       autoComplete="name"
-                      className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none transition focus:border-[#A64F3D]"
+                      className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none transition focus:border-[#A68B57]"
                     />
                   </div>
 
@@ -2235,7 +2235,7 @@ export default function ShopPage() {
                         }
                         placeholder="name@email.com"
                         autoComplete="email"
-                        className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none transition focus:border-[#A64F3D]"
+                        className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none transition focus:border-[#A68B57]"
                       />
                     </div>
 
@@ -2252,7 +2252,7 @@ export default function ShopPage() {
                         }
                         placeholder="+62..."
                         autoComplete="tel"
-                        className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none transition focus:border-[#A64F3D]"
+                        className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none transition focus:border-[#A68B57]"
                       />
                     </div>
                   </div>
@@ -2286,7 +2286,7 @@ export default function ShopPage() {
                           }
                           setEnquiryType(nextType);
                         }}
-                        className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none focus:border-[#A64F3D]"
+                        className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none focus:border-[#A68B57]"
                       >
                         <option value="availability">
                           Ketersediaan kendaraan
@@ -2317,7 +2317,7 @@ export default function ShopPage() {
                               required
                               value={preferredDate}
                               onChange={(event) => setPreferredDate(event.target.value)}
-                              className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none focus:border-[#A64F3D]"
+                              className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none focus:border-[#A68B57]"
                             />
                           </label>
                           <label className="block">
@@ -2327,7 +2327,7 @@ export default function ShopPage() {
                               required
                               value={preferredTime}
                               onChange={(event) => setPreferredTime(event.target.value)}
-                              className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none focus:border-[#A64F3D]"
+                              className="h-12 w-full border border-[#C9C5BA] bg-white/70 px-4 text-xs outline-none focus:border-[#A68B57]"
                             />
                           </label>
                         </div>
@@ -2352,7 +2352,7 @@ export default function ShopPage() {
                           ? "Any additional preferences..."
                           : "Write your enquiry here..."
                       }
-                      className="w-full resize-y border border-[#C9C5BA] bg-white/70 px-4 py-3 text-xs outline-none transition focus:border-[#A64F3D]"
+                      className="w-full resize-y border border-[#C9C5BA] bg-white/70 px-4 py-3 text-xs outline-none transition focus:border-[#A68B57]"
                     />
                   </div>
 
