@@ -453,9 +453,9 @@ export default function CustomerAccountPage() {
                   className="group flex items-center justify-between border border-[#D18A75]/30 bg-[#D18A75]/[0.06] p-6 transition hover:border-[#D18A75]/70"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">Pusat Lelang</p>
+                    <p className="text-sm tracking-wider">Auction Center</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Semua aktivitas, riwayat, deposit, dan tindak lanjut lelang berada di pusat lelang.
+                      Access auction events, deposits, activity, results and follow-up.
                     </p>
                   </div>
                   <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
@@ -466,9 +466,9 @@ export default function CustomerAccountPage() {
                   className="group flex items-center justify-between border border-white/10 bg-[#263B32] p-6 transition hover:border-[#D18A75]/60"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">Riwayat Penawaran</p>
+                    <p className="text-sm tracking-wider">Auction Activity</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Tinjau catatan penawaran dan status setiap lot.
+                      Track your bids and the latest status of each lot.
                     </p>
                   </div>
                   <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
