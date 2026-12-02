@@ -557,7 +557,7 @@ const loadData = useCallback(async (silent = false) => {
                   </p>
                   <Link
                     href="/shop"
-                    className="mt-6 inline-flex rounded-full bg-[#2457C5] px-6 py-3 text-xs font-medium tracking-wider text-black transition hover:bg-white"
+                    className="mt-6 inline-flex rounded-full bg-[#2457C5] px-6 py-3 text-xs font-semibold tracking-wider text-white transition hover:bg-[#1D469F]"
                   >
                     EXPLORE VEHICLES
                   </Link>
@@ -651,16 +651,16 @@ const loadData = useCallback(async (silent = false) => {
                             {item.scheduled_at && (
                               item.enquiry_type === "test_drive" ? (
                                 <div className="rounded-lg border border-[#D8E2F6] bg-[#F8FAFD] p-4">
-                                  <p className="text-[10px] font-semibold tracking-[0.12em] text-[#E0CCA0]">
+                                  <p className="text-[10px] font-semibold tracking-[0.12em] text-[#A77B2E]">
                                     {item.approval_status === "approved" ? "CONFIRMED TEST DRIVE" : "PROPOSED TEST DRIVE"}
                                   </p>
                                   <p className="mt-2 text-base font-semibold text-[#172033]">
                                     {new Date(item.scheduled_at).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
                                   </p>
-                                  <p className="mt-1 text-sm text-[#D7DEDF]">
+                                  <p className="mt-1 text-sm text-[#172033]">
                                     {new Date(item.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}
                                   </p>
-                                  <p className="mt-2 text-xs leading-5 text-[#B8C0C2]">
+                                  <p className="mt-2 text-xs leading-5 text-[#657087]">
                                     {item.approval_status === "approved" ? "Your appointment is confirmed by the Concierge team." : "The Concierge team has proposed this time. Check your conversation for updates."}
                                   </p>
                                 </div>
