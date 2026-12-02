@@ -575,8 +575,8 @@ useEffect(() => {
                 <p className="text-xs text-white/45">Down payment status</p>
                 <p className="mt-2 text-sm text-white">{dpPayment.replaceAll("_", " ")}</p>
               </div>}
-              {workflowType === "purchase_intention" && <>
-                <label className="text-xs text-white/55">Final payment (IDR)
+              {workflowType === "purchase_intention" && dpPayment === "verified" && <>
+                <label className="text-xs text-white/70">Remaining balance (IDR)
                   <input type="number" min="0" step="1" value={finalPaymentValue} onChange={(event) => setFinalPaymentValue(event.target.value)} className="mt-2 w-full rounded-lg border border-white/15 bg-[#202527] px-3 py-2.5 text-sm text-white" placeholder="Set final payment amount" />
                 </label>
                 <div className="rounded-lg border border-white/10 bg-[#202527] p-3">
@@ -596,6 +596,7 @@ useEffect(() => {
               <div className="mt-4 grid gap-3 lg:grid-cols-2">
                 {workflowType === "vehicle_inspection" && <PaymentProofReview enquiryId={id} paymentType="inspection_fee" onReviewed={setInspectionPayment} />}
                 {workflowType === "purchase_intention" && <PaymentProofReview enquiryId={id} paymentType="down_payment" onReviewed={(next) => { setDpPayment(next); if (next === "verified" && Number(finalPaymentValue) > 0) setFinalPayment("pending"); }} />}
+                {workflowType === "purchase_intention" && dpPayment === "verified" && Number(finalPaymentValue) > 0 && <PaymentProofReview enquiryId={id} paymentType="final_payment" onReviewed={setFinalPayment} />}
                 
               </div>
             )}
