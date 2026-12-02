@@ -256,6 +256,18 @@ export default function Home() {
 
 
       </section>
+
+      {/* BRAND STATEMENT — outside the hero image to keep its composition clear */}
+      <section className="border-b border-[#D8D3C7] bg-[#F4F2EC] px-5 py-5 sm:px-8 md:py-6 lg:px-20">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[9px] font-semibold tracking-[0.24em] text-[#A68B57]">
+            PRESTIGE CROWN / DRIVE YOUR PRESTIGE
+          </p>
+          <p className="max-w-xl text-xs leading-5 text-[#68716B] sm:text-right sm:text-[13px]">
+            Ruang untuk menemukan kendaraan dengan karakter, detail, dan cerita tersendiri.
+          </p>
+        </div>
+      </section>
       {/* CURATED COLLECTION */}
       <section
         id="collection"
