@@ -22,7 +22,7 @@ export default function ServicesPage() {
             </p>
             <h1 className="mt-5 max-w-3xl text-[clamp(2.15rem,5.2vw,4.5rem)] font-light leading-[.98] tracking-[-.055em]">
               A considered journey.
-              <span className="block text-[#D7B76A]">Beyond the collection.</span>
+              <span className="block text-[#A68B57]">Beyond the collection.</span>
             </h1>
           </div>
           <p className="max-w-lg text-[13px] leading-6 text-white/60 sm:text-sm sm:leading-7 lg:justify-self-end">
@@ -34,10 +34,10 @@ export default function ServicesPage() {
       </section>
 
       <section className="px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-16">
-        <div className="mx-auto max-w-[1320px]">
+        <div className="mx-auto max-w-[1400px]">
           <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#D6D1C5] pb-5">
             <div>
-              <p className="text-[9px] font-semibold tracking-[.22em] text-[#D7B76A]">
+              <p className="text-[9px] font-semibold tracking-[.22em] text-[#A68B57]">
                 THE COLLECTOR'S JOURNEY
               </p>
               <h2 className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-3xl">
@@ -64,13 +64,14 @@ export default function ServicesPage() {
                 </div>
               </article>
             ))}
-          </div>    </div>
+          </div>
+        </div>
       </section>
 
       <section className="bg-[#F4F2EC] px-5 py-12 sm:px-8 sm:py-16 lg:px-14">
-        <div className="mx-auto flex max-w-[1320px] flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.22em] text-[#D7B76A]">
+            <p className="text-[9px] font-semibold tracking-[.22em] text-[#A68B57]">
               A PERSONAL CONVERSATION
             </p>
             <h2 className="mt-3 max-w-2xl text-3xl font-light leading-tight tracking-[-.045em] sm:text-4xl">
@@ -83,7 +84,7 @@ export default function ServicesPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex min-h-11 w-fit items-center justify-center bg-[#101315] px-5 py-3 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#D7B76A]"
+            className="inline-flex min-h-11 w-fit items-center justify-center bg-[#171C19] px-5 py-3 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#A68B57]"
           >
             SPEAK WITH CONCIERGE <span className="ml-4">↗</span>
           </Link>
@@ -91,7 +92,7 @@ export default function ServicesPage() {
       </section>
 
       <footer className="bg-[#101315] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
-        <div className="mx-auto flex max-w-[1320px] flex-col gap-3 text-[9px] tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-3 text-[9px] tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 PRESTIGE CROWN</span>
           <span>DRIVE YOUR PRESTIGE.</span>
         </div>
