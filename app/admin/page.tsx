@@ -355,11 +355,11 @@ async function AdminDashboardContent() {
   const activityMaximum = Math.max(1, ...activityBars.map((item) => item.value));
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#E8E3D7] text-[#171C19] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#F4F2EC] text-[#202723] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
       {/* SIDEBAR */}
       <aside className="flex flex-col bg-[#171C19] text-white lg:sticky lg:top-0 lg:h-screen">
         <div className="border-b border-white/10 px-5 py-6 lg:px-6 lg:py-8">
-          <p className="text-[9px] font-semibold tracking-[.28em] text-[#D18A75]">
+          <p className="text-[9px] font-semibold tracking-[.28em] text-[#A68B57]">
             PRESTIGE CROWN
           </p>
           <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
@@ -418,10 +418,10 @@ async function AdminDashboardContent() {
 
       {/* MAIN CONTENT */}
       <section className="min-w-0">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9C5BA] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D1CCBF] bg-[#F8F6F0] px-5 py-5 sm:px-8 lg:px-10">
           <div>
-            <p className="text-[9px] tracking-[.2em] text-[#A64F3D]">
-              PRESTIGE CROWN / PUSAT KENDALI
+            <p className="text-[9px] tracking-[.2em] text-[#A68B57]">
+              PRESTIGE CROWN / COMMAND CENTER
             </p>
             <h1 className="mt-2 text-2xl font-light tracking-[-.04em]">
               Ringkasan
@@ -438,7 +438,7 @@ async function AdminDashboardContent() {
           </div>
         </header>
 
-        <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
+        <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-12 lg:py-10">
           {/* INTRO */}
           <div className="flex flex-col justify-between gap-5 border-b border-[#C9C5BA] pb-7 sm:flex-row sm:items-end">
             <div>
@@ -515,7 +515,7 @@ async function AdminDashboardContent() {
                     <span className="text-[#68716B]">{item.label}</span>
                     <span className="font-semibold tabular-nums text-[#202723]">{operations.connected ? item.value.toLocaleString("id-ID") : "—"}</span>
                   </div>
-                  <div className="h-2 overflow-hidden bg-[#E8E3D7]">
+                  <div className="h-2 overflow-hidden bg-[#EEEAE0]">
                     <div
                       className="h-full bg-[#D18A75] transition-[width] duration-500"
                       style={{ width: operations.connected ? (item.value / activityMaximum) * 100 + "%" : "0%" }}
