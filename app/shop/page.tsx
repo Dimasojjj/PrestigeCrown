@@ -876,7 +876,7 @@ export default function ShopPage() {
                 </a>
                 <a
                   href="/shop/showroom"
-                  className="inline-flex min-h-12 items-center gap-3 border border-white/55 px-5 text-[9px] font-semibold tracking-[.16em] text-white transition hover:border-[#2457C5] hover:bg-[#2457C5] hover:text-[#101416]"
+                  className="inline-flex min-h-12 items-center gap-3 border border-white/55 px-5 text-[9px] font-semibold tracking-[.16em] text-white transition hover:border-[#2457C5] hover:bg-[#2457C5] hover:text-white"
                 >
                   ENTER 3D SHOWROOM
                   <Arrow diagonal />
@@ -1400,7 +1400,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setCompareOpen(true)}
-                    className="min-h-11 bg-[#2457C5] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-[#172033] transition hover:bg-[#1D469F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
+                    className="min-h-11 bg-[#2457C5] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-white transition hover:bg-[#1D469F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457C5]"
                   >
                     COMPARE VEHICLES
                   </button>
