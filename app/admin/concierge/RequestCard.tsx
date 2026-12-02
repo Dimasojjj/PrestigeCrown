@@ -630,7 +630,7 @@ useEffect(() => {
               </div>
             </div>}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[10px] leading-5 text-[#687074]">The next purchase step appears after the current payment has been verified.</p>
+              <p className="text-[10px] leading-5 text-[#687074]">{workflowType === "test_drive" ? "Save the approved appointment to make the schedule available in the customer account." : workflowType === "purchase_intention" ? "Payment steps progress from DP verification to remaining balance and vehicle handover." : "Review the inspection payment proof before completing the request."}</p>
               <button type="button" onClick={saveWorkflow} disabled={savingWorkflow} className="rounded-lg bg-[#8B6828] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#73551F] disabled:opacity-50">{savingWorkflow ? "Saving..." : workflowType !== (enquiryType || "other") ? workflowType === "test_drive" ? "Move to Test Drive" : "Move to Vehicle Purchase & DP" : workflowType === "test_drive" ? "Save Test Drive" : workflowType === "purchase_intention" ? "Save Purchase Workflow" : "Save Workflow"}</button>
             </div>
           </section>
