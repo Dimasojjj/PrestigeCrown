@@ -104,7 +104,7 @@ export default function PaymentProofUpload({
         <span className="text-[10px] text-[#657087]">
           {paymentType === "inspection_fee" ? "INSPECTION PAYMENT PROOF" : paymentType === "final_payment" ? "FINAL PAYMENT PROOF" : "DOWN PAYMENT PROOF"}
         </span>
-        <span className={`rounded-full border px-2.5 py-1 text-[9px] ${status === "verified" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : status === "rejected" ? "border-red-200 bg-red-50 text-red-700" : status === "submitted" ? "border-sky-200 bg-sky-50 text-sky-700" : "border-white/10 text-[#657087]"}`}>
+        <span className={`rounded-full border px-2.5 py-1 text-[9px] ${status === "verified" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : status === "rejected" ? "border-red-200 bg-red-50 text-red-700" : status === "submitted" ? "border-[#E8DFC9] bg-[#F8F4EA] text-[#8B6828]" : "border-[#E3E0D8] bg-[#F8F7F3] text-[#687074]"}`}>
           {labels[status] || status.replaceAll("_", " ")}
         </span>
       </div>
@@ -118,7 +118,7 @@ export default function PaymentProofUpload({
               accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
               onChange={(event) => setFile(event.target.files?.[0] || null)}
               disabled={busy}
-              className="mt-2 block w-full text-xs text-[#526078] file:mr-3 file:rounded-md file:border-0 file:bg-[#EDF1F7] file:px-3 file:py-2 file:text-xs file:text-[#172033] hover:file:bg-[#DCE2EC]"
+              className="mt-2 block w-full text-xs text-[#526078] file:mr-3 file:rounded-md file:border-0 file:bg-[#F3F0E8] file:px-3 file:py-2 file:text-xs file:text-[#202527] hover:file:bg-[#E8DFC9]"
             />
           </label>
           <p className="text-[10px] leading-5 text-[#8490A3]">JPG, PNG, WEBP, or PDF · Maximum 5 MB</p>
@@ -127,7 +127,7 @@ export default function PaymentProofUpload({
           <button
             type="submit"
             disabled={!file || busy}
-            className="rounded-lg bg-[#2457C5] px-4 py-2.5 text-[10px] font-semibold tracking-wider text-white transition hover:bg-[#1D469F] disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-lg bg-[#8B6828] px-4 py-2.5 text-[10px] font-semibold tracking-wider text-white transition hover:bg-[#73551F] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {busy ? "SUBMITTING..." : "SUBMIT PROOF"}
           </button>
