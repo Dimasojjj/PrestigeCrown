@@ -383,7 +383,7 @@ const loadData = useCallback(async (silent = false) => {
               href="/account"
               className="text-[10px] tracking-[0.3em] text-[#8490A3] transition hover:text-[#A77B2E]"
             >
-              ← BACK TO AKUN SAYA
+              ← BACK TO MY ACCOUNT
             </Link>
 
             <p className="mt-4 text-xs tracking-[0.4em] text-[#A77B2E]">
@@ -405,7 +405,7 @@ const loadData = useCallback(async (silent = false) => {
               disabled={refreshing}
               className="rounded-full border border-[#DCE2EC] px-4 py-3 text-[10px] tracking-wider text-[#526078] transition hover:border-[#2457C5] hover:text-[#A77B2E] disabled:opacity-40"
             >
-              {refreshing ? "MEMUAT ULANG..." : "↻ MUAT ULANG"}
+              {refreshing ? "REFRESHING..." : "↻ REFRESH"}
             </button>
 
             {authStatus === "guest" ? (
@@ -414,14 +414,14 @@ const loadData = useCallback(async (silent = false) => {
       href="/account/login"
       className="rounded-full border border-[#DCE2EC] px-5 py-3 text-[10px] tracking-[0.2em] text-[#526078] transition hover:border-[#2457C5] hover:text-[#A77B2E]"
     >
-      MASUK
+      SIGN IN
     </Link>
 
     <Link
       href="/account/register"
       className="rounded-full bg-[#2457C5] px-5 py-3 text-[10px] tracking-[0.2em] text-white transition hover:bg-white"
     >
-      DAFTAR
+      CREATE ACCOUNT
     </Link>
   </>
 ) : authStatus === "authenticated" ? (
@@ -631,7 +631,7 @@ const loadData = useCallback(async (silent = false) => {
                         ) : (
                           <div className="mt-6 border-t border-[#E3E8F0] pt-5">
                             <p className="text-[9px] text-[#8490A3]">
-                              JENIS PERMINTAAN
+                              REQUEST TYPE
                             </p>
                             <p className="mt-2 text-xs capitalize text-[#26344D]">
                               {(item.enquiry_type || "Umum").replaceAll(
@@ -645,7 +645,7 @@ const loadData = useCallback(async (silent = false) => {
                         {item.category === "enquiry" && ["vehicle_inspection", "test_drive", "purchase_intention"].includes(item.enquiry_type || "") && (
                           <div className="mt-5 space-y-3 border-t border-[#E3E8F0] pt-4">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="text-[9px] tracking-wider text-[#8490A3]">ADMIN DECISION</span>
+                              <span className="text-[9px] tracking-wider text-[#8490A3]">CONCIERGE UPDATE</span>
                               <StatusBadge status={item.approval_status || "pending"} />
                             </div>
                             {item.scheduled_at && (
