@@ -56,14 +56,14 @@ export default function VehicleActions({
     <div className="flex flex-wrap items-center gap-2">
       <Link
         href={`/admin/inventory/${vehicleId}`}
-        className="border border-[#deddd7] px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-[#555750] transition hover:border-[#b49a62] hover:bg-[#f8f6f0]"
+        className="border border-[#D9D5CA] px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-[#626B70] transition hover:border-[#C5A66A] hover:bg-[#F8F4EA]"
       >
         VIEW
       </Link>
 
       <Link
         href={`/admin/inventory/${vehicleId}/edit`}
-        className="bg-[#17191b] px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-white transition hover:bg-[#806a3d]"
+        className="bg-[#202527] px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-white transition hover:bg-[#8C7040]"
       >
         EDIT
       </Link>
@@ -72,7 +72,7 @@ export default function VehicleActions({
         type="button"
         onClick={handleDelete}
         disabled={deleting}
-        className="border border-red-200 px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+        className="border border-[#E8D7D3] px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-[#985B50] transition hover:bg-[#F9F1EF] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {deleting ? "DELETING..." : "DELETE"}
       </button>
