@@ -105,8 +105,8 @@ function VehicleRows({ vehicles }: { vehicles: DashboardVehicle[] }) {
   if (vehicles.length === 0) {
     return (
       <div className="px-6 py-12 text-center">
-        <p className="text-sm text-[#626B70]">No vehicles have been added to the inventory yet.</p>
-        <Link href="/admin/inventory/new" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#8C6D35] hover:underline">
+        <p className="text-sm text-[#7A8496]">No vehicles have been added to the inventory yet.</p>
+        <Link href="/admin/inventory/new" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#2457C5] hover:underline">
           Add your first vehicle <Icon name="arrow" size={16} />
         </Link>
       </div>
@@ -126,17 +126,17 @@ function VehicleRows({ vehicles }: { vehicles: DashboardVehicle[] }) {
               // The source is an admin-managed vehicle photograph.
               <img src={vehicle.image} alt={vehicle.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
             ) : (
-              <div className="flex h-full items-center justify-center text-[#626B70]"><Icon name="inventory" size={22} /></div>
+              <div className="flex h-full items-center justify-center text-[#7A8496]"><Icon name="inventory" size={22} /></div>
             )}
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-[#8C6D35]">{vehicle.brand}</p>
-            <h3 className="mt-1 truncate text-sm font-semibold text-[#202527]">{vehicle.name}</h3>
-            <p className="mt-1 text-xs text-[#626B70]">{vehicle.year} <span aria-hidden="true">·</span> {vehicle.condition}</p>
+            <p className="text-xs font-semibold text-[#2457C5]">{vehicle.brand}</p>
+            <h3 className="mt-1 truncate text-sm font-semibold text-[#172033]">{vehicle.name}</h3>
+            <p className="mt-1 text-xs text-[#7A8496]">{vehicle.year} <span aria-hidden="true">·</span> {vehicle.condition}</p>
           </div>
           <div className="text-right">
-            <p className="hidden text-xs font-semibold tabular-nums text-[#202527] sm:block">{formatPrice(Number(vehicle.price))}</p>
-            <span className="mt-1 inline-flex border border-[#D8D4C9] px-2 py-1 text-[10px] font-medium text-[#4D575B]">{statusLabel(vehicle.status)}</span>
+            <p className="hidden text-xs font-semibold tabular-nums text-[#172033] sm:block">{formatPrice(Number(vehicle.price))}</p>
+            <span className="mt-1 inline-flex border border-[#D8D4C9] px-2 py-1 text-[10px] font-medium text-[#647087]">{statusLabel(vehicle.status)}</span>
           </div>
         </Link>
       ))}
@@ -155,12 +155,12 @@ export default function AdminCommandCenter({
 }) {
   const [activeView, setActiveView] = useState<"overview" | "inventory" | "customers">("overview");
   const statusItems = [
-    { label: "Published", value: inventory.published, color: "bg-[#C5A66A]" },
+    { label: "Published", value: inventory.published, color: "bg-[#2457C5]" },
     { label: "Draft", value: inventory.draft, color: "bg-[#7D8A8F]" },
     { label: "Unpublished", value: inventory.unpublished, color: "bg-[#A8B0B2]" },
     { label: "Coming soon", value: inventory.comingSoon, color: "bg-[#758C7D]" },
     { label: "Reserved", value: inventory.reserved, color: "bg-[#A47D4B]" },
-    { label: "Sold", value: inventory.sold, color: "bg-[#47735B]" },
+    { label: "Sold", value: inventory.sold, color: "bg-[#2F9B72]" },
   ];
   const statusTotal = Math.max(1, statusItems.reduce((sum, item) => sum + item.value, 0));
   const systemConnected = inventory.connected && concierge.connected && operations.connected;
@@ -181,20 +181,20 @@ export default function AdminCommandCenter({
     >
         <div className="px-4 pb-12 pt-5 sm:px-7 lg:px-10 lg:pt-8">
 
-          <section className="relative isolate overflow-hidden bg-[#171D20] px-5 py-7 text-[#FCFAF5] sm:px-8 sm:py-9 lg:px-10">
-            <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-[#C5A66A]/20" />
-            <div className="pointer-events-none absolute -right-5 -top-12 h-52 w-52 rounded-full border border-[#C5A66A]/15" />
+          <section className="relative isolate overflow-hidden border border-[#E6EAF1] bg-white px-5 py-7 text-[#172033] sm:px-8 sm:py-9 lg:px-10">
+            <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-[#2457C5]/12" />
+            <div className="pointer-events-none absolute -right-5 -top-12 h-52 w-52 rounded-full border border-[#2457C5]/10" />
             <div className="relative grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(250px,.62fr)] lg:items-end">
               <div>
-                <p className="text-xs text-[#C5A66A]">Your showroom, in focus</p>
+                <p className="text-xs text-[#2457C5]">Your showroom, in focus</p>
                 <h2 className="mt-3 max-w-2xl text-3xl font-medium leading-[1.08] tracking-[-.04em] sm:text-4xl lg:text-5xl">Good vehicles deserve<br className="hidden sm:block" /> a considered experience.</h2>
-                <p className="mt-4 max-w-xl text-sm leading-6 text-white/65">Monitor the collection, respond to customers, and oversee showroom activity from one workspace.</p>
+                <p className="mt-4 max-w-xl text-sm leading-6 text-[#7A8496]">Monitor the collection, respond to customers, and oversee showroom activity from one workspace.</p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/admin/inventory/new" className="inline-flex min-h-12 items-center gap-3 bg-[#C5A66A] px-5 text-xs font-semibold text-[#101416] transition-colors hover:bg-[#D8C49A]">Add vehicle <Icon name="plus" size={16} /></Link>
-                  <Link href="/admin/3d-models" className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-medium text-white transition-colors hover:border-[#C5A66A] hover:text-[#D8C49A]">Manage 3D models <Icon name="cube" size={16} /></Link>
+                  <Link href="/admin/inventory/new" className="inline-flex min-h-12 items-center gap-3 bg-[#2457C5] px-5 text-xs font-semibold text-[#101416] transition-colors hover:bg-[#D8C49A]">Add vehicle <Icon name="plus" size={16} /></Link>
+                  <Link href="/admin/3d-models" className="inline-flex min-h-12 items-center gap-3 border border-white/25 px-5 text-xs font-medium text-white transition-colors hover:border-[#2457C5] hover:text-[#2457C5]">Manage 3D models <Icon name="cube" size={16} /></Link>
                 </div>
               </div>
-              <div className="relative min-h-[230px] overflow-hidden border border-white/15 bg-[#252D30] lg:min-h-[260px]">
+              <div className="relative min-h-[230px] overflow-hidden border border-[#E6EAF1] bg-[#EAF0FF] lg:min-h-[260px]">
                 {inventory.recentVehicles[0]?.image ? (
                   <img
                     src={inventory.recentVehicles[0].image}
@@ -207,7 +207,7 @@ export default function AdminCommandCenter({
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#101416] via-[#101416]/45 to-transparent" />
                 <div className="absolute inset-x-5 bottom-5">
-                  <div className="flex items-center justify-between gap-3 text-[10px] text-white/65">
+                  <div className="flex items-center justify-between gap-3 text-[10px] text-[#7A8496]">
                     <span>Latest addition</span>
                     <span>{inventory.recentVehicles[0] ? statusLabel(inventory.recentVehicles[0].status) : "Inventory preview"}</span>
                   </div>
@@ -216,15 +216,15 @@ export default function AdminCommandCenter({
                       ? `${inventory.recentVehicles[0].brand} ${inventory.recentVehicles[0].name}`
                       : "Your collection starts here"}
                   </h3>
-                  <div className="mt-3 flex flex-wrap items-end justify-between gap-3 border-t border-white/20 pt-3">
+                  <div className="mt-3 flex flex-wrap items-end justify-between gap-3 border-t border-[#E6EAF1] pt-3">
                     <div>
-                      <p className="text-[10px] text-white/55">Inventory value</p>
+                      <p className="text-[10px] text-[#7A8496]">Inventory value</p>
                       <p className="mt-1 text-sm font-semibold text-[#F3F0E8]">{operations.connected ? formatPrice(operations.inventoryValue) : "—"}</p>
                     </div>
                     {inventory.recentVehicles[0] ? (
-                      <Link href={`/admin/inventory/${inventory.recentVehicles[0].id}`} className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:underline">Open record <Icon name="arrow" size={15} /></Link>
+                      <Link href={`/admin/inventory/${inventory.recentVehicles[0].id}`} className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#2457C5] hover:underline">Open record <Icon name="arrow" size={15} /></Link>
                     ) : (
-                      <Link href="/admin/inventory/new" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:underline">Add first vehicle <Icon name="arrow" size={15} /></Link>
+                      <Link href="/admin/inventory/new" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#2457C5] hover:underline">Add first vehicle <Icon name="arrow" size={15} /></Link>
                     )}
                   </div>
                 </div>
@@ -239,23 +239,23 @@ export default function AdminCommandCenter({
                 ["inventory", "Inventory"],
                 ["customers", "Customer activity"],
               ] as const).map(([key, label]) => (
-                <button key={key} id={`dashboard-tab-${key}`} type="button" role="tab" aria-controls="dashboard-panel" aria-selected={activeView === key} onClick={() => setActiveView(key)} className={`min-h-11 border px-4 text-xs font-semibold transition-colors ${activeView === key ? "border-[#171D20] bg-[#171D20] text-white" : "border-[#D9D5CA] bg-white text-[#626B70] hover:border-[#C5A66A] hover:text-[#202527]"}`}>
+                <button key={key} id={`dashboard-tab-${key}`} type="button" role="tab" aria-controls="dashboard-panel" aria-selected={activeView === key} onClick={() => setActiveView(key)} className={`min-h-11 border px-4 text-xs font-semibold transition-colors ${activeView === key ? "border-[#171D20] bg-[#2457C5] text-white" : "border-[#E6EAF1] bg-white text-[#7A8496] hover:border-[#2457C5] hover:text-[#172033]"}`}>
                   {label}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-[#626B70]">Operational data from Supabase</p>
+            <p className="text-xs text-[#7A8496]">Operational data from Supabase</p>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {metrics.map((metric) => (
-              <article key={metric.label} className="pc-card-interactive group bg-[#FCFAF5] p-5 transition-colors hover:border-[#8B6E3F]">
+              <article key={metric.label} className="pc-card-interactive group bg-white p-5 transition-colors hover:border-[#8B6E3F]">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs text-[#626B70]">{metric.label}</p>
+                  <p className="text-xs text-[#7A8496]">{metric.label}</p>
                   <span className="text-[#9B7B43]"><Icon name={metric.icon} size={18} /></span>
                 </div>
                 <p className="mt-5 text-3xl font-semibold tracking-[-.04em] tabular-nums transition-transform duration-300 group-hover:translate-x-1">{metric.value}</p>
-                <p className="mt-2 text-xs leading-5 text-[#626B70]">{metric.note}</p>
+                <p className="mt-2 text-xs leading-5 text-[#7A8496]">{metric.note}</p>
               </article>
             ))}
           </div>
@@ -263,38 +263,38 @@ export default function AdminCommandCenter({
           <div id="dashboard-panel" role="tabpanel" aria-labelledby={`dashboard-tab-${activeView}`} tabIndex={0}>
           {activeView === "overview" && (
             <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,.75fr)]">
-              <section className="border border-[#D9D5CA] bg-[#FCFAF5]">
-                <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E1DED5] px-5 py-5 sm:px-6">
-                  <div><h3 className="text-lg font-semibold">Latest inventory</h3><p className="mt-1 text-xs text-[#626B70]">Vehicles most recently added to the showroom.</p></div>
-                  <Link href="/admin/inventory" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#8C6D35] hover:underline">All vehicles <Icon name="arrow" size={15} /></Link>
+              <section className="border border-[#E6EAF1] bg-white">
+                <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#EDF0F5] px-5 py-5 sm:px-6">
+                  <div><h3 className="text-lg font-semibold">Latest inventory</h3><p className="mt-1 text-xs text-[#7A8496]">Vehicles most recently added to the showroom.</p></div>
+                  <Link href="/admin/inventory" className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#2457C5] hover:underline">All vehicles <Icon name="arrow" size={15} /></Link>
                 </div>
                 <VehicleRows vehicles={inventory.recentVehicles} />
               </section>
 
               <div className="space-y-5">
-                <section className="border border-[#D9D5CA] bg-[#FCFAF5] p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-3"><h3 className="text-lg font-semibold">Customer desk</h3><span className="text-[#8C6D35]"><Icon name="message" /></span></div>
-                  <p className="mt-1 text-xs text-[#626B70]">Requests received from customers.</p>
+                <section className="border border-[#E6EAF1] bg-white p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3"><h3 className="text-lg font-semibold">Customer desk</h3><span className="text-[#2457C5]"><Icon name="message" /></span></div>
+                  <p className="mt-1 text-xs text-[#7A8496]">Requests received from customers.</p>
                   <div className="mt-5 grid grid-cols-2 gap-3">
-                    <div className="bg-[#F3F0E8] p-4"><p className="text-xs text-[#626B70]">Vehicle enquiries</p><p className="mt-2 text-2xl font-semibold tabular-nums">{concierge.connected ? concierge.enquiries : "—"}</p></div>
-                    <div className="bg-[#F3F0E8] p-4"><p className="text-xs text-[#626B70]">Configurations</p><p className="mt-2 text-2xl font-semibold tabular-nums">{concierge.connected ? concierge.configurations : "—"}</p></div>
+                    <div className="bg-[#F4F6FA] p-4"><p className="text-xs text-[#7A8496]">Vehicle enquiries</p><p className="mt-2 text-2xl font-semibold tabular-nums">{concierge.connected ? concierge.enquiries : "—"}</p></div>
+                    <div className="bg-[#F4F6FA] p-4"><p className="text-xs text-[#7A8496]">Configurations</p><p className="mt-2 text-2xl font-semibold tabular-nums">{concierge.connected ? concierge.configurations : "—"}</p></div>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-[#E1DED5] pt-4"><span className="text-xs text-[#626B70]">Open conversations</span><strong className="tabular-nums">{concierge.connected ? concierge.openConversations : "—"}</strong></div>
-                  <div className="mt-5 border-t border-[#E1DED5] pt-4">
+                  <div className="mt-4 flex items-center justify-between border-t border-[#EDF0F5] pt-4"><span className="text-xs text-[#7A8496]">Open conversations</span><strong className="tabular-nums">{concierge.connected ? concierge.openConversations : "—"}</strong></div>
+                  <div className="mt-5 border-t border-[#EDF0F5] pt-4">
                     <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-xs font-semibold text-[#202527]">Recent requests</p>
-                      <span className="text-[10px] text-[#626B70]">Latest activity</span>
+                      <p className="text-xs font-semibold text-[#172033]">Recent requests</p>
+                      <span className="text-[10px] text-[#7A8496]">Latest activity</span>
                     </div>
                     {concierge.connected && concierge.recentRequests.length > 0 ? (
                       <div className="space-y-3">
                         {concierge.recentRequests.slice(0, 3).map((request) => (
                           <div key={request.id} className="flex items-start justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="text-[10px] font-medium text-[#202527]">{request.category}</p>
-                              <p className="mt-0.5 truncate text-xs text-[#626B70]">{request.vehicleName || "General enquiry"}</p>
+                              <p className="text-[10px] font-medium text-[#172033]">{request.category}</p>
+                              <p className="mt-0.5 truncate text-xs text-[#7A8496]">{request.vehicleName || "General enquiry"}</p>
                             </div>
                             <div className="shrink-0 text-right">
-                              <p className="text-[10px] capitalize text-[#4D575B]">{request.status.replace(/_/g, " ")}</p>
+                              <p className="text-[10px] capitalize text-[#647087]">{request.status.replace(/_/g, " ")}</p>
                               <time dateTime={request.createdAt} className="mt-0.5 block text-[10px] text-[#8A9295]">
                                 {new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short" }).format(new Date(request.createdAt))}
                               </time>
@@ -303,18 +303,18 @@ export default function AdminCommandCenter({
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-[#626B70]">{concierge.connected ? "No new requests yet." : "Request data is currently unavailable."}</p>
+                      <p className="text-xs text-[#7A8496]">{concierge.connected ? "No new requests yet." : "Request data is currently unavailable."}</p>
                     )}
                   </div>
-                  <Link href="/admin/concierge" className="mt-4 inline-flex min-h-11 w-full items-center justify-between border border-[#D9D5CA] px-4 text-xs font-semibold transition-colors hover:border-[#C5A66A] hover:bg-[#F3F0E8]">Open Concierge <Icon name="arrow" size={16} /></Link>
+                  <Link href="/admin/concierge" className="mt-4 inline-flex min-h-11 w-full items-center justify-between border border-[#E6EAF1] px-4 text-xs font-semibold transition-colors hover:border-[#2457C5] hover:bg-[#F4F6FA]">Open Concierge <Icon name="arrow" size={16} /></Link>
                 </section>
 
-                <section className="bg-[#252D30] p-5 text-[#FCFAF5] sm:p-6">
-                  <p className="text-xs text-[#D8C49A]">Auction Management</p>
+                <section className="bg-[#EAF0FF] p-5 text-[#FCFAF5] sm:p-6">
+                  <p className="text-xs text-[#2457C5]">Auction Management</p>
                   <h3 className="mt-2 text-xl font-medium">Session overview</h3>
-                  <div className="mt-5 flex items-end justify-between border-b border-white/15 pb-4"><span className="text-xs text-white/60">Live sessions</span><strong className="text-3xl tabular-nums">{operations.connected ? operations.liveAuctions : "—"}</strong></div>
-                  <div className="mt-4 flex items-center justify-between text-xs"><span className="text-white/60">Recorded bids</span><strong className="tabular-nums">{operations.connected ? operations.totalBids : "—"}</strong></div>
-                  <Link href="/admin/auctions" className="mt-5 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#D8C49A] hover:underline">Manage auction sessions <Icon name="arrow" size={15} /></Link>
+                  <div className="mt-5 flex items-end justify-between border-b border-[#E6EAF1] pb-4"><span className="text-xs text-[#7A8496]">Live sessions</span><strong className="text-3xl tabular-nums">{operations.connected ? operations.liveAuctions : "—"}</strong></div>
+                  <div className="mt-4 flex items-center justify-between text-xs"><span className="text-[#7A8496]">Recorded bids</span><strong className="tabular-nums">{operations.connected ? operations.totalBids : "—"}</strong></div>
+                  <Link href="/admin/auctions" className="mt-5 inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#2457C5] hover:underline">Manage auction sessions <Icon name="arrow" size={15} /></Link>
                 </section>
               </div>
             </div>
@@ -322,24 +322,24 @@ export default function AdminCommandCenter({
 
           {activeView === "inventory" && (
             <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)]">
-              <section className="border border-[#D9D5CA] bg-[#FCFAF5] p-5 sm:p-6">
+              <section className="border border-[#E6EAF1] bg-white p-5 sm:p-6">
                 <h3 className="text-lg font-semibold">Inventory status</h3>
-                <p className="mt-1 text-xs text-[#626B70]">Status distribution across recorded vehicles.</p>
+                <p className="mt-1 text-xs text-[#7A8496]">Status distribution across recorded vehicles.</p>
                 <div className="mt-6 space-y-5" role="img" aria-label={statusItems.map((item) => `${item.label}: ${item.value}`).join(", ")}>
                   {statusItems.map((item) => (
                     <div key={item.label}>
-                      <div className="mb-2 flex items-center justify-between text-xs"><span className="text-[#4D575B]">{item.label}</span><strong className="tabular-nums">{inventory.connected ? item.value : "—"}</strong></div>
-                      <div className="h-2 overflow-hidden bg-[#E7E3D9]"><div className={`h-full ${item.color}`} style={{ width: inventory.connected ? `${(item.value / statusTotal) * 100}%` : "0%" }} /></div>
+                      <div className="mb-2 flex items-center justify-between text-xs"><span className="text-[#647087]">{item.label}</span><strong className="tabular-nums">{inventory.connected ? item.value : "—"}</strong></div>
+                      <div className="h-2 overflow-hidden bg-[#E9EDF4]"><div className={`h-full ${item.color}`} style={{ width: inventory.connected ? `${(item.value / statusTotal) * 100}%` : "0%" }} /></div>
                     </div>
                   ))}
                 </div>
-                <div className="mt-7 grid grid-cols-2 gap-3 border-t border-[#E1DED5] pt-5">
-                  <div><p className="text-xs text-[#626B70]">New</p><p className="mt-1 text-xl font-semibold tabular-nums">{inventory.connected ? inventory.newVehicles : "—"}</p></div>
-                  <div><p className="text-xs text-[#626B70]">Pre-owned</p><p className="mt-1 text-xl font-semibold tabular-nums">{inventory.connected ? inventory.preOwned : "—"}</p></div>
+                <div className="mt-7 grid grid-cols-2 gap-3 border-t border-[#EDF0F5] pt-5">
+                  <div><p className="text-xs text-[#7A8496]">New</p><p className="mt-1 text-xl font-semibold tabular-nums">{inventory.connected ? inventory.newVehicles : "—"}</p></div>
+                  <div><p className="text-xs text-[#7A8496]">Pre-owned</p><p className="mt-1 text-xl font-semibold tabular-nums">{inventory.connected ? inventory.preOwned : "—"}</p></div>
                 </div>
               </section>
-              <section className="border border-[#D9D5CA] bg-[#FCFAF5]">
-                <div className="flex items-center justify-between gap-3 border-b border-[#E1DED5] px-5 py-5 sm:px-6"><div><h3 className="text-lg font-semibold">Recently added</h3><p className="mt-1 text-xs text-[#626B70]">Manage vehicle details and listing status.</p></div><Link href="/admin/inventory/new" className="inline-flex min-h-10 items-center gap-2 bg-[#171D20] px-3 text-xs font-semibold text-white hover:bg-[#252D30]"><Icon name="plus" size={15} /> Add</Link></div>
+              <section className="border border-[#E6EAF1] bg-white">
+                <div className="flex items-center justify-between gap-3 border-b border-[#EDF0F5] px-5 py-5 sm:px-6"><div><h3 className="text-lg font-semibold">Recently added</h3><p className="mt-1 text-xs text-[#7A8496]">Manage vehicle details and listing status.</p></div><Link href="/admin/inventory/new" className="inline-flex min-h-10 items-center gap-2 bg-[#2457C5] px-3 text-xs font-semibold text-white hover:bg-[#EAF0FF]"><Icon name="plus" size={15} /> Add</Link></div>
                 <VehicleRows vehicles={inventory.recentVehicles} />
               </section>
             </div>
@@ -347,23 +347,23 @@ export default function AdminCommandCenter({
 
           {activeView === "customers" && (
             <div className="mt-6 grid gap-5 md:grid-cols-2">
-              <section className="border border-[#D9D5CA] bg-[#FCFAF5] p-6">
-                <p className="text-xs text-[#626B70]">Concierge workload</p>
+              <section className="border border-[#E6EAF1] bg-white p-6">
+                <p className="text-xs text-[#7A8496]">Concierge workload</p>
                 <h3 className="mt-2 text-3xl font-semibold tabular-nums">{concierge.connected ? concierge.pending : "—"}</h3>
-                <p className="mt-1 text-sm text-[#626B70]">Requests awaiting follow-up.</p>
-                <div className="mt-6 space-y-3 border-t border-[#E1DED5] pt-5 text-sm">
-                  <div className="flex justify-between gap-3"><span className="text-[#626B70]">Vehicle enquiries</span><strong>{concierge.connected ? concierge.enquiries : "—"}</strong></div>
-                  <div className="flex justify-between gap-3"><span className="text-[#626B70]">Configuration requests</span><strong>{concierge.connected ? concierge.configurations : "—"}</strong></div>
-                  <div className="flex justify-between gap-3"><span className="text-[#626B70]">Open conversations</span><strong>{concierge.connected ? concierge.openConversations : "—"}</strong></div>
-                  <div className="flex justify-between gap-3"><span className="text-[#626B70]">Test drive requests</span><strong>{operations.connected ? operations.testDrives : "—"}</strong></div>
+                <p className="mt-1 text-sm text-[#7A8496]">Requests awaiting follow-up.</p>
+                <div className="mt-6 space-y-3 border-t border-[#EDF0F5] pt-5 text-sm">
+                  <div className="flex justify-between gap-3"><span className="text-[#7A8496]">Vehicle enquiries</span><strong>{concierge.connected ? concierge.enquiries : "—"}</strong></div>
+                  <div className="flex justify-between gap-3"><span className="text-[#7A8496]">Configuration requests</span><strong>{concierge.connected ? concierge.configurations : "—"}</strong></div>
+                  <div className="flex justify-between gap-3"><span className="text-[#7A8496]">Open conversations</span><strong>{concierge.connected ? concierge.openConversations : "—"}</strong></div>
+                  <div className="flex justify-between gap-3"><span className="text-[#7A8496]">Test drive requests</span><strong>{operations.connected ? operations.testDrives : "—"}</strong></div>
                 </div>
-                <Link href="/admin/concierge" className="mt-6 inline-flex min-h-11 items-center gap-2 bg-[#171D20] px-4 text-xs font-semibold text-white hover:bg-[#252D30]">Open Concierge <Icon name="arrow" size={15} /></Link>
+                <Link href="/admin/concierge" className="mt-6 inline-flex min-h-11 items-center gap-2 bg-[#2457C5] px-4 text-xs font-semibold text-white hover:bg-[#EAF0FF]">Open Concierge <Icon name="arrow" size={15} /></Link>
               </section>
-              <section className="flex flex-col justify-between border border-[#D9D5CA] bg-[#FCFAF5] p-6">
-                <div><p className="text-xs text-[#626B70]">Customer care</p><h3 className="mt-2 text-2xl font-semibold">Keep every enquiry moving.</h3><p className="mt-3 max-w-md text-sm leading-6 text-[#626B70]">Review customer requests, continue conversations, and update statuses from one workspace.</p></div>
+              <section className="flex flex-col justify-between border border-[#E6EAF1] bg-white p-6">
+                <div><p className="text-xs text-[#7A8496]">Customer care</p><h3 className="mt-2 text-2xl font-semibold">Keep every enquiry moving.</h3><p className="mt-3 max-w-md text-sm leading-6 text-[#7A8496]">Review customer requests, continue conversations, and update statuses from one workspace.</p></div>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
-                  <Link href="/admin/concierge" className="flex min-h-12 items-center justify-between border border-[#D9D5CA] px-4 text-xs font-semibold hover:border-[#C5A66A]">Concierge <Icon name="arrow" size={15} /></Link>
-                  <Link href="/admin/customer-support" className="flex min-h-12 items-center justify-between border border-[#D9D5CA] px-4 text-xs font-semibold hover:border-[#C5A66A]">Customer support <Icon name="arrow" size={15} /></Link>
+                  <Link href="/admin/concierge" className="flex min-h-12 items-center justify-between border border-[#E6EAF1] px-4 text-xs font-semibold hover:border-[#2457C5]">Concierge <Icon name="arrow" size={15} /></Link>
+                  <Link href="/admin/customer-support" className="flex min-h-12 items-center justify-between border border-[#E6EAF1] px-4 text-xs font-semibold hover:border-[#2457C5]">Customer support <Icon name="arrow" size={15} /></Link>
                 </div>
               </section>
             </div>
@@ -371,7 +371,7 @@ export default function AdminCommandCenter({
 
           </div>
 
-          <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#D9D5CA] pt-5 text-xs text-[#626B70]">
+          <footer className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6EAF1] pt-5 text-xs text-[#7A8496]">
             <span>PRESTIGE CROWN · SHOWROOM OPERATIONS</span>
             <span>{systemConnected ? "Supabase data connected" : "One or more data sources could not be loaded"}</span>
           </footer>
