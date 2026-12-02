@@ -485,7 +485,7 @@ function VehicleDetailContent() {
 
           <Link
             href="/shop"
-            className="mt-8 bg-[#101416] px-8 py-4 text-[9px] font-semibold tracking-[.17em] text-white transition hover:bg-[#2457C5]"
+            className="mt-8 bg-[#2457C5] px-8 py-4 text-[9px] font-semibold tracking-[.17em] text-white transition hover:bg-[#1D469F]"
           >
             BACK TO COLLECTION
           </Link>
@@ -593,7 +593,7 @@ function VehicleDetailContent() {
             <div className="flex flex-wrap gap-2">
               <a
                 href={car.condition === "New" ? "#configure" : "#recorded-specification"}
-                className="flex min-h-12 flex-1 items-center justify-center bg-[#101416] px-5 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#2457C5]"
+                className="flex min-h-12 flex-1 items-center justify-center bg-[#2457C5] px-5 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#1D469F]"
               >
                 LIHAT SPESIFIKASI ↗
               </a>
