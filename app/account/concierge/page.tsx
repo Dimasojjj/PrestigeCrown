@@ -270,14 +270,24 @@ const loadData = useCallback(async (silent = false) => {
   }, [loadData]);
 
   const visibleConversations = useMemo(() => {
+    const matchingEnquiryIds = new Set(
+      data.enquiries
+        .filter((item) => workflowFilter === "all" || item.enquiry_type === workflowFilter)
+        .map((item) => item.id)
+    );
+
     return data.conversations.filter((conversation) => {
+      if (
+        workflowFilter !== "all" &&
+        (conversation.request_category !== "enquiry" || !matchingEnquiryIds.has(conversation.request_id))
+      ) return false;
       if (conversationFilter === "all") return true;
       if (conversationFilter === "vehicle") {
         return ["configuration", "enquiry"].includes(conversation.request_category);
       }
       return conversation.request_category === conversationFilter;
     });
-  }, [data.conversations, conversationFilter]);
+  }, [data.conversations, data.enquiries, conversationFilter, workflowFilter]);
 
   const selectedConversation = useMemo(
     () =>
@@ -463,7 +473,7 @@ const loadData = useCallback(async (silent = false) => {
                 },
                 {
                   label: "CONVERSATIONS",
-                  value: data.conversations.length,
+                  value: visibleConversations.length,
                   icon: "✉",
                 },
               ].map((stat) => (
@@ -492,19 +502,22 @@ const loadData = useCallback(async (silent = false) => {
               <div className="mb-6 flex items-end justify-between">
                 <div>
                   <p className="text-[10px] tracking-[0.3em] text-[#D18A75]">
-                    YOUR VEHICLES
+                    {workflowFilter === "test_drive" ? "TEST DRIVE" : workflowFilter === "purchase_intention" ? "VEHICLE PURCHASE" : "YOUR VEHICLES"}
                   </p>
                   <h2 className="mt-2 text-2xl font-light">
-                    My Requests
+                    {workflowFilter === "test_drive" ? "My Test Drive Requests" : workflowFilter === "purchase_intention" ? "My Vehicle Purchase & DP" : "My Requests"}
                   </h2>
                 </div>
 
-                <Link
-                  href="/shop"
-                  className="text-xs text-[#D18A75] transition hover:text-white"
-                >
-                  Explore Collection →
-                </Link>
+                {workflowFilter === "all" ? (
+                  <Link href="/shop" className="text-xs text-[#D18A75] transition hover:text-white">
+                    Explore Collection →
+                  </Link>
+                ) : (
+                  <Link href="/account/concierge" className="text-xs text-[#D18A75] transition hover:text-white">
+                    All Concierge Requests →
+                  </Link>
+                )}
               </div>
 
               {totalRequests === 0 ? (
