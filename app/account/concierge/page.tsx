@@ -170,6 +170,7 @@ export default function CustomerConciergePage() {
   const [error, setError] = useState("");
   const [selectedId, setSelectedId] = useState("");
   const [conversationFilter, setConversationFilter] = useState("all");
+  const [workflowFilter, setWorkflowFilter] = useState("all");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -257,6 +258,13 @@ const loadData = useCallback(async (silent = false) => {
 }, []);
 
   useEffect(() => {
+    const requestedWorkflow = new URLSearchParams(window.location.search).get("type");
+    if (requestedWorkflow === "test_drive" || requestedWorkflow === "purchase_intention") {
+      setWorkflowFilter(requestedWorkflow);
+    }
+  }, []);
+
+  useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- conversation state is updated after the asynchronous request.
     loadData();
   }, [loadData]);
@@ -277,12 +285,16 @@ const loadData = useCallback(async (silent = false) => {
     [data.conversations, selectedId]
   );
 
-  const totalRequests =
-    data.configurations.length + data.enquiries.length;
+  const visibleEnquiries = workflowFilter === "all"
+    ? data.enquiries
+    : data.enquiries.filter((item) => item.enquiry_type === workflowFilter);
+  const totalRequests = workflowFilter === "all"
+    ? data.configurations.length + data.enquiries.length
+    : visibleEnquiries.length;
 
   const activeRequests = [
-    ...data.configurations,
-    ...data.enquiries,
+    ...(workflowFilter === "all" ? data.configurations : []),
+    ...visibleEnquiries,
   ].filter((item) => {
     const status = item.status?.toLowerCase();
     return !["completed", "closed", "rejected"].includes(status);
@@ -519,11 +531,12 @@ const loadData = useCallback(async (silent = false) => {
                       ...item,
                       category: "configuration",
                     })),
-                    ...data.enquiries.map((item) => ({
+                    ...visibleEnquiries.map((item) => ({
                       ...item,
                       category: "enquiry",
                     })),
                   ]
+                    .filter((item) => workflowFilter === "all" || item.category === "enquiry")
                     .sort(
                       (a, b) =>
                         new Date(b.created_at).getTime() -
