@@ -65,9 +65,9 @@ import { useRouter } from "next/navigation";
 
   const statusStyles: Record<string, string> = {
     pending: "border-amber-200 bg-amber-50 text-amber-700",
-    processing: "border-sky-200 bg-sky-50 text-sky-700",
+    processing: "border-[#E8DFC9] bg-[#F8F4EA] text-[#8B6828]",
     replied: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    completed: "border-[#DCE2EC] bg-[#F4F6FA] text-[#526078]",
+    completed: "border-[#D8E5DA] bg-[#F1F6F1] text-[#54745C]",
     cancelled: "border-red-200 bg-red-50 text-red-700",
   };
 
@@ -790,7 +790,7 @@ useEffect(() => {
                             className={`max-w-[90%] rounded-xl px-4 py-3 sm:max-w-[80%] ${
                               isAdmin
                                 ? "bg-[#8B6828] text-white"
-                                : "border border-[#E3E8F0] bg-[#252D30] text-[#172033]"
+                                : "border border-[#E3E0D8] bg-[#F3F0E8] text-[#202527]"
                             }`}
                           >
                             <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider opacity-60">
