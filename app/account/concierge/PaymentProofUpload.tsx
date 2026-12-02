@@ -99,9 +99,9 @@ export default function PaymentProofUpload({
   }
 
   return (
-    <div className="mt-3 rounded-lg border border-[#E3E8F0] bg-white p-3">
+    <div className="mt-3 rounded-lg border border-[#E3E0D8] bg-white p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[10px] text-[#657087]">
+        <span className="text-[10px] text-[#687074]">
           {paymentType === "inspection_fee" ? "INSPECTION PAYMENT PROOF" : paymentType === "final_payment" ? "FINAL PAYMENT PROOF" : "DOWN PAYMENT PROOF"}
         </span>
         <span className={`rounded-full border px-2.5 py-1 text-[9px] ${status === "verified" ? "border-emerald-200 bg-emerald-50 text-emerald-800" : status === "rejected" ? "border-red-200 bg-red-50 text-red-700" : status === "submitted" ? "border-[#E8DFC9] bg-[#F8F4EA] text-[#8B6828]" : "border-[#E3E0D8] bg-[#F8F7F3] text-[#687074]"}`}>
@@ -111,14 +111,14 @@ export default function PaymentProofUpload({
 
       {canUpload ? (
         <form onSubmit={submit} className="mt-3 space-y-3">
-          <label className="block text-[11px] text-[#526078]">
+          <label className="block text-[11px] text-[#626B70]">
             {status === "rejected" ? "Replace payment proof" : "Upload payment proof"}
             <input
               type="file"
               accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
               onChange={(event) => setFile(event.target.files?.[0] || null)}
               disabled={busy}
-              className="mt-2 block w-full text-xs text-[#526078] file:mr-3 file:rounded-md file:border-0 file:bg-[#F3F0E8] file:px-3 file:py-2 file:text-xs file:text-[#202527] hover:file:bg-[#E8DFC9]"
+              className="mt-2 block w-full text-xs text-[#626B70] file:mr-3 file:rounded-md file:border-0 file:bg-[#F3F0E8] file:px-3 file:py-2 file:text-xs file:text-[#202527] hover:file:bg-[#E8DFC9]"
             />
           </label>
           <p className="text-[10px] leading-5 text-[#8490A3]">JPG, PNG, WEBP, or PDF · Maximum 5 MB</p>
@@ -133,7 +133,7 @@ export default function PaymentProofUpload({
           </button>
         </form>
       ) : (
-        <p className="mt-2 text-[10px] leading-5 text-[#657087]">
+        <p className="mt-2 text-[10px] leading-5 text-[#687074]">
           {status === "verified"
             ? "Your payment proof has been verified."
             : status === "submitted"
