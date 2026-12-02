@@ -547,7 +547,7 @@ export default function Home() {
             <div>
               <p className="pc-footer-heading">KONTAK</p>
               <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
-                <a href="#contact" className="pc-footer-link">Contact</a>
+                <Link href="/contact" className="pc-footer-link">Contact</Link>
                 <a href="mailto:hello@prestigecrown.com" className="pc-footer-link">
                   Email us
                 </a>
