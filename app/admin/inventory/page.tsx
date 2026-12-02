@@ -64,7 +64,7 @@ function AdminSidebar() {
   return (
     <aside className="flex flex-col bg-[#171C19] text-white lg:sticky lg:top-0 lg:h-screen">
       <div className="border-b border-white/10 px-6 py-7">
-        <p className="text-[9px] font-semibold tracking-[.28em] text-[#D18A75]">
+        <p className="text-[9px] font-semibold tracking-[.28em] text-[#A68B57]">
           PRESTIGE CROWN
         </p>
         <p className="mt-2 text-[9px] tracking-[.2em] text-white/45">
@@ -80,8 +80,8 @@ function AdminSidebar() {
             aria-current={item.active ? "page" : undefined}
             className={`flex shrink-0 items-center gap-3 px-4 py-3 text-[9px] font-semibold tracking-[.13em] transition duration-300 ${
               item.active
-                ? "bg-[#D18A75] text-[#171C19]"
-                : "text-white/60 hover:bg-white/5 hover:text-[#D18A75]"
+                ? "bg-[#A68B57] text-[#171C19]"
+                : "text-white/60 hover:bg-white/5 hover:text-[#A68B57]"
             }`}
           >
             <span className="text-base">{item.mark}</span>
@@ -100,7 +100,7 @@ function AdminSidebar() {
         </p>
         <Link
           href="/"
-          className="mt-6 block text-[9px] tracking-[.15em] text-[#D18A75] transition hover:text-white"
+          className="mt-6 block text-[9px] tracking-[.15em] text-[#A68B57] transition hover:text-white"
         >
           ← BACK TO WEBSITE
         </Link>
@@ -180,13 +180,13 @@ async function AdminInventoryContent({
     vehicleList.filter((vehicle) => vehicle.status === status).length;
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#E8E3D7] text-[#171C19] lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
+    <main className="min-h-screen overflow-x-clip bg-[#F4F2EC] text-[#202723] lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
       <AdminSidebar />
 
       <section className="min-w-0">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#C9C5BA] bg-white/90 px-5 py-5 sm:px-8 lg:px-10">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D1CCBF] bg-[#F8F6F0] px-5 py-5 sm:px-8 lg:px-10">
           <div>
-            <p className="text-[9px] tracking-[.2em] text-[#A64F3D]">
+            <p className="text-[9px] tracking-[.2em] text-[#A68B57]">
               PRESTIGE CROWN / MANAGEMENT
             </p>
             <h1 className="mt-2 text-xl font-light tracking-[-.03em]">
@@ -196,23 +196,23 @@ async function AdminInventoryContent({
 
           <Link
             href="/admin/inventory/new"
-            className="bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#A64F3D]"
+            className="bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition duration-300 hover:bg-[#A68B57]"
           >
             + ADD VEHICLE
           </Link>
         </header>
 
-        <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-          <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[#C9C5BA] pb-7 sm:flex-row sm:items-end">
+        <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 sm:py-9 lg:px-12 lg:py-10">
+          <div className="mb-7 flex flex-col justify-between gap-4 border-b border-[#D1CCBF] pb-7 sm:flex-row sm:items-end">
             <div>
               <Link
                 href="/admin"
-                className="text-[9px] font-semibold tracking-[.14em] text-[#A64F3D] transition hover:text-[#171C19]"
+                className="text-[9px] font-semibold tracking-[.14em] text-[#A68B57] transition hover:text-[#171C19]"
               >
                 ← BACK TO OVERVIEW
               </Link>
 
-              <p className="mt-4 text-[9px] font-semibold tracking-[.22em] text-[#A64F3D]">
+              <p className="mt-4 text-[9px] font-semibold tracking-[.22em] text-[#A68B57]">
                 YOUR VEHICLE COLLECTION
               </p>
 
@@ -225,7 +225,7 @@ async function AdminInventoryContent({
               </p>
             </div>
 
-            <div className="border border-[#C9C5BA] bg-white px-5 py-4">
+            <div className="border border-[#D1CCBF] bg-[#F5F2E9] px-5 py-4">
               <p className="text-[8px] tracking-[.16em] text-[#68716B]">
                 TOTAL VEHICLES
               </p>
@@ -242,10 +242,10 @@ async function AdminInventoryContent({
                 <Link
                   key={item.value}
                   href={`/admin/inventory?status=${item.value}`}
-                  className={`border p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#A64F3D] ${
+                  className={`border p-4 transition duration-300 hover:-translate-y-0.5 hover:border-[#A68B57] ${
                     activeStatus === item.value
-                      ? "border-[#A64F3D] bg-[#F5F2E9]"
-                      : "border-[#C9C5BA] bg-white"
+                      ? "border-[#A68B57] bg-[#F5F2E9]"
+                      : "border-[#D1CCBF] bg-white"
                   }`}
                 >
                   <p className="text-[8px] font-semibold tracking-[.12em] text-[#68716B]">
@@ -274,7 +274,7 @@ async function AdminInventoryContent({
                   className={`shrink-0 border px-4 py-3 text-[8px] font-semibold tracking-[.12em] transition duration-300 ${
                     isActive
                       ? "border-[#171C19] bg-[#171C19] text-white"
-                      : "border-[#C9C5BA] bg-white text-[#68716B] hover:border-[#A64F3D] hover:text-[#171C19]"
+                      : "border-[#D1CCBF] bg-white text-[#68716B] hover:border-[#A68B57] hover:text-[#171C19]"
                   }`}
                 >
                   {item.label.toUpperCase()}
@@ -288,8 +288,8 @@ async function AdminInventoryContent({
             })}
           </div>
 
-          <div className="overflow-hidden border border-[#C9C5BA] bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C9C5BA] bg-[#F5F2E9] px-5 py-4">
+          <div className="overflow-hidden border border-[#D1CCBF] bg-[#F5F2E9]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D1CCBF] bg-[#F5F2E9] px-5 py-4">
               <div>
                 <p className="text-[9px] font-bold tracking-[.16em]">
                   {activeStatus === "all"
@@ -313,7 +313,7 @@ async function AdminInventoryContent({
               </div>
             ) : filteredVehicles.length === 0 ? (
               <div className="px-6 py-16 text-center">
-                <p className="text-3xl text-[#A64F3D]">◇</p>
+                <p className="text-3xl text-[#A68B57]">◇</p>
                 <p className="mt-4 text-sm font-medium">
                   No vehicles found
                 </p>
@@ -322,14 +322,14 @@ async function AdminInventoryContent({
                 </p>
                 <Link
                   href="/admin/inventory/new"
-                  className="mt-5 inline-block bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#A64F3D]"
+                  className="mt-5 inline-block bg-[#171C19] px-5 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#A68B57]"
                 >
                   + ADD VEHICLE
                 </Link>
               </div>
             ) : (
               <>
-                <div className="hidden grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] gap-3 border-b border-[#C9C5BA] bg-[#F5F2E9] px-5 py-4 text-[8px] font-semibold tracking-[.14em] text-[#68716B] xl:grid">
+                <div className="hidden grid-cols-[minmax(200px,1.5fr)_1fr_65px_100px_105px_125px_210px] gap-3 border-b border-[#D1CCBF] bg-[#F5F2E9] px-5 py-4 text-[8px] font-semibold tracking-[.14em] text-[#68716B] xl:grid">
                   <span>VEHICLE</span>
                   <span>BRAND</span>
                   <span>YEAR</span>
@@ -404,12 +404,12 @@ async function AdminInventoryContent({
                         {getStatusLabel(car.status)}
                       </span>
                       {car.is_selected && (
-                        <span className="ml-2 inline-flex border border-[#A64F3D]/50 bg-[#F5F2E9] px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#A64F3D]">
+                        <span className="ml-2 inline-flex border border-[#A68B57]/50 bg-[#F5F2E9] px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#A68B57]">
                           SELECTED
                         </span>
                       )}
                       {car.model_3d_url && (
-                        <span className="ml-2 inline-flex border border-[#D18A75]/50 bg-[#D18A75]/10 px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#A64F3D]">
+                        <span className="ml-2 inline-flex border border-[#A68B57]/50 bg-[#A68B57]/10 px-2 py-1 text-[8px] font-semibold tracking-[.08em] text-[#A68B57]">
                           3D MODEL
                         </span>
                       )}
@@ -437,8 +437,8 @@ async function AdminInventoryContent({
             )}
           </div>
 
-          <div className="mt-5 border-l-2 border-[#A64F3D] bg-[#F5F2E9] px-4 py-3">
-            <p className="text-[9px] font-bold tracking-[.13em] text-[#A64F3D]">
+          <div className="mt-5 border-l-2 border-[#A68B57] bg-[#F5F2E9] px-4 py-3">
+            <p className="text-[9px] font-bold tracking-[.13em] text-[#A68B57]">
               LIVE DATABASE
             </p>
             <p className="mt-1 text-xs leading-5 text-[#68716B]">
@@ -464,22 +464,22 @@ function InventoryLoading() {
       </aside>
 
       <section className="min-w-0">
-        <header className="border-b border-[#C9C5BA] bg-white px-5 py-6 md:px-10">
-          <div className="h-2 w-48 animate-pulse rounded bg-[#C9C5BA]" />
-          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#C9C5BA]" />
+        <header className="border-b border-[#D1CCBF] bg-white px-5 py-6 md:px-10">
+          <div className="h-2 w-48 animate-pulse rounded bg-[#D1CCBF]" />
+          <div className="mt-4 h-6 w-44 animate-pulse rounded bg-[#D1CCBF]" />
         </header>
 
         <div className="space-y-7 px-5 py-10 md:px-10">
           <div>
-            <div className="h-2 w-36 animate-pulse rounded bg-[#C9C5BA]" />
-            <div className="mt-4 h-9 w-64 animate-pulse rounded bg-[#C9C5BA]" />
+            <div className="h-2 w-36 animate-pulse rounded bg-[#D1CCBF]" />
+            <div className="mt-4 h-9 w-64 animate-pulse rounded bg-[#D1CCBF]" />
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
             {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="h-24 animate-pulse border border-[#C9C5BA] bg-white"
+                className="h-24 animate-pulse border border-[#D1CCBF] bg-[#F5F2E9]"
               />
             ))}
           </div>
@@ -488,7 +488,7 @@ function InventoryLoading() {
             {Array.from({ length: 5 }).map((_, index) => (
               <div
                 key={index}
-                className="h-24 animate-pulse border border-[#C9C5BA] bg-white"
+                className="h-24 animate-pulse border border-[#D1CCBF] bg-[#F5F2E9]"
               />
             ))}
           </div>
