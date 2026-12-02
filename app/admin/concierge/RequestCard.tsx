@@ -501,19 +501,19 @@ useEffect(() => {
         )}
 
         {error && (
-          <p className="mt-3 rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-xs text-red-300">
+          <p className="mt-3 rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-xs text-red-700">
             {error}
           </p>
         )}
 
         {successMessage && !chatOpen && (
-          <p className="mt-3 text-xs text-emerald-300">{successMessage}</p>
+          <p className="mt-3 text-xs text-emerald-700">{successMessage}</p>
         )}
 
         {!isConfiguration && !["vehicle_inspection", "test_drive", "purchase_intention"].includes(enquiryType || "") && (
           <section className="mt-5 grid gap-4 border border-[#E3E8F0] bg-[#F4F6FA] p-4 sm:grid-cols-[minmax(0,1fr)_minmax(220px,280px)] sm:items-end">
             <div>
-              <p className="text-[10px] font-semibold tracking-[0.16em] text-[#E0CCA0]">CONCIERGE HANDOFF</p>
+              <p className="text-[10px] font-semibold tracking-[0.16em] text-[#A77B2E]">CONCIERGE HANDOFF</p>
               <h4 className="mt-1 text-sm font-semibold text-[#172033]">Move this conversation into a workflow</h4>
               <p className="mt-1 max-w-xl text-xs leading-5 text-[#526078]">
                 After the customer agrees in Concierge, move the same conversation to Test Drive or Vehicle Purchase & DP. The conversation history stays attached.
@@ -541,7 +541,7 @@ useEffect(() => {
               <h4 className="mt-1 text-sm font-semibold text-[#172033]">
                 {workflowType === "vehicle_inspection" ? "Vehicle Inspection" : workflowType === "test_drive" ? "Test Drive Appointment" : "Vehicle Purchase & DP"}
               </h4>
-              <p className="mt-2 max-w-2xl text-xs leading-5 text-[#B8C0C2]">
+              <p className="mt-2 max-w-2xl text-xs leading-5 text-[#526078]">
                 {workflowType === "test_drive"
                   ? "Set the proposed date and time. Confirm the customer's eligibility from the conversation before approving the appointment."
                   : workflowType === "purchase_intention"
@@ -591,7 +591,7 @@ useEffect(() => {
                 <div className="rounded-lg border border-[#E3E8F0] bg-white p-3">
                   <p className="text-xs text-[#657087]">Remaining balance status</p>
                   <p className="mt-2 text-sm text-[#172033]">{finalPayment.replaceAll("_", " ")}</p>
-                  {dpPayment !== "verified" && <p className="mt-1 text-[10px] text-amber-200/70">Available after down payment verification.</p>}
+                  {dpPayment !== "verified" && <p className="mt-1 text-[10px] text-amber-700">Available after down payment verification.</p>}
                 </div>
                 <label className="text-xs text-[#657087]">Final payment due date
                   <input type="datetime-local" value={finalPaymentDue} onChange={(event) => setFinalPaymentDue(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033]" />
@@ -810,13 +810,13 @@ useEffect(() => {
                 </div>
 
                 {chatError && (
-                  <p className="mt-3 rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-xs text-red-300">
+                  <p className="mt-3 rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-xs text-red-700">
                     {chatError}
                   </p>
                 )}
 
                 {successMessage && (
-                  <p className="mt-3 text-xs text-emerald-300">
+                  <p className="mt-3 text-xs text-emerald-700">
                     {successMessage}
                   </p>
                 )}
