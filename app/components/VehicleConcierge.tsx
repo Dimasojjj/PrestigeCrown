@@ -26,7 +26,7 @@ const enquiryOptions = [
   { value: "specifications", label: "Vehicle specifications" },
   { value: "test_drive", label: "Request a test-drive appointment" },
   { value: "vehicle_inspection", label: "Request a vehicle inspection" },
-  { value: "purchase_intention", label: "Purchase intention" },
+  { value: "purchase_intention", label: "Vehicle purchase & down payment" },
   { value: "financing", label: "Financing information" },
   { value: "other", label: "Other questions" },
 ];
