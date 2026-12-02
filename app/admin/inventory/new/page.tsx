@@ -437,7 +437,7 @@ export default function NewVehicleAdminPage() {
       activeHref="/admin/inventory/new"
       title="Add Vehicle"
       eyebrow="INVENTORY MANAGEMENT"
-      description="Add vehicle information, specifications, and a photo gallery."
+      description="A straightforward vehicle setup. Add the essentials first; technical details and 3D media are optional."
     >
       <div className="mx-auto max-w-[1400px]">
           <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#D9D5CA] pb-6 sm:flex-row sm:items-end">
@@ -465,7 +465,20 @@ export default function NewVehicleAdminPage() {
             </div>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(360px,.9fr)] lg:gap-12">
+          <div className="mb-7 grid gap-3 border border-[#252D30] bg-[#171D20] p-5 text-[#FCFAF5] sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">
+            <div>
+              <h2 className="text-xl font-medium tracking-[-.02em] sm:text-2xl">Bring a vehicle into the collection.</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#D1D8D8]">
+                Start with five essentials: name, brand, category, year, and price. Add one clear cover photo to publish. Everything else can be completed as optional detail.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2 text-xs text-[#FCFAF5] sm:justify-end">
+              <span className="border border-[#A8B0B2]/50 px-3 py-2">Photos supported</span>
+              <span className="border border-[#A8B0B2]/50 px-3 py-2">3D optional</span>
+            </div>
+          </div>
+
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,.72fr)] lg:gap-10">
             <section className="order-2 space-y-5 lg:order-1">
               <div className="border border-[#D9D5CA] bg-white p-5 md:p-7">
                 <div className="mb-6 flex items-center justify-between border-b border-[#D9D5CA] pb-4">
@@ -474,11 +487,11 @@ export default function NewVehicleAdminPage() {
                       01 / VEHICLE DETAILS
                     </p>
                     <h3 className="mt-2 text-lg font-medium">
-                      Basic information
+                      Vehicle essentials
                     </h3>
                   </div>
                   <span className="text-[9px] text-[#626B70]">
-                    Required fields *
+                    Only five fields required
                   </span>
                 </div>
 
@@ -778,7 +791,7 @@ export default function NewVehicleAdminPage() {
 
             <aside className="order-1 h-fit border border-[#D9D5CA] bg-white p-5 md:p-7 lg:sticky lg:top-8 lg:order-2">
               <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
-                LIVE PREVIEW
+                LIVE VEHICLE PREVIEW
               </p>
               <h3 className="mt-2 text-lg font-medium">
                 Shop cover preview
@@ -879,11 +892,10 @@ export default function NewVehicleAdminPage() {
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
               <div>
                 <p className="text-[9px] font-semibold tracking-[.17em] text-[#C5A66A]">
-                  READY TO SAVE
+                  FINAL CHECK
                 </p>
-                <p className="mt-2 text-xs leading-5 text-[#626B70]">
-                  Make sure the vehicle information and primary image are correct
-                  before saving.
+                <p className="mt-2 text-sm leading-6 text-[#4D575B]">
+                  Check the five required details and cover photo. A 3D model is never required to add a vehicle.
                 </p>
               </div>
 
