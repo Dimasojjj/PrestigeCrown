@@ -373,10 +373,10 @@ const loadData = useCallback(async (silent = false) => {
   }
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#171C19] text-white">
+    <main className="pc-customer-workspace min-h-screen overflow-x-clip bg-[#101416] text-white">
 
       {/* HEADER */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#171C19]/95 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#101416]/95 backdrop-blur-xl">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6 md:px-10">
           <div>
             <Link
@@ -419,7 +419,7 @@ const loadData = useCallback(async (silent = false) => {
 
     <Link
       href="/account/register"
-      className="rounded-full bg-[#C5A66A] px-5 py-3 text-[10px] tracking-[0.2em] text-[#171C19] transition hover:bg-white"
+      className="rounded-full bg-[#C5A66A] px-5 py-3 text-[10px] tracking-[0.2em] text-[#101416] transition hover:bg-white"
     >
       DAFTAR
     </Link>
@@ -427,7 +427,7 @@ const loadData = useCallback(async (silent = false) => {
 ) : authStatus === "authenticated" ? (
   <Link
     href="/account"
-    className="rounded-full border border-[#C5A66A]/40 px-5 py-3 text-[10px] tracking-[0.2em] text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#171C19]"
+    className="rounded-full border border-[#C5A66A]/40 px-5 py-3 text-[10px] tracking-[0.2em] text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#101416]"
   >
     AKUN SAYA
   </Link>
@@ -502,7 +502,7 @@ const loadData = useCallback(async (silent = false) => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 transition hover:border-[#C5A66A]/30"
+                  className="rounded-2xl border border-white/[0.08] bg-[#171D20] p-6 transition hover:border-[#C5A66A]/30"
                 >
                   <div className="flex items-center justify-between">
                     <p className="text-[10px] tracking-[0.25em] text-white/40">
@@ -544,7 +544,7 @@ const loadData = useCallback(async (silent = false) => {
               </div>
 
               {totalRequests === 0 ? (
-                <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-14 text-center">
+                <div className="rounded-2xl border border-dashed border-white/15 bg-[#171D20] px-6 py-14 text-center">
                   <p className="text-3xl text-[#C5A66A]">◇</p>
                   <h3 className="mt-4 text-lg font-light">
                     No requests yet
@@ -584,7 +584,7 @@ const loadData = useCallback(async (silent = false) => {
                     .map((item) => (
                       <article
                         key={`${item.category}-${item.id}`}
-                        className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 transition hover:border-[#C5A66A]/30"
+                        className="rounded-2xl border border-white/[0.08] bg-[#171D20] p-6 transition hover:border-[#C5A66A]/30"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
@@ -649,10 +649,29 @@ const loadData = useCallback(async (silent = false) => {
                               <span className="text-[9px] tracking-wider text-white/40">ADMIN DECISION</span>
                               <StatusBadge status={item.approval_status || "pending"} />
                             </div>
-                            {item.scheduled_at && <p className="text-xs text-white/70">{item.enquiry_type === "test_drive" ? item.approval_status === "approved" ? "Confirmed appointment:" : "Proposed appointment:" : "Appointment:"} {new Date(item.scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
+                            {item.scheduled_at && (
+                              item.enquiry_type === "test_drive" ? (
+                                <div className="rounded-lg border border-[#C5A66A]/25 bg-[#202527] p-4">
+                                  <p className="text-[10px] font-semibold tracking-[0.12em] text-[#E0CCA0]">
+                                    {item.approval_status === "approved" ? "CONFIRMED TEST DRIVE" : "PROPOSED TEST DRIVE"}
+                                  </p>
+                                  <p className="mt-2 text-base font-semibold text-white">
+                                    {new Date(item.scheduled_at).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+                                  </p>
+                                  <p className="mt-1 text-sm text-[#D7DEDF]">
+                                    {new Date(item.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })} WIB
+                                  </p>
+                                  <p className="mt-2 text-xs leading-5 text-[#B8C0C2]">
+                                    {item.approval_status === "approved" ? "Your appointment is confirmed by the Concierge team." : "The Concierge team has proposed this time. Check your conversation for updates."}
+                                  </p>
+                                </div>
+                              ) : (
+                                <p className="text-xs text-white/75">Appointment: {new Date(item.scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>
+                              )
+                            )}
                             {(item.enquiry_type === "vehicle_inspection" || item.enquiry_type === "purchase_intention") && (
                               <div className="grid gap-2 sm:grid-cols-2">
-                                {item.enquiry_type === "vehicle_inspection" && <div className="rounded-lg bg-white/[0.04] p-3">
+                                {item.enquiry_type === "vehicle_inspection" && <div className="rounded-lg bg-[#202527] p-3">
                                   <p className="text-[9px] text-white/35">INSPECTION FEE</p>
                                   <p className="mt-1 text-xs text-white/75">
                                     {item.inspection_fee_amount == null ? "To be confirmed" : "IDR " + item.inspection_fee_amount.toLocaleString("id-ID")} · {(item.inspection_payment_status || "not_required").replaceAll("_", " ")}
@@ -670,7 +689,7 @@ const loadData = useCallback(async (silent = false) => {
                                   />
                                 </div>}
                                 {item.enquiry_type === "purchase_intention" && (
-                                  <div className="rounded-lg bg-white/[0.04] p-3">
+                                  <div className="rounded-lg bg-[#202527] p-3">
                                     <p className="text-[9px] text-white/35">DOWN PAYMENT</p>
                                     <p className="mt-1 text-xs text-white/75">
                                       {item.dp_amount == null ? "To be confirmed" : "IDR " + item.dp_amount.toLocaleString("id-ID")} · {(item.dp_payment_status || "not_required").replaceAll("_", " ")}
@@ -689,7 +708,7 @@ const loadData = useCallback(async (silent = false) => {
                                   </div>
                                 )}
                                 {item.enquiry_type === "purchase_intention" && (
-                                  <div className="rounded-lg bg-white/[0.04] p-3">
+                                  <div className="rounded-lg bg-[#202527] p-3">
                                     <p className="text-[9px] text-white/35">FINAL PAYMENT</p>
                                     <p className="mt-1 text-xs text-white/75">
                                       {item.final_payment_amount == null ? "To be confirmed" : "IDR " + item.final_payment_amount.toLocaleString("id-ID")} · {(item.final_payment_status || "not_required").replaceAll("_", " ")}
@@ -709,7 +728,7 @@ const loadData = useCallback(async (silent = false) => {
                               </div>
                             )}
                             {item.enquiry_type === "purchase_intention" && (
-                                <div className="mt-3 rounded-lg border border-white/[0.08] bg-white/[0.025] p-3">
+                                <div className="mt-3 rounded-lg border border-white/[0.08] bg-[#171D20] p-3">
                                   <p className="text-[9px] tracking-wider text-white/40">VEHICLE HANDOVER</p>
                                   <p className="mt-2 text-xs text-white/80">{(item.handover_status || "not_scheduled").replaceAll("_", " ")}</p>
                                   {item.handover_scheduled_at && <p className="mt-1 text-xs text-white/65">{new Date(item.handover_scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
@@ -719,7 +738,7 @@ const loadData = useCallback(async (silent = false) => {
                                 </div>
                               )}
                               {item.enquiry_type === "purchase_intention" && !!item.status_history?.length && (
-                                <div className="mt-3 rounded-lg border border-white/[0.08] bg-white/[0.025] p-3">
+                                <div className="mt-3 rounded-lg border border-white/[0.08] bg-[#171D20] p-3">
                                   <p className="text-[9px] tracking-wider text-white/40">PURCHASE TIMELINE</p>
                                   <ol className="mt-3 space-y-3">
                                     {item.status_history.map((entry) => (
@@ -812,7 +831,7 @@ const loadData = useCallback(async (silent = false) => {
                           }}
                           className={`rounded-full px-3 py-2 text-[9px] transition ${
                             conversationFilter === value
-                              ? "bg-[#C5A66A] text-[#171C19]"
+                              ? "bg-[#C5A66A] text-[#101416]"
                               : "border border-white/10 text-white/50 hover:text-white"
                           }`}
                         >
@@ -837,7 +856,7 @@ const loadData = useCallback(async (silent = false) => {
                           className={`w-full border-b border-white/[0.06] p-5 text-left transition ${
                             selectedId === conversation.id
                               ? "border-l-2 border-l-[#C5A66A] bg-white/[0.05]"
-                              : "hover:bg-white/[0.025]"
+                              : "hover:bg-[#171D20]"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -904,8 +923,8 @@ const loadData = useCallback(async (silent = false) => {
                                 <div
                                   className={`max-w-[85%] rounded-2xl p-4 ${
                                     isCustomer
-                                      ? "rounded-br-sm bg-[#C5A66A] text-[#171C19]"
-                                      : "rounded-bl-sm border border-white/[0.08] bg-white/[0.04] text-white"
+                                      ? "rounded-br-sm bg-[#C5A66A] text-[#101416]"
+                                      : "rounded-bl-sm border border-white/[0.08] bg-[#202527] text-white"
                                   }`}
                                 >
                                   <p
@@ -959,13 +978,13 @@ const loadData = useCallback(async (silent = false) => {
                             placeholder="Tulis pesan..."
                             maxLength={3000}
                             rows={2}
-                            className="min-h-[55px] flex-1 resize-none rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#C5A66A]/50"
+                            className="min-h-[55px] flex-1 resize-none rounded-xl border border-white/10 bg-[#202527] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#C5A66A]/50"
                           />
 
                           <button
                             type="submit"
                             disabled={!message.trim() || sending}
-                            className="rounded-xl bg-[#C5A66A] px-5 py-4 text-xs font-semibold tracking-wider text-[#171C19] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                            className="rounded-xl bg-[#C5A66A] px-5 py-4 text-xs font-semibold tracking-wider text-[#101416] transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             {sending ? "..." : "SEND"}
                           </button>
