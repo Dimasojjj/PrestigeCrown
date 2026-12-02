@@ -403,7 +403,7 @@ const loadData = useCallback(async (silent = false) => {
             <button
               onClick={() => loadData(true)}
               disabled={refreshing}
-              className="rounded-full border border-[#DCE2EC] px-4 py-3 text-[10px] tracking-wider text-[#526078] transition hover:border-[#2457C5] hover:text-[#A77B2E] disabled:opacity-40"
+              className="rounded-full border border-[#DCE2EC] px-4 py-3 text-[10px] tracking-wider text-[#526078] transition hover:border-[#8B6828] hover:text-[#A77B2E] disabled:opacity-40"
             >
               {refreshing ? "REFRESHING..." : "↻ REFRESH"}
             </button>
@@ -412,14 +412,14 @@ const loadData = useCallback(async (silent = false) => {
   <>
     <Link
       href="/account/login"
-      className="rounded-full border border-[#DCE2EC] px-5 py-3 text-[10px] tracking-[0.2em] text-[#526078] transition hover:border-[#2457C5] hover:text-[#A77B2E]"
+      className="rounded-full border border-[#DCE2EC] px-5 py-3 text-[10px] tracking-[0.2em] text-[#526078] transition hover:border-[#8B6828] hover:text-[#A77B2E]"
     >
       SIGN IN
     </Link>
 
     <Link
       href="/account/register"
-      className="rounded-full bg-[#2457C5] px-5 py-3 text-[10px] tracking-[0.2em] text-white transition hover:bg-white"
+      className="rounded-full bg-[#8B6828] px-5 py-3 text-[10px] tracking-[0.2em] text-white transition hover:bg-white"
     >
       CREATE ACCOUNT
     </Link>
@@ -427,7 +427,7 @@ const loadData = useCallback(async (silent = false) => {
 ) : authStatus === "authenticated" ? (
   <Link
     href="/account"
-    className="rounded-full border border-[#D8E2F6] px-5 py-3 text-[10px] tracking-[0.2em] text-[#A77B2E] transition hover:bg-[#2457C5] hover:text-[#172033]"
+    className="rounded-full border border-[#F1E8D7] px-5 py-3 text-[10px] tracking-[0.2em] text-[#A77B2E] transition hover:bg-[#8B6828] hover:text-[#172033]"
   >
     AKUN SAYA
   </Link>
@@ -501,7 +501,7 @@ const loadData = useCallback(async (silent = false) => {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-[#E3E8F0] bg-white p-6 transition hover:border-[#D8E2F6]"
+                  className="rounded-2xl border border-[#E3E8F0] bg-white p-6 transition hover:border-[#F1E8D7]"
                 >
                   <div className="flex items-center justify-between">
                     <p className="text-[10px] tracking-[0.25em] text-[#8490A3]">
@@ -557,7 +557,7 @@ const loadData = useCallback(async (silent = false) => {
                   </p>
                   <Link
                     href="/shop"
-                    className="mt-6 inline-flex rounded-full bg-[#2457C5] px-6 py-3 text-xs font-semibold tracking-wider text-white transition hover:bg-[#1D469F]"
+                    className="mt-6 inline-flex rounded-full bg-[#8B6828] px-6 py-3 text-xs font-semibold tracking-wider text-white transition hover:bg-[#73551F]"
                   >
                     EXPLORE VEHICLES
                   </Link>
@@ -583,7 +583,7 @@ const loadData = useCallback(async (silent = false) => {
                     .map((item) => (
                       <article
                         key={`${item.category}-${item.id}`}
-                        className="rounded-2xl border border-[#E3E8F0] bg-white p-6 transition hover:border-[#D8E2F6]"
+                        className="rounded-2xl border border-[#E3E8F0] bg-white p-6 transition hover:border-[#F1E8D7]"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
@@ -607,7 +607,7 @@ const loadData = useCallback(async (silent = false) => {
                               <p className="text-[9px] text-[#8490A3]">
                                 PAINT
                               </p>
-                              <p className="mt-2 text-xs text-[#26344D]">
+                              <p className="mt-2 text-xs text-[#4B3A20]">
                                 {item.paint || "—"}
                               </p>
                             </div>
@@ -615,7 +615,7 @@ const loadData = useCallback(async (silent = false) => {
                               <p className="text-[9px] text-[#8490A3]">
                                 WHEELS
                               </p>
-                              <p className="mt-2 text-xs text-[#26344D]">
+                              <p className="mt-2 text-xs text-[#4B3A20]">
                                 {item.wheel || "—"}
                               </p>
                             </div>
@@ -623,7 +623,7 @@ const loadData = useCallback(async (silent = false) => {
                               <p className="text-[9px] text-[#8490A3]">
                                 INTERIOR
                               </p>
-                              <p className="mt-2 text-xs text-[#26344D]">
+                              <p className="mt-2 text-xs text-[#4B3A20]">
                                 {item.interior || "—"}
                               </p>
                             </div>
@@ -633,7 +633,7 @@ const loadData = useCallback(async (silent = false) => {
                             <p className="text-[9px] text-[#8490A3]">
                               REQUEST TYPE
                             </p>
-                            <p className="mt-2 text-xs capitalize text-[#26344D]">
+                            <p className="mt-2 text-xs capitalize text-[#4B3A20]">
                               {(item.enquiry_type || "Umum").replaceAll(
                                 "_",
                                 " "
@@ -650,7 +650,7 @@ const loadData = useCallback(async (silent = false) => {
                             </div>
                             {item.scheduled_at && (
                               item.enquiry_type === "test_drive" ? (
-                                <div className="rounded-lg border border-[#D8E2F6] bg-[#F8FAFD] p-4">
+                                <div className="rounded-lg border border-[#F1E8D7] bg-[#F8FAFD] p-4">
                                   <p className="text-[10px] font-semibold tracking-[0.12em] text-[#A77B2E]">
                                     {item.approval_status === "approved" ? "CONFIRMED TEST DRIVE" : "PROPOSED TEST DRIVE"}
                                   </p>
@@ -729,7 +729,7 @@ const loadData = useCallback(async (silent = false) => {
                             {item.enquiry_type === "purchase_intention" && item.final_payment_status === "verified" && (
                                 <div className="mt-3 rounded-lg border border-[#E3E8F0] bg-white p-3">
                                   <p className="text-[9px] tracking-wider text-[#657087]">VEHICLE HANDOVER</p>
-                                  <p className="mt-2 text-xs text-[#26344D]">{(item.handover_status || "not_scheduled").replaceAll("_", " ")}</p>
+                                  <p className="mt-2 text-xs text-[#4B3A20]">{(item.handover_status || "not_scheduled").replaceAll("_", " ")}</p>
                                   {item.handover_scheduled_at && <p className="mt-1 text-xs text-[#657087]">{new Date(item.handover_scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
                                   {item.handover_location && <p className="mt-1 text-xs text-[#657087]">{item.handover_location}</p>}
                                   {item.handover_note && <p className="mt-2 text-xs leading-5 text-[#657087]">{item.handover_note}</p>}
@@ -742,7 +742,7 @@ const loadData = useCallback(async (silent = false) => {
                                   <ol className="mt-3 space-y-3">
                                     {item.status_history.map((entry) => (
                                       <li key={entry.id} className="flex gap-3 text-xs">
-                                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2457C5]" />
+                                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B6828]" />
                                         <span className="min-w-0">
                                           <span className="block text-[#526078]">{entry.field_name.replaceAll("_", " ")}: {(entry.new_value || "updated").replaceAll("_", " ")}</span>
                                           <span className="mt-1 block text-[10px] text-[#8490A3]">{new Date(entry.created_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</span>
@@ -830,7 +830,7 @@ const loadData = useCallback(async (silent = false) => {
                           }}
                           className={`rounded-full px-3 py-2 text-[9px] transition ${
                             conversationFilter === value
-                              ? "bg-[#2457C5] text-white"
+                              ? "bg-[#8B6828] text-white"
                               : "border border-[#E3E8F0] text-[#778399] hover:text-[#172033]"
                           }`}
                         >
@@ -922,7 +922,7 @@ const loadData = useCallback(async (silent = false) => {
                                 <div
                                   className={`max-w-[85%] rounded-2xl p-4 ${
                                     isCustomer
-                                      ? "rounded-br-sm bg-[#2457C5] text-white"
+                                      ? "rounded-br-sm bg-[#8B6828] text-white"
                                       : "rounded-bl-sm border border-[#E3E8F0] bg-[#F8FAFD] text-[#172033]"
                                   }`}
                                 >
@@ -983,7 +983,7 @@ const loadData = useCallback(async (silent = false) => {
                           <button
                             type="submit"
                             disabled={!message.trim() || sending}
-                            className="rounded-xl bg-[#2457C5] px-5 py-4 text-xs font-semibold tracking-wider text-white transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                            className="rounded-xl bg-[#8B6828] px-5 py-4 text-xs font-semibold tracking-wider text-white transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             {sending ? "..." : "SEND"}
                           </button>
