@@ -43,6 +43,14 @@ const menuItems = [
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
+    number: "03",
+    title: "3D Showroom",
+    subtitle: "Inspect available 3D vehicle models from every angle",
+    href: "/shop/showroom",
+    image:
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
     number: "04",
     title: "Compare",
     subtitle: "Compare vehicle specifications side by side",
@@ -57,14 +65,6 @@ const menuItems = [
     href: "/wishlist",
     image:
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
-  },
-  {
-    number: "03",
-    title: "3D Showroom",
-    subtitle: "Inspect available 3D vehicle models from every angle",
-    href: "/shop/showroom",
-    image:
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "06",
