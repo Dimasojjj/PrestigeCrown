@@ -620,7 +620,7 @@ function VehicleDetailContent() {
               disabled={!storageReady}
               className={`flex min-h-10 items-center gap-2 border px-4 text-[9px] font-semibold tracking-[.13em] transition ${
                 isFavorite
-                  ? "border-[#2457C5] bg-[#F4F6FA] text-[#8B6828]"
+                  ? "border-[#8B6828] bg-[#F4F6FA] text-[#8B6828]"
                   : "border-[#E3E8F0] text-[#526078] hover:border-[#A77B2E] hover:text-[#A77B2E]"
               }`}
             >
@@ -634,7 +634,7 @@ function VehicleDetailContent() {
               disabled={!storageReady}
               className={`flex min-h-10 items-center gap-2 border px-4 text-[9px] font-semibold tracking-[.13em] transition ${
                 isCompared
-                  ? "border-[#2457C5] bg-[#F4F6FA] text-[#8B6828]"
+                  ? "border-[#8B6828] bg-[#F4F6FA] text-[#8B6828]"
                   : "border-[#E3E8F0] text-[#526078] hover:border-[#A77B2E] hover:text-[#A77B2E]"
               }`}
             >
@@ -901,7 +901,7 @@ function VehicleDetailContent() {
               <div className="border-t border-white/10 px-4 py-3 sm:px-8">
                 <div className="pc-gallery-lightbox__thumbs flex gap-2 overflow-x-auto pb-1">
                   {gallery.map((image, index) => (
-                    <button key={image + "-lightbox-" + index} type="button" onClick={() => { setActiveImage(index); setLightboxZoom(1); }} aria-label={"Pilih foto " + (index + 1)} aria-pressed={activeImage === index} className={"w-20 shrink-0 overflow-hidden border transition sm:w-28 " + (activeImage === index ? "border-[#2457C5] opacity-100" : "border-white/10 opacity-45 hover:opacity-100")}>
+                    <button key={image + "-lightbox-" + index} type="button" onClick={() => { setActiveImage(index); setLightboxZoom(1); }} aria-label={"Pilih foto " + (index + 1)} aria-pressed={activeImage === index} className={"w-20 shrink-0 overflow-hidden border transition sm:w-28 " + (activeImage === index ? "border-[#8B6828] opacity-100" : "border-white/10 opacity-45 hover:opacity-100")}>
                       <img src={image} alt="" className="aspect-[1.5/1] w-full object-cover" loading="lazy" />
                     </button>
                   ))}
@@ -922,7 +922,7 @@ function VehicleDetailContent() {
               <p className="mt-4 max-w-lg text-xs leading-6 text-[#657087] sm:text-sm sm:leading-7">
                 Explore available colour and trim preferences. Your selections are sent to Concierge as a request, not as a confirmed factory order.
               </p>
-              <div className="mt-8 border-l-2 border-[#2457C5] bg-white px-4 py-4 text-[10px] leading-6 text-[#657087]">
+              <div className="mt-8 border-l-2 border-[#8B6828] bg-white px-4 py-4 text-[10px] leading-6 text-[#657087]">
                 Live colour previews require the uploaded GLB to contain clearly named materials: Body/Paint/Exterior, Wheel/Rim, and Interior/Seat/Dashboard/Trim. Wheel selection changes the finish preview, not the wheel geometry.
               </div>
             </div>
@@ -941,7 +941,7 @@ function VehicleDetailContent() {
                       onClick={() => setConfiguration((current) => ({ ...current, paint: option.value }))}
                       aria-label={option.value}
                       aria-pressed={configuration.paint === option.value}
-                      className={`flex min-h-16 min-w-16 flex-col items-center justify-center gap-2 border bg-white p-2 transition ${configuration.paint === option.value ? "border-[#2457C5] ring-1 ring-[#C5A66A]" : "border-[#E3E8F0] hover:border-[#A77B2E]"}`}
+                      className={`flex min-h-16 min-w-16 flex-col items-center justify-center gap-2 border bg-white p-2 transition ${configuration.paint === option.value ? "border-[#8B6828] ring-1 ring-[#C5A66A]" : "border-[#E3E8F0] hover:border-[#A77B2E]"}`}
                     >
                       <span className="h-6 w-6 rounded-full border border-black/10" style={{ backgroundColor: option.hex }} />
                       <span className="text-[7px] font-semibold tracking-[.08em]">{option.value}</span>
@@ -962,7 +962,7 @@ function VehicleDetailContent() {
                       type="button"
                       onClick={() => setConfiguration((current) => ({ ...current, wheel: option.value }))}
                       aria-pressed={configuration.wheel === option.value}
-                      className={`flex min-h-11 items-center gap-3 border px-4 text-[9px] font-semibold tracking-[.12em] transition ${configuration.wheel === option.value ? "border-[#2457C5] bg-[#101416] text-white" : "border-[#E3E8F0] bg-white text-[#526078] hover:border-[#A77B2E]"}`}
+                      className={`flex min-h-11 items-center gap-3 border px-4 text-[9px] font-semibold tracking-[.12em] transition ${configuration.wheel === option.value ? "border-[#8B6828] bg-[#101416] text-white" : "border-[#E3E8F0] bg-white text-[#526078] hover:border-[#A77B2E]"}`}
                     >
                       <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: option.hex }} />
                       {option.value}
@@ -983,7 +983,7 @@ function VehicleDetailContent() {
                       type="button"
                       onClick={() => setConfiguration((current) => ({ ...current, interior: option.value }))}
                       aria-pressed={configuration.interior === option.value}
-                      className={`flex min-h-11 items-center gap-3 border px-4 text-[9px] font-semibold tracking-[.12em] transition ${configuration.interior === option.value ? "border-[#2457C5] bg-[#101416] text-white" : "border-[#E3E8F0] bg-white text-[#526078] hover:border-[#A77B2E]"}`}
+                      className={`flex min-h-11 items-center gap-3 border px-4 text-[9px] font-semibold tracking-[.12em] transition ${configuration.interior === option.value ? "border-[#8B6828] bg-[#101416] text-white" : "border-[#E3E8F0] bg-white text-[#526078] hover:border-[#A77B2E]"}`}
                     >
                       <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: option.hex }} />
                       {option.value}
