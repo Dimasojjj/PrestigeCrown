@@ -32,8 +32,8 @@ const menuItems = [
   },
   {
     number: "02",
-    title: "Layanan",
-    subtitle: "Konsultasi dan bantuan pemilihan kendaraan",
+    title: "Experience",
+    subtitle: "Perjalanan memilih kendaraan bersama Prestige Crown",
     href: "/services",
     image:
       "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=85",
@@ -49,10 +49,18 @@ const menuItems = [
   {
     number: "04",
     title: "Tentang Kami",
-    subtitle: "Kenali Prestige Crown",
+    subtitle: "Kenali prinsip dan identitas Prestige Crown",
     href: "/about",
     image:
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "05",
+    title: "Concierge",
+    subtitle: "Pendampingan personal dan konsultasi kendaraan",
+    href: "/contact",
+    image:
+      "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1800&q=85",
   },
 ];
 
@@ -408,7 +416,7 @@ export default function SiteHeader() {
             {notifications.length === 0 ? (
               <div className="px-6 py-12 text-center">
                 <p className="text-sm text-white/75">Belum ada pemberitahuan</p>
-                <p className="mt-2 text-xs leading-6 text-white/35">Pembaruan lelang dan Concierge akan tampil di sini.</p>
+                <p className="mt-2 text-xs leading-6 text-white/35">Informasi akun, koleksi, dan Concierge akan tampil di sini.</p>
               </div>
             ) : (
               notifications.map((item) => (
@@ -615,7 +623,7 @@ export default function SiteHeader() {
                   >
                     TENTANG KAMI
                   </Link>
-                  <span>PILIHAN KENDARAAN PRESTIGE CROWN.</span>
+                  <span>DRIVE YOUR PRESTIGE.</span>
                 </div>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {accountDestination ? (
