@@ -414,7 +414,7 @@ export default function SiteHeader() {
               onClick={() => void markNotificationsRead(notifications.filter((item) => !item.read).map((item) => item.key))}
               className="text-[9px] tracking-wider text-[#C5A66A] transition hover:text-white disabled:cursor-default disabled:opacity-30"
             >
-              TANDAI DIBACA
+              MARK AS READ
             </button>
           </div>
 
