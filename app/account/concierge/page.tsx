@@ -450,8 +450,7 @@ const loadData = useCallback(async (silent = false) => {
           </h2>
 
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">
-            Follow your vehicle requests, review your configurations,
-            and stay connected with the PRESTIGE CROWN team.
+            Follow your vehicle requests and keep every conversation in one place. When you agree on a Test Drive or purchase, the Concierge team moves the same request into its dedicated workflow.
           </p>
         </div>
 
