@@ -102,7 +102,7 @@ export default function PaymentProofUpload({
     <div className="mt-3 rounded-lg border border-white/[0.08] bg-[#101416]/70 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-[10px] text-white/40">
-          {paymentType === "inspection_fee" ? "INSPECTION PAYMENT PROOF" : "DOWN PAYMENT PROOF"}
+          {paymentType === "inspection_fee" ? "INSPECTION PAYMENT PROOF" : paymentType === "final_payment" ? "FINAL PAYMENT PROOF" : "DOWN PAYMENT PROOF"}
         </span>
         <span className={`rounded-full border px-2.5 py-1 text-[9px] ${status === "verified" ? "border-emerald-400/30 text-emerald-300" : status === "rejected" ? "border-red-400/30 text-red-300" : status === "submitted" ? "border-sky-400/30 text-sky-300" : "border-white/10 text-white/45"}`}>
           {labels[status] || status.replaceAll("_", " ")}
