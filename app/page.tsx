@@ -242,9 +242,9 @@ export default function Home() {
       <section className="border-b border-[#D9D5CA] bg-[#F3F0E8] px-5 py-10 text-[#202527] sm:px-8 sm:py-14 lg:px-20">
         <div className="mx-auto grid max-w-[1400px] gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#C5A66A]">PRESTIGE CROWN / AUTOMOTIVE COLLECTION</p>
+            <p className="text-[9px] font-semibold tracking-[.24em] text-[#8C6D35]">PRESTIGE CROWN / AUTOMOTIVE COLLECTION</p>
             <h1 className="pc-display mt-3 max-w-3xl text-3xl leading-[1.02] tracking-[-.045em] sm:text-4xl md:text-5xl">
-              Discover your next <span className="italic text-[#C5A66A]">remarkable drive.</span>
+              Discover your next <span className="italic text-[#8C6D35]">remarkable drive.</span>
             </h1>
             <p className="mt-3 max-w-xl text-xs leading-6 text-[#626B70] sm:text-sm">
               Explore a considered collection, discover each vehicle in detail, and find the information that matters.
@@ -275,7 +275,7 @@ export default function Home() {
               <SectionLabel>Selected collection · 3D experience</SectionLabel>
               <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
                 <span>Vehicles with</span>
-                <span className="font-light italic text-[#C5A66A]">character.</span>
+                <span className="font-light italic text-[#8C6D35]">character.</span>
               </h2>
             </div>
 
@@ -469,7 +469,7 @@ export default function Home() {
                     </button>
                     <span className="text-[10px] tracking-[0.18em] text-[#626B70]">
                     {String(activeCar + 1).padStart(2, "0")}
-                    <span className="mx-2 text-[#C5A66A]">/</span>
+                    <span className="mx-2 text-[#8C6D35]">/</span>
                     {String(cars.length).padStart(2, "0")}
                     </span>
                   </div>
@@ -503,7 +503,7 @@ export default function Home() {
                   { label: "MILEAGE", value: activeVehicle.mileage ? `${activeVehicle.mileage} km` : "—" },
                 ].map((item) => (
                   <div key={item.label} className="group border-b border-white/10 p-5 transition-colors hover:bg-white/[.04] last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0">
-                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#C5A66A]">{item.label}</p>
+                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#8C6D35]">{item.label}</p>
                     <p className="mt-2 text-lg font-medium tracking-[-.02em] text-[#FCFAF5] sm:text-xl">{item.value || "—"}</p>
                   </div>
                 ))}
@@ -527,7 +527,7 @@ export default function Home() {
             </div>
           ) : (
             <div className="border border-[#D9D5CA] px-6 py-16 text-center">
-              <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">PRESTIGE CROWN COLLECTION</p>
+              <p className="text-[9px] tracking-[.2em] text-[#8C6D35]">PRESTIGE CROWN COLLECTION</p>
               <h3 className="mt-4 text-2xl font-light">A considered collection is being prepared.</h3>
               <p className="mt-3 text-sm text-[#626B70]">Visit the shop to explore the current inventory.</p>
               <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></Link>
@@ -540,7 +540,7 @@ export default function Home() {
                 <span className="text-[9px] font-semibold tracking-[.18em] text-[#626B70]">COLLECTION INDEX</span>
                 <span className="tabular-nums text-[10px] font-semibold tracking-[.16em] text-[#202527]" aria-live="polite">
                   {String(activeCar + 1).padStart(2, "0")}
-                  <span className="mx-2 text-[#C5A66A]">/</span>
+                  <span className="mx-2 text-[#8C6D35]">/</span>
                   {String(cars.length).padStart(2, "0")}
                 </span>
               </div>
@@ -806,7 +806,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col justify-between gap-5 border-b border-[#D9D5CA] pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[9px] font-semibold tracking-[.24em] text-[#C5A66A]">EXPLORE PRESTIGE CROWN</p>
+              <p className="text-[9px] font-semibold tracking-[.24em] text-[#8C6D35]">EXPLORE PRESTIGE CROWN</p>
               <h2 className="mt-3 max-w-2xl text-3xl font-light tracking-[-.05em] text-[#202527] sm:text-5xl">A closer look at the world of Prestige Crown.</h2>
             </div>
             <p className="max-w-sm text-sm leading-6 text-[#626B70]">Explore each part of the Prestige Crown experience in its dedicated section.</p>
@@ -820,7 +820,7 @@ export default function Home() {
             ].map((item) => (
               <Link key={item.number} href={item.href} className="pc-route-card group flex min-h-[170px] flex-col justify-between border border-[#D9D5CA] bg-white p-5 transition-colors duration-300 hover:border-[#C5A66A] sm:p-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-[9px] tracking-[.2em] text-[#C5A66A]">{item.number} / PRESTIGE CROWN</span>
+                  <span className="text-[9px] tracking-[.2em] text-[#8C6D35]">{item.number} / PRESTIGE CROWN</span>
                   <ArrowIcon diagonal />
                 </div>
                 <div>
