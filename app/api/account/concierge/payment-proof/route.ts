@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     const isDownPayment = paymentType === "down_payment";
     const isFinalPayment = paymentType === "final_payment";
     const validRequestType = isInspection
-      ? ["vehicle_inspection", "purchase_intention"].includes(enquiry.enquiry_type)
+      ? enquiry.enquiry_type === "vehicle_inspection"
       : enquiry.enquiry_type === "purchase_intention";
     const amount = isInspection
       ? enquiry.inspection_fee_amount
