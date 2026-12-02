@@ -61,9 +61,12 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
   const [vehicleFilter, setVehicleFilter] = useState("all");
   const [page, setPage] = useState(1);
   const pageSize = 10;
-  const scopedRequests = initialEnquiryType
-    ? requests.filter((item) => item.category === "enquiry" && item.enquiryType === initialEnquiryType)
-    : requests;
+  const scopedRequests = useMemo(
+    () => initialEnquiryType
+      ? requests.filter((item) => item.category === "enquiry" && item.enquiryType === initialEnquiryType)
+      : requests,
+    [requests, initialEnquiryType]
+  );
 
   const activeTotal = scopedRequests.filter((item) =>
     activeStatuses.includes(item.status)
@@ -162,7 +165,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
         return sortOrder === "oldest" ? dateA - dateB : dateB - dateA;
       });
   }, [
-    requests,
+    scopedRequests,
     search,
     statusFilter,
     categoryFilter,
