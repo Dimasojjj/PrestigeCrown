@@ -317,6 +317,10 @@ useEffect(() => {
 
     async function saveWorkflow() {
       if (category !== "enquiry" || savingWorkflow) return;
+      if (enquiryType === "test_drive" && approvalStatus === "approved" && !appointment) {
+        setError("Set the test-drive appointment date and time before approving this request.");
+        return;
+      }
       const nextRequestStatus = enquiryType === "test_drive"
         ? status === "completed" || status === "cancelled"
           ? status
