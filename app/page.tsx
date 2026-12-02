@@ -253,7 +253,8 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2 md:justify-end">
-            <Link href="/shop" className="pc-dark-button">EXPLORE THE COLLECTION <ArrowIcon diagonal /></Link>
+            <Link href="/shop" className="pc-dark-button">EXPLORE 2D COLLECTION <ArrowIcon diagonal /></Link>
+            <Link href="/shop/showroom" className="inline-flex min-h-12 items-center gap-3 border border-[#202527] px-5 py-3 text-[10px] font-semibold tracking-[.12em] transition hover:border-[#C5A66A] hover:bg-[#C5A66A] hover:text-[#101416]">ENTER 3D SHOWROOM <ArrowIcon diagonal /></Link>
             <Link href="/about" className="inline-flex min-h-12 items-center gap-3 border border-[#D9D5CA] px-5 py-3 text-[10px] font-semibold tracking-[.12em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">OUR STORY <ArrowIcon diagonal /></Link>
           </div>
         </div>
