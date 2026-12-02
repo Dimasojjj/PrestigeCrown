@@ -201,9 +201,9 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
     return (
       <article
         key={`${item.category}:${item.id}`}
-        className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#202527] transition duration-300 hover:border-[#C5A66A]/30"
+        className="group overflow-hidden rounded-2xl border border-[#E3E8F0] bg-white transition duration-300 hover:border-[#C5A66A]/30"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] bg-white/[0.015] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDF0F5] bg-[#F8FAFD] px-5 py-4">
           <div className="flex items-center gap-3">
             <span
               className={`h-2.5 w-2.5 rounded-full ${
@@ -214,7 +214,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             <div>
               <p
                 className={`text-[10px] font-semibold tracking-[0.2em] ${
-                  isConfiguration ? "text-[#C5A66A]" : "text-sky-300"
+                  isConfiguration ? "text-[#2457C5]" : "text-sky-700"
                 }`}
               >
                 {isConfiguration
@@ -222,7 +222,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
                   : "VEHICLE ENQUIRY"}
               </p>
 
-              <p className="mt-1 text-[11px] text-white/35">
+              <p className="mt-1 text-[11px] text-[#8490A3]">
                 {isConfiguration
                   ? "Vehicle Customization"
                   : "Customer Information"}
@@ -230,7 +230,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             </div>
           </div>
 
-          <span className="max-w-full truncate rounded-full border border-white/10 px-3 py-1 text-[10px] text-white/40">
+          <span className="max-w-full truncate rounded-full border border-[#E3E8F0] px-3 py-1 text-[10px] text-[#8490A3]">
             ID: {item.id.slice(0, 8)}
           </span>
         </div>
@@ -278,29 +278,29 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
       label: "ACTIVE REQUESTS",
       value: activeTotal,
       description: "All ongoing requests",
-      accent: "text-[#C5A66A]",
-      border: "border-[#C5A66A]/20",
+      accent: "text-[#2457C5]",
+      border: "border-[#D8E2F6]",
     },
     {
       label: "AWAITING RESPONSE",
       value: pendingTotal,
       description: "New customer requests",
-      accent: "text-amber-300",
-      border: "border-amber-300/15",
+      accent: "text-amber-700",
+      border: "border-amber-200",
     },
     {
       label: "IN PROGRESS",
       value: processingTotal,
       description: "Currently being handled",
-      accent: "text-sky-300",
-      border: "border-sky-300/15",
+      accent: "text-sky-700",
+      border: "border-sky-200",
     },
     {
       label: "REPLIED",
       value: repliedTotal,
       description: "Waiting for customer",
-      accent: "text-emerald-300",
-      border: "border-emerald-300/15",
+      accent: "text-emerald-700",
+      border: "border-emerald-200",
     },
   ];
 
@@ -310,15 +310,15 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
       <section>
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] tracking-[0.25em] text-[#C5A66A]">
+            <p className="text-[10px] tracking-[0.25em] text-[#2457C5]">
               OVERVIEW
             </p>
-            <h2 className="mt-2 text-xl font-semibold text-white">
+            <h2 className="mt-2 text-xl font-semibold text-[#172033]">
               {initialEnquiryType === "test_drive" ? "Test Drive Management" : initialEnquiryType === "purchase_intention" ? "Vehicle Purchase & DP" : "Concierge Overview"}
             </h2>
           </div>
 
-          <p className="text-xs text-white/35">
+          <p className="text-xs text-[#8490A3]">
             {scopedRequests.length} total records
           </p>
         </div>
@@ -327,9 +327,9 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           {statCards.map((stat) => (
             <div
               key={stat.label}
-              className={`rounded-2xl border ${stat.border} bg-[#202527] p-5 transition hover:bg-[#252D30]`}
+              className={`rounded-2xl border ${stat.border} bg-white p-5 transition hover:bg-[#F8FAFD]`}
             >
-              <p className="text-[10px] font-medium tracking-[0.17em] text-white/45">
+              <p className="text-[10px] font-medium tracking-[0.17em] text-[#778399]">
                 {stat.label}
               </p>
 
@@ -337,7 +337,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
                 {stat.value}
               </p>
 
-              <p className="mt-2 text-xs text-white/35">
+              <p className="mt-2 text-xs text-[#8490A3]">
                 {stat.description}
               </p>
             </div>
@@ -347,38 +347,38 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
 
       {/* Categories and history summary */}
       <section className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-[#C5A66A]/15 bg-[#202527] p-4">
-          <p className="text-[10px] tracking-wider text-white/40">
+        <div className="rounded-xl border border-[#D8E2F6] bg-white p-4">
+          <p className="text-[10px] tracking-wider text-[#8490A3]">
             CONFIGURATION
           </p>
-          <p className="mt-2 text-2xl font-semibold text-[#C5A66A]">
+          <p className="mt-2 text-2xl font-semibold text-[#2457C5]">
             {configurationTotal}
           </p>
-          <p className="mt-1 text-xs text-white/35">
+          <p className="mt-1 text-xs text-[#8490A3]">
             Custom vehicle requests
           </p>
         </div>
 
-        <div className="rounded-xl border border-sky-300/15 bg-[#202527] p-4">
-          <p className="text-[10px] tracking-wider text-white/40">
+        <div className="rounded-xl border border-sky-200 bg-white p-4">
+          <p className="text-[10px] tracking-wider text-[#8490A3]">
             VEHICLE ENQUIRY
           </p>
-          <p className="mt-2 text-2xl font-semibold text-sky-300">
+          <p className="mt-2 text-2xl font-semibold text-sky-700">
             {enquiryTotal}
           </p>
-          <p className="mt-1 text-xs text-white/35">
+          <p className="mt-1 text-xs text-[#8490A3]">
             Customer enquiries
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-[#202527] p-4">
-          <p className="text-[10px] tracking-wider text-white/40">
+        <div className="rounded-xl border border-[#E3E8F0] bg-white p-4">
+          <p className="text-[10px] tracking-wider text-[#8490A3]">
             REQUEST HISTORY
           </p>
-          <p className="mt-2 text-2xl font-semibold text-white">
+          <p className="mt-2 text-2xl font-semibold text-[#172033]">
             {completedTotal + cancelledTotal}
           </p>
-          <p className="mt-1 text-xs text-white/35">
+          <p className="mt-1 text-xs text-[#8490A3]">
             {completedTotal} completed · {cancelledTotal} cancelled
           </p>
         </div>
@@ -386,14 +386,14 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
 
       {/* Tabs */}
       <section>
-        <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-4">
+        <div className="flex flex-wrap items-center gap-2 border-b border-[#E3E8F0] pb-4">
           <button
             type="button"
             onClick={() => changeTab("active")}
             className={`rounded-xl px-5 py-3 text-sm transition ${
               activeTab === "active"
-                ? "bg-[#C5A66A] font-semibold text-[#101416]"
-                : "border border-white/10 text-white/55 hover:bg-white/5 hover:text-white"
+                ? "bg-[#2457C5] font-semibold text-white"
+                : "border border-[#E3E8F0] text-[#657087] hover:bg-white/5 hover:text-[#172033]"
             }`}
           >
             Active Requests
@@ -405,8 +405,8 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             onClick={() => changeTab("history")}
             className={`rounded-xl px-5 py-3 text-sm transition ${
               activeTab === "history"
-                ? "bg-[#C5A66A] font-semibold text-[#101416]"
-                : "border border-white/10 text-white/55 hover:bg-white/5 hover:text-white"
+                ? "bg-[#2457C5] font-semibold text-white"
+                : "border border-[#E3E8F0] text-[#657087] hover:bg-white/5 hover:text-[#172033]"
             }`}
           >
             Request History
@@ -418,13 +418,13 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
       </section>
 
       {/* Filters */}
-      <section className="rounded-2xl border border-white/10 bg-[#202527] p-4 sm:p-5">
+      <section className="rounded-2xl border border-[#E3E8F0] bg-white p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-medium text-white">
+            <p className="text-sm font-medium text-[#172033]">
               Search & Filters
             </p>
-            <p className="mt-1 text-xs text-white/35">
+            <p className="mt-1 text-xs text-[#8490A3]">
               {initialEnquiryType === "test_drive" ? "Review driver eligibility and manage test drive appointments." : initialEnquiryType === "purchase_intention" ? "Manage vehicle purchase requests, down payments and final payments." : "Find and organize customer requests."}
             </p>
           </div>
@@ -432,7 +432,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs text-[#C5A66A] transition hover:text-white"
+            className="text-xs text-[#2457C5] transition hover:text-[#172033]"
           >
             Reset filters
           </button>
@@ -444,13 +444,13 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             value={search}
             onChange={(event) => { setSearch(event.target.value); setPage(1); }}
             placeholder="Search customer, vehicle, email..."
-            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#172033]/30 focus:border-[#C5A66A]/60"
           />
 
           <select
             value={categoryFilter}
             onChange={(event) => { setCategoryFilter(event.target.value); setPage(1); }}
-            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none focus:border-[#C5A66A]/60"
           >
             <option value="all">All Categories</option>
             <option value="configuration">Configuration Request</option>
@@ -460,7 +460,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           <select
             value={statusFilter}
             onChange={(event) => { setStatusFilter(event.target.value); setPage(1); }}
-            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none focus:border-[#C5A66A]/60"
           >
             <option value="all">All Statuses</option>
 
@@ -480,7 +480,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           <select
             value={vehicleFilter}
             onChange={(event) => { setVehicleFilter(event.target.value); setPage(1); }}
-            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none focus:border-[#C5A66A]/60"
           >
             <option value="all">All Vehicles</option>
             {vehicleOptions.map((vehicle) => (
@@ -493,7 +493,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
           <select
             value={sortOrder}
             onChange={(event) => { setSortOrder(event.target.value as "priority" | "newest" | "oldest"); setPage(1); }}
-            className="min-w-0 rounded-xl border border-white/10 bg-[#101416] px-4 py-3 text-sm text-white outline-none focus:border-[#C5A66A]/60"
+            className="min-w-0 rounded-xl border border-[#E3E8F0] bg-[#101416] px-4 py-3 text-sm text-[#172033] outline-none focus:border-[#C5A66A]/60"
           >
             <option value="priority">Needs Reply First</option>
             <option value="newest">Newest First</option>
@@ -502,16 +502,16 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-4">
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-[#8490A3]">
             Showing{" "}
-            <span className="font-semibold text-white">
+            <span className="font-semibold text-[#172033]">
               {filteredRequests.length}
             </span>{" "}
             of {activeTab === "active" ? activeTotal : completedTotal + cancelledTotal}{" "}
             requests
           </p>
 
-          <p className="text-[10px] tracking-wider text-white/30">
+          <p className="text-[10px] tracking-wider text-[#172033]/30">
             {activeTab === "active" ? "ACTIVE RECORDS" : "ARCHIVED RECORDS"}
           </p>
         </div>
@@ -521,38 +521,38 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
       <section>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] tracking-[0.25em] text-[#C5A66A]">
+            <p className="text-[10px] tracking-[0.25em] text-[#2457C5]">
               CUSTOMER MANAGEMENT
             </p>
 
-            <h2 className="mt-2 text-xl font-semibold text-white">
+            <h2 className="mt-2 text-xl font-semibold text-[#172033]">
               {activeTab === "active"
                 ? "Active Requests"
                 : "Request History"}
             </h2>
 
-            <p className="mt-1 text-sm text-white/40">
+            <p className="mt-1 text-sm text-[#8490A3]">
               {activeTab === "active"
                 ? "Manage ongoing customer requests and conversations."
                 : "Review customer requests that have been completed or cancelled."}
             </p>
           </div>
 
-          <span className="text-xs text-white/40">
+          <span className="text-xs text-[#8490A3]">
             {filteredRequests.length} records
           </span>
         </div>
 
         <div className="space-y-4">
           {filteredRequests.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-[#202527] px-6 py-14 text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-xl text-white/35">
+            <div className="rounded-2xl border border-[#E3E8F0] bg-white px-6 py-14 text-center">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#E3E8F0] bg-white/[0.03] text-xl text-[#8490A3]">
                 {search || categoryFilter !== "all" || statusFilter !== "all"
                   ? "⌕"
                   : "—"}
               </div>
 
-              <h3 className="text-sm font-medium text-white/75">
+              <h3 className="text-sm font-medium text-[#172033]/75">
                 {search || categoryFilter !== "all" || statusFilter !== "all"
                   ? "No matching requests"
                   : activeTab === "active"
@@ -560,14 +560,14 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
                     : "No request history"}
               </h3>
 
-              <p className="mt-2 text-xs text-white/35">
+              <p className="mt-2 text-xs text-[#8490A3]">
                 Try changing your search or filters.
               </p>
 
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-5 rounded-lg border border-[#C5A66A]/30 px-4 py-2 text-xs text-[#C5A66A] transition hover:bg-[#C5A66A]/10"
+                className="mt-5 rounded-lg border border-[#C5A66A]/30 px-4 py-2 text-xs text-[#2457C5] transition hover:bg-[#EAF0FF]"
               >
                 Clear filters
               </button>
@@ -578,11 +578,11 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
         </div>
 
         {filteredRequests.length > pageSize && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#202527] px-4 py-3">
-            <p className="text-xs text-white/45">Page {page} of {pageCount} · {filteredRequests.length} results</p>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E3E8F0] bg-white px-4 py-3">
+            <p className="text-xs text-[#778399]">Page {page} of {pageCount} · {filteredRequests.length} results</p>
             <div className="flex gap-2">
-              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 transition hover:border-[#C5A66A]/50 disabled:opacity-30">Previous</button>
-              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page === pageCount} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/70 transition hover:border-[#C5A66A]/50 disabled:opacity-30">Next</button>
+              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={page === 1} className="rounded-lg border border-[#E3E8F0] px-3 py-2 text-xs text-[#172033]/70 transition hover:border-[#C5A66A]/50 disabled:opacity-30">Previous</button>
+              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={page === pageCount} className="rounded-lg border border-[#E3E8F0] px-3 py-2 text-xs text-[#172033]/70 transition hover:border-[#C5A66A]/50 disabled:opacity-30">Next</button>
             </div>
           </div>
         )}
