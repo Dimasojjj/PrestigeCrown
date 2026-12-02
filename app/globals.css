@@ -2968,3 +2968,16 @@ a:hover .pc-brand-submark {
     height: 40px !important;
   }
 }
+
+/* Public discovery surfaces: keep technical labels legible without changing the editorial scale. */
+.pc-home-page [class*="text-[9px]"],
+.pc-home-page [class*="text-[10px]"] {
+  font-size: 11px !important;
+}
+.pc-collection-page [class*="text-[8px]"] {
+  font-size: 10px !important;
+}
+.pc-collection-page [class*="text-[9px]"],
+.pc-collection-page [class*="text-[10px]"] {
+  font-size: 11px !important;
+}
