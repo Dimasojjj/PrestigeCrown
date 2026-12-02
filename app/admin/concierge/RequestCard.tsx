@@ -318,11 +318,13 @@ useEffect(() => {
     async function saveWorkflow() {
       if (category !== "enquiry" || savingWorkflow) return;
       const nextRequestStatus = enquiryType === "test_drive"
-        ? approvalStatus === "rejected"
-          ? "cancelled"
-          : approvalStatus === "approved"
-            ? appointment ? "replied" : "processing"
-            : status
+        ? status === "completed" || status === "cancelled"
+          ? status
+          : approvalStatus === "rejected"
+            ? "cancelled"
+            : approvalStatus === "approved"
+              ? appointment ? "replied" : "processing"
+              : "pending"
         : status;
       setSavingWorkflow(true);
       setError("");
