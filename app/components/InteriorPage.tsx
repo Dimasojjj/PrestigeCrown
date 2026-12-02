@@ -67,13 +67,13 @@ export default function InteriorPage({
   const isContact = current === "CONTACT";
 
   return (
-    <main className="min-h-screen bg-[#f4f2ec] text-[#17191b]">
+    <main className="min-h-screen bg-[#F4F2EC] text-[#202723]">
       <SiteHeader />
 
-      <section className="bg-[#111416] px-5 pb-12 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14 lg:pb-20">
-        <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+      <section className="bg-[#171C19] px-5 pb-12 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14 lg:pb-20">
+        <div className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#d7b76a]">
+            <p className="text-[9px] font-semibold tracking-[.24em] text-[#A68B57]">
               PRESTIGE CROWN / {eyebrow}
             </p>
             <h1 className="mt-5 max-w-4xl text-[clamp(2.2rem,6vw,5.2rem)] font-light leading-[.98] tracking-[-.055em]">
@@ -96,10 +96,10 @@ export default function InteriorPage({
       {isContact ? (
         <>
           <section className="px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
-            <div className="mx-auto max-w-[1320px]">
-              <div className="mb-7 flex flex-col justify-between gap-3 border-b border-[#d8d5cc] pb-5 sm:flex-row sm:items-end">
+            <div className="mx-auto max-w-[1400px]">
+              <div className="mb-7 flex flex-col justify-between gap-3 border-b border-[#BDB8AC] pb-5 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-[9px] font-semibold tracking-[.22em] text-[#9b8252]">
+                  <p className="text-[9px] font-semibold tracking-[.22em] text-[#A68B57]">
                     HOW CAN WE HELP
                   </p>
                   <h2 className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-3xl">
@@ -111,26 +111,26 @@ export default function InteriorPage({
                 </span>
               </div>
 
-              <div className="divide-y divide-[#d8d5cc] border-y border-[#d8d5cc]">
+              <div className="grid gap-4 md:grid-cols-3">
                 {contactPaths.map((item) => (
                   <article
                     key={item.number}
-                    className="grid gap-4 py-6 sm:grid-cols-[60px_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:py-7"
+                    className="group flex min-h-full flex-col border border-[#D6D1C5] bg-[#F5F2E9] p-5 transition-colors duration-300 hover:border-[#A68B57] sm:p-6"
                   >
-                    <span className="text-[10px] tracking-[.18em] text-[#a18a5c]">
+                    <span className="text-[10px] tracking-[.18em] text-[#A68B57]">
                       {item.number}
                     </span>
                     <div>
-                      <h3 className="text-xl font-light tracking-[-.035em] sm:text-2xl">
+                      <h3 className="mt-7 text-xl font-light tracking-[-.035em] sm:text-2xl">
                         {item.title}
                       </h3>
-                      <p className="mt-2 max-w-2xl text-xs leading-6 text-[#777873] sm:text-[13px]">
+                      <p className="mt-2 max-w-2xl text-xs leading-6 text-[#68716B] sm:text-[13px]">
                         {item.description}
                       </p>
                     </div>
                     <Link
                       href={item.href}
-                      className="inline-flex min-h-11 w-fit items-center gap-3 border-b border-[#b49a62] text-[9px] font-semibold tracking-[.14em] transition hover:gap-5"
+                      className="mt-auto inline-flex min-h-11 w-fit items-center gap-3 border-b border-[#A68B57] pt-5 text-[9px] font-semibold tracking-[.14em] transition-all hover:gap-5"
                     >
                       {item.action} <span aria-hidden="true">↗</span>
                     </Link>
@@ -140,8 +140,8 @@ export default function InteriorPage({
             </div>
           </section>
 
-          <section className="bg-[#e9e6de] px-5 py-10 sm:px-8 sm:py-14 lg:px-14">
-            <div className="mx-auto grid max-w-[1320px] gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
+          <section className="bg-[#EEEAE0] px-5 py-10 sm:px-8 sm:py-14 lg:px-14">
+            <div className="mx-auto grid max-w-[1400px] gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
               <div>
                 <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
                   THE PRESTIGE COLLECTION
@@ -152,7 +152,7 @@ export default function InteriorPage({
               </div>
               <Link
                 href="/shop"
-                className="inline-flex min-h-11 w-fit items-center justify-center bg-[#17191b] px-5 py-3 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#806a3d]"
+                className="inline-flex min-h-11 w-fit items-center justify-center bg-[#171C19] px-5 py-3 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#A68B57]"
               >
                 BROWSE COLLECTION <span className="ml-4">↗</span>
               </Link>
@@ -258,8 +258,8 @@ export default function InteriorPage({
         </>
       )}
 
-      <footer className="bg-[#111416] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
-        <div className="mx-auto flex max-w-[1320px] flex-col gap-3 text-[9px] tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
+      <footer className="bg-[#171C19] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-3 text-[9px] tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 PRESTIGE CROWN</span>
           <span>DRIVE YOUR PRESTIGE.</span>
         </div>
