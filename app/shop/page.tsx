@@ -281,7 +281,7 @@ function SectionEyebrow({
     >
       <span
         className={`h-px w-8 ${
-          light ? "bg-[#2457C5]" : "bg-[#2457C5]"
+          light ? "bg-[#8B6828]" : "bg-[#8B6828]"
         }`}
       />
       {children}
@@ -869,14 +869,14 @@ export default function ShopPage() {
               <div className="flex flex-wrap items-center gap-5">
                 <a
                   href="#vehicle-collection"
-                  className="group inline-flex w-fit items-center gap-5 border-b border-[#2457C5] pb-3 text-[9px] font-semibold tracking-[.2em] transition-all hover:gap-9"
+                  className="group inline-flex w-fit items-center gap-5 border-b border-[#8B6828] pb-3 text-[9px] font-semibold tracking-[.2em] transition-all hover:gap-9"
                 >
                   EXPLORE 2D COLLECTION
                   <Arrow />
                 </a>
                 <a
                   href="/shop/showroom"
-                  className="inline-flex min-h-12 items-center gap-3 border border-white/55 px-5 text-[9px] font-semibold tracking-[.16em] text-white transition hover:border-[#2457C5] hover:bg-[#2457C5] hover:text-white"
+                  className="inline-flex min-h-12 items-center gap-3 border border-white/55 px-5 text-[9px] font-semibold tracking-[.16em] text-white transition hover:border-[#8B6828] hover:bg-[#8B6828] hover:text-white"
                 >
                   ENTER 3D SHOWROOM
                   <Arrow diagonal />
@@ -912,7 +912,7 @@ export default function ShopPage() {
               A selection
               <br />
               <span className="font-light italic text-[#8B6828]">
-                tepat.
+                with intent.
               </span>
             </h2>
           </div>
@@ -954,7 +954,7 @@ export default function ShopPage() {
               {activeCategory === category && (
                 <motion.span
                   layoutId="active-category"
-                  className="absolute -bottom-[17px] left-0 h-px w-full bg-[#2457C5]"
+                  className="absolute -bottom-[17px] left-0 h-px w-full bg-[#8B6828]"
                 />
               )}
             </button>
@@ -1039,7 +1039,7 @@ export default function ShopPage() {
           <button
             type="button"
             onClick={() => setWishlistOpen(true)}
-            className="flex h-11 items-center justify-center gap-3 border border-[#E3E8F0] px-5 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#2457C5] hover:bg-[#2457C5] hover:text-white"
+            className="flex h-11 items-center justify-center gap-3 border border-[#E3E8F0] px-5 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#8B6828] hover:bg-[#8B6828] hover:text-white"
           >
             <span className="text-base">♡</span>
             SAVED
@@ -1166,7 +1166,7 @@ export default function ShopPage() {
             <button
               type="button"
               onClick={loadVehicles}
-              className="mt-7 border border-[#202527] px-7 py-4 text-[9px] font-semibold tracking-[.15em] transition hover:bg-[#2457C5] hover:text-white"
+              className="mt-7 border border-[#202527] px-7 py-4 text-[9px] font-semibold tracking-[.15em] transition hover:bg-[#8B6828] hover:text-white"
             >
               COBA LAGI
             </button>
@@ -1185,7 +1185,7 @@ export default function ShopPage() {
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-7 border-b border-[#2457C5] pb-2 text-[9px] font-semibold tracking-[.16em]"
+              className="mt-7 border-b border-[#8B6828] pb-2 text-[9px] font-semibold tracking-[.16em]"
             >
               CLEAR SELECTION
             </button>
@@ -1252,13 +1252,13 @@ export default function ShopPage() {
                         {car.model3dUrl ? "3D VIEW" : "PHOTO GALLERY"}
                       </span>
                       {featured && (
-                        <span className="bg-[#2457C5] px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-[#101416]">
+                        <span className="bg-[#8B6828] px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-[#101416]">
                           SELECTED COLLECTION
                         </span>
                       )}
                     </div>
 
-                    <span className="pc-vehicle-card__open absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#F4F6FA] text-[#172033] transition-all duration-300 group-hover:bg-[#2457C5] md:bottom-5 md:right-5">
+                    <span className="pc-vehicle-card__open absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#F4F6FA] text-[#172033] transition-all duration-300 group-hover:bg-[#8B6828] md:bottom-5 md:right-5">
                       <Arrow diagonal />
                     </span>
                   </button>
@@ -1307,7 +1307,7 @@ export default function ShopPage() {
                       </p>
                       {featured && (
                         <p className="mt-2 inline-flex items-center gap-2 text-[8px] font-semibold tracking-[.16em] text-[#8C6D35]">
-                          <span aria-hidden="true" className="h-px w-5 bg-[#2457C5]" />
+                          <span aria-hidden="true" className="h-px w-5 bg-[#8B6828]" />
                           CURATOR’S SELECTION
                         </p>
                       )}
@@ -1357,7 +1357,7 @@ export default function ShopPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 30 }}
-              className="sticky bottom-4 z-30 mt-12 border border-[#2457C5]/50 bg-[#202527] p-5 text-white shadow-2xl"
+              className="sticky bottom-4 z-30 mt-12 border border-[#8B6828]/50 bg-[#202527] p-5 text-white shadow-2xl"
             >
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
@@ -1380,7 +1380,7 @@ export default function ShopPage() {
                         type="button"
                         key={slug}
                         onClick={() => toggleCompare(slug)}
-                        className="border border-white/20 px-3 py-2 text-[8px] tracking-wider transition hover:border-[#2457C5]"
+                        className="border border-white/20 px-3 py-2 text-[8px] tracking-wider transition hover:border-[#8B6828]"
                       >
                         {car.name} ×
                       </button>
@@ -1392,7 +1392,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={clearCompare}
-                    className="border border-white/25 px-4 py-3 text-[9px] tracking-[.12em] transition hover:border-[#2457C5]"
+                    className="border border-white/25 px-4 py-3 text-[9px] tracking-[.12em] transition hover:border-[#8B6828]"
                   >
                     CLEAR ALL
                   </button>
@@ -1400,7 +1400,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setCompareOpen(true)}
-                    className="min-h-11 bg-[#2457C5] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-white transition hover:bg-[#1D469F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2457C5]"
+                    className="min-h-11 bg-[#8B6828] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-white transition hover:bg-[#1D469F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B6828]"
                   >
                     COMPARE VEHICLES
                   </button>
@@ -1441,7 +1441,7 @@ export default function ShopPage() {
 
           <a
             href="/contact"
-            className="inline-flex w-fit items-center gap-5 border-b border-[#2457C5] pb-3 text-[9px] font-semibold tracking-[.17em] transition-all hover:gap-8"
+            className="inline-flex w-fit items-center gap-5 border-b border-[#8B6828] pb-3 text-[9px] font-semibold tracking-[.17em] transition-all hover:gap-8"
           >
             CONTACT OUR TEAM
             <Arrow />
@@ -1483,7 +1483,7 @@ export default function ShopPage() {
                   type="button"
                   onClick={() => setWishlistOpen(false)}
                   aria-label="Close wishlist"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#202527] text-xl text-white transition hover:bg-[#2457C5]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#202527] text-xl text-white transition hover:bg-[#8B6828]"
                 >
                   ×
                 </button>
@@ -1503,7 +1503,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setWishlistOpen(false)}
-                    className="mt-7 bg-[#202527] px-7 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#2457C5]"
+                    className="mt-7 bg-[#202527] px-7 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#8B6828]"
                   >
                     EXPLORE COLLECTION
                   </button>
@@ -1564,7 +1564,7 @@ export default function ShopPage() {
                             setWishlistOpen(false);
                             openCar(car);
                           }}
-                          className="flex-1 border border-[#202527] px-4 py-3 text-[8px] font-semibold tracking-[.13em] transition hover:bg-[#2457C5] hover:text-white"
+                          className="flex-1 border border-[#202527] px-4 py-3 text-[8px] font-semibold tracking-[.13em] transition hover:bg-[#8B6828] hover:text-white"
                         >
                           VIEW
                         </button>
@@ -1642,7 +1642,7 @@ export default function ShopPage() {
                 type="button"
                 onClick={closeCar}
                 aria-label="Close vehicle details"
-                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#202527] text-white transition hover:bg-[#2457C5] sm:right-6 sm:top-6"
+                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#202527] text-white transition hover:bg-[#8B6828] sm:right-6 sm:top-6"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -1663,8 +1663,8 @@ export default function ShopPage() {
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#171D20] sm:aspect-[16/9] lg:aspect-[1.1/1]">
                     {selectedCar.model3dUrl && (
                       <div className="absolute left-4 top-4 z-20 flex border border-white/20 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Choose vehicle media">
-                        <button type="button" onClick={() => setSelectedViewMode("photo")} aria-pressed={selectedViewMode === "photo"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "photo" ? "bg-[#2457C5] text-[#101416]" : "text-white hover:bg-white/10"}`}>FOTO</button>
-                        <button type="button" onClick={() => setSelectedViewMode("3d")} aria-pressed={selectedViewMode === "3d"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "3d" ? "bg-[#2457C5] text-[#101416]" : "text-white hover:bg-white/10"}`}>3D STUDIO</button>
+                        <button type="button" onClick={() => setSelectedViewMode("photo")} aria-pressed={selectedViewMode === "photo"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "photo" ? "bg-[#8B6828] text-[#101416]" : "text-white hover:bg-white/10"}`}>FOTO</button>
+                        <button type="button" onClick={() => setSelectedViewMode("3d")} aria-pressed={selectedViewMode === "3d"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "3d" ? "bg-[#8B6828] text-[#101416]" : "text-white hover:bg-white/10"}`}>3D STUDIO</button>
                       </div>
                     )}
                     {selectedViewMode === "3d" && selectedCar.model3dUrl ? (
@@ -1707,7 +1707,7 @@ export default function ShopPage() {
                           onClick={() => setActiveImage(index)}
                           aria-label={`View vehicle photo ${index + 1}`}
                           aria-pressed={activeImage === index}
-                          className={`aspect-[4/3] overflow-hidden border-2 transition ${activeImage === index ? "border-[#2457C5]" : "border-transparent opacity-65 hover:opacity-100"}`}
+                          className={`aspect-[4/3] overflow-hidden border-2 transition ${activeImage === index ? "border-[#8B6828]" : "border-transparent opacity-65 hover:opacity-100"}`}
                         >
                           <img src={image} alt={`Vehicle view ${index + 1}`} className="h-full w-full object-cover" />
                         </button>
@@ -1738,7 +1738,7 @@ export default function ShopPage() {
                     <span
                       className={`h-2 w-2 rounded-full ${
                         selectedCar.status === "published"
-                          ? "bg-[#2457C5]"
+                          ? "bg-[#8B6828]"
                           : selectedCar.status === "coming_soon"
                             ? "bg-[#171D20]"
                             : selectedCar.status === "reserved"
@@ -1816,14 +1816,14 @@ export default function ShopPage() {
                     <button
                       type="button"
                       onClick={() => openRequest("enquiry")}
-                      className="flex items-center justify-center border border-[#A8B0B2] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#2457C5]"
+                      className="flex items-center justify-center border border-[#A8B0B2] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#8B6828]"
                     >
                       TANYAKAN
                     </button>
 
                     <a
                       href={`/shop/${selectedCar.slug}`}
-                      className="pc-button-motion flex items-center justify-center border border-[#A8B0B2] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#2457C5]"
+                      className="pc-button-motion flex items-center justify-center border border-[#A8B0B2] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#8B6828]"
                     >
                       {selectedCar.model3dUrl ? "EXPLORE 3D VIEW" : "FULL VEHICLE DETAILS"}
                     </a>
@@ -1874,7 +1874,7 @@ export default function ShopPage() {
                             onClick={() =>
                               openRequest("configuration")
                             }
-                            className="pc-button-motion mt-4 flex w-full items-center justify-center gap-3 bg-[#2457C5] px-5 py-4 text-[9px] font-bold tracking-[.16em] text-[#172033] transition hover:bg-[#2457C5]"
+                            className="pc-button-motion mt-4 flex w-full items-center justify-center gap-3 bg-[#8B6828] px-5 py-4 text-[9px] font-bold tracking-[.16em] text-[#172033] transition hover:bg-[#8B6828]"
                           >
                             TANYAKAN SPESIFIKASI INI
                             <Arrow />
@@ -2027,7 +2027,7 @@ export default function ShopPage() {
                     setCompareOpen(false);
                     router.push("/compare");
                   }}
-                  className="min-h-11 border border-[#202527] px-5 text-[9px] font-semibold tracking-[.14em] text-[#172033] transition hover:bg-[#2457C5] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C6D35]"
+                  className="min-h-11 border border-[#202527] px-5 text-[9px] font-semibold tracking-[.14em] text-[#172033] transition hover:bg-[#8B6828] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C6D35]"
                 >
                   OPEN FULL COMPARISON
                 </button>
@@ -2090,7 +2090,7 @@ export default function ShopPage() {
                             setCompareOpen(false);
                             openCar(car);
                           }}
-                          className="mt-5 w-full border border-[#202527] py-3 text-[8px] font-semibold tracking-[.15em] transition hover:bg-[#2457C5] hover:text-white"
+                          className="mt-5 w-full border border-[#202527] py-3 text-[8px] font-semibold tracking-[.15em] transition hover:bg-[#8B6828] hover:text-white"
                         >
                           VIEW VEHICLE
                         </button>
@@ -2151,7 +2151,7 @@ export default function ShopPage() {
                 }
                 disabled={submitting}
                 aria-label="Close request form"
-                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center bg-[#202527] text-xl text-white transition hover:bg-[#2457C5] disabled:opacity-50"
+                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center bg-[#202527] text-xl text-white transition hover:bg-[#8B6828] disabled:opacity-50"
               >
                 ×
               </button>
@@ -2230,7 +2230,7 @@ export default function ShopPage() {
                       }
                       placeholder="Your full name"
                       autoComplete="name"
-                      className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none transition focus:border-[#2457C5]"
+                      className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none transition focus:border-[#8B6828]"
                     />
                   </div>
 
@@ -2248,7 +2248,7 @@ export default function ShopPage() {
                         }
                         placeholder="name@email.com"
                         autoComplete="email"
-                        className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none transition focus:border-[#2457C5]"
+                        className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none transition focus:border-[#8B6828]"
                       />
                     </div>
 
@@ -2265,7 +2265,7 @@ export default function ShopPage() {
                         }
                         placeholder="+62..."
                         autoComplete="tel"
-                        className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none transition focus:border-[#2457C5]"
+                        className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none transition focus:border-[#8B6828]"
                       />
                     </div>
                   </div>
@@ -2299,7 +2299,7 @@ export default function ShopPage() {
                           }
                           setEnquiryType(nextType);
                         }}
-                        className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none focus:border-[#2457C5]"
+                        className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none focus:border-[#8B6828]"
                       >
                         <option value="availability">
                           Vehicle availability
@@ -2330,7 +2330,7 @@ export default function ShopPage() {
                               required
                               value={preferredDate}
                               onChange={(event) => setPreferredDate(event.target.value)}
-                              className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none focus:border-[#2457C5]"
+                              className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none focus:border-[#8B6828]"
                             />
                           </label>
                           <label className="block">
@@ -2340,7 +2340,7 @@ export default function ShopPage() {
                               required
                               value={preferredTime}
                               onChange={(event) => setPreferredTime(event.target.value)}
-                              className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none focus:border-[#2457C5]"
+                              className="h-12 w-full border border-[#E3E8F0] bg-white/70 px-4 text-xs outline-none focus:border-[#8B6828]"
                             />
                           </label>
                         </div>
@@ -2365,7 +2365,7 @@ export default function ShopPage() {
                           ? "Any additional preferences..."
                           : "Write your enquiry here..."
                       }
-                      className="w-full resize-y border border-[#E3E8F0] bg-white/70 px-4 py-3 text-xs outline-none transition focus:border-[#2457C5]"
+                      className="w-full resize-y border border-[#E3E8F0] bg-white/70 px-4 py-3 text-xs outline-none transition focus:border-[#8B6828]"
                     />
                   </div>
 
