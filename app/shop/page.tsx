@@ -866,13 +866,22 @@ export default function ShopPage() {
                 Explore the full vehicle collection. Review recorded specifications, photography, and condition details before contacting our team.
               </p>
 
-              <a
-                href="#vehicle-collection"
-                className="group inline-flex w-fit items-center gap-5 border-b border-[#C5A66A] pb-3 text-[9px] font-semibold tracking-[.2em] transition-all hover:gap-9"
-              >
-                EXPLORE COLLECTION
-                <Arrow />
-              </a>
+              <div className="flex flex-wrap items-center gap-5">
+                <a
+                  href="#vehicle-collection"
+                  className="group inline-flex w-fit items-center gap-5 border-b border-[#C5A66A] pb-3 text-[9px] font-semibold tracking-[.2em] transition-all hover:gap-9"
+                >
+                  EXPLORE 2D COLLECTION
+                  <Arrow />
+                </a>
+                <a
+                  href="/shop/showroom"
+                  className="inline-flex min-h-12 items-center gap-3 border border-white/55 px-5 text-[9px] font-semibold tracking-[.16em] text-white transition hover:border-[#C5A66A] hover:bg-[#C5A66A] hover:text-[#101416]"
+                >
+                  ENTER 3D SHOWROOM
+                  <Arrow diagonal />
+                </a>
+              </div>
             </div>
           </motion.div>
         </div>
