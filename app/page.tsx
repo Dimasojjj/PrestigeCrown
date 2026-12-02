@@ -814,7 +814,7 @@ export default function Home() {
             </div>
             <p className="max-w-sm text-sm leading-6 text-[#626B70]">Explore each part of the Prestige Crown experience in its dedicated section.</p>
           </div>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {[
               { number: "01", title: "2D Collection", description: "Browse every listed vehicle and its photography.", href: "/shop" },
               { number: "02", title: "3D Showroom", description: "Explore vehicles with available interactive 3D models.", href: "/shop/showroom" },
