@@ -824,7 +824,7 @@ export default function ShopPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#E8E3D7] text-[#202723]">
+    <main className="min-h-screen overflow-x-hidden bg-[#F4F2EC] text-[#202723]">
       <SiteHeader />
 
       {/* EDITORIAL HERO */}
@@ -894,24 +894,24 @@ export default function ShopPage() {
         id="vehicle-collection"
         className="mx-auto max-w-[1440px] px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-14 lg:px-14 lg:pt-16"
       >
-        <div className="grid gap-8 border-b border-[#C9C5BA] pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="grid gap-8 border-b border-[#BDB8AC] pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <SectionEyebrow>
-              KOLEKSI KENDARAAN
+              THE COLLECTOR&apos;S DOSSIER · 01
             </SectionEyebrow>
 
             <h2 className="mt-4 text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
-              Pilihan yang
+              Setiap unit,
               <br />
               <span className="font-light italic text-[#A68B57]">
-                tepat.
+                sebuah karakter.
               </span>
             </h2>
           </div>
 
           <div className="max-w-sm lg:pb-2">
             <p className="text-xs leading-7 text-[#68716B] md:text-sm">
-              Setiap kendaraan memiliki karakter dan spesifikasi tersendiri. Bandingkan detailnya untuk menentukan pilihan yang sesuai.
+              Catatan pilihan kendaraan kami, disusun berdasarkan karakter, kondisi, dan detail yang dapat Anda periksa satu per satu.
             </p>
 
             <div className="mt-6 flex items-center gap-5">
@@ -928,7 +928,7 @@ export default function ShopPage() {
         </div>
 
         {/* CATEGORY NAVIGATION */}
-        <div className="mt-8 flex gap-7 overflow-x-auto border-b border-[#C9C5BA] pb-4">
+        <div className="mt-8 flex gap-7 overflow-x-auto border-b border-[#BDB8AC] pb-4">
           {categories.map((category) => (
             <button
               key={category}
@@ -953,7 +953,7 @@ export default function ShopPage() {
         </div>
 
         {/* FILTER BAR */}
-        <div className="mt-7 grid gap-5 border-b border-[#C9C5BA] py-5 md:grid-cols-[1.6fr_1fr_1fr_auto] md:items-center">
+        <div className="mt-7 grid gap-5 border-y border-[#D6D1C5] bg-[#EEEAE0]/70 px-4 py-5 md:grid-cols-[1.6fr_1fr_1fr_auto] md:items-center md:px-5">
           <div className="flex min-h-11 items-center border-b border-[#C9C5BA] md:border-b-0">
             <svg
               viewBox="0 0 24 24"
@@ -1036,7 +1036,7 @@ export default function ShopPage() {
           </button>
         </div>
 
-        <div className="grid gap-4 border-b border-[#C9C5BA] py-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 border-b border-[#BDB8AC] bg-[#EEEAE0]/45 px-4 py-5 sm:grid-cols-2 lg:grid-cols-4 md:px-5">
           <label className="block">
             <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#68716B]">TAHUN</span>
             <select
@@ -1220,7 +1220,7 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => openCar(car)}
-                    className="pc-button-motion relative block w-full overflow-hidden bg-[#E8E3D7] text-left"
+                    className="pc-button-motion relative block w-full overflow-hidden bg-[#DCD7CC] text-left ring-1 ring-inset ring-[#BDB8AC]/70"
                     aria-label={`View ${car.name}`}
                   >
                     <div
@@ -1252,11 +1252,11 @@ export default function ShopPage() {
 
                     <div className="absolute right-4 top-4 flex flex-col items-end gap-2 md:right-5 md:top-5">
                       <span className="border border-white/45 bg-black/35 px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-white backdrop-blur-sm">
-                        {car.model3dUrl ? "TAMPILAN 3D" : "GALERI FOTO 2D"}
+                        {car.model3dUrl ? "3D MODEL" : "PHOTO DOSSIER"}
                       </span>
                       {featured && (
                         <span className="bg-[#A68B57] px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-[#171C19]">
-                          PILIHAN EDITOR
+                          ARCHIVE SELECTION
                         </span>
                       )}
                     </div>
@@ -1272,7 +1272,7 @@ export default function ShopPage() {
                     )}
                   </button>
 
-                  <div className="flex items-center justify-between border-b border-[#C9C5BA] py-3">
+                  <div className="flex items-center justify-between border-x border-t border-[#D6D1C5] bg-[#F5F2E9] px-4 py-3 sm:px-5">
                     <button
                       type="button"
                       onClick={() => toggleFavorite(car.slug)}
@@ -1304,7 +1304,7 @@ export default function ShopPage() {
                     </button>
                   </div>
 
-                  <div className="flex items-start justify-between gap-4 pt-5">
+                  <div className="flex items-start justify-between gap-4 border-x border-[#D6D1C5] bg-[#F5F2E9] px-4 pt-5 sm:px-5">
                     <div className="min-w-0">
                       <p className="text-[9px] font-semibold tracking-[.2em] text-[#A68B57]">
                         {car.brand}
@@ -1332,7 +1332,7 @@ export default function ShopPage() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#C9C5BA] pt-4">
+                  <div className="mt-0 flex items-center justify-between border-x border-b border-[#D6D1C5] bg-[#F5F2E9] px-4 pb-4 pt-4 sm:px-5">
                     <span className="text-[8px] tracking-[.12em] text-[#68716B]">
                       {car.mileage} km
                       <span className="mx-2">·</span>
