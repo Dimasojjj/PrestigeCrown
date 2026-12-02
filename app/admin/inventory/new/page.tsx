@@ -144,7 +144,7 @@ function UploadSlot({
       >
         <div>
           <p className="text-[9px] font-semibold tracking-[.18em]">
-            GAMBAR {index + 1}
+            IMAGE {index + 1}
           </p>
           <p
             className={`mt-1 text-[10px] ${
