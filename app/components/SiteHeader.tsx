@@ -546,9 +546,9 @@ export default function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#101416] pt-[76px] sm:pt-[84px] text-white"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#101416] pt-[76px] lg:pt-[84px] text-white"
           >
-            <div className="mx-auto grid min-h-[calc(100vh-76px)] sm:min-h-[calc(100vh-84px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="mx-auto grid min-h-[calc(100vh-76px)] lg:min-h-[calc(100vh-84px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
               <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
                 <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#C5A66A]">
                   <span className="h-px w-8 bg-[#C5A66A]" />
