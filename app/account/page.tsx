@@ -191,7 +191,7 @@ export default function CustomerAccountPage() {
 
   if (!account) {
     return (
-      <main className="pc-customer-workspace flex min-h-screen flex-col items-center justify-center gap-5 bg-white px-6 text-center text-[#E8E3D7]">
+      <main className="pc-customer-workspace flex min-h-screen flex-col items-center justify-center gap-5 bg-white px-6 text-center text-[#172033]">
         <p className="text-sm tracking-[0.2em] text-[#A77B2E]">
           UNABLE TO LOAD YOUR ACCOUNT
         </p>
@@ -223,13 +223,13 @@ export default function CustomerAccountPage() {
       title: "PENDING REVIEW",
       description: "Your participant registration is being reviewed by our administrator.",
       action: "VIEW REGISTRATION",
-      color: "text-amber-400",
+      color: "text-[#946200]",
     },
     needs_revision: {
       title: "REVISION REQUIRED",
       description: "Your participant name or registration details need an update.",
       action: "COMPLETE VERIFICATION",
-      color: "text-amber-400",
+      color : "text-[#946200]",
     },
     approved: {
       title: "APPROVED",
@@ -241,7 +241,7 @@ export default function CustomerAccountPage() {
       title: "APPLICATION REJECTED",
       description: "Your previous application was not approved. Please review the administrator's feedback.",
       action: "VIEW APPLICATION",
-      color: "text-red-400",
+      color: "text-[#B42318]",
     },
     suspended: {
       title: "ACCESS SUSPENDED",
