@@ -176,13 +176,13 @@ export default function CustomerAccountPage() {
 
   if (loading) {
     return (
-      <main aria-busy="true" aria-label="Loading customer account" className="min-h-screen bg-[#171C19] px-5 py-10 text-[#E8E3D7] sm:px-8">
+      <main aria-busy="true" aria-label="Loading customer account" className="min-h-screen bg-[#101416] px-5 py-10 text-[#E8E3D7] sm:px-8">
         <div className="mx-auto max-w-7xl animate-pulse">
           <div className="flex items-center justify-between border-b border-white/10 pb-6">
             <div className="space-y-2"><div className="h-3 w-36 rounded bg-white/10" /><div className="h-2 w-24 rounded bg-white/5" /></div>
             <div className="h-9 w-20 rounded border border-white/10 bg-white/5" />
           </div>
-          <div className="mt-12 space-y-4"><div className="h-2 w-32 rounded bg-[#D18A75]/20" /><div className="h-12 w-72 max-w-full rounded bg-white/10" /><div className="h-3 w-full max-w-lg rounded bg-white/5" /></div>
+          <div className="mt-12 space-y-4"><div className="h-2 w-32 rounded bg-[#C5A66A]/20" /><div className="h-12 w-72 max-w-full rounded bg-white/10" /><div className="h-3 w-full max-w-lg rounded bg-white/5" /></div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3,4,5,6].map((item) => <div key={item} className="h-36 rounded-xl border border-white/10 bg-white/[0.025]" />)}</div>
         </div>
       </main>
@@ -192,7 +192,7 @@ export default function CustomerAccountPage() {
   if (!account) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#252D28] px-6 text-center text-[#E8E3D7]">
-        <p className="text-sm tracking-[0.2em] text-[#D18A75]">
+        <p className="text-sm tracking-[0.2em] text-[#C5A66A]">
           UNABLE TO LOAD YOUR ACCOUNT
         </p>
 
@@ -202,7 +202,7 @@ export default function CustomerAccountPage() {
 
         <button
           onClick={loadAccount}
-          className="border border-[#D18A75] px-6 py-3 text-xs tracking-widest text-[#D18A75] transition hover:bg-[#D18A75] hover:text-[#252D28]"
+          className="border border-[#C5A66A] px-6 py-3 text-xs tracking-widest text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#252D28]"
         >
           TRY AGAIN
         </button>
@@ -235,7 +235,7 @@ export default function CustomerAccountPage() {
       title: "APPROVED",
       description: "Your simulation participant access has been approved. You can explore the auction room.",
       action: "EXPLORE AUCTIONS",
-      color: "text-[#D18A75]",
+      color: "text-[#C5A66A]",
     },
     rejected: {
       title: "APPLICATION REJECTED",
@@ -260,14 +260,14 @@ export default function CustomerAccountPage() {
 
   return (
     <AccountGuard>
-      <main className="min-h-screen overflow-x-clip bg-[#171C19] text-[#E8E3D7]">
-        <header className="border-b border-white/10 bg-[#263B32]">
+      <main className="min-h-screen overflow-x-clip bg-[#101416] text-[#E8E3D7]">
+        <header className="border-b border-white/10 bg-[#171D20]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6 sm:py-6">
             <Link href="/shop" className="block">
               <p className="text-sm font-semibold tracking-[0.3em]">
                 PRESTIGE CROWN
               </p>
-              <p className="mt-1 text-[8px] tracking-[0.35em] text-[#D18A75]">
+              <p className="mt-1 text-[8px] tracking-[0.35em] text-[#C5A66A]">
                 PILIHAN KENDARAAN PRESTIGE CROWN.
               </p>
             </Link>
@@ -275,7 +275,7 @@ export default function CustomerAccountPage() {
             <div className="flex items-center gap-5">
               <Link
                 href="/shop"
-                className="hidden text-[10px] tracking-[0.2em] text-white/55 transition hover:text-[#D18A75] sm:block"
+                className="hidden text-[10px] tracking-[0.2em] text-white/55 transition hover:text-[#C5A66A] sm:block"
               >
                 SHOWROOM
               </Link>
@@ -283,7 +283,7 @@ export default function CustomerAccountPage() {
               <button
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="border border-white/15 px-4 py-2 text-[9px] tracking-[0.2em] text-white/70 transition hover:border-[#D18A75] hover:text-[#D18A75]"
+                className="border border-white/15 px-4 py-2 text-[9px] tracking-[0.2em] text-white/70 transition hover:border-[#C5A66A] hover:text-[#C5A66A]"
               >
                 {loggingOut ? "KELUAR..." : "KELUAR"}
               </button>
@@ -293,14 +293,14 @@ export default function CustomerAccountPage() {
 
         <section className="mx-auto max-w-7xl px-5 py-9 sm:px-6 sm:py-14 lg:py-16">
           <div className="mb-9 border-b border-white/10 pb-8 sm:mb-12 sm:pb-10">
-            <p className="mb-4 text-[10px] tracking-[0.4em] text-[#D18A75]">
+            <p className="mb-4 text-[10px] tracking-[0.4em] text-[#C5A66A]">
               PORTAL PELANGGAN
             </p>
 
             <h1 className="text-[clamp(2rem,5vw,3.8rem)] font-light tracking-[-0.045em]">
               SELAMAT DATANG,
               <br />
-              <span className="text-[#D18A75]">
+              <span className="text-[#C5A66A]">
                 {profile.full_name.toUpperCase()}
               </span>
             </h1>
@@ -318,7 +318,7 @@ export default function CustomerAccountPage() {
               <p
                 className={`mt-5 text-2xl font-light ${
                   account.emailVerified
-                    ? "text-[#D18A75]"
+                    ? "text-[#C5A66A]"
                     : "text-amber-400"
                 }`}
               >
@@ -347,7 +347,7 @@ export default function CustomerAccountPage() {
               <p className="text-[9px] tracking-[0.25em] text-white/40">
                 ANGGOTA SEJAK
               </p>
-              <p className="mt-5 text-lg font-light text-[#D18A75]">
+              <p className="mt-5 text-lg font-light text-[#C5A66A]">
                 {account.joinedAt}
               </p>
               <p className="mt-2 text-xs text-white/35">
@@ -357,10 +357,10 @@ export default function CustomerAccountPage() {
           </div>
 
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-            <section className="border border-white/10 bg-[#263B32] p-7 sm:p-9">
+            <section className="border border-white/10 bg-[#171D20] p-7 sm:p-9">
               <div className="mb-8 flex items-center justify-between">
                 <div>
-                  <p className="text-[9px] tracking-[0.3em] text-[#D18A75]">
+                  <p className="text-[9px] tracking-[0.3em] text-[#C5A66A]">
                     INFORMASI PRIBADI
                   </p>
                   <h2 className="mt-3 text-xl font-light tracking-wider">
@@ -368,7 +368,7 @@ export default function CustomerAccountPage() {
                   </h2>
                 </div>
 
-                <div className="flex h-12 w-12 items-center justify-center border border-[#D18A75]/30 text-xl text-[#D18A75]">
+                <div className="flex h-12 w-12 items-center justify-center border border-[#C5A66A]/30 text-xl text-[#C5A66A]">
                   ♛
                 </div>
               </div>
@@ -411,14 +411,14 @@ export default function CustomerAccountPage() {
             </section>
 
             <section>
-              <p className="mb-5 text-[9px] tracking-[0.3em] text-[#D18A75]">
+              <p className="mb-5 text-[9px] tracking-[0.3em] text-[#C5A66A]">
                 MENU PELANGGAN
               </p>
 
               <div className="space-y-4">
                 <Link
                   href="/wishlist"
-                  className="group flex items-center justify-between border border-white/10 bg-[#263B32] p-6 transition hover:border-[#D18A75]/60"
+                  className="group flex items-center justify-between border border-white/10 bg-[#171D20] p-6 transition hover:border-[#C5A66A]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Daftar Favorit</p>
@@ -426,14 +426,14 @@ export default function CustomerAccountPage() {
                       Lihat kendaraan yang disimpan
                     </p>
                   </div>
-                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">
+                  <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">
                     →
                   </span>
                 </Link>
 
                 <Link
                   href="/shop"
-                  className="group flex items-center justify-between border border-white/10 bg-[#263B32] p-6 transition hover:border-[#D18A75]/60"
+                  className="group flex items-center justify-between border border-white/10 bg-[#171D20] p-6 transition hover:border-[#C5A66A]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">
@@ -443,14 +443,14 @@ export default function CustomerAccountPage() {
                       Lihat kendaraan yang tersedia
                     </p>
                   </div>
-                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">
+                  <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">
                     →
                   </span>
                 </Link>
 
                 <Link
                   href="/auctions/account"
-                  className="group flex items-center justify-between border border-[#D18A75]/30 bg-[#D18A75]/[0.06] p-6 transition hover:border-[#D18A75]/70"
+                  className="group flex items-center justify-between border border-[#C5A66A]/30 bg-[#C5A66A]/[0.06] p-6 transition hover:border-[#C5A66A]/70"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Auction Center</p>
@@ -458,12 +458,12 @@ export default function CustomerAccountPage() {
                       Access auction events, deposits, activity, results and follow-up.
                     </p>
                   </div>
-                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
+                  <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">→</span>
                 </Link>
 
                 <Link
                   href="/account/auction-activity"
-                  className="group flex items-center justify-between border border-white/10 bg-[#263B32] p-6 transition hover:border-[#D18A75]/60"
+                  className="group flex items-center justify-between border border-white/10 bg-[#171D20] p-6 transition hover:border-[#C5A66A]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Auction Activity</p>
@@ -471,12 +471,12 @@ export default function CustomerAccountPage() {
                       Track your bids and the latest status of each lot.
                     </p>
                   </div>
-                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
+                  <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">→</span>
                 </Link>
 
                 <Link
                   href="/account/concierge?type=test_drive"
-                  className="group flex items-center justify-between border border-white/10 bg-[#263B32] p-6 transition hover:border-[#D18A75]/60"
+                  className="group flex items-center justify-between border border-white/10 bg-[#171D20] p-6 transition hover:border-[#C5A66A]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Test Drive</p>
@@ -484,12 +484,12 @@ export default function CustomerAccountPage() {
                       Lihat permintaan, persetujuan, dan jadwal test drive.
                     </p>
                   </div>
-                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
+                  <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">→</span>
                 </Link>
 
                 <Link
                   href="/account/concierge?type=purchase_intention"
-                  className="group flex items-center justify-between border border-[#D18A75]/30 bg-[#D18A75]/[0.06] p-6 transition hover:border-[#D18A75]/70"
+                  className="group flex items-center justify-between border border-[#C5A66A]/30 bg-[#C5A66A]/[0.06] p-6 transition hover:border-[#C5A66A]/70"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Vehicle Purchase & DP</p>
@@ -497,12 +497,12 @@ export default function CustomerAccountPage() {
                       Pantau uang muka, bukti pembayaran, dan proses pembelian kendaraan.
                     </p>
                   </div>
-                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
+                  <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">→</span>
                 </Link>
 
                 <Link
                   href="/account/concierge"
-                  className="group flex items-center justify-between border border-white/10 bg-[#263B32] p-6 transition hover:border-[#D18A75]/60"
+                  className="group flex items-center justify-between border border-white/10 bg-[#171D20] p-6 transition hover:border-[#C5A66A]/60"
                 >
                   <div>
                     <p className="text-sm tracking-wider">Concierge & Support</p>
@@ -510,7 +510,7 @@ export default function CustomerAccountPage() {
                       Hubungi tim Prestige Crown untuk bantuan dan pertanyaan.
                     </p>
                   </div>
-                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
+                  <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">→</span>
                 </Link>
               </div>
             </section>
