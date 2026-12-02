@@ -56,14 +56,14 @@ export default function VehicleActions({
     <div className="flex flex-wrap items-center gap-2">
       <Link
         href={`/admin/inventory/${vehicleId}`}
-        className="border border-[#deddd7] px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-[#555750] transition hover:border-[#b49a62] hover:bg-[#f8f6f0]"
+        className="border border-[#D1CCBF] px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-[#59635C] transition hover:border-[#A68B57] hover:bg-[#F5F2E9]"
       >
         VIEW
       </Link>
 
       <Link
         href={`/admin/inventory/${vehicleId}/edit`}
-        className="bg-[#17191b] px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-white transition hover:bg-[#806a3d]"
+        className="bg-[#171C19] px-3 py-2 text-[8px] font-semibold tracking-[.1em] text-white transition hover:bg-[#263B32]"
       >
         EDIT
       </Link>
