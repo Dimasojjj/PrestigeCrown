@@ -264,6 +264,7 @@ export default function AdminCommandCenter({
 
           <div id="dashboard-panel" role="tabpanel" aria-labelledby={`dashboard-tab-${activeView}`} tabIndex={0}>
           {activeView === "overview" && (
+            <>
             <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,.75fr)]">
               <section className="border border-[#DDD8CC] bg-white">
                 <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#E5E1D8] px-5 py-5 sm:px-6">
@@ -348,6 +349,7 @@ export default function AdminCommandCenter({
                   ))}
                 </div>
               </section>
+            </>
           )}
 
           {activeView === "inventory" && (
