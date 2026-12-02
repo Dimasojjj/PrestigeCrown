@@ -184,7 +184,7 @@ export default function AuctionVerificationForm({
                 <div className="mt-3 flex min-h-8 items-center gap-2 text-[11px]">
                   <span className={identityDocument ? "text-emerald-400" : "text-white/30"}>{identityDocument ? "✓" : "○"}</span>
                   <span className={identityDocument ? "min-w-0 flex-1 truncate text-white/75" : "text-white/35"}>{identityDocument ? identityDocument.name : "Belum ada berkas dipilih"}</span>
-                  {identityDocument && <button type="button" onClick={() => setIdentityDocument(null)} className="shrink-0 text-white/40 transition hover:text-red-300">Hapus</button>}
+                  {identityDocument && <button type="button" onClick={() => setIdentityDocument(null)} className="shrink-0 text-white/75 transition hover:text-red-300">Hapus</button>}
                 </div>
               </div>
 
@@ -205,7 +205,7 @@ export default function AuctionVerificationForm({
                 <div className="mt-3 flex min-h-8 items-center gap-2 text-[11px]">
                   <span className={profileDocument ? "text-emerald-400" : "text-white/30"}>{profileDocument ? "✓" : "○"}</span>
                   <span className={profileDocument ? "min-w-0 flex-1 truncate text-white/75" : "text-white/35"}>{profileDocument ? profileDocument.name : "Belum ada berkas dipilih"}</span>
-                  {profileDocument && <button type="button" onClick={() => setProfileDocument(null)} className="shrink-0 text-white/40 transition hover:text-red-300">Hapus</button>}
+                  {profileDocument && <button type="button" onClick={() => setProfileDocument(null)} className="shrink-0 text-white/75 transition hover:text-red-300">Hapus</button>}
                 </div>
               </div>
             </div>
