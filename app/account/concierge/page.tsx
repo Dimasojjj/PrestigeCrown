@@ -112,15 +112,15 @@ function StatusBadge({
 
   const styles: Record<string, string> = {
     pending: "border-amber-200 bg-amber-50 text-amber-700",
-    processing: "border-sky-200 bg-sky-50 text-sky-700",
+    processing: "border-[#E8DFC9] bg-[#F8F4EA] text-[#8B6828]",
     replied: "border-emerald-200 bg-emerald-50 text-emerald-700",
-    open: "border-blue-200 bg-blue-50 text-blue-700",
-    in_progress: "border-blue-200 bg-blue-50 text-blue-700",
+    open: "border-[#E8DFC9] bg-[#F8F4EA] text-[#8B6828]",
+    in_progress: "border-[#E8DFC9] bg-[#F8F4EA] text-[#8B6828]",
     completed: "border-green-200 bg-green-50 text-green-700",
     approved: "border-green-200 bg-green-50 text-green-700",
     rejected: "border-red-200 bg-red-50 text-red-700",
     cancelled: "border-red-200 bg-red-50 text-red-700",
-    closed: "border-[#DCE2EC] bg-[#F4F6FA] text-[#778399]",
+    closed: "border-[#E3E0D8] bg-[#F3F0E8] text-[#687074]",
   };
 
   const labels: Record<string, string> =
