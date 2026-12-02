@@ -475,18 +475,42 @@ export default function CustomerAccountPage() {
                 </Link>
 
                 <Link
+                  href="/account/concierge?type=test_drive"
+                  className="group flex items-center justify-between border border-white/10 bg-[#263B32] p-6 transition hover:border-[#D18A75]/60"
+                >
+                  <div>
+                    <p className="text-sm tracking-wider">Test Drive</p>
+                    <p className="mt-2 text-xs text-white/40">
+                      Lihat permintaan, persetujuan, dan jadwal test drive.
+                    </p>
+                  </div>
+                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
+                </Link>
+
+                <Link
+                  href="/account/concierge?type=purchase_intention"
+                  className="group flex items-center justify-between border border-[#D18A75]/30 bg-[#D18A75]/[0.06] p-6 transition hover:border-[#D18A75]/70"
+                >
+                  <div>
+                    <p className="text-sm tracking-wider">Vehicle Purchase & DP</p>
+                    <p className="mt-2 text-xs text-white/40">
+                      Pantau uang muka, bukti pembayaran, dan proses pembelian kendaraan.
+                    </p>
+                  </div>
+                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
+                </Link>
+
+                <Link
                   href="/account/concierge"
                   className="group flex items-center justify-between border border-white/10 bg-[#263B32] p-6 transition hover:border-[#D18A75]/60"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">Pesan & Test Drive</p>
+                    <p className="text-sm tracking-wider">Concierge & Support</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Lihat percakapan dan permintaan test drive
+                      Hubungi tim Prestige Crown untuk bantuan dan pertanyaan.
                     </p>
                   </div>
-                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">
-                    →
-                  </span>
+                  <span className="text-xl text-[#D18A75] transition group-hover:translate-x-1">→</span>
                 </Link>
               </div>
             </section>
