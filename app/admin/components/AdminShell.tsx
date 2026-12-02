@@ -106,12 +106,12 @@ export default function AdminShell({
                       aria-current={active ? "page" : undefined}
                       className={`group flex min-h-11 items-center gap-3 rounded-lg px-3 text-[12px] font-semibold transition-colors duration-200 ${
                         active
-                          ? "bg-[#EAF0FF] text-[#2457C5]"
+                          ? "bg-[#F1E8D7] text-[#8B6828]"
                           : "text-[#647087] hover:bg-[#F4F6FA] hover:text-[#172033]"
                       }`}
                     >
                       <span className={`h-1.5 w-1.5 rounded-full ${
-                        active ? "bg-[#2457C5]" : "bg-[#C5CCD7] group-hover:bg-[#2457C5]"
+                        active ? "bg-[#8B6828]" : "bg-[#C5CCD7] group-hover:bg-[#8B6828]"
                       }`} />
                       <span>{item.label}</span>
                     </Link>
@@ -125,7 +125,7 @@ export default function AdminShell({
         <div className="border-t border-[#EDF0F5] px-6 py-5">
           <Link
             href="/"
-            className="flex min-h-10 items-center text-xs font-medium text-[#657087] transition-colors hover:text-[#2457C5]"
+            className="flex min-h-10 items-center text-xs font-medium text-[#657087] transition-colors hover:text-[#8B6828]"
           >
             ← View showroom
           </Link>
@@ -143,7 +143,7 @@ export default function AdminShell({
         <header className="sticky top-0 z-40 flex min-h-[88px] items-center justify-between gap-4 border-b border-[#E6EAF1] bg-white/95 px-5 backdrop-blur-md sm:px-8 lg:px-10">
           <div className="min-w-0">
             <p className="text-[9px] font-bold tracking-[.19em] text-[#7E8AA0]">
-              PRESTIGE CROWN <span className="px-1 text-[#2457C5]">/</span> {eyebrow}
+              PRESTIGE CROWN <span className="px-1 text-[#8B6828]">/</span> {eyebrow}
             </p>
             <h1 className="mt-2 truncate text-xl font-bold tracking-[-.035em] text-[#172033] sm:text-2xl">
               {title}
