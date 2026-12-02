@@ -37,7 +37,7 @@ function formatRupiah(value: number) {
 
 function formatDate(value: string) {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Jadwal belum tersedia";
+  if (Number.isNaN(date.getTime())) return "Schedule unavailable";
   return new Intl.DateTimeFormat("id-ID", {
     day: "2-digit",
     month: "short",
@@ -78,7 +78,7 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
           <span className={`absolute left-4 top-4 inline-flex items-center gap-2 px-3 py-2 text-[8px] font-semibold tracking-[0.16em] ${auction.status === "live" ? "bg-[#8c3027] text-white" : auction.status === "ended" ? "bg-black/60 text-white" : "bg-[#22252C] text-[#E4D1A5]"}`}>
             {auction.status === "live" && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />}
-            {auction.status === "live" ? "SEDANG BERLANGSUNG" : auction.status === "ended" ? "SELESAI" : "AKAN DATANG"}
+            {auction.status === "live" ? "LIVE NOW" : auction.status === "ended" ? "ENDED" : "UPCOMING"}
           </span>
           <span className="absolute bottom-4 left-4 text-[8px] tracking-[0.2em] text-white/75">
             {auction.vehicle.brand.toUpperCase()} / {auction.vehicle.year}
@@ -94,22 +94,22 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
               {auction.vehicle.name}
             </h3>
             <p className="mt-2 text-[10px] text-[#A8ADB7]">
-              {auction.vehicle.transmission ? auction.vehicle.transmission : "Detail transmisi belum tersedia"}
+              {auction.vehicle.transmission ? auction.vehicle.transmission : "Transmission details unavailable"}
               {auction.vehicle.mileage != null ? ` · ${Number(auction.vehicle.mileage).toLocaleString("id-ID")} km` : ""}
             </p>
           </div>
           <span className="border border-white/10 px-2.5 py-1.5 text-[8px] tracking-[0.12em] text-white/55">
-            {auction.status === "ended" ? "HASIL" : auction.status === "live" ? "PENAWARAN" : "JADWAL"}
+            {auction.status === "ended" ? "RESULT" : auction.status === "live" ? "BIDDING" : "SCHEDULE"}
           </span>
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-4 border-y border-white/10 py-4">
           <div className="min-w-0">
-            <p className="text-[8px] tracking-[0.15em] text-[#A8ADB7]">{hasCurrentBid ? "PENAWARAN SAAT INI" : "HARGA PEMBUKA"}</p>
+            <p className="text-[8px] tracking-[0.15em] text-[#A8ADB7]">{hasCurrentBid ? "BIDDING SAAT INI" : "STARTING BID"}</p>
             <p className="mt-2 break-words text-sm font-medium text-[#E4D1A5] sm:text-base">{formatRupiah(hasCurrentBid ? auction.current_bid : auction.starting_bid)}</p>
           </div>
           <div className="min-w-0">
-            <p className="text-[8px] tracking-[0.15em] text-[#A8ADB7]">KELIPATAN PENAWARAN</p>
+            <p className="text-[8px] tracking-[0.15em] text-[#A8ADB7]">KELIPATAN BIDDING</p>
             <p className="mt-2 break-words text-sm text-[#F3F0E8] sm:text-base">{formatRupiah(auction.bid_increment)}</p>
           </div>
         </div>
@@ -117,12 +117,12 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
         <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[8px] tracking-[0.15em] text-[#A8ADB7]">
-              {auction.status === "ended" ? "SELESAI PADA" : auction.status === "live" ? "PENAWARAN BERAKHIR" : "PENAWARAN DIBUKA"}
+              {auction.status === "ended" ? "ENDED PADA" : auction.status === "live" ? "BIDDING BERAKHIR" : "BIDDING DIBUKA"}
             </p>
             <p className="mt-1.5 text-[11px] text-white/70">{formatDate(eventDate)}</p>
           </div>
           <span className="inline-flex min-h-10 items-center gap-4 border border-white/30 px-4 py-3 text-[8px] font-semibold tracking-[0.15em] text-white/75 transition group-hover:border-white/30 group-hover:bg-[#C8A96E] group-hover:text-[#0D0E11]">
-            {auction.status === "ended" ? "LIHAT HASIL" : "LIHAT LOT"}
+            {auction.status === "ended" ? "LIHAT RESULT" : "VIEW LOT"}
             <span aria-hidden="true">↗</span>
           </span>
         </div>
@@ -163,30 +163,30 @@ export default function AuctionCollection({
   );
 
   const tabs: { id: Tab; label: string; count: number }[] = [
-    { id: "live", label: "SEDANG BERLANGSUNG", count: counts.live },
-    { id: "upcoming", label: "AKAN DATANG", count: counts.upcoming },
-    { id: "past", label: "SELESAI", count: counts.past },
+    { id: "live", label: "LIVE NOW", count: counts.live },
+    { id: "upcoming", label: "UPCOMING", count: counts.upcoming },
+    { id: "past", label: "ENDED", count: counts.past },
   ];
 
   return (
     <section id="auction-list" className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-20 lg:px-14 lg:py-24">
       <div className="grid gap-6 border-b border-white/10 pb-7 md:grid-cols-[1fr_auto] md:items-end">
         <div>
-          <p className="text-[8px] font-semibold tracking-[0.28em] text-[#C8A96E]">LELANG PRESTIGE CROWN</p>
+          <p className="text-[8px] font-semibold tracking-[0.28em] text-[#C8A96E]">PRESTIGE CROWN AUCTIONS</p>
           <h2 className="mt-3 max-w-2xl text-3xl font-light leading-tight tracking-[-0.045em] sm:text-4xl lg:text-5xl">
-            Proses penawaran yang <span className="italic text-[#C8A96E]">jelas.</span>
+            A bidding experience that is <span className="italic text-[#C8A96E]">clear.</span>
           </h2>
           <p className="mt-3 max-w-xl text-xs leading-6 text-white/55 sm:text-sm">
-            Jelajahi kendaraan pilihan, pahami jadwal dan ketentuan setiap lot, lalu ikuti proses penawaran secara transparan.
+            Explore selected vehicles, review each lot’s schedule and terms, and follow every bidding update.
           </p>
         </div>
         <div className="flex items-center gap-3 md:pb-1">
           <span className="text-3xl font-light tabular-nums text-white/75">{String(auctions.length).padStart(2, "0")}</span>
-          <span className="max-w-20 text-[8px] leading-4 tracking-[0.16em] text-[#A8ADB7]">TOTAL LOT LELANG</span>
+          <span className="max-w-20 text-[8px] leading-4 tracking-[0.16em] text-[#A8ADB7]">TOTAL AUCTION LOTS</span>
         </div>
       </div>
 
-      <div className="mt-8 flex gap-1 overflow-x-auto border-b border-white/10" role="tablist" aria-label="Kategori lelang">
+      <div className="mt-8 flex gap-1 overflow-x-auto border-b border-white/10" role="tablist" aria-label="Auction categories">
         {tabs.map((tab) => {
           const selected = activeTab === tab.id;
           return (
@@ -226,25 +226,25 @@ export default function AuctionCollection({
         {errorMessage ? (
           <div className="my-8 border border-red-300/20 bg-red-950/20 px-5 py-12 text-center">
             <p className="text-sm text-[#8c3027]">{errorMessage}</p>
-            <p className="mt-2 text-xs text-[#A8ADB7]">Silakan muat ulang halaman beberapa saat lagi.</p>
+            <p className="mt-2 text-xs text-[#A8ADB7]">Please refresh the page in a moment.</p>
           </div>
         ) : filteredAuctions.length === 0 ? (
           <div className="my-8 border border-dashed border-white/15 px-5 py-16 text-center sm:py-20">
             <p className="text-[8px] tracking-[0.28em] text-[#C8A96E]">PRESTIGE CROWN / AUCTION HOUSE</p>
             <h3 className="mt-4 text-2xl font-light tracking-[-0.035em]">
-              {activeTab === "live" ? "Belum ada lelang berlangsung." : activeTab === "upcoming" ? "Jadwal lelang berikutnya sedang disiapkan." : "Belum ada riwayat lelang."}
+              {activeTab === "live" ? "No live auctions right now." : activeTab === "upcoming" ? "Upcoming schedules are being prepared." : "No auction history yet."}
             </h3>
             <p className="mx-auto mt-3 max-w-md text-xs leading-6 text-[#A8ADB7]">
-              {activeTab === "live" ? "Belum ada penawaran yang sedang berlangsung. Lihat jadwal mendatang untuk mengetahui agenda berikutnya." : activeTab === "upcoming" ? "Jadwal lelang berikutnya akan ditampilkan setelah diumumkan." : "Riwayat lot yang telah selesai akan tersedia di bagian ini."}
+              {activeTab === "live" ? "There are no live bids at the moment. Check upcoming auctions for the next scheduled session." : activeTab === "upcoming" ? "Upcoming auction schedules will appear here once announced." : "Completed auction lots will appear here."}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               {activeTab !== "upcoming" && counts.upcoming > 0 && (
-                <button type="button" onClick={() => setActiveTab("upcoming")} className="min-h-11 border border-white/30 px-5 py-3 text-[8px] font-semibold tracking-[0.14em] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]">LIHAT JADWAL</button>
+                <button type="button" onClick={() => setActiveTab("upcoming")} className="min-h-11 border border-white/30 px-5 py-3 text-[8px] font-semibold tracking-[0.14em] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]">LIHAT SCHEDULE</button>
               )}
               {activeTab === "past" && counts.live > 0 && (
-                <button type="button" onClick={() => setActiveTab("live")} className="min-h-11 border border-white/30 px-5 py-3 text-[8px] font-semibold tracking-[0.14em] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]">LIHAT LELANG AKTIF</button>
+                <button type="button" onClick={() => setActiveTab("live")} className="min-h-11 border border-white/30 px-5 py-3 text-[8px] font-semibold tracking-[0.14em] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]">VIEW LIVE AUCTIONS</button>
               )}
-              <Link href="/shop" className="inline-flex min-h-11 items-center bg-[#C8A96E] px-5 py-3 text-[8px] font-semibold tracking-[0.14em] text-[#0D0E11] transition hover:bg-[#E4D1A5]">JELAJAHI KOLEKSI ↗</Link>
+              <Link href="/shop" className="inline-flex min-h-11 items-center bg-[#C8A96E] px-5 py-3 text-[8px] font-semibold tracking-[0.14em] text-[#0D0E11] transition hover:bg-[#E4D1A5]">EXPLORE COLLECTION ↗</Link>
             </div>
           </div>
         ) : (
