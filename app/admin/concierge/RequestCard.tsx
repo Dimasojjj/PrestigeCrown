@@ -357,7 +357,9 @@ useEffect(() => {
             : approvalStatus === "approved"
               ? "replied"
               : "pending"
-        : status;
+        : isWorkflowTransfer && workflowType === "purchase_intention" && approvalStatus === "approved"
+          ? "processing"
+          : status;
       const nextDpPaymentStatus =
         workflowType === "purchase_intention" &&
         Number(dpValue) > 0 &&
