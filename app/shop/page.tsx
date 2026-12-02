@@ -113,7 +113,7 @@ function getStatusStyle(status: VehicleStatus) {
     case "published":
       return "bg-[#557A62] text-[#F5F2E9]";
     case "coming_soon":
-      return "bg-[#E8E3D7] text-[#202723]";
+      return "bg-[#F4F2EC] text-[#151719]";
     case "reserved":
       return "bg-[#98713A] text-white";
     case "sold":
