@@ -590,7 +590,7 @@ const loadData = useCallback(async (silent = false) => {
                             <p className="text-[9px] tracking-[0.25em] text-[#A77B2E]">
                               {item.category === "configuration"
                                 ? "CONFIGURATION REQUEST"
-                                : "PERTANYAAN KENDARAAN"}
+                                : "VEHICLE ENQUIRY"}
                             </p>
 
                             <h3 className="mt-3 text-xl font-light">
@@ -650,7 +650,7 @@ const loadData = useCallback(async (silent = false) => {
                             </div>
                             {item.scheduled_at && (
                               item.enquiry_type === "test_drive" ? (
-                                <div className="rounded-lg border border-[#F1E8D7] bg-[#F8FAFD] p-4">
+                                <div className="rounded-xl border border-[#E3D5B7] bg-[#FBF8F0] p-4 sm:p-5">
                                   <p className="text-[10px] font-semibold tracking-[0.12em] text-[#A77B2E]">
                                     {item.approval_status === "approved" ? "CONFIRMED TEST DRIVE" : "PROPOSED TEST DRIVE"}
                                   </p>
@@ -670,13 +670,13 @@ const loadData = useCallback(async (silent = false) => {
                             )}
                             {(item.enquiry_type === "vehicle_inspection" || item.enquiry_type === "purchase_intention") && (
                               <div className="grid gap-2 sm:grid-cols-2">
-                                {item.enquiry_type === "vehicle_inspection" && <div className="rounded-lg bg-[#F8FAFD] p-3">
+                                {item.enquiry_type === "vehicle_inspection" && <div className="rounded-xl border border-[#E3E8F0] bg-[#FBF8F0] p-4">
                                   <p className="text-[9px] text-[#8490A3]">INSPECTION FEE</p>
                                   <p className="mt-1 text-xs text-[#526078]">
                                     {item.inspection_fee_amount == null ? "To be confirmed" : "IDR " + item.inspection_fee_amount.toLocaleString("id-ID")} · {(item.inspection_payment_status || "not_required").replaceAll("_", " ")}
                                   </p>
                                   {item.inspection_payment_review_note && (
-                                    <p className="mt-2 text-[10px] text-amber-200/80">{item.inspection_payment_review_note}</p>
+                                    <p className="mt-2 text-[10px] leading-5 text-amber-800">{item.inspection_payment_review_note}</p>
                                   )}
                                   <PaymentProofUpload
                                     enquiryId={item.id}
@@ -688,13 +688,13 @@ const loadData = useCallback(async (silent = false) => {
                                   />
                                 </div>}
                                 {item.enquiry_type === "purchase_intention" && (
-                                  <div className="rounded-lg bg-[#F8FAFD] p-3">
+                                  <div className="rounded-xl border border-[#E3E8F0] bg-[#FBF8F0] p-4">
                                     <p className="text-[9px] text-[#8490A3]">DOWN PAYMENT</p>
                                     <p className="mt-1 text-xs text-[#526078]">
                                       {item.dp_amount == null ? "To be confirmed" : "IDR " + item.dp_amount.toLocaleString("id-ID")} · {(item.dp_payment_status || "not_required").replaceAll("_", " ")}
                                     </p>
                                     {item.dp_payment_review_note && (
-                                      <p className="mt-2 text-[10px] text-amber-200/80">{item.dp_payment_review_note}</p>
+                                      <p className="mt-2 text-[10px] leading-5 text-amber-800">{item.dp_payment_review_note}</p>
                                     )}
                                     <PaymentProofUpload
                                       enquiryId={item.id}
@@ -707,13 +707,13 @@ const loadData = useCallback(async (silent = false) => {
                                   </div>
                                 )}
                                 {item.enquiry_type === "purchase_intention" && item.dp_payment_status === "verified" && (
-                                  <div className="rounded-lg bg-[#F8FAFD] p-3">
+                                  <div className="rounded-xl border border-[#E3E8F0] bg-[#FBF8F0] p-4">
                                     <p className="text-[9px] text-[#657087]">REMAINING BALANCE</p>
                                     <p className="mt-1 text-xs text-[#526078]">
                                       {item.final_payment_amount == null ? "To be confirmed" : "IDR " + item.final_payment_amount.toLocaleString("id-ID")} · {(item.final_payment_status || "not_required").replaceAll("_", " ")}
                                     </p>
                                     {item.final_payment_due_at && <p className="mt-1 text-[10px] text-[#778399]">Due: {new Date(item.final_payment_due_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
-                                    {item.final_payment_review_note && <p className="mt-2 text-[10px] text-amber-200/80">{item.final_payment_review_note}</p>}
+                                    {item.final_payment_review_note && <p className="mt-2 text-[10px] leading-5 text-amber-800">{item.final_payment_review_note}</p>}
                                     <PaymentProofUpload
                                       enquiryId={item.id}
                                       paymentType="final_payment"
