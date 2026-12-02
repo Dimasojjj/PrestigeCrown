@@ -189,38 +189,38 @@ async function AuctionContent() {
         <div className="relative mx-auto grid max-w-[1440px] items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(260px,.75fr)] lg:gap-16">
           <div className="min-w-0">
             <p className="text-[8px] font-semibold tracking-[0.32em] text-[#C8A96E] sm:text-[9px]">
-              PRESTIGE CROWN / LELANG KENDARAAN PRESTIGE
+              PRESTIGE CROWN / PRIVATE AUTOMOTIVE AUCTIONS
             </p>
 
             <h1 className="mt-5 max-w-3xl text-[clamp(2.6rem,7vw,5.8rem)] font-light leading-[0.98] tracking-[-0.055em]">
-              Ruang untuk
+              A place for
               <br />
-              <span className="italic text-[#C8A96E]">penawaran pilihan.</span>
+              <span className="italic text-[#C8A96E]">considered offers.</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-xs leading-6 text-white/60 sm:text-sm sm:leading-7">
-              Lihat detail kendaraan, jadwal sesi, dan catatan penawaran. Seluruh aktivitas lelang pada situs ini merupakan demonstrasi, bukan transaksi atau penawaran yang mengikat.
+              Explore vehicle details, session schedules, and bidding activity. Review the requirements and terms for each lot before participating.
             </p>
           </div>
 
           <aside className="border border-white/10 bg-[#22252C] p-5 sm:p-6">
-            <p className="text-[8px] font-semibold tracking-[0.24em] text-[#C8A96E]">CARA MENGIKUTI</p>
+            <p className="text-[8px] font-semibold tracking-[0.24em] text-[#C8A96E]">HOW TO PARTICIPATE</p>
             <ol className="mt-5 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
               <li className="flex gap-3">
                 <span className="text-sm font-light text-[#C8A96E]">01</span>
-                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Pelajari setiap lot</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Periksa detail kendaraan, jadwal, dan ketentuan lelang.</span></span>
+                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Explore each lot</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Review vehicle details, schedules, and auction terms.</span></span>
               </li>
               <li className="flex gap-3">
                 <span className="text-sm font-light text-[#C8A96E]">02</span>
-                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Periksa akses akun</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Baca informasi partisipasi sebelum mengikuti sesi.</span></span>
+                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Verify account access</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Complete the participant requirements before joining a session.</span></span>
               </li>
               <li className="flex gap-3">
                 <span className="text-sm font-light text-[#C8A96E]">03</span>
-                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Pantau hasil</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Lihat aktivitas dan hasil lelang yang telah dicatat.</span></span>
+                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Track the outcome</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Follow bidding activity and published auction results.</span></span>
               </li>
             </ol>
             <p className="mt-5 border-t border-white/10 pt-4 text-[10px] leading-5 text-white/45">
-              Catatan penawaran hanya untuk demonstrasi. Tidak ada pembayaran atau perpindahan dana melalui situs ini.
+              Please review the auction terms and payment instructions provided for each lot.
             </p>
           </aside>
 
@@ -229,38 +229,38 @@ async function AuctionContent() {
               href="#auction-list"
               className="inline-flex border border-[#C8A96E]/50 px-7 py-4 text-[9px] tracking-[0.2em] text-[#E4D1A5] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]"
             >
-              LIHAT DAFTAR LELANG ↓
+              EXPLORE AUCTION LOTS ↓
             </a>
             <Link
               href="/auctions/account"
               className="inline-flex border border-white/25 px-7 py-4 text-[9px] tracking-[0.2em] text-white/80 transition hover:border-[#C8A96E] hover:text-[#E4D1A5]"
             >
-              PUSAT LELANG SAYA →
+              MY AUCTION CENTER →
             </Link>
             <Link
               href="/auctions/terms"
               className="inline-flex min-h-11 items-center border border-white/15 px-5 py-4 text-[9px] tracking-[0.16em] text-white/65 transition hover:border-[#C8A96E] hover:text-[#E4D1A5]"
             >
-              SYARAT &amp; KETENTUAN ↗
+              TERMS &amp; CONDITIONS ↗
             </Link>
             {participantStatus === "suspended" ? (
               <Link
                 href="/account/concierge"
                 className="inline-flex border border-red-300/40 bg-red-900/30 px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-red-100 transition hover:bg-red-900/50"
               >
-                AKSES LELANG DITANGGUHKAN · HUBUNGI CONCIERGE →
+                AUCTION ACCESS SUSPENDED · CONTACT CONCIERGE →
               </Link>
             ) : participantStatus === "approved" ? (
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-2 border border-[#9ebc9a]/40 bg-[#9ebc9a]/10 px-5 py-4 text-[9px] font-semibold tracking-[0.16em] text-[#c5d9bd]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#a8c99e]" />
-                  AKUN TERVERIFIKASI
+                  PARTICIPANT VERIFIED
                 </span>
                 <Link
                   href="/account"
                   className="inline-flex border border-white/25 px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-white transition hover:border-[#C8A96E] hover:text-[#E4D1A5]"
                 >
-                  BUKA AKUN →
+                  OPEN ACCOUNT →
                 </Link>
               </div>
             ) : participantStatus === "guest" ? (
@@ -268,21 +268,21 @@ async function AuctionContent() {
                 href="/login"
                 className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
               >
-                MASUK UNTUK MELANJUTKAN →
+                SIGN IN TO CONTINUE →
               </Link>
             ) : participantStatus === "not_registered" ? (
               <Link
                 href="/auctions/register"
                 className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
               >
-                DAFTAR SEBAGAI PESERTA →
+                REGISTER AS PARTICIPANT →
               </Link>
             ) : (
               <Link
                 href="/auctions/register"
                 className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
               >
-                LIHAT STATUS AKUN →
+                VIEW ACCOUNT STATUS →
               </Link>
             )}
           </div>
@@ -297,13 +297,13 @@ async function AuctionContent() {
           PRESTIGE CROWN
         </p>
         <h2 className="mt-4 text-2xl font-light sm:text-3xl">
-          Lihat koleksi kendaraan Prestige Crown.
+          Discover the Prestige Crown collection.
         </h2>
         <Link
           href="/shop"
           className="mt-7 inline-flex bg-[#C8A96E] px-7 py-4 text-[9px] tracking-[0.15em] text-[#0D0E11] transition hover:bg-[#E4D1A5]"
         >
-          JELAJAHI KOLEKSI →
+          EXPLORE COLLECTION →
         </Link>
       </section>
       </main>
