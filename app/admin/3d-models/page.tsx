@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import { createSupabaseServer } from "../../../lib/supabase/server";
 import AdminVehiclePreview from "./AdminVehiclePreview";
+import ModelUrlCopyButton from "./ModelUrlCopyButton";
 import AdminShell from "../components/AdminShell";
 
 // Authentication and the model-library query are request-time operations.
@@ -68,7 +69,7 @@ export default async function Admin3DModelLibraryPage() {
           </div>
 
           {error ? (
-            <div className="mt-8 border border-red-200 bg-red-50 p-5 text-sm text-red-700">
+            <div className="mt-8 border border-[#E8D7D3] bg-[#F9F1EF] p-5 text-sm text-[#985B50]">
               Unable to load the model library: {error.message}
             </div>
           ) : models.length === 0 ? (
@@ -93,13 +94,8 @@ export default async function Admin3DModelLibraryPage() {
                     <p className="text-[8px] font-semibold tracking-[.18em] text-[#C5A66A]">{model.brand} / {model.status.toUpperCase()}</p>
                     <h2 className="mt-2 text-xl font-light">{model.name}</h2>
                     <p className="mt-2 truncate text-[10px] text-[#626B70]">{model.model_3d_file_name || "GLB model assigned"}</p>
-                    <input
-                      readOnly
-                      aria-label={`GLB model URL for ${model.name}`}
-                      value={model.model_3d_url}
-                      className="mt-3 w-full border border-[#D9D5CA] bg-[#F3F0E8] px-3 py-2 text-[8px] text-[#626B70]"
-                    />
-                    <p className="mt-2 text-[8px] text-[#626B70]">Copy this URL to reuse the same GLB asset on another vehicle.</p>
+                    <ModelUrlCopyButton url={model.model_3d_url} />
+                    <p className="mt-2 text-[8px] text-[#626B70]">Reuse this asset URL when assigning the same GLB model to another vehicle.</p>
                     <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#D9D5CA] pt-4">
                       <Link href={`/shop/${model.slug}`} className="text-[8px] font-semibold tracking-[.13em] text-[#C5A66A] hover:underline">CUSTOMER VIEW ↗</Link>
                       <Link href={`/admin/inventory/${model.id}/edit`} className="text-[8px] font-semibold tracking-[.13em] text-[#101416] hover:underline">EDIT VEHICLE ↗</Link>
