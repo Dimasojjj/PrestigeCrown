@@ -2632,3 +2632,30 @@ a:hover .pc-brand-submark {
   opacity: .48;
 }
 
+
+
+/* SESSION 32 — CONSISTENT CONTRAST FOR DARK AND BRASS ACTIONS */
+/* Dark controls always carry a light foreground, including older admin palettes. */
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#171817]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#17191b]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#202527]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#806a3d]"],
+.pc-admin :where(button, a, [role="button"])[class*="bg-[#75613d]"] {
+  color: #FCFAF5 !important;
+}
+
+/* Brass hover fills use ink text instead of white-on-gold. */
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#C5A66A]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b49768]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#b49a62]"],
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#9b8055]"] {
+  color: #101416 !important;
+}
+
+/* Header controls sit on a dark gallery surface; keep their foreground readable. */
+.pc-site-header :where(button, a) {
+  text-shadow: none;
+}
+.pc-site-header :where(button, a):focus-visible {
+  outline-offset: 3px;
+}
