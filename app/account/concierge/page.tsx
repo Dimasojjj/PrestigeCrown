@@ -650,7 +650,7 @@ const loadData = useCallback(async (silent = false) => {
                               <StatusBadge status={item.approval_status || "pending"} />
                             </div>
                             {item.scheduled_at && <p className="text-xs text-white/70">Appointment: {new Date(item.scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
-                            {item.enquiry_type === "vehicle_inspection" || item.enquiry_type === "purchase_intention" ? (
+                            {(item.enquiry_type === "vehicle_inspection" || item.enquiry_type === "purchase_intention") && (
                               <div className="grid gap-2 sm:grid-cols-2">
                                 {item.enquiry_type === "vehicle_inspection" && <div className="rounded-lg bg-white/[0.04] p-3">
                                   <p className="text-[9px] text-white/35">INSPECTION FEE</p>
