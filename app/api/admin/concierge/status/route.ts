@@ -199,21 +199,15 @@ const { id, category, status, workflow } = body;
         : updatePayload.scheduled_at;
       const ageConfirmed = updatePayload.driver_eligibility_confirmed ?? previous.driver_eligibility_confirmed;
       const licenceConfirmed = updatePayload.driver_license_confirmed ?? previous.driver_license_confirmed;
-      if (ageConfirmed !== true || licenceConfirmed !== true) {
+      if (nextApprovalStatus !== "rejected" && (ageConfirmed !== true || licenceConfirmed !== true)) {
         return NextResponse.json(
           { success: false, message: "Confirm the customer's legal driving eligibility and valid licence before moving this conversation to Test Drive." },
           { status: 409 }
         );
       }
-      if (!nextAppointment) {
+      if (nextApprovalStatus !== "rejected" && !nextAppointment) {
         return NextResponse.json(
           { success: false, message: "Set the proposed Test Drive date and time before moving this conversation." },
-          { status: 400 }
-        );
-      }
-      if (nextApprovalStatus === "approved" && !nextAppointment) {
-        return NextResponse.json(
-          { success: false, message: "Set the Test Drive date and time before approving this request." },
           { status: 400 }
         );
       }
