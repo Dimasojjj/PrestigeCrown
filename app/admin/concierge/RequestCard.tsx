@@ -466,7 +466,7 @@ useEffect(() => {
             <div className="mb-4">
               <p className="text-[10px] tracking-[0.18em] text-[#C5A66A]">REQUEST WORKFLOW</p>
               <h4 className="mt-1 text-sm font-semibold text-white">
-                {enquiryType === "vehicle_inspection" ? "Vehicle Inspection" : enquiryType === "test_drive" ? "Test Drive Appointment" : "Purchase Intention"}
+                {enquiryType === "vehicle_inspection" ? "Vehicle Inspection" : enquiryType === "test_drive" ? "Test Drive Appointment" : "Vehicle Purchase & DP"}
               </h4>
               {enquiryType === "test_drive" && (
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
