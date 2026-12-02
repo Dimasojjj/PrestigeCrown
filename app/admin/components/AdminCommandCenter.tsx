@@ -181,7 +181,7 @@ export default function AdminCommandCenter({
       eyebrow="SHOWROOM OPERATIONS"
       description="Monitor the vehicle collection, customer activity, and showroom operations."
     >
-        <div className="px-4 pb-12 pt-5 sm:px-7 lg:px-10 lg:pt-8">
+        <div className="pb-12">
 
           <section className="relative isolate overflow-hidden border border-[#DDD8CC] bg-white px-5 py-7 text-[#202527] shadow-[0_18px_55px_rgba(23,32,51,.05)] sm:px-8 sm:py-9 lg:px-10">
             <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-[#8B6828]/12" />
