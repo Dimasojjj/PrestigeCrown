@@ -17,8 +17,8 @@ export default function AdminVehiclePreview({
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="bg-[#eeede8]">
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#eeede8]">
+    <div className="bg-[#F3F0E8]">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#F3F0E8]">
         <AnimatePresence initial={false} mode="wait">
           {mode === "3d" ? (
             <motion.div
@@ -44,23 +44,23 @@ export default function AdminVehiclePreview({
                 <img src={imageUrl} alt={alt} className="h-full w-full object-contain" />
               ) : (
                 <div className="flex h-full items-center justify-center text-[9px] tracking-[0.18em] text-[#858680]">
-                  FOTO KENDARAAN BELUM TERSEDIA
+                  VEHICLE IMAGE UNAVAILABLE
                 </div>
               )}
-              <span className="absolute bottom-3 left-3 bg-white/90 px-3 py-2 text-[8px] font-semibold tracking-[0.14em] text-[#555]">
-                GALERI FOTO 2D
+              <span className="absolute bottom-3 left-3 bg-white/90 px-3 py-2 text-[8px] font-semibold tracking-[0.14em] text-[#626B70]">
+                2D PHOTO GALLERY
               </span>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      <div className="grid grid-cols-2 gap-px border-t border-[#deddd7] bg-[#deddd7]" role="group" aria-label="Mode pratinjau kendaraan">
+      <div className="grid grid-cols-2 gap-px border-t border-[#D9D5CA] bg-[#D9D5CA]" role="group" aria-label="Vehicle preview mode">
         <button
           type="button"
           aria-pressed={mode === "3d"}
           onClick={() => setMode("3d")}
-          className={`min-h-11 px-3 text-[8px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#806a3d] ${mode === "3d" ? "bg-[#17191b] text-white" : "bg-white text-[#777873] hover:bg-[#f8f7f3]"}`}
+          className={`min-h-11 px-3 text-[8px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8C7040] ${mode === "3d" ? "bg-[#202527] text-white" : "bg-white text-[#687074] hover:bg-[#F8F4EA]"}`}
         >
           MODEL 3D
         </button>
@@ -68,7 +68,7 @@ export default function AdminVehiclePreview({
           type="button"
           aria-pressed={mode === "2d"}
           onClick={() => setMode("2d")}
-          className={`min-h-11 px-3 text-[8px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#806a3d] ${mode === "2d" ? "bg-[#17191b] text-white" : "bg-white text-[#777873] hover:bg-[#f8f7f3]"}`}
+          className={`min-h-11 px-3 text-[8px] font-semibold tracking-[0.14em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8C7040] ${mode === "2d" ? "bg-[#202527] text-white" : "bg-white text-[#687074] hover:bg-[#F8F4EA]"}`}
         >
           GALERI FOTO 2D
         </button>
