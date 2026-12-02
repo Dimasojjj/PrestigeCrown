@@ -535,9 +535,10 @@ useEffect(() => {
         )}
 
         {!isConfiguration && ["vehicle_inspection", "test_drive", "purchase_intention"].includes(workflowType || "") && (
-          <section className="mt-5 rounded-xl border border-[#F1E8D7] bg-white p-4 sm:p-5">
+          <section className={`mt-5 rounded-xl border p-4 sm:p-5 ${workflowType === "test_drive" ? "border-[#DCE2EC] bg-[#F8FAFD]" : "border-[#E3D5B7] bg-[#FBF8F0]"}`}>
+
             <div className="mb-4">
-              <p className="text-[10px] tracking-[0.18em] text-[#A77B2E]">REQUEST WORKFLOW</p>
+              <p className="text-[10px] font-semibold tracking-[0.18em] text-[#8B6828]">{workflowType === "test_drive" ? "TEST DRIVE WORKFLOW" : workflowType === "purchase_intention" ? "PURCHASE & DP WORKFLOW" : "INSPECTION WORKFLOW"}</p>
               <h4 className="mt-1 text-sm font-semibold text-[#172033]">
                 {workflowType === "vehicle_inspection" ? "Vehicle Inspection" : workflowType === "test_drive" ? "Test Drive Appointment" : "Vehicle Purchase & DP"}
               </h4>
@@ -574,14 +575,14 @@ useEffect(() => {
                 <input type="number" min="0" step="1" value={inspectionFee} onChange={(event) => setInspectionFee(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033]" placeholder="Set inspection fee" />
               </label>}
               {workflowType === "vehicle_inspection" && <div className="rounded-lg border border-[#E3E8F0] bg-white p-3">
-                <p className="text-xs text-[#778399]">Inspection payment status</p>
+                <p className="text-[10px] font-semibold tracking-[0.12em] text-[#778399]">INSPECTION PAYMENT STATUS</p>
                 <p className="mt-2 text-sm text-[#172033]">{inspectionPayment.replaceAll("_", " ")}</p>
               </div>}
               {workflowType === "purchase_intention" && <label className="text-xs text-[#657087]">Down payment (IDR)
                 <input type="number" min="0" step="1" value={dpValue} onChange={(event) => setDpValue(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033]" placeholder="Set DP amount" />
               </label>}
               {workflowType === "purchase_intention" && <div className="rounded-lg border border-[#E3E8F0] bg-white p-3">
-                <p className="text-xs text-[#778399]">Down payment status</p>
+                <p className="text-[10px] font-semibold tracking-[0.12em] text-[#778399]">DOWN PAYMENT STATUS</p>
                 <p className="mt-2 text-sm text-[#172033]">{dpPayment.replaceAll("_", " ")}</p>
               </div>}
               {workflowType === "purchase_intention" && dpPayment === "verified" && <>
@@ -610,7 +611,7 @@ useEffect(() => {
               </div>
             )}
             {workflowType === "purchase_intention" && finalPayment === "verified" && <div className="mt-4 rounded-lg border border-[#E3E8F0] bg-white p-4">
-              <p className="text-[10px] tracking-[0.16em] text-[#A77B2E]">VEHICLE HANDOVER</p>
+              <p className="text-[10px] font-semibold tracking-[0.16em] text-[#8B6828]">VEHICLE HANDOVER</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <label className="text-xs text-[#657087]">Handover status
                   <select value={handover} onChange={(event) => setHandover(event.target.value)} className="mt-2 w-full rounded-lg border border-[#DCE2EC] bg-white px-3 py-2.5 text-sm text-[#172033]">
