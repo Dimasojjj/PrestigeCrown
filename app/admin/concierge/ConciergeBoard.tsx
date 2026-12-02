@@ -62,7 +62,7 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
   const [page, setPage] = useState(1);
   const pageSize = 10;
   const scopedRequests = initialEnquiryType
-    ? scopedRequests.filter((item) => item.category === "enquiry" && item.enquiryType === initialEnquiryType)
+    ? requests.filter((item) => item.category === "enquiry" && item.enquiryType === initialEnquiryType)
     : requests;
 
   const activeTotal = scopedRequests.filter((item) =>
