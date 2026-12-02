@@ -94,7 +94,7 @@ export default function AboutPage() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
           >
-            <p className="text-[11px] font-semibold tracking-[.22em] text-[#C5A66A]">01 / WHO WE ARE</p>
+            <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">01 / WHO WE ARE</p>
             <p className="mt-5 max-w-xs font-serif text-3xl italic leading-tight text-[#101416]">A showroom with a collector's point of view.</p>
           </motion.div>
           <motion.div
@@ -118,7 +118,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col justify-between gap-5 border-b border-[#202527]/20 pb-7 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[11px] font-semibold tracking-[.22em] text-[#C5A66A]">02 / OUR PRINCIPLES</p>
+              <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">02 / OUR PRINCIPLES</p>
               <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">What defines the way we work.</h2>
             </div>
             <p className="max-w-sm text-xs leading-6 text-[#626B70]">A consistent standard across the collection, the information, and the people who help you explore it.</p>
@@ -137,7 +137,7 @@ export default function AboutPage() {
                 transition={{ duration: reduceMotion ? 0.01 : 0.55, ease: [0.16, 1, 0.3, 1] }}
                 className="pc-about-principle border-t border-[#202527]/20 pt-5"
               >
-                <p className="text-[10px] font-semibold tracking-[.18em] text-[#C5A66A]">{item.number}</p>
+                <p className="text-[10px] font-semibold tracking-[.18em] text-[#8C6D35]">{item.number}</p>
                 <h3 className="mt-5 text-2xl font-light tracking-[-.04em]">{item.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-[#626B70]">{item.description}</p>
               </motion.article>
@@ -192,7 +192,7 @@ export default function AboutPage() {
           transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
         >
           <div>
-            <p className="text-[11px] font-semibold tracking-[.22em] text-[#C5A66A]">CONTINUE EXPLORING</p>
+            <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">CONTINUE EXPLORING</p>
             <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">Discover the collection. Experience the difference.</h2>
           </div>
           <div className="flex flex-wrap gap-3">
