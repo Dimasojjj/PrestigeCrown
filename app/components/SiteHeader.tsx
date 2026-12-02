@@ -28,6 +28,14 @@ type HeaderNotification = {
 const menuItems = [
   {
     number: "01",
+    title: "Home",
+    subtitle: "Return to the Prestige Crown homepage",
+    href: "/",
+    image:
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "02",
     title: "Collection",
     subtitle: "Explore the full vehicle collection",
     href: "/shop",
@@ -35,7 +43,23 @@ const menuItems = [
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "02",
+    number: "04",
+    title: "Compare",
+    subtitle: "Compare vehicle specifications side by side",
+    href: "/compare",
+    image:
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "05",
+    title: "Wishlist",
+    subtitle: "Revisit vehicles saved to your collection",
+    href: "/wishlist",
+    image:
+      "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "03",
     title: "3D Showroom",
     subtitle: "Inspect available 3D vehicle models from every angle",
     href: "/shop/showroom",
@@ -43,7 +67,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "03",
+    number: "06",
     title: "Experience",
     subtitle: "Personal assistance and showroom experiences",
     href: "/services",
@@ -51,7 +75,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "04",
+    number: "07",
     title: "Auction",
     subtitle: "Auction events and information",
     href: "/auctions",
@@ -59,7 +83,7 @@ const menuItems = [
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "05",
+    number: "08",
     title: "About Us",
     subtitle: "Discover Prestige Crown",
     href: "/about",
