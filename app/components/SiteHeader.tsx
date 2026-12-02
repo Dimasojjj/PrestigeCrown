@@ -37,7 +37,7 @@ const menuItems = [
   {
     number: "02",
     title: "3D Showroom",
-    subtitle: "Explore vehicles in an interactive 3D space",
+    subtitle: "Inspect available 3D vehicle models from every angle",
     href: "/shop/showroom",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
