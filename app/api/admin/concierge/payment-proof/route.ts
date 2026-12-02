@@ -79,11 +79,18 @@ export async function PATCH(request: Request) {
 
     const { data: enquiry, error: enquiryError } = await supabase
       .from("vehicle_enquiries")
-      .select("id, inspection_payment_status, dp_payment_status, final_payment_status, final_payment_amount")
+      .select("id, enquiry_type, inspection_payment_status, dp_payment_status, final_payment_status, final_payment_amount")
       .eq("id", proof.enquiry_id)
       .maybeSingle();
     if (enquiryError) throw enquiryError;
     if (!enquiry) return NextResponse.json({ success: false, message: "Vehicle request not found." }, { status: 404 });
+
+    const paymentMatchesRequest = proof.payment_type === "inspection_fee"
+      ? enquiry.enquiry_type === "vehicle_inspection"
+      : enquiry.enquiry_type === "purchase_intention";
+    if (!paymentMatchesRequest) {
+      return NextResponse.json({ success: false, message: "This payment type does not belong to the selected vehicle request." }, { status: 409 });
+    }
 
     const statusColumn = proof.payment_type === "inspection_fee"
       ? "inspection_payment_status"
