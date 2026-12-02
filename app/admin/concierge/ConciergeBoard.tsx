@@ -38,6 +38,7 @@ type RequestItem = {
 type Props = {
   requests: RequestItem[];
   vehicleOptions: { id: string; name: string; brand: string | null }[];
+  initialEnquiryType?: "test_drive" | "purchase_intention";
 };
 
 const activeStatuses = ["pending", "processing", "replied"];
@@ -51,7 +52,7 @@ const statusLabels: Record<string, string> = {
   cancelled: "Cancelled",
 };
 
-export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
+export default function ConciergeBoard({ requests, vehicleOptions, initialEnquiryType }: Props) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [categoryFilter, setCategoryFilter] = useState("all");
@@ -109,6 +110,10 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
         const matchesCategory =
           categoryFilter === "all" || item.category === categoryFilter;
 
+        const matchesWorkflow =
+          !initialEnquiryType ||
+          (item.category === "enquiry" && item.enquiryType === initialEnquiryType);
+
         const matchesVehicle =
           vehicleFilter === "all" || item.vehicleName === vehicleFilter;
 
@@ -137,6 +142,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
           isCorrectTab &&
           matchesStatus &&
           matchesCategory &&
+          matchesWorkflow &&
           matchesVehicle &&
           matchesSearch
         );
@@ -157,6 +163,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
     search,
     statusFilter,
     categoryFilter,
+    initialEnquiryType,
     activeTab,
     sortOrder,
     vehicleFilter,
@@ -297,7 +304,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
               OVERVIEW
             </p>
             <h2 className="mt-2 text-xl font-semibold text-white">
-              Concierge Overview
+              {initialEnquiryType === "test_drive" ? "Test Drive Management" : initialEnquiryType === "purchase_intention" ? "Vehicle Purchase & DP" : "Concierge Overview"}
             </h2>
           </div>
 
@@ -408,7 +415,7 @@ export default function ConciergeBoard({ requests, vehicleOptions }: Props) {
               Search & Filters
             </p>
             <p className="mt-1 text-xs text-white/35">
-              Find and organize customer requests.
+              {initialEnquiryType === "test_drive" ? "Review driver eligibility and manage test drive appointments." : initialEnquiryType === "purchase_intention" ? "Manage vehicle purchase requests, down payments and final payments." : "Find and organize customer requests."}
             </p>
           </div>
 
