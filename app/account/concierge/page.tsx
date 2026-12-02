@@ -650,9 +650,9 @@ const loadData = useCallback(async (silent = false) => {
                               <StatusBadge status={item.approval_status || "pending"} />
                             </div>
                             {item.scheduled_at && <p className="text-xs text-white/70">Appointment: {new Date(item.scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
-                            {item.enquiry_type !== "test_drive" && (
+                            {item.enquiry_type === "vehicle_inspection" || item.enquiry_type === "purchase_intention" ? (
                               <div className="grid gap-2 sm:grid-cols-2">
-                                <div className="rounded-lg bg-white/[0.04] p-3">
+                                {item.enquiry_type === "vehicle_inspection" && <div className="rounded-lg bg-white/[0.04] p-3">
                                   <p className="text-[9px] text-white/35">INSPECTION FEE</p>
                                   <p className="mt-1 text-xs text-white/75">
                                     {item.inspection_fee_amount == null ? "To be confirmed" : "IDR " + item.inspection_fee_amount.toLocaleString("id-ID")} · {(item.inspection_payment_status || "not_required").replaceAll("_", " ")}
@@ -668,7 +668,7 @@ const loadData = useCallback(async (silent = false) => {
                                     approved={item.approval_status === "approved"}
                                     onUploaded={() => loadData(true)}
                                   />
-                                </div>
+                                </div>}
                                 {item.enquiry_type === "purchase_intention" && (
                                   <div className="rounded-lg bg-white/[0.04] p-3">
                                     <p className="text-[9px] text-white/35">DOWN PAYMENT</p>
