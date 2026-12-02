@@ -344,7 +344,7 @@ export default function SiteHeader() {
         <div className="mx-auto flex h-[76px] sm:h-[84px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
           <BrandLogo />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-7 xl:flex">
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
             <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
             <Link href="/compare" aria-current={pathname === "/compare" ? "page" : undefined} className="pc-nav-link whitespace-nowrap">Compare{compareCount > 0 ? <span className="ml-1.5 text-[10px] text-[#C5A66A]">{compareCount}/{MAX_COMPARE_VEHICLES}</span> : null}</Link>
@@ -456,7 +456,7 @@ export default function SiteHeader() {
 </div>
 
 {accountDestination ? (
-  <div className="relative hidden md:block">
+  <div className="relative hidden xl:block">
     <button
       type="button"
       aria-expanded={accountMenuOpen}
@@ -499,7 +499,7 @@ export default function SiteHeader() {
 ) : (
   <Link
     href="/login"
-    className="hidden min-h-11 items-center justify-center border border-[#C5A66A]/70 px-5 text-[9px] font-semibold tracking-[0.16em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416] md:inline-flex"
+    className="hidden min-h-11 items-center justify-center border border-[#C5A66A]/70 px-5 text-[9px] font-semibold tracking-[0.16em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416] xl:inline-flex"
   >
     Sign In / Register
   </Link>
@@ -507,7 +507,7 @@ export default function SiteHeader() {
 
 <Link
   href="/contact"
-  className="hidden items-center gap-3 border border-[#C5A66A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#C5A66A] hover:text-[#101416] md:inline-flex"
+  className="hidden items-center gap-3 border border-[#C5A66A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#C5A66A] hover:text-[#101416] xl:inline-flex"
 >
   Contact us <ArrowIcon diagonal />
 </Link>
