@@ -100,7 +100,7 @@ export default function AuctionApprovalActions({
         type="button"
         disabled={loading}
         onClick={() => updateStatus("approved")}
-        className="bg-[#17191b] px-4 py-3 text-[9px] tracking-wider text-white transition hover:bg-[#9b8055] disabled:opacity-40"
+        className="bg-[#17191b] px-4 py-3 text-[9px] tracking-wider text-white transition hover:bg-[#806a3d] hover:text-white disabled:opacity-40"
       >
         {loading ? "PROCESSING..." : "APPROVE"}
       </button>
