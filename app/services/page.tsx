@@ -173,7 +173,7 @@ export default function ServicesPage() {
                 onClick={() => setActiveStep(index)}
                 className={`pc-experience-tab group relative min-h-[94px] overflow-hidden border p-4 text-left transition-colors duration-300 sm:min-h-[116px] sm:p-5 ${activeStep === index ? "is-active border-[#202527] bg-[#202527] text-[#FCFAF5]" : "border-[#202527]/15 bg-transparent text-[#202527] hover:border-[#C5A66A]"}`}
               >
-                <span className={`block text-[10px] tracking-[.16em] ${activeStep === index ? "text-[#C5A66A]" : "text-[#C5A66A]"}`}>
+                <span className={`block text-[10px] tracking-[.16em] ${activeStep === index ? "text-[#C5A66A]" : "text-[#8C6D35]"}`}>
                   {step.number}
                 </span>
                 <span className="mt-3 block text-xl font-light tracking-[-.03em] sm:text-2xl">
