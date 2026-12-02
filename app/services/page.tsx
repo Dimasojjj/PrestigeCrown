@@ -45,15 +45,15 @@ export default function ServicesPage() {
     <main className="min-h-screen bg-[#F4F2EC] text-[#101315]">
       <SiteHeader />
 
-      <section className="bg-[#101315] px-5 pb-14 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14 lg:pb-20">
+      <section className="bg-[#101315] px-5 pb-12 pt-28 text-white sm:px-8 sm:pb-14 sm:pt-32 lg:px-14 lg:pb-16">
         <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[1.05fr_.95fr] lg:items-end">
           <div>
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#E5CB8B]">
+            <p className="text-[9px] font-semibold tracking-[.24em] text-[#D7B76A]">
               PRESTIGE CROWN / THE EXPERIENCE
             </p>
-            <h1 className="mt-5 max-w-3xl text-[clamp(2.2rem,6vw,5rem)] font-light leading-[.98] tracking-[-.055em]">
+            <h1 className="mt-5 max-w-3xl text-[clamp(2.15rem,5.2vw,4.5rem)] font-light leading-[.98] tracking-[-.055em]">
               A considered journey.
-              <span className="block text-[#E5CB8B]">Beyond the collection.</span>
+              <span className="block text-[#D7B76A]">Beyond the collection.</span>
             </h1>
           </div>
           <p className="max-w-lg text-[13px] leading-6 text-white/60 sm:text-sm sm:leading-7 lg:justify-self-end">
@@ -64,7 +64,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="px-5 py-12 sm:px-8 sm:py-16 lg:px-14 lg:py-20">
+      <section className="px-5 py-10 sm:px-8 sm:py-12 lg:px-14 lg:py-16">
         <div className="mx-auto max-w-[1320px]">
           <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#D8D3C7] pb-5">
             <div>
@@ -75,7 +75,7 @@ export default function ServicesPage() {
                 A journey, thoughtfully considered.
               </h2>
             </div>
-            <span className="hidden text-[9px] tracking-[.16em] text-[#777A78] sm:block">
+            <span className="hidden text-[9px] tracking-[.16em] text-[#68716B] sm:block">
               01 — 04
             </span>
           </div>
@@ -96,7 +96,7 @@ export default function ServicesPage() {
                   <h3 className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-3xl">
                     {service.title}
                   </h3>
-                  <p className="mt-3 max-w-xl text-xs leading-6 text-[#777A78] sm:text-[13px] sm:leading-7">
+                  <p className="mt-3 max-w-xl text-xs leading-6 text-[#68716B] sm:text-[13px] sm:leading-7">
                     {service.description}
                   </p>
                   <Link
@@ -132,7 +132,7 @@ export default function ServicesPage() {
             <h2 className="mt-3 max-w-2xl text-3xl font-light leading-tight tracking-[-.045em] sm:text-4xl">
               Tell us what you are looking for.
             </h2>
-            <p className="mt-3 max-w-xl text-xs leading-6 text-[#777A78]">
+            <p className="mt-3 max-w-xl text-xs leading-6 text-[#68716B]">
               Share your enquiry with the Concierge team. Service requests are
               coordinated through the available contact workflow.
             </p>
