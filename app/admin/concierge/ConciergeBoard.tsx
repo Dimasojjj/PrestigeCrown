@@ -18,6 +18,8 @@ type RequestItem = {
   wheel?: string;
   interior?: string;
   enquiryType?: string;
+  driverEligibilityConfirmed?: boolean | null;
+  driverLicenseConfirmed?: boolean | null;
   note?: string;
   scheduledAt?: string | null;
   approvalStatus?: string;
@@ -248,6 +250,8 @@ export default function ConciergeBoard({ requests, vehicleOptions, initialEnquir
             wheel={item.wheel}
             interior={item.interior}
             enquiryType={item.enquiryType}
+            driverEligibilityConfirmed={item.driverEligibilityConfirmed}
+            driverLicenseConfirmed={item.driverLicenseConfirmed}
             note={item.note}
             scheduledAt={item.scheduledAt}
             approvalStatus={item.approvalStatus}
