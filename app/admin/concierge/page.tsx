@@ -146,6 +146,8 @@ async function ConciergeInboxContent({ searchParams }: { searchParams: Promise<{
       customerEmail: customer?.email ?? undefined,
       customerPhone: customer?.phone ?? undefined,
       enquiryType: item.enquiry_type ?? undefined,
+      driverEligibilityConfirmed: item.driver_eligibility_confirmed ?? null,
+      driverLicenseConfirmed: item.driver_license_confirmed ?? null,
       note: item.message ?? undefined,
       scheduledAt: item.scheduled_at ?? null,
       approvalStatus: item.approval_status ?? "pending",
