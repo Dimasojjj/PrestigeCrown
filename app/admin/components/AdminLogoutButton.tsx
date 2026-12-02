@@ -4,7 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createSupabaseAuthBrowser } from "@/lib/supabase/auth-browser";
 
-export default function AdminLogoutButton() {
+export default function AdminLogoutButton({
+  variant = "dark",
+}: {
+  variant?: "dark" | "light";
+}) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
@@ -34,14 +38,19 @@ export default function AdminLogoutButton() {
     }
   }
 
+  const appearance =
+    variant === "light"
+      ? "border-[#D9D5CA] text-[#4D575B] hover:border-[#A17D43] hover:bg-[#F3F0E8] hover:text-[#202527]"
+      : "border-white/15 text-white/80 hover:border-[#C5A66A]/65 hover:bg-white/[.06] hover:text-[#F3E6C8]";
+
   return (
     <button
       type="button"
       onClick={handleLogout}
       disabled={loading}
-      className="mt-3 flex w-full items-center gap-3 border border-white/10 px-4 py-3 text-left text-[9px] font-semibold tracking-[.15em] text-white/55 transition duration-300 hover:border-[#C5A66A]/50 hover:bg-[#C5A66A]/10 hover:text-[#C5A66A] disabled:cursor-not-allowed disabled:opacity-50"
+      className={`mt-3 flex min-h-11 w-full items-center gap-3 border px-4 py-3 text-left text-[10px] font-semibold tracking-[.13em] transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A17D43] disabled:cursor-not-allowed disabled:opacity-55 ${appearance}`}
     >
-      <span className="text-base">↪</span>
+      <span className="text-base" aria-hidden="true">↪</span>
       {loading ? "SIGNING OUT..." : "LOG OUT"}
     </button>
   );
