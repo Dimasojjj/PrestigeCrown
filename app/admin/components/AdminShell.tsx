@@ -31,7 +31,7 @@ const navigationGroups = [
       { label: "Auction sessions", href: "/admin/auctions" },
       { label: "Bid activity", href: "/admin/auctions/bids" },
       { label: "Auction approval", href: "/admin/auction-approval" },
-      { label: "Deposits", href: "/admin/auction-deposits" },
+      { label: "Auction Deposits", href: "/admin/auction-deposits" },
       { label: "Results", href: "/admin/auction-results" },
       { label: "Settlements", href: "/admin/auction-settlements" },
       { label: "Post-sale operations", href: "/admin/post-sale" },
