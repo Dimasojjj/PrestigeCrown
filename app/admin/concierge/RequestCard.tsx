@@ -27,6 +27,8 @@
     wheel?: string;
     interior?: string;
     enquiryType?: string;
+    driverEligibilityConfirmed?: boolean | null;
+    driverLicenseConfirmed?: boolean | null;
     note?: string;
     scheduledAt?: string | null;
     approvalStatus?: string;
@@ -98,6 +100,8 @@
     wheel,
     interior,
     enquiryType,
+    driverEligibilityConfirmed,
+    driverLicenseConfirmed,
     note,
     scheduledAt,
     approvalStatus: initialApprovalStatus,
@@ -456,7 +460,16 @@ useEffect(() => {
               <h4 className="mt-1 text-sm font-semibold text-white">
                 {enquiryType === "vehicle_inspection" ? "Vehicle Inspection" : enquiryType === "test_drive" ? "Test Drive Appointment" : "Purchase Intention"}
               </h4>
-              {enquiryType === "test_drive" && <p className="mt-2 text-xs leading-5 text-amber-200/80">Confirm the intended driver is legally eligible and holds a valid driving licence before approving the appointment.</p>}
+              {enquiryType === "test_drive" && (
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  <p className="rounded-lg border border-white/10 bg-[#202527] px-3 py-2 text-xs text-white/70">
+                    Legal age requirement: <span className={driverEligibilityConfirmed ? "text-emerald-300" : "text-amber-200"}>{driverEligibilityConfirmed ? "Confirmed" : "Not confirmed"}</span>
+                  </p>
+                  <p className="rounded-lg border border-white/10 bg-[#202527] px-3 py-2 text-xs text-white/70">
+                    Valid driving licence: <span className={driverLicenseConfirmed ? "text-emerald-300" : "text-amber-200"}>{driverLicenseConfirmed ? "Confirmed" : "Not confirmed"}</span>
+                  </p>
+                </div>
+              )}
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="text-xs text-white/55">Approval
