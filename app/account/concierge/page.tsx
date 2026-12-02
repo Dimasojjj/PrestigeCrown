@@ -706,9 +706,9 @@ const loadData = useCallback(async (silent = false) => {
                                     />
                                   </div>
                                 )}
-                                {item.enquiry_type === "purchase_intention" && (
+                                {item.enquiry_type === "purchase_intention" && item.dp_payment_status === "verified" && (
                                   <div className="rounded-lg bg-[#202527] p-3">
-                                    <p className="text-[9px] text-white/35">FINAL PAYMENT</p>
+                                    <p className="text-[9px] text-white/60">REMAINING BALANCE</p>
                                     <p className="mt-1 text-xs text-white/75">
                                       {item.final_payment_amount == null ? "To be confirmed" : "IDR " + item.final_payment_amount.toLocaleString("id-ID")} · {(item.final_payment_status || "not_required").replaceAll("_", " ")}
                                     </p>
@@ -726,9 +726,9 @@ const loadData = useCallback(async (silent = false) => {
                                 )}
                               </div>
                             )}
-                            {item.enquiry_type === "purchase_intention" && (
+                            {item.enquiry_type === "purchase_intention" && item.final_payment_status === "verified" && (
                                 <div className="mt-3 rounded-lg border border-white/[0.08] bg-[#171D20] p-3">
-                                  <p className="text-[9px] tracking-wider text-white/40">VEHICLE HANDOVER</p>
+                                  <p className="text-[9px] tracking-wider text-white/60">VEHICLE HANDOVER</p>
                                   <p className="mt-2 text-xs text-white/80">{(item.handover_status || "not_scheduled").replaceAll("_", " ")}</p>
                                   {item.handover_scheduled_at && <p className="mt-1 text-xs text-white/65">{new Date(item.handover_scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
                                   {item.handover_location && <p className="mt-1 text-xs text-white/65">{item.handover_location}</p>}
