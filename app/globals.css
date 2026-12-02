@@ -2659,3 +2659,8 @@ a:hover .pc-brand-submark {
 .pc-site-header :where(button, a):focus-visible {
   outline-offset: 3px;
 }
+
+
+.pc-admin :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#a48754]"] {
+  color: #101416 !important;
+}
