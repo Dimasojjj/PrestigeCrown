@@ -20,6 +20,8 @@ const navigationGroups = [
     label: "CUSTOMER RELATIONS",
     items: [
       { label: "Concierge", href: "/admin/concierge" },
+      { label: "Test Drive requests", href: "/admin/concierge?type=test_drive" },
+      { label: "Vehicle Purchase & DP", href: "/admin/concierge?type=purchase_intention" },
       { label: "Customer support", href: "/admin/customer-support" },
     ],
   },
