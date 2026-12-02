@@ -170,6 +170,8 @@ export default function AdminCommandCenter({
     { label: "Published in Collection", value: inventory.connected ? inventory.published : "—", note: "Vehicles visible in the public Collection", icon: "overview" },
     { label: "Pending requests", value: concierge.connected ? concierge.pending : "—", note: "Awaiting Concierge team review", icon: "clock" },
     { label: "Customer accounts", value: concierge.connected ? concierge.customers : "—", note: `${concierge.openConversations} open conversations`, icon: "support" },
+    { label: "Pending test drives", value: operations.connected ? operations.testDrives : "—", note: "Awaiting appointment review", icon: "clock" },
+    { label: "Vehicles sold", value: operations.connected ? operations.soldVehicles : "—", note: "Recorded as sold in inventory", icon: "check" },
   ];
 
   return (
@@ -247,7 +249,7 @@ export default function AdminCommandCenter({
             <p className="text-xs text-[#687074]">Operational data from Supabase</p>
           </div>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {metrics.map((metric) => (
               <article key={metric.label} className="pc-card-interactive group bg-white p-5 transition-colors hover:border-[#8B6828]">
                 <div className="flex items-center justify-between">
