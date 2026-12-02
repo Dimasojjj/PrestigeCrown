@@ -2736,3 +2736,14 @@ a:hover .pc-brand-submark {
 :where(button, a, [role="button"]):is(:hover, :focus-visible)[class*="hover:bg-[#75613d]"] {
   color: #FCFAF5 !important;
 }
+
+
+/* Additional legacy charcoal surfaces used by account and auction actions. */
+:where(button, a, [role="button"])[class*="bg-[#151719]"],
+:where(button, a, [role="button"])[class*="bg-[#101315]"],
+:where(button, a, [role="button"])[class*="bg-[#171817]"],
+:where(button, a, [role="button"])[class*="bg-[#171714]"],
+:where(button, a, [role="button"])[class*="bg-[#25231f]"],
+:where(button, a, [role="button"])[class*="bg-[#0d0e11]"] {
+  color: #FCFAF5 !important;
+}
