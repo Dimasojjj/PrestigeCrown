@@ -152,12 +152,12 @@ export default function DepositVerificationClient() {
 
       <div className="mb-5 grid grid-cols-2 border-b border-black/10">
         <button type="button" onClick={() => setActiveTab("pending")}
-          className={`relative px-4 py-4 text-[9px] font-semibold tracking-[0.15em] transition ${activeTab === "pending" ? "text-[#806a3d]" : "text-black/40 hover:text-black"}`}>
+          className={`relative px-4 py-4 text-[9px] font-semibold tracking-[0.15em] transition ${activeTab === "pending" ? "text-[#806a3d]" : "text-[#66665f] hover:text-black"}`}>
           AWAITING APPROVAL <span className="ml-2 tabular-nums">({submittedCount + pendingCount})</span>
           {activeTab === "pending" && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#a78b55]" />}
         </button>
         <button type="button" onClick={() => setActiveTab("approved")}
-          className={`relative px-4 py-4 text-[9px] font-semibold tracking-[0.15em] transition ${activeTab === "approved" ? "text-[#806a3d]" : "text-black/40 hover:text-black"}`}>
+          className={`relative px-4 py-4 text-[9px] font-semibold tracking-[0.15em] transition ${activeTab === "approved" ? "text-[#806a3d]" : "text-[#66665f] hover:text-black"}`}>
           APPROVED <span className="ml-2 tabular-nums">({verifiedCount})</span>
           {activeTab === "approved" && <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#a78b55]" />}
         </button>
