@@ -2812,7 +2812,6 @@ a:hover .pc-brand-submark {
 .pc-site-header :where(button, a)[aria-label]:hover {
   color: #E0CCA0;
 }
-.pc-site-header :where(a, button).border-[#C5A66A]\/70,
 .pc-site-header :where(a, button)[class*="border-[#C5A66A]/70"] {
   border-color: #C5A66A !important;
   color: #E0CCA0;
