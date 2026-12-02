@@ -176,7 +176,7 @@ export default function CustomerAccountPage() {
 
   if (loading) {
     return (
-      <main aria-busy="true" aria-label="Loading customer account" className="min-h-screen bg-[#101416] px-5 py-10 text-[#E8E3D7] sm:px-8">
+      <main aria-busy="true" aria-label="Loading customer account" className="pc-customer-workspace min-h-screen bg-[#101416] px-5 py-10 text-[#E8E3D7] sm:px-8">
         <div className="mx-auto max-w-7xl animate-pulse">
           <div className="flex items-center justify-between border-b border-white/10 pb-6">
             <div className="space-y-2"><div className="h-3 w-36 rounded bg-white/10" /><div className="h-2 w-24 rounded bg-white/5" /></div>
@@ -191,7 +191,7 @@ export default function CustomerAccountPage() {
 
   if (!account) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-5 bg-[#252D28] px-6 text-center text-[#E8E3D7]">
+      <main className="pc-customer-workspace flex min-h-screen flex-col items-center justify-center gap-5 bg-[#171D20] px-6 text-center text-[#E8E3D7]">
         <p className="text-sm tracking-[0.2em] text-[#C5A66A]">
           UNABLE TO LOAD YOUR ACCOUNT
         </p>
@@ -260,7 +260,7 @@ export default function CustomerAccountPage() {
 
   return (
     <AccountGuard>
-      <main className="min-h-screen overflow-x-clip bg-[#101416] text-[#E8E3D7]">
+      <main className="pc-customer-workspace min-h-screen overflow-x-clip bg-[#101416] text-[#E8E3D7]">
         <header className="border-b border-white/10 bg-[#171D20]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-6 sm:py-6">
             <Link href="/shop" className="block">
