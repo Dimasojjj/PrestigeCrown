@@ -675,7 +675,7 @@ function VehicleDetailContent() {
           className="mt-6 scroll-mt-32"
         >
           {car.model_3d_url && (
-              <div className="pc-visual-mode-switch mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Pilih tampilan kendaraan">
+              <div className="pc-visual-mode-switch mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Choose vehicle view">
                 <span className="pc-visual-mode-switch__label">VIEW MODE</span>
                 <button
                   type="button"
@@ -699,11 +699,11 @@ function VehicleDetailContent() {
                 </button>
                 <span id="vehicle-view-mode-help" className="sr-only">
                   {show3d
-                    ? "Mode model 3D aktif. Gunakan kontrol kamera atau pilih Photo Gallery untuk kembali ke foto."
-                    : "Mode galeri foto aktif. Pilih Interactive 3D untuk memuat model kendaraan jika tersedia."}
+                    ? "Interactive 3D mode is active. Use the camera controls or choose Photo Gallery to return to photos."
+                    : "Photo Gallery mode is active. Choose Interactive 3D to load the vehicle model when available."}
                 </span>
                 <span className="sr-only" aria-live="polite" aria-atomic="true">
-                  {show3d ? "Mode Interactive 3D dipilih." : "Mode Photo Gallery dipilih."}
+                  {show3d ? "Interactive 3D mode selected." : "Photo Gallery mode selected."}
                 </span>
               </div>
             )}
@@ -901,12 +901,12 @@ function VehicleDetailContent() {
               <div className="border-t border-white/10 px-4 py-3 sm:px-8">
                 <div className="pc-gallery-lightbox__thumbs flex gap-2 overflow-x-auto pb-1">
                   {gallery.map((image, index) => (
-                    <button key={image + "-lightbox-" + index} type="button" onClick={() => { setActiveImage(index); setLightboxZoom(1); }} aria-label={"Pilih foto " + (index + 1)} aria-pressed={activeImage === index} className={"w-20 shrink-0 overflow-hidden border transition sm:w-28 " + (activeImage === index ? "border-[#8B6828] opacity-100" : "border-white/10 opacity-45 hover:opacity-100")}>
+                    <button key={image + "-lightbox-" + index} type="button" onClick={() => { setActiveImage(index); setLightboxZoom(1); }} aria-label={"Select photo " + (index + 1)} aria-pressed={activeImage === index} className={"w-20 shrink-0 overflow-hidden border transition sm:w-28 " + (activeImage === index ? "border-[#8B6828] opacity-100" : "border-white/10 opacity-45 hover:opacity-100")}>
                       <img src={image} alt="" className="aspect-[1.5/1] w-full object-cover" loading="lazy" />
                     </button>
                   ))}
                 </div>
-                <p className="mt-2 text-[8px] tracking-[.12em] text-white/35">GUNAKAN TOMBOL PANAH PADA KEYBOARD UNTUK BERPINDAH FOTO · ESC UNTUK MENUTUP</p>
+                <p className="mt-2 text-[8px] tracking-[.12em] text-white/35">USE THE ARROW KEYS TO BROWSE PHOTOS · ESC TO CLOSE</p>
               </div>
             </motion.div>
           )}
@@ -1065,8 +1065,8 @@ function VehicleDetailContent() {
             <SpecItem label="MILEAGE" value={car.mileage} />
             <SpecItem label="TRANSMISSION" value={car.transmission} />
             <SpecItem label="CONDITION" value={car.condition} />
-            <SpecItem label="HARGA" value={car.priceLabel} />
-            <SpecItem label="AVAILABILITY" value={car.status === "published" ? "Available" : car.status === "coming_soon" ? "Coming Soon" : car.status === "reserved" ? "Reserved" : car.status === "sold" ? "Sold" : "Hubungi tim kami"} />
+            <SpecItem label="PRICE" value={car.priceLabel} />
+            <SpecItem label="AVAILABILITY" value={car.status === "published" ? "Available" : car.status === "coming_soon" ? "Coming Soon" : car.status === "reserved" ? "Reserved" : car.status === "sold" ? "Sold" : "Contact our team"} />
           </div>
         </div>
       </section>
@@ -1132,16 +1132,16 @@ function VehicleDetailContent() {
           </div>
 
           <aside className="h-fit border border-[#DDD8CC] bg-white p-5 sm:p-6 lg:sticky lg:top-24">
-            <SectionLabel>PRESTIGE CROWN / CATATAN UNIT</SectionLabel>
+            <SectionLabel>PRESTIGE CROWN / VEHICLE NOTES</SectionLabel>
             <h3 className="mt-4 text-2xl font-light">{car.name}</h3>
             <p className="mt-2 text-[9px] tracking-[.16em] text-[#687074]">{car.brand} / {car.year}</p>
             <div className="mt-7 space-y-5 border-t border-[#DDD8CC] pt-6">
-              <SpecItem label="WARNA EKSTERIOR" value={car.exterior_color} />
-              <SpecItem label="DESAIN RODA" value={car.wheel_design} />
+              <SpecItem label="EXTERIOR COLOUR" value={car.exterior_color} />
+              <SpecItem label="WHEEL DESIGN" value={car.wheel_design} />
               <SpecItem label="INTERIOR" value={car.interior_trim} />
             </div>
             <p className="mt-6 text-[10px] leading-6 text-[#687074]">
-              Hubungi tim kami untuk menanyakan spesifikasi, ketersediaan, atau informasi pemeriksaan unit ini.
+              Contact our team for specifications, availability, or vehicle inspection information.
             </p>
             <div className="mt-6">
               <VehicleConcierge
@@ -1164,11 +1164,11 @@ function VehicleDetailContent() {
             <SectionLabel>04 / PRIVATE ENQUIRY</SectionLabel>
 
             <h2 className="mt-4 text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl lg:text-4xl">
-              Tanyakan detail kendaraan ini.
+              Enquire about this vehicle.
             </h2>
 
             <p className="mt-5 max-w-lg text-sm leading-7 text-white/50">
-              Hubungi tim PRESTIGE CROWN untuk membahas kendaraan ini, meninjau informasi yang tersedia, dan menanyakan jadwal kunjungan.
+              Contact PRESTIGE CROWN to discuss this vehicle, review available information, and arrange a visit.
             </p>
           </div>
 
