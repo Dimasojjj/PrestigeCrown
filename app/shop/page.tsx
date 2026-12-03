@@ -98,11 +98,11 @@ function getStatusLabel(status: VehicleStatus) {
     case "published":
       return "AVAILABLE";
     case "coming_soon":
-      return "SEGERA HADIR";
+      return "COMING SOON";
     case "reserved":
-      return "DIPESAN";
+      return "RESERVED";
     case "sold":
-      return "TERJUAL";
+      return "SOLD";
     default:
       return "UNAVAILABLE";
   }
