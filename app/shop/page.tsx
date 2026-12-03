@@ -1177,7 +1177,7 @@ export default function ShopPage() {
               NO VEHICLES FOUND
             </p>
             <h3 className="mt-4 text-3xl font-medium tracking-[-.05em]">
-              Tidak ada hasil.
+              No results found.
             </h3>
             <p className="mt-3 text-xs text-[#687074]">
               Adjust your search or filters to explore other vehicles.
@@ -1663,7 +1663,7 @@ export default function ShopPage() {
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#171D20] sm:aspect-[16/9] lg:aspect-[1.1/1]">
                     {selectedCar.model3dUrl && (
                       <div className="absolute left-4 top-4 z-20 flex border border-white/20 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Choose vehicle media">
-                        <button type="button" onClick={() => setSelectedViewMode("photo")} aria-pressed={selectedViewMode === "photo"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "photo" ? "bg-[#8B6828] text-[#101416]" : "text-white hover:bg-white/10"}`}>FOTO</button>
+                        <button type="button" onClick={() => setSelectedViewMode("photo")} aria-pressed={selectedViewMode === "photo"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "photo" ? "bg-[#8B6828] text-[#101416]" : "text-white hover:bg-white/10"}`}>PHOTOS</button>
                         <button type="button" onClick={() => setSelectedViewMode("3d")} aria-pressed={selectedViewMode === "3d"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "3d" ? "bg-[#8B6828] text-[#101416]" : "text-white hover:bg-white/10"}`}>3D STUDIO</button>
                       </div>
                     )}
