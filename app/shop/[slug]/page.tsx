@@ -773,7 +773,7 @@ function VehicleDetailContent() {
                 <button
                   type="button"
                   onClick={showPreviousImage}
-                  aria-label="Foto sebelumnya"
+                  aria-label="Previous photo"
                   className="flex h-11 w-11 items-center justify-center border border-white/60 bg-black/30 text-white backdrop-blur-md transition hover:bg-white hover:text-[#101416]"
                 >
                   <ArrowIcon direction="left" />
@@ -782,7 +782,7 @@ function VehicleDetailContent() {
                 <button
                   type="button"
                   onClick={showNextImage}
-                  aria-label="Foto berikutnya"
+                  aria-label="Next photo"
                   className="flex h-11 w-11 items-center justify-center border border-white/60 bg-black/30 text-white backdrop-blur-md transition hover:bg-white hover:text-[#101416]"
                 >
                   <ArrowIcon />
@@ -877,7 +877,7 @@ function VehicleDetailContent() {
 
               <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-3 py-4 sm:px-16 sm:py-8">
                 {gallery.length > 1 && (
-                  <button type="button" onClick={() => { setActiveImage((current) => current === 0 ? gallery.length - 1 : current - 1); setLightboxZoom(1); }} aria-label="Foto sebelumnya" className="absolute left-3 z-10 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/30 text-white backdrop-blur-sm transition hover:border-[#A77B2E] hover:bg-[#8B6828] hover:text-[#101416] sm:left-6">
+                  <button type="button" onClick={() => { setActiveImage((current) => current === 0 ? gallery.length - 1 : current - 1); setLightboxZoom(1); }} aria-label="Previous photo" className="absolute left-3 z-10 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/30 text-white backdrop-blur-sm transition hover:border-[#A77B2E] hover:bg-[#8B6828] hover:text-[#101416] sm:left-6">
                     <ArrowIcon direction="left" />
                   </button>
                 )}
@@ -892,7 +892,7 @@ function VehicleDetailContent() {
                   draggable={false}
                 />
                 {gallery.length > 1 && (
-                  <button type="button" onClick={() => { setActiveImage((current) => (current + 1) % gallery.length); setLightboxZoom(1); }} aria-label="Foto berikutnya" className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/30 text-white backdrop-blur-sm transition hover:border-[#A77B2E] hover:bg-[#8B6828] hover:text-[#101416] sm:right-6">
+                  <button type="button" onClick={() => { setActiveImage((current) => (current + 1) % gallery.length); setLightboxZoom(1); }} aria-label="Next photo" className="absolute right-3 z-10 flex h-11 w-11 items-center justify-center border border-white/25 bg-black/30 text-white backdrop-blur-sm transition hover:border-[#A77B2E] hover:bg-[#8B6828] hover:text-[#101416] sm:right-6">
                     <ArrowIcon />
                   </button>
                 )}
