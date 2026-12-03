@@ -59,10 +59,10 @@ const interiorFactors: Record<string, [number, number, number, number]> = {
 };
 
 const cameraViews = [
-  { label: "3/4 DEPAN", orbit: "35deg 75deg 110%" },
-  { label: "SAMPING", orbit: "90deg 75deg 110%" },
-  { label: "3/4 BELAKANG", orbit: "145deg 75deg 110%" },
-  { label: "ATAS", orbit: "0deg 28deg 120%" },
+  { label: "FRONT 3/4", orbit: "35deg 75deg 110%" },
+  { label: "SIDE", orbit: "90deg 75deg 110%" },
+  { label: "REAR 3/4", orbit: "145deg 75deg 110%" },
+  { label: "TOP", orbit: "0deg 28deg 120%" },
 ] as const;
 
 export default function VehicleModelViewer({
@@ -141,14 +141,20 @@ export default function VehicleModelViewer({
   }, [modelLoaded]);
 
   useEffect(() => {
+    if (configuration?.paint) setSelectedPaint(configuration.paint.toLowerCase());
+    if (configuration?.wheel) setSelectedWheel(configuration.wheel.toLowerCase());
+    if (configuration?.interior) setSelectedInterior(configuration.interior.toLowerCase());
+  }, [configuration?.paint, configuration?.wheel, configuration?.interior]);
+
+  useEffect(() => {
     if (!modelLoaded) return;
 
     const materials = modelViewerRef.current?.model?.materials;
     if (!materials?.length) return;
 
-    const paint = (configuration?.paint || selectedPaint).toLowerCase();
-    const wheel = (configuration?.wheel || selectedWheel).toLowerCase();
-    const interior = (configuration?.interior || selectedInterior).toLowerCase();
+    const paint = selectedPaint.toLowerCase();
+    const wheel = selectedWheel.toLowerCase();
+    const interior = selectedInterior.toLowerCase();
 
     for (const material of materials) {
       const name = material.name?.toLowerCase() || "";
@@ -158,7 +164,7 @@ export default function VehicleModelViewer({
       else if (/interior|seat|dashboard|trim/.test(name)) factor = interiorFactors[interior];
       if (factor) material.pbrMetallicRoughness?.setBaseColorFactor?.(factor);
     }
-  }, [configuration?.paint, configuration?.wheel, configuration?.interior, selectedPaint, selectedWheel, selectedInterior, modelLoaded]);
+  }, [selectedPaint, selectedWheel, selectedInterior, modelLoaded]);
 
   const setView = (orbit: string, label?: string) => {
     setCameraOrbit(orbit);
@@ -197,7 +203,7 @@ export default function VehicleModelViewer({
   if (!modelUrl) {
     return (
       <div className="relative flex h-full min-h-[280px] w-full items-center justify-center overflow-hidden bg-[#171D20]">
-        {imageUrl ? <img src={imageUrl} alt={alt} className="h-full w-full object-contain" /> : <span className="text-sm text-white/50">Model 3D belum tersedia</span>}
+        {imageUrl ? <img src={imageUrl} alt={alt} className="h-full w-full object-contain" /> : <span className="text-sm text-white/50">3D model unavailable</span>}
         <span className="absolute bottom-4 left-4 border border-white/20 bg-[#101416]/85 px-3 py-2 text-[10px] text-white">PHOTO VIEW</span>
       </div>
     );
@@ -241,11 +247,11 @@ export default function VehicleModelViewer({
           ) : (
             <div className="flex min-h-48 w-full flex-col items-center justify-center border border-white/10 px-5">
               <span className="text-[10px] font-semibold tracking-[.2em] text-[#D8C49A]">PRESTIGE CROWN</span>
-              <span className="mt-3 text-sm text-white/75">Pratinjau kendaraan belum tersedia.</span>
+              <span className="mt-3 text-sm text-white/75">Vehicle preview is unavailable.</span>
             </div>
           )}
           <span className="shrink-0 border border-white/20 bg-[#101416]/90 px-3 py-2 text-center text-[10px] tracking-[.1em] text-white">
-            PHOTO FALLBACK · MODEL 3D TIDAK TERSEDIA
+            PHOTO FALLBACK · 3D MODEL UNAVAILABLE
           </span>
         </div>
       )}
@@ -293,7 +299,7 @@ export default function VehicleModelViewer({
       {!modelLoaded && !showFallback && (
         <div role="status" aria-live="polite" className="absolute inset-x-4 bottom-5 z-10 border border-white/15 bg-[#101416]/90 px-4 py-3 text-white backdrop-blur-md sm:inset-x-6 sm:bottom-6">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[9px] font-semibold tracking-[.16em]">{scriptFailed ? "3D VIEWER TIDAK DAPAT DIMUAT" : "MENYIAPKAN MODEL 3D"}</span>
+            <span className="text-[9px] font-semibold tracking-[.16em]">{scriptFailed ? "3D VIEWER COULD NOT BE LOADED" : "PREPARING 3D MODEL"}</span>
             {!scriptFailed && <span className="font-mono text-[10px] tabular-nums text-[#D8C49A]">{loadingProgress}%</span>}
           </div>
           {!scriptFailed && (
@@ -301,7 +307,7 @@ export default function VehicleModelViewer({
               <div className="h-full bg-[#C5A66A] transition-[width] duration-200" style={{ width: loadingProgress + "%" }} />
             </div>
           )}
-          <p className="mt-2 text-[8px] tracking-[.08em] text-white/45">{scriptFailed ? "Gunakan galeri foto untuk melihat kendaraan." : "Memuat aset 3D kendaraan · Foto tetap tersedia sebagai alternatif."}</p>
+          <p className="mt-2 text-[8px] tracking-[.08em] text-white/45">{scriptFailed ? "Use the photo gallery to view this vehicle." : "Loading the 3D vehicle asset · Photos remain available as an alternative."}</p>
         </div>
       )}
 
@@ -317,13 +323,13 @@ export default function VehicleModelViewer({
           <div className="pc-model-studio__controls absolute inset-x-3 bottom-3 z-10 flex flex-col gap-2 sm:inset-x-5 sm:bottom-5">
             {(supportedMaterials.paint || supportedMaterials.wheel || supportedMaterials.interior) && (
               <div className="self-start">
-                <button type="button" onClick={() => setMaterialsPanelOpen((open) => !open)} aria-expanded={materialsPanelOpen} aria-controls="pc-model-material-options" className="min-h-10 border border-white/15 bg-[#101416]/85 px-4 text-[9px] font-semibold tracking-[.12em] text-white backdrop-blur-sm transition hover:border-[#C5A66A]">{materialsPanelOpen ? "TUTUP MATERIAL" : "PREVIEW MATERIAL"}</button>
+                <button type="button" onClick={() => setMaterialsPanelOpen((open) => !open)} aria-expanded={materialsPanelOpen} aria-controls="pc-model-material-options" className="min-h-10 border border-white/15 bg-[#101416]/85 px-4 text-[9px] font-semibold tracking-[.12em] text-white backdrop-blur-sm transition hover:border-[#C5A66A]">{materialsPanelOpen ? "CLOSE MATERIALS" : "MATERIAL PREVIEW"}</button>
                 {materialsPanelOpen && (
                   <div id="pc-model-material-options" className="mt-2 grid max-w-full gap-3 border border-white/15 bg-[#101416]/90 p-3 backdrop-blur-sm sm:grid-cols-3">
-                    {supportedMaterials.paint && <fieldset><legend className="mb-2 text-[9px] tracking-[.1em] text-white/65">FINISH EKSTERIOR</legend><div className="flex flex-wrap gap-2">{Object.keys(paintFactors).map((paint) => <button key={paint} type="button" onClick={() => setSelectedPaint(paint)} aria-label={paint} aria-pressed={selectedPaint === paint} title={paint} className={"h-8 w-8 rounded-full border-2 transition " + (selectedPaint === paint ? "border-[#C5A66A] ring-2 ring-[#C5A66A]/30" : "border-white/30")} style={{ background: ({ "carrara white": "#e2dfd5", "jet black": "#17191b", "guards red": "#a51e22", "racing blue": "#123b82", "crown gold": "#9e7130" } as Record<string, string>)[paint] }} />)}</div></fieldset>}
-                    {supportedMaterials.wheel && <fieldset><legend className="mb-2 text-[9px] tracking-[.1em] text-white/65">FINISH RODA</legend><div className="flex flex-wrap gap-1">{Object.keys(wheelFactors).map((wheel) => <button key={wheel} type="button" onClick={() => setSelectedWheel(wheel)} aria-pressed={selectedWheel === wheel} className={"min-h-9 border px-2 text-[9px] capitalize " + (selectedWheel === wheel ? "border-[#C5A66A] bg-[#C5A66A] text-[#101416]" : "border-white/20 text-white")}>{wheel}</button>)}</div></fieldset>}
-                    {supportedMaterials.interior && <fieldset><legend className="mb-2 text-[9px] tracking-[.1em] text-white/65">FINISH INTERIOR</legend><div className="flex flex-wrap gap-1">{Object.keys(interiorFactors).map((interior) => <button key={interior} type="button" onClick={() => setSelectedInterior(interior)} aria-pressed={selectedInterior === interior} className={"min-h-9 border px-2 text-[9px] capitalize " + (selectedInterior === interior ? "border-[#C5A66A] bg-[#C5A66A] text-[#101416]" : "border-white/20 text-white")}>{interior}</button>)}</div></fieldset>}
-                    <p className="text-[9px] leading-4 text-white/50 sm:col-span-3">Pratinjau visual material pada model 3D. Bukan konfirmasi warna atau spesifikasi unit aktual.</p>
+                    {supportedMaterials.paint && <fieldset><legend className="mb-2 text-[9px] tracking-[.1em] text-white/65">EXTERIOR FINISH</legend><div className="flex flex-wrap gap-2">{Object.keys(paintFactors).map((paint) => <button key={paint} type="button" onClick={() => setSelectedPaint(paint)} aria-label={paint} aria-pressed={selectedPaint === paint} title={paint} className={"h-8 w-8 rounded-full border-2 transition " + (selectedPaint === paint ? "border-[#C5A66A] ring-2 ring-[#C5A66A]/30" : "border-white/30")} style={{ background: ({ "carrara white": "#e2dfd5", "jet black": "#17191b", "guards red": "#a51e22", "racing blue": "#123b82", "crown gold": "#9e7130" } as Record<string, string>)[paint] }} />)}</div></fieldset>}
+                    {supportedMaterials.wheel && <fieldset><legend className="mb-2 text-[9px] tracking-[.1em] text-white/65">WHEEL FINISH</legend><div className="flex flex-wrap gap-1">{Object.keys(wheelFactors).map((wheel) => <button key={wheel} type="button" onClick={() => setSelectedWheel(wheel)} aria-pressed={selectedWheel === wheel} className={"min-h-9 border px-2 text-[9px] capitalize " + (selectedWheel === wheel ? "border-[#C5A66A] bg-[#C5A66A] text-[#101416]" : "border-white/20 text-white")}>{wheel}</button>)}</div></fieldset>}
+                    {supportedMaterials.interior && <fieldset><legend className="mb-2 text-[9px] tracking-[.1em] text-white/65">INTERIOR FINISH</legend><div className="flex flex-wrap gap-1">{Object.keys(interiorFactors).map((interior) => <button key={interior} type="button" onClick={() => setSelectedInterior(interior)} aria-pressed={selectedInterior === interior} className={"min-h-9 border px-2 text-[9px] capitalize " + (selectedInterior === interior ? "border-[#C5A66A] bg-[#C5A66A] text-[#101416]" : "border-white/20 text-white")}>{interior}</button>)}</div></fieldset>}
+                    <p className="text-[9px] leading-4 text-white/50 sm:col-span-3">Visual material preview only. This does not confirm the vehicle’s actual colour or specification.</p>
                   </div>
                 )}
               </div>
@@ -331,35 +337,35 @@ export default function VehicleModelViewer({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="pc-model-camera-presets flex flex-wrap gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Preset sudut pandang model">
                 {cameraViews.map((view) => (
-                  <button key={view.label} type="button" onClick={() => setView(view.orbit, view.label)} aria-label={"Sudut kamera " + view.label.toLowerCase()} aria-pressed={activeCameraView === view.label} className={`pc-model-view-preset min-h-11 px-3 text-[9px] font-semibold tracking-[.08em] transition ${activeCameraView === view.label ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>
+                  <button key={view.label} type="button" onClick={() => setView(view.orbit, view.label)} aria-label={"Camera angle " + view.label.toLowerCase()} aria-pressed={activeCameraView === view.label} className={`pc-model-view-preset min-h-11 px-3 text-[9px] font-semibold tracking-[.08em] transition ${activeCameraView === view.label ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>
                     {view.label}
                   </button>
                 ))}
               </div>
               <div className="flex gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Zoom model">
-                <button type="button" onClick={() => changeZoom(-1)} aria-label="Perkecil model" className="h-11 w-11 text-lg text-white transition hover:bg-white/10">−</button>
-                <button type="button" onClick={() => changeZoom(1)} aria-label="Perbesar model" className="h-11 w-11 text-lg text-white transition hover:bg-white/10">+</button>
+                <button type="button" onClick={() => changeZoom(-1)} aria-label="Zoom out" className="h-11 w-11 text-lg text-white transition hover:bg-white/10">−</button>
+                <button type="button" onClick={() => changeZoom(1)} aria-label="Zoom in" className="h-11 w-11 text-lg text-white transition hover:bg-white/10">+</button>
               </div>
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Kontrol tambahan model">
               <button type="button" onClick={() => { setView(cameraViews[0].orbit, cameraViews[0].label); setAutoRotate(false); if (modelViewerRef.current) modelViewerRef.current.autoRotate = false; }} className="pc-model-control">RESET VIEW</button>
-              <button type="button" onClick={() => { const next = !autoRotate; setAutoRotate(next); if (modelViewerRef.current) modelViewerRef.current.autoRotate = next; }} aria-pressed={autoRotate} className={`pc-model-control ${autoRotate ? "pc-model-control--active" : ""}`}>{autoRotate ? "JEDA ROTASI" : "ROTASI OTOMATIS"}</button>
-              <button type="button" onClick={() => { const root = studioRef.current; if (!root) return; if (document.fullscreenElement === root) void document.exitFullscreen(); else if (root.requestFullscreen) void root.requestFullscreen(); }} aria-label={isFullscreen ? "Keluar dari layar penuh" : "Tampilkan studio 3D layar penuh"} aria-pressed={isFullscreen} className="pc-model-control">{isFullscreen ? "KELUAR LAYAR PENUH" : "LAYAR PENUH"}</button>
-              {supportsAR && <button type="button" onClick={() => { void modelViewerRef.current?.activateAR?.(); }} aria-label="Lihat kendaraan menggunakan augmented reality" className="pc-model-control pc-model-control--active">LIHAT DI RUANG ANDA · AR</button>}
+              <button type="button" onClick={() => { const next = !autoRotate; setAutoRotate(next); if (modelViewerRef.current) modelViewerRef.current.autoRotate = next; }} aria-pressed={autoRotate} className={`pc-model-control ${autoRotate ? "pc-model-control--active" : ""}`}>{autoRotate ? "PAUSE ROTATION" : "AUTO ROTATE"}</button>
+              <button type="button" onClick={() => { const root = studioRef.current; if (!root) return; if (document.fullscreenElement === root) void document.exitFullscreen(); else if (root.requestFullscreen) void root.requestFullscreen(); }} aria-label={isFullscreen ? "Exit fullscreen" : "View 3D studio fullscreen"} aria-pressed={isFullscreen} className="pc-model-control">{isFullscreen ? "KELUAR FULLSCREEN" : "FULLSCREEN"}</button>
+              {supportsAR && <button type="button" onClick={() => { void modelViewerRef.current?.activateAR?.(); }} aria-label="Lihat kendaraan menggunakan augmented reality" className="pc-model-control pc-model-control--active">VIEW IN YOUR SPACE · AR</button>}
             </div>
             {availableAnimations.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 border border-white/15 bg-[#101416]/85 p-2 backdrop-blur-sm">
-                <label htmlFor="pc-model-animation" className="px-2 text-[9px] tracking-[.1em] text-white/70">ANIMASI MODEL</label>
+                <label htmlFor="pc-model-animation" className="px-2 text-[9px] tracking-[.1em] text-white/70">MODEL ANIMATION</label>
                 <select id="pc-model-animation" value={activeAnimation} onChange={(event) => { setActiveAnimation(event.target.value); if (modelViewerRef.current) modelViewerRef.current.animationName = event.target.value; setAnimationPlaying(false); }} className="min-h-10 min-w-0 flex-1 bg-[#252D30] px-3 text-xs text-white">
                   {availableAnimations.map((name) => <option key={name} value={name}>{name}</option>)}
                 </select>
                 <button type="button" onClick={() => { const viewer = modelViewerRef.current; if (!viewer) return; if (animationPlaying) viewer.pause?.(); else viewer.play?.(); setAnimationPlaying(!animationPlaying); }} aria-pressed={animationPlaying} className="min-h-11 border border-[#C5A66A] px-4 text-[9px] font-semibold tracking-[.1em] text-[#E7D5AE] hover:bg-[#C5A66A] hover:text-[#101416]">
-                  {animationPlaying ? "JEDA ANIMASI" : "PUTAR ANIMASI"}
+                  {animationPlaying ? "PAUSE ANIMATION" : "PLAY ANIMATION"}
                 </button>
               </div>
             )}
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-[9px] tracking-[.08em] text-white/60">
-              <p>Seret untuk mengitari kendaraan · scroll atau gunakan + / − untuk zoom</p>
+              <p>Drag to orbit the vehicle · scroll or use + / − to zoom</p>
               <p className="text-white/40">SUDUT: {activeCameraView || "FREE VIEW"}</p>
             </div>
           </div>
