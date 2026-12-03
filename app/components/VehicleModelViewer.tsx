@@ -303,7 +303,7 @@ export default function VehicleModelViewer({
             {!scriptFailed && <span className="font-mono text-[10px] tabular-nums text-[#D8C49A]">{loadingProgress}%</span>}
           </div>
           {!scriptFailed && (
-            <div className="mt-3 h-[2px] overflow-hidden bg-white/15" role="progressbar" aria-label="Progres pemuatan model 3D" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadingProgress}>
+            <div className="mt-3 h-[2px] overflow-hidden bg-white/15" role="progressbar" aria-label="3D model loading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loadingProgress}>
               <div className="h-full bg-[#C5A66A] transition-[width] duration-200" style={{ width: loadingProgress + "%" }} />
             </div>
           )}
@@ -335,7 +335,7 @@ export default function VehicleModelViewer({
               </div>
             )}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="pc-model-camera-presets flex flex-wrap gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Preset sudut pandang model">
+              <div className="pc-model-camera-presets flex flex-wrap gap-1 border border-white/15 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Model camera presets">
                 {cameraViews.map((view) => (
                   <button key={view.label} type="button" onClick={() => setView(view.orbit, view.label)} aria-label={"Camera angle " + view.label.toLowerCase()} aria-pressed={activeCameraView === view.label} className={`pc-model-view-preset min-h-11 px-3 text-[9px] font-semibold tracking-[.08em] transition ${activeCameraView === view.label ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>
                     {view.label}
@@ -351,7 +351,7 @@ export default function VehicleModelViewer({
               <button type="button" onClick={() => { setView(cameraViews[0].orbit, cameraViews[0].label); setAutoRotate(false); if (modelViewerRef.current) modelViewerRef.current.autoRotate = false; }} className="pc-model-control">RESET VIEW</button>
               <button type="button" onClick={() => { const next = !autoRotate; setAutoRotate(next); if (modelViewerRef.current) modelViewerRef.current.autoRotate = next; }} aria-pressed={autoRotate} className={`pc-model-control ${autoRotate ? "pc-model-control--active" : ""}`}>{autoRotate ? "PAUSE ROTATION" : "AUTO ROTATE"}</button>
               <button type="button" onClick={() => { const root = studioRef.current; if (!root) return; if (document.fullscreenElement === root) void document.exitFullscreen(); else if (root.requestFullscreen) void root.requestFullscreen(); }} aria-label={isFullscreen ? "Exit fullscreen" : "View 3D studio fullscreen"} aria-pressed={isFullscreen} className="pc-model-control">{isFullscreen ? "KELUAR FULLSCREEN" : "FULLSCREEN"}</button>
-              {supportsAR && <button type="button" onClick={() => { void modelViewerRef.current?.activateAR?.(); }} aria-label="Lihat kendaraan menggunakan augmented reality" className="pc-model-control pc-model-control--active">VIEW IN YOUR SPACE · AR</button>}
+              {supportsAR && <button type="button" onClick={() => { void modelViewerRef.current?.activateAR?.(); }} aria-label="View vehicle in augmented reality" className="pc-model-control pc-model-control--active">VIEW IN YOUR SPACE · AR</button>}
             </div>
             {availableAnimations.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 border border-white/15 bg-[#101416]/85 p-2 backdrop-blur-sm">
@@ -366,7 +366,7 @@ export default function VehicleModelViewer({
             )}
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1 text-[9px] tracking-[.08em] text-white/60">
               <p>Drag to orbit the vehicle · scroll or use + / − to zoom</p>
-              <p className="text-white/40">SUDUT: {activeCameraView || "FREE VIEW"}</p>
+              <p className="text-white/40">VIEW: {activeCameraView || "FREE VIEW"}</p>
             </div>
           </div>
         </>
