@@ -106,7 +106,7 @@ export default function VirtualShowroomPage() {
         </div>
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div><p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">FIRST-PERSON EXPLORATION</p><p className="mt-1 text-xs text-white/50">Walk through the architectural space and approach the vehicles.</p></div>
+          <div><p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">FIRST-PERSON EXPLORATION</p><p className="mt-1 text-xs text-white/50">Explore the gallery in first person. Use the on-screen joystick and drag controls on mobile.</p></div>
           <p className="text-[10px] tracking-[.12em] text-white/50">{loading ? "LOADING VEHICLES…" : String(vehicles.length).padStart(2, "0") + " 3D VEHICLES"}</p>
         </div>
 
