@@ -132,12 +132,16 @@ export default function ThreeDLabPage() {
       createElement("span", {
         className: "h-3 w-3 shrink-0 rounded-full border-2 border-[#101416] bg-[#D7B76A] shadow-[0_0_0_4px_rgba(215,183,106,.2)]",
       }),
+      createElement("span", {
+        className: "h-px w-5 shrink-0 bg-[#D7B76A]/80",
+      }),
       createElement(
         "span",
         {
-          className: "max-w-[150px] border border-[#D7B76A]/45 bg-[#101416]/95 px-3 py-2 text-[10px] leading-4 text-[#F3F0E8] shadow-xl backdrop-blur-sm transition-colors group-hover:border-[#D7B76A]",
+          className: "w-[172px] border border-[#D7B76A]/45 bg-[#101416]/95 px-3 py-2 text-left shadow-xl backdrop-blur-sm transition-colors group-hover:border-[#D7B76A]",
         },
-        part.label,
+        createElement("span", { className: "block text-[10px] font-semibold leading-4 text-[#F3F0E8]" }, part.label),
+        createElement("span", { className: "mt-1 block text-[9px] leading-4 text-white/55" }, part.description),
       ),
     );
   });
