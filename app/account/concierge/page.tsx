@@ -715,6 +715,22 @@ const loadData = useCallback(async (silent = false) => {
                             )}
                             {(item.enquiry_type === "vehicle_inspection" || item.enquiry_type === "purchase_intention") && (
                               <div className="grid gap-2 sm:grid-cols-2">
+                                {item.enquiry_type === "purchase_intention" && (
+                                  <div className="sm:col-span-2 grid gap-2 sm:grid-cols-2">
+                                    <div className="rounded-xl border border-[#E3D5B7] bg-[#FBF8F0] p-3">
+                                      <p className="text-[9px] font-semibold tracking-[0.12em] text-[#8B6828]">01 / DOWN PAYMENT</p>
+                                      <p className="mt-1 text-[10px] leading-5 text-[#687074]">
+                                        {item.dp_payment_status === "verified" ? "Payment verified" : "Complete this stage before the remaining balance becomes available."}
+                                      </p>
+                                    </div>
+                                    <div className={`rounded-xl border p-3 ${item.dp_payment_status === "verified" ? "border-[#E3D5B7] bg-[#FBF8F0]" : "border-[#E3E0D8] bg-white"}`}>
+                                      <p className={`text-[9px] font-semibold tracking-[0.12em] ${item.dp_payment_status === "verified" ? "text-[#8B6828]" : "text-[#8490A3]"}`}>02 / REMAINING BALANCE</p>
+                                      <p className="mt-1 text-[10px] leading-5 text-[#687074]">
+                                        {item.dp_payment_status === "verified" ? "Available for the next payment stage." : "Available after the down payment is verified."}
+                                      </p>
+                                    </div>
+                                  </div>
+                                )}
                                 {item.enquiry_type === "vehicle_inspection" && <div className="rounded-xl border border-[#E3E0D8] bg-[#FBF8F0] p-4">
                                   <p className="text-[9px] text-[#8490A3]">INSPECTION FEE</p>
                                   <p className="mt-1 text-xs text-[#626B70]">
