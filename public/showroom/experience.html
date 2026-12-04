@@ -145,7 +145,7 @@ function chooseVehicle(v){
  inspectionMode=true;
  const destination=new THREE.Vector3(slot.x+side*4.15,1.68,slot.z+3.65);
  const dx=slot.x-destination.x,dz=slot.z-destination.z;
- const targetYaw=Math.atan2(-dx,-dz);
+ const desiredYaw=Math.atan2(-dx,-dz),targetYaw=yaw+Math.atan2(Math.sin(desiredYaw-yaw),Math.cos(desiredYaw-yaw));
  const targetPitch=.075;
  moveCameraTo(destination,targetYaw,targetPitch);
 }
