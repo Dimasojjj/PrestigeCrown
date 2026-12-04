@@ -101,6 +101,22 @@ async function readApiResponse(response: Response) {
   }
 }
 
+function formatPaymentStatus(status?: string | null) {
+  const labels: Record<string, string> = {
+    not_required: "Not required",
+    pending: "Awaiting payment proof",
+    payment_submitted: "Under review",
+    submitted: "Under review",
+    verified: "Verified",
+    rejected: "Action required — resubmit proof",
+    refund_pending: "Refund being processed",
+    refunded: "Refund completed",
+    forfeited: "Forfeited",
+  };
+  const normalized = status?.toLowerCase() || "not_required";
+  return labels[normalized] || normalized.replaceAll("_", " ");
+}
+
 function StatusBadge({
   status,
   enquiryType,
@@ -668,32 +684,41 @@ const loadData = useCallback(async (silent = false) => {
                               <span className="text-[9px] tracking-wider text-[#8490A3]">CONCIERGE UPDATE</span>
                               <StatusBadge status={item.approval_status || "pending"} />
                             </div>
-                            {item.scheduled_at && (
-                              item.enquiry_type === "test_drive" ? (
-                                <div className="rounded-xl border border-[#E3D5B7] bg-[#FBF8F0] p-4 sm:p-5">
-                                  <p className="text-[10px] font-semibold tracking-[0.12em] text-[#A77B2E]">
-                                    {item.approval_status === "approved" ? "CONFIRMED TEST DRIVE" : "PROPOSED TEST DRIVE"}
-                                  </p>
-                                  <p className="mt-2 text-base font-semibold text-[#202527]">
-                                    {new Date(item.scheduled_at).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
-                                  </p>
-                                  <p className="mt-1 text-sm text-[#202527]">
-                                    {new Date(item.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}
-                                  </p>
+                            {item.enquiry_type === "test_drive" && (
+                              <div className="rounded-xl border border-[#E3D5B7] bg-[#FBF8F0] p-4 sm:p-5">
+                                <p className="text-[10px] font-semibold tracking-[0.12em] text-[#A77B2E]">
+                                  {item.scheduled_at
+                                    ? item.approval_status === "approved" ? "CONFIRMED TEST DRIVE" : "PROPOSED TEST DRIVE"
+                                    : "TEST DRIVE SCHEDULING"}
+                                </p>
+                                {item.scheduled_at ? (
+                                  <>
+                                    <p className="mt-2 text-base font-semibold text-[#202527]">
+                                      {new Date(item.scheduled_at).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+                                    </p>
+                                    <p className="mt-1 text-sm text-[#202527]">
+                                      {new Date(item.scheduled_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })}
+                                    </p>
+                                    <p className="mt-2 text-xs leading-5 text-[#687074]">
+                                      {item.approval_status === "approved" ? "Your appointment is confirmed by the Concierge team." : "The Concierge team has proposed this time. Check your conversation for updates."}
+                                    </p>
+                                  </>
+                                ) : (
                                   <p className="mt-2 text-xs leading-5 text-[#687074]">
-                                    {item.approval_status === "approved" ? "Your appointment is confirmed by the Concierge team." : "The Concierge team has proposed this time. Check your conversation for updates."}
+                                    Your preferred appointment is awaiting a schedule from the Concierge team. Updates will appear here and in your conversation.
                                   </p>
-                                </div>
-                              ) : (
-                                <p className="text-xs text-[#626B70]">Appointment: {new Date(item.scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>
-                              )
+                                )}
+                              </div>
+                            )}
+                            {item.scheduled_at && item.enquiry_type !== "test_drive" && (
+                              <p className="text-xs text-[#626B70]">Appointment: {new Date(item.scheduled_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>
                             )}
                             {(item.enquiry_type === "vehicle_inspection" || item.enquiry_type === "purchase_intention") && (
                               <div className="grid gap-2 sm:grid-cols-2">
                                 {item.enquiry_type === "vehicle_inspection" && <div className="rounded-xl border border-[#E3E0D8] bg-[#FBF8F0] p-4">
                                   <p className="text-[9px] text-[#8490A3]">INSPECTION FEE</p>
                                   <p className="mt-1 text-xs text-[#626B70]">
-                                    {item.inspection_fee_amount == null ? "To be confirmed" : "IDR " + item.inspection_fee_amount.toLocaleString("id-ID")} · {(item.inspection_payment_status || "not_required").replaceAll("_", " ")}
+                                    {item.inspection_fee_amount == null ? "To be confirmed" : "IDR " + item.inspection_fee_amount.toLocaleString("id-ID")} · {formatPaymentStatus(item.inspection_payment_status)}
                                   </p>
                                   {item.inspection_payment_review_note && (
                                     <p className="mt-2 text-[10px] leading-5 text-amber-800">{item.inspection_payment_review_note}</p>
@@ -711,7 +736,7 @@ const loadData = useCallback(async (silent = false) => {
                                   <div className="rounded-xl border border-[#E3E0D8] bg-[#FBF8F0] p-4">
                                     <p className="text-[9px] text-[#8490A3]">DOWN PAYMENT</p>
                                     <p className="mt-1 text-xs text-[#626B70]">
-                                      {item.dp_amount == null ? "To be confirmed" : "IDR " + item.dp_amount.toLocaleString("id-ID")} · {(item.dp_payment_status || "not_required").replaceAll("_", " ")}
+                                      {item.dp_amount == null ? "To be confirmed" : "IDR " + item.dp_amount.toLocaleString("id-ID")} · {formatPaymentStatus(item.dp_payment_status)}
                                     </p>
                                     {item.dp_payment_review_note && (
                                       <p className="mt-2 text-[10px] leading-5 text-amber-800">{item.dp_payment_review_note}</p>
@@ -730,7 +755,7 @@ const loadData = useCallback(async (silent = false) => {
                                   <div className="rounded-xl border border-[#E3E0D8] bg-[#FBF8F0] p-4">
                                     <p className="text-[9px] text-[#687074]">REMAINING BALANCE</p>
                                     <p className="mt-1 text-xs text-[#626B70]">
-                                      {item.final_payment_amount == null ? "To be confirmed" : "IDR " + item.final_payment_amount.toLocaleString("id-ID")} · {(item.final_payment_status || "not_required").replaceAll("_", " ")}
+                                      {item.final_payment_amount == null ? "To be confirmed" : "IDR " + item.final_payment_amount.toLocaleString("id-ID")} · {formatPaymentStatus(item.final_payment_status)}
                                     </p>
                                     {item.final_payment_due_at && <p className="mt-1 text-[10px] text-[#687074]">Due: {new Date(item.final_payment_due_at).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" })}</p>}
                                     {item.final_payment_review_note && <p className="mt-2 text-[10px] leading-5 text-amber-800">{item.final_payment_review_note}</p>}
