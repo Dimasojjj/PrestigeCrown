@@ -16,7 +16,6 @@ export default function ThreeDScenePage() {
   const [status, setStatus] = useState<SceneStatus>("loading");
   const [modelError, setModelError] = useState("");
   const [entered, setEntered] = useState(false);
-  const [muted, setMuted] = useState(true);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -91,7 +90,7 @@ export default function ThreeDScenePage() {
         const rim = new THREE.DirectionalLight(0xd7b76a, 5.4);
         rim.position.set(-6, 4, -5);
         scene.add(rim);
-        const strip = new THREE.AreaLight ? new THREE.AreaLight(0xffffff, 3, 7, 2) : new THREE.PointLight(0xd6e0e5, 2.4, 20);
+        const strip = new THREE.PointLight(0xd6e0e5, 2.4, 20);
         strip.position.set(-4, 2.5, 4);
         scene.add(strip);
         const lowFill = new THREE.PointLight(0x8da6b2, 1.4, 18);
