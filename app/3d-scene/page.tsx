@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 const MODEL_URL = "https://tevy.dev/models/supercar/v2/lod0.glb";
 const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
 const LOADER_URL = "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js";
+const KTX2_LOADER_URL = "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/KTX2Loader.js";
+const BASIS_TRANSCODER_PATH = "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/basis/";
 const MESHOPT_URL = "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.module.js";
 
 type SceneStatus = "loading" | "ready" | "error";
@@ -60,8 +62,9 @@ export default function ThreeDScenePage() {
         }
 
         THREE = await import(/* webpackIgnore: true */ THREE_URL);
-        const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
+        const [{ GLTFLoader }, { KTX2Loader }, { MeshoptDecoder }] = await Promise.all([
           import(/* webpackIgnore: true */ LOADER_URL),
+          import(/* webpackIgnore: true */ KTX2_LOADER_URL),
           import(/* webpackIgnore: true */ MESHOPT_URL),
         ]);
         if (disposed || !mountRef.current) return;
@@ -112,8 +115,13 @@ export default function ThreeDScenePage() {
         ring.position.y = -1.025;
         scene.add(ring);
 
+        const ktx2Loader = new KTX2Loader();
+        ktx2Loader.setTranscoderPath(BASIS_TRANSCODER_PATH);
+        ktx2Loader.detectSupport(renderer);
+
         const loader = new GLTFLoader();
         loader.setMeshoptDecoder(MeshoptDecoder);
+        loader.setKTX2Loader(ktx2Loader);
         const gltf = await loader.loadAsync(MODEL_URL);
         if (disposed) return;
         car = gltf.scene;
