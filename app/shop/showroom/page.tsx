@@ -153,7 +153,23 @@ export default function VirtualShowroomPage() {
                       <h3 className="mt-2 text-xl tracking-[-.04em]">{vehicle.name}</h3>
                       <p className="mt-1 text-[10px] text-white/45">{vehicle.year} · {vehicle.condition}</p>
                       <p className="mt-3 text-xs text-white/70">{vehicle.price}</p>
-                      <Link href={"/shop/" + vehicle.slug} className="mt-4 inline-flex min-h-10 items-center border border-white/20 px-4 text-[9px] font-semibold tracking-[.12em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">VEHICLE DETAILS ↗</Link>
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveSlug(vehicle.slug);
+                            frameRef.current?.contentWindow?.postMessage(
+                              { type: "prestige-showroom-focus", slug: vehicle.slug },
+                              window.location.origin
+                            );
+                            document.querySelector("iframe[title='Prestige Crown first-person virtual showroom']")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                          }}
+                          className="inline-flex min-h-10 items-center border border-[#C5A66A] bg-[#C5A66A] px-4 text-[9px] font-semibold tracking-[.12em] text-[#101416] transition hover:bg-[#dfc58f]"
+                        >
+                          VIEW IN 3D SHOWROOM ↗
+                        </button>
+                        <Link href={"/shop/" + vehicle.slug} className="inline-flex min-h-10 items-center border border-white/20 px-4 text-[9px] font-semibold tracking-[.12em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">DETAILS</Link>
+                      </div>
                     </div>
                   </article>
                 ))}
