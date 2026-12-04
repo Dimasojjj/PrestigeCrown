@@ -452,6 +452,26 @@ const loadData = useCallback(async (silent = false) => {
           <p className="mt-3 max-w-2xl text-sm leading-7 text-[#687074]">
             Follow your vehicle requests and keep every conversation in one place. When you agree on a Test Drive or purchase, the Concierge team moves the same request into its dedicated workflow.
           </p>
+          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter Concierge requests">
+            {[
+              ["all", "All requests"],
+              ["test_drive", "Test Drive"],
+              ["purchase_intention", "Vehicle Purchase & DP"],
+            ].map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={workflowFilter === value}
+                onClick={() => {
+                  setWorkflowFilter(value);
+                  setSelectedId("");
+                }}
+                className={`min-h-11 rounded-full border px-5 py-3 text-[10px] font-semibold tracking-[0.12em] transition ${workflowFilter === value ? "border-[#202527] bg-[#202527] text-white" : "border-[#DDD8CC] bg-white text-[#626B70] hover:border-[#8B6828] hover:text-[#73551F]"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* ERROR */}
