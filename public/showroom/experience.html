@@ -25,7 +25,7 @@
 <div id="loading"><div><small>PRESTIGE CROWN</small><strong>Preparing the collection</strong><p id="loadingText">Lighting the showroom…</p></div></div>
 <div id="hud">
  <div id="brand" class="panel"><b>PRESTIGE CROWN</b><span>THE PRIVATE MOTOR GALLERY</span></div>
- <div id="help" class="panel"><strong>W A S D</strong> Move &nbsp;·&nbsp; <strong>MOUSE</strong> Look around<br><strong>CLICK</strong> a vehicle to inspect<br><strong>SHIFT</strong> Walk faster &nbsp;·&nbsp; <strong>ESC</strong> Release view</div>
+ <div id="help" class="panel"><strong>W A S D</strong> Move &nbsp;·&nbsp; <strong>MOUSE</strong> Look around<br><strong>CLICK / E</strong> Select a vehicle<br><strong>SHIFT</strong> Walk faster &nbsp;·&nbsp; <strong>ESC</strong> Release view</div>
  <div id="selected" class="panel"><small>VEHICLE SELECTED</small><b id="selectedName"></b><button id="details">EXPLORE VEHICLE ↗</button></div>
  <div id="count">WAITING FOR COLLECTION</div><div id="paging"><button id="previousPage" type="button">← PREVIOUS</button><span id="pageLabel">01 / 01</span><button id="nextPage" type="button">NEXT →</button></div><button id="fullscreen" type="button">FULL SCREEN ↗</button><div id="crosshair" aria-hidden="true"></div>
  <div id="enter"><div class="intro"><small>AN IMMERSIVE AUTOMOTIVE EXPERIENCE</small><h1>Enter the<br>extraordinary.</h1><p>Explore the Prestige Crown collection in a private virtual gallery. Approach a vehicle and select it to discover more.</p><button id="enterButton">ENTER SHOWROOM</button></div></div>
@@ -131,8 +131,9 @@ $('nextPage').addEventListener('click',()=>{if(pageIndex<Math.ceil(allVehicles.l
 addEventListener('message',event=>{
  if(event.origin!==location.origin)return;
  if(event.data?.type==='prestige-showroom-vehicles'&&Array.isArray(event.data.vehicles)){
-   allVehicles=event.data.vehicles.filter(v=>v&&typeof v.modelUrl==='string'&&v.modelUrl.trim());
-   vehicleTotal=allVehicles.length;pageIndex=0;renderVehiclePage();return;
+   const incoming=event.data.vehicles.filter(v=>v&&typeof v.modelUrl==='string'&&v.modelUrl.trim());
+   if(incoming.length===allVehicles.length&&incoming.every((v,index)=>v.slug===allVehicles[index]?.slug&&v.modelUrl===allVehicles[index]?.modelUrl))return;
+   allVehicles=incoming;vehicleTotal=allVehicles.length;pageIndex=0;renderVehiclePage();return;
  }
  if(event.data?.type==='prestige-showroom-focus'&&typeof event.data.slug==='string'){
    const index=allVehicles.findIndex(vehicle=>vehicle.slug===event.data.slug);
