@@ -61,7 +61,7 @@ export default function VirtualShowroomPage() {
   const sendVehiclesToScene = useCallback(() => {
     frameRef.current?.contentWindow?.postMessage({
       type: "prestige-showroom-vehicles",
-      vehicles: vehicles.map(({ slug, name, modelUrl }) => ({ slug, name, modelUrl })),
+      vehicles: vehicles.map(({ slug, name, modelUrl, brand, category, year, condition }) => ({ slug, name, modelUrl, brand, category, year, condition })),
     }, window.location.origin);
   }, [vehicles]);
 
