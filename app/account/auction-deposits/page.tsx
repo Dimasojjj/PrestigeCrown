@@ -149,7 +149,7 @@ export default function AuctionDepositsPage() {
         </header>
 
         {error && <div className="mb-5 border border-[#FDA29B] bg-[#FEF3F2] p-4 text-sm text-[#B42318]">{error}</div>}
-        {notice && <div className="mb-5 border border-[#2457C5]/25 bg-[#2457C5]/10 p-4 text-sm text-[#E6D2A7]">{notice}</div>}
+        {notice && <div className="mb-5 border border-[#8B6828]/25 bg-[#8B6828]/10 p-4 text-sm text-[#E6D2A7]">{notice}</div>}
 
         {loading ? (
           <div className="animate-pulse space-y-5">
@@ -183,43 +183,43 @@ export default function AuctionDepositsPage() {
                     </div>
                   </div>
 
-                  {deposit?.payment_note && <p className="mt-5 border-l border-[#2457C5]/50 pl-4 text-xs leading-6 text-[#667085]">{deposit.payment_note}</p>}
+                  {deposit?.payment_note && <p className="mt-5 border-l border-[#8B6828]/50 pl-4 text-xs leading-6 text-[#667085]">{deposit.payment_note}</p>}
 
 
 
                   {!canSubmit ? (
-                    <div className="mt-6 border border-[#2457C5]/20 bg-[#2457C5]/5 p-4">
+                    <div className="mt-6 border border-[#8B6828]/20 bg-[#8B6828]/5 p-4">
                       <p className="text-sm text-[#E6D2A7]">Persetujuan pendaftaran peserta diperlukan sebelum mengajukan deposit.</p>
-                      <Link href="/auctions/register" className="mt-4 inline-flex border border-[#2457C5] px-5 py-3 text-[9px] tracking-wider text-[#946B24] transition hover:bg-[#2457C5] hover:text-[#172033]">AUCTION REGISTRATION</Link>
+                      <Link href="/auctions/register" className="mt-4 inline-flex border border-[#8B6828] px-5 py-3 text-[9px] tracking-wider text-[#946B24] transition hover:bg-[#8B6828] hover:text-[#172033]">AUCTION REGISTRATION</Link>
                     </div>
                   ) : verified ? (
                     <div className="mt-6 border border-[#ABEFC6] bg-[#ECFDF3] p-5">
                       <p className="text-sm text-[#067647]">Your submission has been approved.</p>
                       <p className="mt-2 text-xs text-[#667085]">Status untuk kendaraan ini sudah diperbarui.</p>
                       {auction.vehicle?.slug && (
-                        <Link href={`/shop/${auction.vehicle.slug}`} className="mt-4 inline-flex border border-[#2457C5] px-5 py-3 text-[9px] tracking-[0.16em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-[#172033]">
+                        <Link href={`/shop/${auction.vehicle.slug}`} className="mt-4 inline-flex border border-[#8B6828] px-5 py-3 text-[9px] tracking-[0.16em] text-[#946B24] transition hover:bg-[#8B6828] hover:text-[#172033]">
                           BACK TO VEHICLE →
                         </Link>
                       )}
                     </div>
                   ) : waiting ? (
-                    <div className="mt-6 border border-[#2457C5]/20 bg-[#2457C5]/5 p-4 text-sm text-[#E6D2A7]">Your attachment has been received and is awaiting review.</div>
+                    <div className="mt-6 border border-[#8B6828]/20 bg-[#8B6828]/5 p-4 text-sm text-[#E6D2A7]">Your attachment has been received and is awaiting review.</div>
                   ) : needsFile ? (
                     <div className="mt-6 border-t border-[#E5EAF1] pt-6">
-                      <div className="mb-5 rounded-sm border border-[#2457C5]/20 bg-[#2457C5]/[0.06] p-4">
+                      <div className="mb-5 rounded-sm border border-[#8B6828]/20 bg-[#8B6828]/[0.06] p-4">
                         <p className="text-[9px] font-semibold tracking-[0.18em] text-[#946B24]">INFORMASI ADMINISTRASI PESERTA</p>
                         <p className="mt-2 text-[10px] leading-5 text-[#667085]">Gunakan nama tampilan dan kode referensi administrasi. Jangan masukkan nomor rekening atau data keuangan asli.</p>
                       </div>
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <div><label className="block text-[9px] tracking-[0.18em] text-[#667085]" htmlFor={`sender-name-${auction.id}`}>NAMA PENGIRIM</label><input id={`sender-name-${auction.id}`} value={senderNames[auction.id] ?? deposit?.sender_name ?? ""} onChange={(event) => setSenderNames((current) => ({ ...current, [auction.id]: event.target.value }))} maxLength={80} placeholder="Enter sender name" className="mt-2 w-full border border-[#E5EAF1] bg-[#F8FAFC] px-4 py-3 text-xs text-[#172033] outline-none focus:border-[#2457C5]" /></div>
-                        <div><label className="block text-[9px] tracking-[0.18em] text-[#667085]" htmlFor={`sender-account-${auction.id}`}>KODE REFERENSI ADMINISTRASI</label><input id={`sender-account-${auction.id}`} inputMode="numeric" value={senderAccounts[auction.id] ?? deposit?.sender_account_number ?? "000000000000"} onChange={(event) => setSenderAccounts((current) => ({ ...current, [auction.id]: event.target.value.replace(/\D/g, "").slice(0, 16) }))} maxLength={16} placeholder="000000000000" className="mt-2 w-full border border-[#E5EAF1] bg-[#F8FAFC] px-4 py-3 text-xs tracking-wider text-[#172033] outline-none focus:border-[#2457C5]" /></div>
+                        <div><label className="block text-[9px] tracking-[0.18em] text-[#667085]" htmlFor={`sender-name-${auction.id}`}>NAMA PENGIRIM</label><input id={`sender-name-${auction.id}`} value={senderNames[auction.id] ?? deposit?.sender_name ?? ""} onChange={(event) => setSenderNames((current) => ({ ...current, [auction.id]: event.target.value }))} maxLength={80} placeholder="Enter sender name" className="mt-2 w-full border border-[#E5EAF1] bg-[#F8FAFC] px-4 py-3 text-xs text-[#172033] outline-none focus:border-[#8B6828]" /></div>
+                        <div><label className="block text-[9px] tracking-[0.18em] text-[#667085]" htmlFor={`sender-account-${auction.id}`}>KODE REFERENSI ADMINISTRASI</label><input id={`sender-account-${auction.id}`} inputMode="numeric" value={senderAccounts[auction.id] ?? deposit?.sender_account_number ?? "000000000000"} onChange={(event) => setSenderAccounts((current) => ({ ...current, [auction.id]: event.target.value.replace(/\D/g, "").slice(0, 16) }))} maxLength={16} placeholder="000000000000" className="mt-2 w-full border border-[#E5EAF1] bg-[#F8FAFC] px-4 py-3 text-xs tracking-wider text-[#172033] outline-none focus:border-[#8B6828]" /></div>
                       </div>
                       <label className="mt-5 block text-[9px] tracking-[0.2em] text-[#667085]" htmlFor={`proof-${auction.id}`}>DOKUMEN PENDUKUNG (JPG, PNG, WEBP, PDF · MAKS. 5 MB)</label>
                       <input id={`proof-${auction.id}`} type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
                         onChange={(event) => setFiles((current) => ({ ...current, [auction.id]: event.target.files?.[0] ?? null }))}
-                        className="mt-3 block w-full text-xs text-[#667085] file:mr-4 file:border-0 file:bg-[#2457C5] file:px-4 file:py-3 file:text-[9px] file:tracking-wider file:text-white hover:file:bg-[#e4c983]" />
+                        className="mt-3 block w-full text-xs text-[#667085] file:mr-4 file:border-0 file:bg-[#8B6828] file:px-4 file:py-3 file:text-[9px] file:tracking-wider file:text-white hover:file:bg-[#e4c983]" />
                       <button onClick={() => submit(auction.id)} disabled={!files[auction.id] || uploadingId === auction.id}
-                        className="mt-5 border border-[#2457C5] bg-[#2457C5] px-6 py-3 text-[9px] tracking-[0.18em] text-white transition hover:bg-transparent hover:text-[#946B24] disabled:cursor-not-allowed disabled:opacity-40">
+                        className="mt-5 border border-[#8B6828] bg-[#8B6828] px-6 py-3 text-[9px] tracking-[0.18em] text-white transition hover:bg-transparent hover:text-[#946B24] disabled:cursor-not-allowed disabled:opacity-40">
                         {uploadingId === auction.id ? "MENGIRIM..." : "SEND PENGAJUAN"}
                       </button>
                     </div>
@@ -265,7 +265,7 @@ export default function AuctionDepositsPage() {
                     <p className="text-[10px] text-[#667085]">Nama pengirim: <span className="text-[#344054]">{item.sender_name || "—"}</span></p>
                     <p className="text-[10px] text-[#667085]">No. rekening pengirim: <span className="text-[#344054]">{item.sender_account_number || "—"}</span></p>
                   </div>
-                  {item.payment_note && <p className="mt-3 border-l border-[#2457C5]/40 pl-3 text-[10px] leading-6 text-[#667085]">{item.payment_note}</p>}
+                  {item.payment_note && <p className="mt-3 border-l border-[#8B6828]/40 pl-3 text-[10px] leading-6 text-[#667085]">{item.payment_note}</p>}
                   {item.status === "refund_pending" && <p className="mt-4 border border-[#FEDF89] bg-[#FFFAEB] p-3 text-xs text-[#946200]">Return status recorded menunggu pembaruan.</p>}
                   {item.status === "verified" && item.auction?.status === "ended" && !item.auction?.customer_won && ["winner_selected", "reserve_not_met", "no_bids"].includes(item.auction?.result_status || "") && <p className="mt-4 border border-[#FEDF89] bg-[#FFFAEB] p-3 text-xs leading-6 text-[#946200]">Akun Anda tidak tercatat sebagai pemenang. Status pengembalian deposit belum diperbarui pada catatan ini.</p>}
                   {item.status === "refunded" && <p className="mt-4 border border-emerald-300/20 bg-emerald-300/5 p-3 text-xs text-[#067647]">Status catatan pengembalian telah diperbarui.</p>}
