@@ -52,7 +52,22 @@ export default function ThreeDLabPage() {
         src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"
         type="module"
         strategy="afterInteractive"
-        onReady={() => setScriptReady(true)}
+        onReady={() => {
+          const ModelViewer = customElements.get("model-viewer") as
+            | (CustomElementConstructor & { meshoptDecoderLocation?: string })
+            | undefined;
+
+          if (!ModelViewer) {
+            setModelFailed(true);
+            return;
+          }
+
+          // The selected GLB uses EXT_meshopt_compression. Configure its decoder
+          // before rendering the first <model-viewer> element.
+          ModelViewer.meshoptDecoderLocation =
+            "https://cdn.jsdelivr.net/npm/meshoptimizer/meshopt_decoder.js";
+          setScriptReady(true);
+        }}
         onError={() => setModelFailed(true)}
       />
 
