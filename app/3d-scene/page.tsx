@@ -11,6 +11,32 @@ const MESHOPT_URL = "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_d
 
 type SceneStatus = "loading" | "ready" | "error";
 
+const ASSEMBLY_TIMING: Record<string, { start: number; end: number }> = {
+  ENGINE_BLOCK: { start: 0.02, end: 0.07 },
+  ENGINE_SUMP: { start: 0.07, end: 0.11 },
+  ENGINE_BANK_LEFT: { start: 0.11, end: 0.15 },
+  ENGINE_BANK_RIGHT: { start: 0.15, end: 0.19 },
+  ENGINE_COVER_LEFT: { start: 0.19, end: 0.23 },
+  ENGINE_COVER_RIGHT: { start: 0.23, end: 0.27 },
+  ENGINE_INTAKE: { start: 0.27, end: 0.31 },
+  ENGINE_HEADERS_LEFT: { start: 0.31, end: 0.35 },
+  ENGINE_HEADERS_RIGHT: { start: 0.35, end: 0.39 },
+  ENGINE_ACCESSORIES: { start: 0.39, end: 0.43 },
+  ENGINE_GEARBOX: { start: 0.43, end: 0.47 },
+  steer_FL: { start: 0.48, end: 0.52 },
+  steer_FR: { start: 0.52, end: 0.56 },
+  wheel_FL: { start: 0.56, end: 0.60 },
+  wheel_FR: { start: 0.60, end: 0.64 },
+  wheel_RL: { start: 0.64, end: 0.68 },
+  wheel_RR: { start: 0.68, end: 0.72 },
+  steering_wheel: { start: 0.72, end: 0.76 },
+  door_L: { start: 0.76, end: 0.80 },
+  door_R: { start: 0.80, end: 0.84 },
+  bonnet: { start: 0.84, end: 0.88 },
+  boot: { start: 0.88, end: 0.92 },
+  wing: { start: 0.92, end: 0.96 },
+};
+
 const COMPONENTS = [
   { id: "wheel_FL", name: "Front left wheel", group: "WHEELS", direction: [-1.25, 0.8, 1.15] },
   { id: "wheel_FR", name: "Front right wheel", group: "WHEELS", direction: [1.25, 0.8, 1.15] },
@@ -45,7 +71,7 @@ export default function ThreeDScenePage() {
     let camera: any;
     let car: any;
     let THREE: any;
-    const animatedNodes: Array<{ node: any; origin: any; offset: any; id: string }> = [];
+    const animatedNodes: Array<{ node: any; origin: any; offset: any; id: string; start: number; end: number }> = [];
     let scrollProgress = 0;
     let currentProgress = 0;
     let pointerX = 0;
@@ -152,10 +178,120 @@ export default function ThreeDScenePage() {
           if (found) {
             const origin = found.position.clone();
             const offset = new THREE.Vector3(...part.direction);
-            animatedNodes.push({ node: found, origin, offset, id: part.id });
+            const timing = ASSEMBLY_TIMING[part.id] ?? { start: 0.76, end: 0.80 };
+            animatedNodes.push({ node: found, origin, offset, id: part.id, ...timing });
             matchedIds.push(part.id);
           }
         }
+
+
+        // A separate, purpose-built V12-inspired engine assembly. Each major
+        // system is its own group so the scroll sequence can install it in order.
+        const engineMetal = new THREE.MeshStandardMaterial({ color: "#8b9297", metalness: 0.88, roughness: 0.26 });
+        const engineDark = new THREE.MeshStandardMaterial({ color: "#171d22", metalness: 0.72, roughness: 0.3 });
+        const engineRed = new THREE.MeshStandardMaterial({ color: "#8f2527", metalness: 0.58, roughness: 0.24 });
+        const engineGold = new THREE.MeshStandardMaterial({ color: "#b18b4d", metalness: 0.86, roughness: 0.22 });
+        const engineRubber = new THREE.MeshStandardMaterial({ color: "#101316", roughness: 0.62 });
+        const engineAccent = new THREE.MeshStandardMaterial({ color: "#536d7b", metalness: 0.7, roughness: 0.24 });
+
+        const addEngineBox = (group: any, size: number[], position: number[], material: any, bevel = 0.025) => {
+          const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
+          mesh.position.set(...position);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          group.add(mesh);
+          return mesh;
+        };
+        const addEngineCylinder = (group: any, radius: number, height: number, position: number[], material: any, rotation: number[] = [0, 0, 0]) => {
+          const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.04, height, 24), material);
+          mesh.position.set(...position);
+          mesh.rotation.set(...rotation);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          group.add(mesh);
+          return mesh;
+        };
+        const addEnginePart = (id: string, start: number, end: number, offset: number[], build: (group: any) => void) => {
+          const group = new THREE.Group();
+          group.name = id;
+          group.position.set(0, 0.12, -0.34);
+          build(group);
+          car.add(group);
+          animatedNodes.push({
+            node: group,
+            origin: group.position.clone(),
+            offset: new THREE.Vector3(...offset),
+            id,
+            start,
+            end,
+          });
+        };
+
+        addEnginePart("ENGINE_BLOCK", 0.02, 0.07, [0, -1.05, 0], (g) => {
+          addEngineBox(g, [0.62, 0.34, 0.82], [0, 0, 0], engineDark);
+          addEngineBox(g, [0.52, 0.10, 0.68], [0, -0.21, 0.01], engineMetal);
+          for (const x of [-0.24, 0.24]) {
+            for (let i = 0; i < 6; i++) {
+              addEngineCylinder(g, 0.047, 0.24, [x, 0.17, -0.29 + i * 0.116], engineMetal, [0, 0, x < 0 ? -0.52 : 0.52]);
+            }
+          }
+        });
+        addEnginePart("ENGINE_SUMP", 0.07, 0.11, [0, -1.2, 0], (g) => {
+          addEngineBox(g, [0.48, 0.14, 0.65], [0, -0.27, 0], engineDark);
+          addEngineBox(g, [0.36, 0.035, 0.48], [0, -0.35, 0], engineMetal);
+        });
+        addEnginePart("ENGINE_BANK_LEFT", 0.11, 0.15, [-0.95, 0.12, 0], (g) => {
+          for (let i = 0; i < 6; i++) addEngineCylinder(g, 0.066, 0.30, [-0.24, 0.18, -0.29 + i * 0.116], engineMetal, [0, 0, -0.52]);
+        });
+        addEnginePart("ENGINE_BANK_RIGHT", 0.15, 0.19, [0.95, 0.12, 0], (g) => {
+          for (let i = 0; i < 6; i++) addEngineCylinder(g, 0.066, 0.30, [0.24, 0.18, -0.29 + i * 0.116], engineMetal, [0, 0, 0.52]);
+        });
+        addEnginePart("ENGINE_COVER_LEFT", 0.19, 0.23, [-1.05, 0.55, 0], (g) => {
+          addEngineBox(g, [0.22, 0.09, 0.79], [-0.30, 0.37, 0], engineRed);
+          for (let i = 0; i < 6; i++) addEngineBox(g, [0.12, 0.025, 0.075], [-0.30, 0.425, -0.30 + i * 0.12], engineGold, 0.01);
+        });
+        addEnginePart("ENGINE_COVER_RIGHT", 0.23, 0.27, [1.05, 0.55, 0], (g) => {
+          addEngineBox(g, [0.22, 0.09, 0.79], [0.30, 0.37, 0], engineRed);
+          for (let i = 0; i < 6; i++) addEngineBox(g, [0.12, 0.025, 0.075], [0.30, 0.425, -0.30 + i * 0.12], engineGold, 0.01);
+        });
+        addEnginePart("ENGINE_INTAKE", 0.27, 0.31, [0, 1.0, 0], (g) => {
+          addEngineBox(g, [0.27, 0.15, 0.62], [0, 0.43, 0], engineAccent);
+          addEngineBox(g, [0.36, 0.055, 0.48], [0, 0.53, 0], engineMetal);
+          for (let i = 0; i < 6; i++) addEngineCylinder(g, 0.026, 0.16, [0, 0.34, -0.28 + i * 0.112], engineGold, [0, 0, 0]);
+        });
+        addEnginePart("ENGINE_HEADERS_LEFT", 0.31, 0.35, [-1.2, 0.05, 0], (g) => {
+          for (let i = 0; i < 6; i++) {
+            const pipe = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.018, 8, 24, Math.PI * 1.35), engineGold);
+            pipe.position.set(-0.40, 0.02, -0.28 + i * 0.112);
+            pipe.rotation.set(Math.PI / 2, 0, -0.45);
+            pipe.castShadow = true;
+            g.add(pipe);
+          }
+        });
+        addEnginePart("ENGINE_HEADERS_RIGHT", 0.35, 0.39, [1.2, 0.05, 0], (g) => {
+          for (let i = 0; i < 6; i++) {
+            const pipe = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.018, 8, 24, Math.PI * 1.35), engineGold);
+            pipe.position.set(0.40, 0.02, -0.28 + i * 0.112);
+            pipe.rotation.set(Math.PI / 2, 0, 0.45);
+            pipe.castShadow = true;
+            g.add(pipe);
+          }
+        });
+        addEnginePart("ENGINE_ACCESSORIES", 0.39, 0.43, [0.85, -0.65, 0.9], (g) => {
+          for (const [x, y, radius] of [[-0.17, 0.02, 0.12], [0, 0.02, 0.09], [0.17, 0.02, 0.12]]) {
+            const pulley = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.022, 10, 32), engineMetal);
+            pulley.position.set(x, y, 0.46);
+            pulley.castShadow = true;
+            g.add(pulley);
+          }
+          addEngineBox(g, [0.48, 0.08, 0.10], [0, -0.12, 0.46], engineRubber);
+        });
+        addEnginePart("ENGINE_GEARBOX", 0.43, 0.47, [0, -0.55, -1.05], (g) => {
+          addEngineCylinder(g, 0.22, 0.34, [0, 0.02, -0.55], engineDark, [Math.PI / 2, 0, 0]);
+          addEngineBox(g, [0.42, 0.30, 0.26], [0, 0.02, -0.76], engineMetal);
+          addEngineCylinder(g, 0.10, 0.16, [0, 0.02, -0.92], engineGold, [Math.PI / 2, 0, 0]);
+        });
+
         scene.add(car);
         setMatched(matchedIds);
         setStatus("ready");
@@ -186,8 +322,13 @@ export default function ThreeDScenePage() {
           frame = window.requestAnimationFrame(animate);
           currentProgress += (scrollProgress - currentProgress) * 0.075;
           for (const part of animatedNodes) {
-            const separation = 1 - currentProgress;
-            part.node.position.copy(part.origin).addScaledVector(part.offset, separation);
+            const localProgress = THREE.MathUtils.clamp(
+              (currentProgress - part.start) / Math.max(0.001, part.end - part.start),
+              0,
+              1
+            );
+            const eased = localProgress * localProgress * (3 - 2 * localProgress);
+            part.node.position.copy(part.origin).addScaledVector(part.offset, 1 - eased);
           }
           const orbit = 0.62 + currentProgress * 0.78 + pointerX * 0.08;
           const radius = 9.6 - currentProgress * 0.7;
@@ -256,7 +397,7 @@ export default function ThreeDScenePage() {
         </div>
         <div className="relative z-10 mx-auto mt-8 flex w-full max-w-[1500px] items-center justify-between border-t border-white/10 pt-4 text-[9px] tracking-[.16em] text-white/40">
           <span>01 / EXPLODED VIEW</span>
-          <span className="text-[#d7b76a]">{status === "ready" ? "3D MODEL LOADED" : status === "error" ? "SCENE ERROR" : "LOADING MODEL"}</span>
+          <span className="text-[#d7b76a]">{status === "ready" ? "3D MODEL + V12 ASSEMBLY" : status === "error" ? "SCENE ERROR" : "LOADING MODEL"}</span>
         </div>
       </section>
 
@@ -266,12 +407,12 @@ export default function ThreeDScenePage() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,transparent_20%,rgba(5,8,9,.2)_72%,rgba(5,8,9,.72)_100%)]" />
           <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-between px-5 pt-6 sm:px-10 lg:px-16">
             <div><p className="text-[9px] tracking-[.24em] text-[#d7b76a]">ASSEMBLY SEQUENCE</p><p className="mt-2 text-[10px] tracking-[.12em] text-white/45">SCROLL TO REASSEMBLE</p></div>
-            <div className="text-right"><p className="text-[9px] tracking-[.2em] text-white/35">COMPONENTS FOUND</p><p className="mt-1 text-lg tabular-nums text-[#d7b76a]">{matched.length.toString().padStart(2, "0")} <span className="text-xs text-white/30">/ 12</span></p></div>
+            <div className="text-right"><p className="text-[9px] tracking-[.2em] text-white/35">COMPONENTS FOUND</p><p className="mt-1 text-lg tabular-nums text-[#d7b76a]">{matched.length.toString().padStart(2, "0")} <span className="text-xs text-white/30">/ 12 + V12</span></p></div>
           </div>
           <div className="pointer-events-none absolute inset-x-5 bottom-8 z-10 flex items-end justify-between sm:inset-x-10 lg:inset-x-16">
             <div className="max-w-[260px]">
-              <p className="text-[9px] tracking-[.24em] text-[#d7b76a]">{progress < 0.18 ? "01 — DISASSEMBLED" : progress < 0.82 ? "02 — PRECISION ASSEMBLY" : "03 — COMPLETE"}</p>
-              <p className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-4xl">{progress < 0.18 ? "Every part. In its place." : progress < 0.82 ? "Form finds function." : "One complete vision."}</p>
+              <p className="text-[9px] tracking-[.24em] text-[#d7b76a]">{progress < 0.48 ? "01 — POWERTRAIN ASSEMBLY" : progress < 0.56 ? "02 — SUSPENSION LINKS" : progress < 0.72 ? "03 — WHEEL INSTALLATION" : progress < 0.76 ? "04 — COCKPIT DETAILS" : progress < 0.96 ? "05 — BODY & AERO" : "06 — COMPLETE"}</p>
+              <p className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-4xl">{progress < 0.48 ? "The V12, built piece by piece." : progress < 0.56 ? "Suspension meets the chassis." : progress < 0.72 ? "Four corners. One stance." : progress < 0.76 ? "The cockpit takes shape." : progress < 0.96 ? "Panels lock into form." : "One complete vision."}</p>
             </div>
             <div className="w-[34%] max-w-[260px]">
               <div className="mb-2 flex justify-between text-[8px] tracking-[.16em] text-white/40"><span>ASSEMBLY</span><span>{Math.round(progress * 100)}%</span></div>
