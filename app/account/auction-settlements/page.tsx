@@ -86,7 +86,7 @@ export default function AuctionSettlementsPage() {
             INFORMASI STATUS
           </p>
           <p className="mt-2 text-xs leading-6 text-[#667085]">
-            Halaman ini menampilkan hasil pemenang dan catatan status tindak lanjut. Tidak ada pembayaran atau transaksi finansial yang diproses di sini.
+            This page displays winner results and follow-up status records. No payment or financial transaction is processed here.
           </p>
         </div>
 
@@ -148,7 +148,7 @@ export default function AuctionSettlementsPage() {
                 {item.status === "awaiting_admin_record" && (
                   <div className="border-t border-[#E5EAF1] pt-4">
                     <p className="text-[9px] tracking-[0.18em] text-[#946B24]">TAHAP SELANJUTNYA</p>
-                    <p className="mt-2 text-xs leading-6 text-[#667085]">Hasil kemenangan telah tercatat. Awaiting update status tindak lanjut dari Admin pada pusat ini.</p>
+                    <p className="mt-2 text-xs leading-6 text-[#667085]">The winning result has been recorded. The administrator's follow-up status update is pending.</p>
                   </div>
                 )}
                 {item.admin_note && (
