@@ -95,7 +95,7 @@ document.addEventListener('keyup',event=>{keys[event.code]=false});
 renderer.domElement.addEventListener('click',event=>{if(locked){pickAt(0,0);return}if(event.pointerType==='touch')return;const rect=renderer.domElement.getBoundingClientRect();pickAt(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1)});
 let joy={x:0,y:0},joyPointer=null,lookPointer=null,lastLook={x:0,y:0},lookStart={x:0,y:0};
 joystick.addEventListener('pointerdown',event=>{joyPointer=event.pointerId;joystick.setPointerCapture(event.pointerId);moveJoy(event)});
-function moveJoy(event){const rect=joystick.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,dx=event.clientX-cx,dy=event.clientY-cy,max=rect.width*.34,len=Math.hypot(dx,dy),ratio=len>max?max/len:1;joy.x=dx*ratio/max;joy.y=dy*ratio/max;stick.style.left='calc(50% + '+(joy.x*max)+'px)';stick.style.top='calc(50% + '+(joy.y*max)+'px')}
+function moveJoy(event){const rect=joystick.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2,dx=event.clientX-cx,dy=event.clientY-cy,max=rect.width*.34,len=Math.hypot(dx,dy),ratio=len>max?max/len:1;joy.x=dx*ratio/max;joy.y=dy*ratio/max;stick.style.left='calc(50% + '+(joy.x*max)+'px)';stick.style.top='calc(50% + '+(joy.y*max)+'px)'}
 joystick.addEventListener('pointermove',event=>{if(event.pointerId===joyPointer)moveJoy(event)});
 function releaseJoy(){joy={x:0,y:0};joyPointer=null;stick.style.left='50%';stick.style.top='50%'}
 joystick.addEventListener('pointerup',releaseJoy);joystick.addEventListener('pointercancel',releaseJoy);
