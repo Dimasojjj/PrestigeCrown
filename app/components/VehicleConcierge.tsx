@@ -379,7 +379,8 @@ export default function VehicleConcierge({
                       </label>
 
                       {formType === "enquiry" && (
-                        <label className="block sm:col-span-2">
+                        <>
+                          <label className="block sm:col-span-2">
                           <span className="text-[9px] font-semibold tracking-[.13em] text-[#777873]">
                             WHAT WOULD YOU LIKE TO DISCUSS? *
                           </span>
@@ -395,10 +396,11 @@ export default function VehicleConcierge({
                               </option>
                             ))}
                           </select>
-                        </label>
-                        <p className="sm:col-span-2 text-sm leading-6 text-[#626B70]">
-                          Keep the conversation here first. Once you agree with the Concierge team, they can move the same request to Test Drive or Vehicle Purchase & DP. Your schedule or down-payment steps will then appear in their own account menus.
-                        </p>
+                          </label>
+                          <p className="sm:col-span-2 text-sm leading-6 text-[#626B70]">
+                            Keep the conversation here first. Once you agree with the Concierge team, they can move the same request to Test Drive or Vehicle Purchase & DP. Your schedule or down-payment steps will then appear in their own account menus.
+                          </p>
+                        </>
                       )}
 
                       <label className="block sm:col-span-2">
