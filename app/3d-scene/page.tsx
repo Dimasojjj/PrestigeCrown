@@ -194,7 +194,7 @@ export default function ThreeDScenePage() {
         const engineRubber = new THREE.MeshStandardMaterial({ color: "#101316", roughness: 0.62 });
         const engineAccent = new THREE.MeshStandardMaterial({ color: "#536d7b", metalness: 0.7, roughness: 0.24 });
 
-        const addEngineBox = (group: any, size: number[], position: number[], material: any, bevel = 0.025) => {
+        const addEngineBox = (group: any, size: number[], position: number[], material: any) => {
           const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
           mesh.position.set(...position);
           mesh.castShadow = true;
@@ -230,11 +230,6 @@ export default function ThreeDScenePage() {
         addEnginePart("ENGINE_BLOCK", 0.02, 0.07, [0, -1.05, 0], (g) => {
           addEngineBox(g, [0.62, 0.34, 0.82], [0, 0, 0], engineDark);
           addEngineBox(g, [0.52, 0.10, 0.68], [0, -0.21, 0.01], engineMetal);
-          for (const x of [-0.24, 0.24]) {
-            for (let i = 0; i < 6; i++) {
-              addEngineCylinder(g, 0.047, 0.24, [x, 0.17, -0.29 + i * 0.116], engineMetal, [0, 0, x < 0 ? -0.52 : 0.52]);
-            }
-          }
         });
         addEnginePart("ENGINE_SUMP", 0.07, 0.11, [0, -1.2, 0], (g) => {
           addEngineBox(g, [0.48, 0.14, 0.65], [0, -0.27, 0], engineDark);
@@ -248,7 +243,7 @@ export default function ThreeDScenePage() {
         });
         addEnginePart("ENGINE_COVER_LEFT", 0.19, 0.23, [-1.05, 0.55, 0], (g) => {
           addEngineBox(g, [0.22, 0.09, 0.79], [-0.30, 0.37, 0], engineRed);
-          for (let i = 0; i < 6; i++) addEngineBox(g, [0.12, 0.025, 0.075], [-0.30, 0.425, -0.30 + i * 0.12], engineGold, 0.01);
+          for (let i = 0; i < 6; i++) addEngineBox(g, [0.12, 0.025, 0.075], [-0.30, 0.425, -0.30 + i * 0.12], engineGold);
         });
         addEnginePart("ENGINE_COVER_RIGHT", 0.23, 0.27, [1.05, 0.55, 0], (g) => {
           addEngineBox(g, [0.22, 0.09, 0.79], [0.30, 0.37, 0], engineRed);
