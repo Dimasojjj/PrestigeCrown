@@ -174,10 +174,10 @@ function BrandLogo() {
         <CrownMark />
       </span>
       <span className="leading-none">
-        <span className="pc-brand-wordmark block text-[14px] font-semibold tracking-[0.22em]">
+        <span className="pc-brand-wordmark block text-[15px] font-semibold tracking-[0.2em]">
           PRESTIGE
         </span>
-        <span className="pc-brand-submark mt-1.5 block text-[9px] tracking-[0.48em] text-[#C5A66A]">
+        <span className="pc-brand-submark mt-1.5 block text-[10px] tracking-[0.42em] text-[#D8C49A]">
           CROWN
         </span>
       </span>
@@ -338,13 +338,13 @@ export default function SiteHeader() {
         className={`pc-site-header pc-glass fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
           menuOpen
             ? "border-[#C5A66A]/30 bg-[#101416]"
-            : "border-[#C5A66A]/30 bg-[#101416]/80 backdrop-blur-xl"
+            : "border-[#C5A66A]/30 bg-[#101416]/95 backdrop-blur-xl"
         }`}
       >
         <div className="mx-auto flex h-[76px] sm:h-[84px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
           <BrandLogo />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-7 xl:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 xl:flex">
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
             <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
             <Link href="/compare" aria-current={pathname === "/compare" ? "page" : undefined} className="pc-nav-link whitespace-nowrap">Compare{compareCount > 0 ? <span className="ml-1.5 text-[10px] text-[#C5A66A]">{compareCount}/{MAX_COMPARE_VEHICLES}</span> : null}</Link>
