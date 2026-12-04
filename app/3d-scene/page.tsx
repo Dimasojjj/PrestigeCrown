@@ -1,195 +1,311 @@
 "use client";
 
-import { createElement, useEffect, useRef, useState } from "react";
-import Script from "next/script";
-
-type ViewerElement = HTMLElement & {
-  autoRotate?: boolean;
-  setCameraOrbit?: (orbit: string) => void;
-};
+import { useEffect, useRef, useState } from "react";
 
 const MODEL_URL = "https://tevy.dev/models/supercar/v2/lod0.glb";
+const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+const LOADER_URL = "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js";
+const MESHOPT_URL = "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.module.js";
 
-const CAMERA_VIEWS = [
-  { label: "FRONT THREE-QUARTER", short: "FRONT", orbit: "35deg 72deg 105%" },
-  { label: "SIDE PROFILE", short: "SIDE", orbit: "90deg 78deg 112%" },
-  { label: "REAR THREE-QUARTER", short: "REAR", orbit: "145deg 72deg 108%" },
-  { label: "TOP VIEW", short: "TOP", orbit: "0deg 28deg 125%" },
-];
+type SceneStatus = "loading" | "ready" | "error";
 
-const STORY = [
-  { number: "01", title: "Proportion", text: "A low silhouette, sculpted surfaces and a stance designed to command attention." },
-  { number: "02", title: "Aerodynamics", text: "Every visible line contributes to the visual language of movement and control." },
-  { number: "03", title: "Engineering", text: "A mid-engine layout sits beneath the transparent engine cover of this reference model." },
-];
+const COMPONENTS = [
+  { id: "wheel_FL", name: "Front left wheel", group: "WHEELS", direction: [-1.25, 0.8, 1.15] },
+  { id: "wheel_FR", name: "Front right wheel", group: "WHEELS", direction: [1.25, 0.8, 1.15] },
+  { id: "wheel_RL", name: "Rear left wheel", group: "WHEELS", direction: [-1.25, 0.8, -1.15] },
+  { id: "wheel_RR", name: "Rear right wheel", group: "WHEELS", direction: [1.25, 0.8, -1.15] },
+  { id: "door_L", name: "Left door", group: "BODY PANELS", direction: [-1.65, 0.2, 0] },
+  { id: "door_R", name: "Right door", group: "BODY PANELS", direction: [1.65, 0.2, 0] },
+  { id: "bonnet", name: "Front bonnet", group: "BODY PANELS", direction: [0, 1.2, 1.25] },
+  { id: "boot", name: "Rear boot", group: "BODY PANELS", direction: [0, 1.15, -1.25] },
+  { id: "wing", name: "Rear wing", group: "AERODYNAMICS", direction: [0, 1.55, -1.65] },
+  { id: "steer_FL", name: "Left steering link", group: "MECHANICAL", direction: [-0.8, -0.75, 1.05] },
+  { id: "steer_FR", name: "Right steering link", group: "MECHANICAL", direction: [0.8, -0.75, 1.05] },
+  { id: "steering_wheel", name: "Steering wheel", group: "INTERIOR", direction: [0, 0.9, 0.5] },
+] as const;
 
 export default function ThreeDScenePage() {
-  const viewerRef = useRef<ViewerElement | null>(null);
-  const [scriptReady, setScriptReady] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [activeView, setActiveView] = useState(0);
-  const [autoRotate, setAutoRotate] = useState(true);
+  const mountRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLElement>(null);
+  const [status, setStatus] = useState<SceneStatus>("loading");
+  const [progress, setProgress] = useState(0);
+  const [matched, setMatched] = useState<string[]>([]);
+  const [activePart, setActivePart] = useState<string | null>(null);
+  const [modelError, setModelError] = useState("");
 
   useEffect(() => {
-    if (!scriptReady || !viewerRef.current) return;
-    viewerRef.current.autoRotate = autoRotate;
-  }, [scriptReady, autoRotate]);
+    let disposed = false;
+    let frame = 0;
+    let renderer: any;
+    let resizeObserver: ResizeObserver | undefined;
+    let scrollHandler: (() => void) | undefined;
+    let scene: any;
+    let camera: any;
+    let car: any;
+    let THREE: any;
+    const animatedNodes: Array<{ node: any; origin: any; offset: any; id: string }> = [];
+    let scrollProgress = 0;
+    let currentProgress = 0;
+    let pointerX = 0;
 
-  const changeView = (index: number) => {
-    setActiveView(index);
-    setAutoRotate(false);
-    viewerRef.current?.setCameraOrbit?.(CAMERA_VIEWS[index].orbit);
-    if (viewerRef.current) viewerRef.current.autoRotate = false;
+    const init = async () => {
+      try {
+        // The import map lets the official GLTFLoader resolve the same Three.js module.
+        if (!document.querySelector('script[type="importmap"][data-prestige-three]')) {
+          const importMap = document.createElement("script");
+          importMap.type = "importmap";
+          importMap.dataset.prestigeThree = "true";
+          importMap.textContent = JSON.stringify({ imports: { three: THREE_URL } });
+          document.head.appendChild(importMap);
+        }
+
+        // @ts-expect-error Browser-native ESM imports are intentionally loaded from the CDN.
+        THREE = await import(/* webpackIgnore: true */ THREE_URL);
+        // @ts-expect-error Browser-native ESM imports are intentionally loaded from the CDN.
+        const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
+          import(/* webpackIgnore: true */ LOADER_URL),
+          import(/* webpackIgnore: true */ MESHOPT_URL),
+        ]);
+        if (disposed || !mountRef.current) return;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color("#090c0d");
+        scene.fog = new THREE.FogExp2("#090c0d", 0.035);
+
+        camera = new THREE.PerspectiveCamera(33, 1, 0.1, 100);
+        camera.position.set(7.4, 3.6, 8.8);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.domElement.className = "block h-full w-full";
+        mountRef.current.appendChild(renderer.domElement);
+
+        scene.add(new THREE.HemisphereLight(0xbfcbd0, 0x111416, 2.1));
+        const key = new THREE.DirectionalLight(0xffe3b0, 4.2);
+        key.position.set(5, 8, 5);
+        key.castShadow = true;
+        scene.add(key);
+        const rim = new THREE.DirectionalLight(0xd7b76a, 5.2);
+        rim.position.set(-6, 3, -5);
+        scene.add(rim);
+        const fill = new THREE.PointLight(0x8da6b2, 2.2, 18);
+        fill.position.set(-4, 1.5, 4);
+        scene.add(fill);
+
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(200, 200),
+          new THREE.MeshStandardMaterial({ color: "#111718", roughness: 0.34, metalness: 0.48 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -1.05;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(4.6, 0.012, 8, 160),
+          new THREE.MeshBasicMaterial({ color: "#8c713d", transparent: true, opacity: 0.45 })
+        );
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = -1.025;
+        scene.add(ring);
+
+        const loader = new GLTFLoader();
+        loader.setMeshoptDecoder(MeshoptDecoder);
+        const gltf = await loader.loadAsync(MODEL_URL);
+        if (disposed) return;
+        car = gltf.scene;
+        car.position.set(0, -0.45, 0);
+        car.scale.setScalar(1.12);
+        car.traverse((object: any) => {
+          if (object.isMesh) {
+            object.castShadow = true;
+            object.receiveShadow = true;
+            if (object.material) {
+              object.material.envMapIntensity = 1.25;
+              object.material.needsUpdate = true;
+            }
+          }
+        });
+
+        const matchedIds: string[] = [];
+        for (const part of COMPONENTS) {
+          let found: any = null;
+          car.traverse((object: any) => {
+            if (!found && object.name && object.name.toLowerCase() === part.id.toLowerCase()) found = object;
+          });
+          if (!found) {
+            car.traverse((object: any) => {
+              if (!found && object.name && object.name.toLowerCase().includes(part.id.toLowerCase())) found = object;
+            });
+          }
+          if (found) {
+            const origin = found.position.clone();
+            const offset = new THREE.Vector3(...part.direction);
+            animatedNodes.push({ node: found, origin, offset, id: part.id });
+            matchedIds.push(part.id);
+          }
+        }
+        scene.add(car);
+        setMatched(matchedIds);
+        setStatus("ready");
+
+        const updateScroll = () => {
+          if (!stageRef.current) return;
+          const rect = stageRef.current.getBoundingClientRect();
+          const distance = Math.max(1, stageRef.current.offsetHeight - window.innerHeight);
+          scrollProgress = THREE.MathUtils.clamp(-rect.top / distance, 0, 1);
+        };
+        scrollHandler = updateScroll;
+        window.addEventListener("scroll", updateScroll, { passive: true });
+        updateScroll();
+
+        resizeObserver = new ResizeObserver(() => {
+          if (!mountRef.current || !renderer || !camera) return;
+          const width = mountRef.current.clientWidth;
+          const height = mountRef.current.clientHeight;
+          if (!width || !height) return;
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+        });
+        resizeObserver.observe(mountRef.current);
+
+        const animate = () => {
+          if (disposed) return;
+          frame = window.requestAnimationFrame(animate);
+          currentProgress += (scrollProgress - currentProgress) * 0.075;
+          for (const part of animatedNodes) {
+            const separation = 1 - currentProgress;
+            part.node.position.copy(part.origin).addScaledVector(part.offset, separation);
+          }
+          const orbit = 0.62 + currentProgress * 0.78 + pointerX * 0.08;
+          const radius = 9.6 - currentProgress * 0.7;
+          camera.position.x = Math.sin(orbit) * radius;
+          camera.position.z = Math.cos(orbit) * radius;
+          camera.position.y = 3.1 + Math.sin(currentProgress * Math.PI) * 1.1;
+          camera.lookAt(0, -0.1, 0);
+          renderer.render(scene, camera);
+          setProgress((value) => Math.abs(value - currentProgress) > 0.012 ? currentProgress : value);
+        };
+        animate();
+      } catch (error) {
+        console.error("Prestige Crown 3D scene failed:", error);
+        if (!disposed) {
+          setStatus("error");
+          setModelError(error instanceof Error ? error.message : "Unable to initialize the 3D scene.");
+        }
+      }
+    };
+
+    void init();
+    return () => {
+      disposed = true;
+      window.cancelAnimationFrame(frame);
+      if (scrollHandler) window.removeEventListener("scroll", scrollHandler);
+      resizeObserver?.disconnect();
+      if (renderer) {
+        renderer.dispose();
+        renderer.domElement.remove();
+      }
+      scene?.traverse?.((object: any) => {
+        object.geometry?.dispose?.();
+        if (Array.isArray(object.material)) object.material.forEach((material: any) => material.dispose?.());
+        else object.material?.dispose?.();
+      });
+    };
+  }, []);
+
+  const jumpToAssembly = () => {
+    stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const viewer = scriptReady
-    ? createElement("model-viewer", {
-        ref: viewerRef,
-        src: MODEL_URL,
-        alt: "Mid-engine supercar displayed in a dark cinematic studio",
-        "camera-controls": true,
-        "touch-action": "pan-y",
-        "interaction-prompt": "none",
-        "shadow-intensity": "1.25",
-        "shadow-softness": "1",
-        exposure: "1.15",
-        "environment-image": "https://modelviewer.dev/shared-assets/environments/aircraft_workshop_01_1k.hdr",
-        "tone-mapping": "commerce",
-        "camera-orbit": CAMERA_VIEWS[activeView].orbit,
-        "min-camera-orbit": "auto 18deg 65%",
-        "max-camera-orbit": "auto 145deg 180%",
-        "field-of-view": "28deg",
-        "auto-rotate": autoRotate,
-        "auto-rotate-delay": "800",
-        "rotation-per-second": "12deg",
-        loading: "eager",
-        reveal: "auto",
-        onLoad: () => { setLoaded(true); setFailed(false); },
-        onError: () => { setFailed(true); setLoaded(false); },
-        style: {
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          background: "transparent",
-          "--poster-color": "transparent",
-          zIndex: 3,
-        },
-      })
-    : null;
-
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0b0e0f] text-[#f2f0e9]">
-      <Script
-        src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"
-        type="module"
-        strategy="afterInteractive"
-        onReady={() => {
-          const ModelViewer = customElements.get("model-viewer") as
-            | (CustomElementConstructor & { meshoptDecoderLocation?: string })
-            | undefined;
-          if (!ModelViewer) { setFailed(true); return; }
-          ModelViewer.meshoptDecoderLocation = "https://cdn.jsdelivr.net/npm/meshoptimizer/meshopt_decoder.js";
-          setScriptReady(true);
-        }}
-        onError={() => setFailed(true)}
-      />
-
+    <main className="min-h-screen overflow-clip bg-[#090c0d] text-[#f2f0e9]">
       <nav className="relative z-20 flex items-center justify-between border-b border-white/10 px-5 py-5 sm:px-10 lg:px-16">
         <a href="/" className="text-[10px] font-semibold tracking-[.24em] text-[#d7b76a]">PRESTIGE CROWN</a>
-        <span className="text-[9px] tracking-[.2em] text-white/40">DESIGN STUDY / 001</span>
-        <a href="/3d-lab" className="text-[9px] tracking-[.14em] text-white/55 transition hover:text-[#d7b76a]">3D WORKSHOP ↗</a>
+        <span className="hidden text-[9px] tracking-[.2em] text-white/35 sm:block">MECHANICAL STUDY / 001</span>
+        <a href="/3d-lab" className="text-[9px] tracking-[.14em] text-white/50 transition hover:text-[#d7b76a]">COMPONENT LAB ↗</a>
       </nav>
 
-      <section className="relative min-h-[790px] border-b border-white/10 sm:min-h-[850px]">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -left-[15%] top-[5%] h-[540px] w-[65%] rounded-full bg-[#b18a49]/[.10] blur-[130px]" />
-          <div className="absolute -right-[15%] top-[22%] h-[430px] w-[55%] rounded-full bg-[#8f9b9b]/[.08] blur-[120px]" />
-          <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-[#171b1c] to-transparent" />
-          <div className="absolute inset-x-0 bottom-[13%] h-px bg-gradient-to-r from-transparent via-[#d7b76a]/40 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-[27%] opacity-[.13]" style={{ backgroundImage: "linear-gradient(rgba(215,183,106,.25) 1px, transparent 1px), linear-gradient(90deg, rgba(215,183,106,.25) 1px, transparent 1px)", backgroundSize: "72px 42px", maskImage: "linear-gradient(to bottom, transparent, black)" }} />
+      <section className="relative flex min-h-[calc(100svh-65px)] flex-col justify-between px-5 pb-5 pt-12 sm:px-10 sm:pt-16 lg:px-16">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-32 top-0 h-[480px] w-[480px] rounded-full bg-[#b18a49]/[.08] blur-[130px]" />
+          <div className="absolute bottom-0 right-0 h-[400px] w-[400px] rounded-full bg-[#657a82]/[.08] blur-[120px]" />
         </div>
-
-        <div className="relative z-10 mx-auto flex max-w-[1600px] flex-col px-5 pt-12 sm:px-10 sm:pt-16 lg:px-16">
-          <div className="flex items-start justify-between gap-5">
-            <div>
-              <p className="text-[9px] tracking-[.3em] text-[#d7b76a]">THE ART OF PERFORMANCE</p>
-              <h1 className="mt-4 max-w-[760px] text-[clamp(3.5rem,9vw,8.5rem)] font-light leading-[.82] tracking-[-.075em]">
-                Form follows<br /><span className="font-serif italic text-[#d7b76a]">feeling.</span>
-              </h1>
-            </div>
-            <p className="hidden max-w-[180px] pt-3 text-right text-[10px] leading-6 tracking-[.08em] text-white/40 md:block">
-              A closer look at the silhouette, details and engineering of an extraordinary machine.
-            </p>
+        <div className="relative z-10 mx-auto flex w-full max-w-[1500px] items-end justify-between gap-6">
+          <div>
+            <p className="text-[9px] tracking-[.32em] text-[#d7b76a]">THE ENGINEERING OF PRESENCE</p>
+            <h1 className="mt-5 text-[clamp(3.4rem,9vw,8.7rem)] font-light leading-[.82] tracking-[-.075em]">
+              Beyond<br /><span className="font-serif italic text-[#d7b76a]">the machine.</span>
+            </h1>
           </div>
-
-          <div className="relative mt-2 h-[490px] sm:h-[560px] lg:h-[610px]">
-            <div className="pointer-events-none absolute bottom-[12%] left-1/2 h-[100px] w-[75%] -translate-x-1/2 rounded-[50%] bg-black/80 blur-[35px]" />
-            <div className="pointer-events-none absolute bottom-[14%] left-1/2 h-[1px] w-[78%] -translate-x-1/2 bg-gradient-to-r from-transparent via-[#d7b76a]/60 to-transparent" />
-            {viewer}
-            {!loaded && !failed && (
-              <div className="absolute inset-0 z-[4] flex items-center justify-center">
-                <div className="flex items-center gap-3 text-[9px] tracking-[.2em] text-white/45">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#d7b76a]" />
-                  PREPARING THE MACHINE
-                </div>
-              </div>
-            )}
-            {failed && (
-              <div className="absolute inset-0 z-[5] flex items-center justify-center bg-[#111617] text-center">
-                <div><p className="text-[10px] tracking-[.2em] text-[#d7b76a]">3D SCENE UNAVAILABLE</p><p className="mt-3 text-xs text-white/50">Periksa koneksi lalu muat ulang halaman.</p></div>
-              </div>
-            )}
-            <div className="pointer-events-none absolute bottom-5 left-0 z-[6] hidden text-[9px] tracking-[.18em] text-white/35 sm:block">MID-ENGINE STUDY / EXTERIOR</div>
-            <div className="pointer-events-none absolute bottom-5 right-0 z-[6] hidden text-[9px] tracking-[.18em] text-white/35 sm:block">INTERACTIVE 3D OBJECT</div>
-          </div>
-
-          <div className="relative z-10 flex flex-col gap-4 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-1.5">
-              {CAMERA_VIEWS.map((view, index) => (
-                <button key={view.short} type="button" onClick={() => changeView(index)} aria-pressed={activeView === index} className={"min-h-10 border px-3 text-[8px] tracking-[.13em] transition sm:px-4 " + (activeView === index ? "border-[#d7b76a] bg-[#d7b76a] text-[#111516]" : "border-white/15 text-white/55 hover:border-white/40 hover:text-white")}>
-                  {view.short}
-                </button>
-              ))}
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="text-[9px] tracking-[.13em] text-white/35">{CAMERA_VIEWS[activeView].label}</span>
-              <button type="button" onClick={() => setAutoRotate((value) => !value)} aria-pressed={autoRotate} className="border-b border-[#d7b76a]/60 pb-1 text-[9px] tracking-[.13em] text-[#d7b76a] hover:text-white">
-                {autoRotate ? "PAUSE ROTATION" : "AUTO ROTATION"}
-              </button>
-            </div>
-          </div>
+          <p className="hidden max-w-[190px] pb-2 text-right text-[10px] leading-6 tracking-[.08em] text-white/40 md:block">
+            A machine is more than its silhouette. Discover how every element finds its place.
+          </p>
         </div>
-        <div className="pointer-events-none absolute right-5 top-[42%] hidden -rotate-90 text-[8px] tracking-[.35em] text-white/20 xl:block">SCROLL TO EXPLORE</div>
+        <div className="relative z-10 mx-auto mt-8 flex w-full max-w-[1500px] items-center justify-between border-t border-white/10 pt-4 text-[9px] tracking-[.16em] text-white/40">
+          <span>01 / EXPLODED VIEW</span>
+          <span className="text-[#d7b76a]">{status === "ready" ? "3D MODEL LOADED" : status === "error" ? "SCENE ERROR" : "LOADING MODEL"}</span>
+        </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1500px] gap-12 px-5 py-24 sm:px-10 lg:grid-cols-[.8fr_1.2fr] lg:px-16 lg:py-32">
+      <section ref={stageRef} className="relative h-[260svh] border-y border-white/10">
+        <div className="sticky top-0 h-[100svh] min-h-[620px] overflow-hidden bg-[#090c0d]">
+          <div ref={mountRef} className="absolute inset-0" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,transparent_20%,rgba(5,8,9,.2)_72%,rgba(5,8,9,.72)_100%)]" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-between px-5 pt-6 sm:px-10 lg:px-16">
+            <div><p className="text-[9px] tracking-[.24em] text-[#d7b76a]">ASSEMBLY SEQUENCE</p><p className="mt-2 text-[10px] tracking-[.12em] text-white/45">SCROLL TO REASSEMBLE</p></div>
+            <div className="text-right"><p className="text-[9px] tracking-[.2em] text-white/35">COMPONENTS FOUND</p><p className="mt-1 text-lg tabular-nums text-[#d7b76a]">{matched.length.toString().padStart(2, "0")} <span className="text-xs text-white/30">/ 12</span></p></div>
+          </div>
+          <div className="pointer-events-none absolute inset-x-5 bottom-8 z-10 flex items-end justify-between sm:inset-x-10 lg:inset-x-16">
+            <div className="max-w-[260px]">
+              <p className="text-[9px] tracking-[.24em] text-[#d7b76a]">{progress < 0.18 ? "01 — DISASSEMBLED" : progress < 0.82 ? "02 — PRECISION ASSEMBLY" : "03 — COMPLETE"}</p>
+              <p className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-4xl">{progress < 0.18 ? "Every part. In its place." : progress < 0.82 ? "Form finds function." : "One complete vision."}</p>
+            </div>
+            <div className="w-[34%] max-w-[260px]">
+              <div className="mb-2 flex justify-between text-[8px] tracking-[.16em] text-white/40"><span>ASSEMBLY</span><span>{Math.round(progress * 100)}%</span></div>
+              <div className="h-px bg-white/20"><div className="h-px bg-[#d7b76a] transition-[width] duration-100" style={{ width: (progress * 100) + "%" }} /></div>
+            </div>
+          </div>
+          {status === "loading" && <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#090c0d]/70"><div className="text-center"><div className="mx-auto h-8 w-8 animate-spin rounded-full border border-white/15 border-t-[#d7b76a]" /><p className="mt-5 text-[9px] tracking-[.25em] text-white/55">PREPARING THE MACHINE</p></div></div>}
+          {status === "error" && <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#090c0d]/90 px-6 text-center"><div><p className="text-[10px] tracking-[.2em] text-[#d7b76a]">3D SCENE COULD NOT LOAD</p><p className="mt-3 max-w-lg text-xs leading-6 text-white/55">{modelError}</p><p className="mt-2 text-[10px] text-white/35">Periksa koneksi internet dan muat ulang halaman.</p></div></div>}
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-[1500px] gap-12 px-5 py-24 sm:px-10 lg:grid-cols-[.85fr_1.15fr] lg:px-16 lg:py-32">
         <div>
-          <p className="text-[9px] tracking-[.28em] text-[#d7b76a]">BEYOND THE SURFACE</p>
-          <h2 className="mt-5 max-w-xl text-5xl font-light leading-[.95] tracking-[-.055em] sm:text-7xl">A machine with <span className="font-serif italic text-[#d7b76a]">presence.</span></h2>
-          <p className="mt-7 max-w-md text-sm leading-7 text-white/45">Explore the design language from every angle. Move the camera, inspect the proportions and discover the details that give this machine its character.</p>
+          <p className="text-[9px] tracking-[.28em] text-[#d7b76a]">THE FINAL FORM</p>
+          <h2 className="mt-5 max-w-xl text-5xl font-light leading-[.95] tracking-[-.06em] sm:text-7xl">Precision in <span className="font-serif italic text-[#d7b76a]">every detail.</span></h2>
+          <p className="mt-7 max-w-md text-sm leading-7 text-white/45">The assembly resolves into one continuous silhouette. Scroll back up to separate the components and watch the sequence in reverse.</p>
+          <button onClick={jumpToAssembly} className="mt-8 inline-flex min-h-12 items-center border border-[#d7b76a]/55 px-6 text-[9px] tracking-[.18em] text-[#d7b76a] transition hover:bg-[#d7b76a] hover:text-[#101416]">REPLAY ASSEMBLY ↗</button>
         </div>
         <div className="border-t border-white/15">
-          {STORY.map((item) => (
-            <article key={item.number} className="grid grid-cols-[52px_1fr] gap-4 border-b border-white/15 py-7 sm:grid-cols-[72px_1fr] sm:py-9">
-              <span className="pt-1 font-serif text-lg italic text-[#d7b76a]">{item.number}</span>
-              <div><h3 className="text-2xl font-light tracking-[-.03em] sm:text-3xl">{item.title}</h3><p className="mt-3 max-w-lg text-xs leading-6 text-white/45">{item.text}</p></div>
-            </article>
-          ))}
+          {["WHEELS", "BODY PANELS", "AERODYNAMICS", "MECHANICAL", "INTERIOR"].map((group) => {
+            const parts = COMPONENTS.filter((part) => part.group === group);
+            return (
+              <div key={group} className="grid grid-cols-[110px_1fr] gap-4 border-b border-white/15 py-5 sm:grid-cols-[150px_1fr]">
+                <p className="pt-1 text-[8px] tracking-[.18em] text-[#d7b76a]">{group}</p>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {parts.map((part) => {
+                    const isFound = matched.includes(part.id);
+                    return <button key={part.id} onClick={() => setActivePart(activePart === part.id ? null : part.id)} className={"text-left text-[11px] transition " + (activePart === part.id ? "text-[#d7b76a]" : isFound ? "text-white/65 hover:text-white" : "text-white/25")} title={isFound ? "Component detected in model" : "Component name not detected in this model"}>{part.name}{isFound ? " ·" : " —"}</button>;
+                  })}
+                </div>
+              </div>
+            );
+          })}
+          {activePart && <p className="mt-4 text-[10px] leading-5 text-white/45">Selected: {COMPONENTS.find((part) => part.id === activePart)?.name}. Component highlighting is available after its mesh is confirmed in the model.</p>}
         </div>
       </section>
 
-      <section className="relative border-y border-white/10 bg-[#121718] px-5 py-16 sm:px-10 lg:px-16">
-        <div className="mx-auto flex max-w-[1500px] flex-col justify-between gap-8 sm:flex-row sm:items-end">
-          <div><p className="text-[9px] tracking-[.28em] text-[#d7b76a]">THE NEXT CHAPTER</p><h2 className="mt-4 text-4xl font-light tracking-[-.05em] sm:text-6xl">Discover your <span className="font-serif italic text-[#d7b76a]">own drive.</span></h2></div>
-          <a href="/shop" className="inline-flex min-h-12 items-center justify-center border border-[#d7b76a]/60 px-7 text-[9px] font-semibold tracking-[.18em] text-[#d7b76a] transition hover:bg-[#d7b76a] hover:text-[#111516]">EXPLORE COLLECTION ↗</a>
-        </div>
-      </section>
-
-      <footer className="flex flex-wrap items-center justify-between gap-4 px-5 py-7 text-[8px] tracking-[.16em] text-white/30 sm:px-10 lg:px-16">
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-7 text-[8px] tracking-[.16em] text-white/30 sm:px-10 lg:px-16">
         <span>PRESTIGE CROWN · DRIVE YOUR PRESTIGE</span>
-        <span>3D DESIGN STUDY · REFERENCE MODEL BY TEVY · CC0 1.0</span>
+        <span>INTERACTIVE 3D ASSEMBLY STUDY · REFERENCE MODEL BY TEVY · CC0 1.0</span>
       </footer>
     </main>
   );
