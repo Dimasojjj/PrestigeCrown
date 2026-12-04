@@ -31,13 +31,26 @@ export default function ThreeDScenePage() {
     let pointerY = 0;
     let targetX = 0;
     let targetY = 0;
+    let dragging = false;
+    let lastPointerX = 0;
+    let dragRotation = 0;
     let ktx2Loader: any;
 
+    const onPointerDown = (event: PointerEvent) => {
+      dragging = true;
+      lastPointerX = event.clientX;
+      mountRef.current?.setPointerCapture?.(event.pointerId);
+    };
+    const onPointerUp = () => { dragging = false; };
     const onPointerMove = (event: PointerEvent) => {
       if (!mountRef.current) return;
       const rect = mountRef.current.getBoundingClientRect();
       targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
       targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (dragging) {
+        dragRotation += (event.clientX - lastPointerX) * 0.008;
+        lastPointerX = event.clientX;
+      }
     };
 
     const init = async () => {
@@ -63,7 +76,7 @@ export default function ThreeDScenePage() {
         scene.fog = new THREE.Fog("#080b0c", 13, 30);
 
         camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-        camera.position.set(7.8, 3.2, 8.8);
+        camera.position.set(7.0, 2.65, 8.0);
         camera.lookAt(0, 0, 0);
 
         renderer = new THREE.WebGLRenderer({
@@ -80,6 +93,10 @@ export default function ThreeDScenePage() {
         renderer.domElement.className = "block h-full w-full";
         renderer.domElement.setAttribute("aria-label", "Interactive 3D luxury sports car");
         mountRef.current.appendChild(renderer.domElement);
+        mountRef.current.addEventListener("pointerdown", onPointerDown);
+        mountRef.current.addEventListener("pointerup", onPointerUp);
+        mountRef.current.addEventListener("pointercancel", onPointerUp);
+        mountRef.current.addEventListener("pointerleave", onPointerUp);
         mountRef.current.addEventListener("pointermove", onPointerMove, { passive: true });
 
         scene.add(new THREE.HemisphereLight(0xcbd4d7, 0x101416, 2.25));
@@ -106,6 +123,35 @@ export default function ThreeDScenePage() {
         floor.receiveShadow = true;
         scene.add(floor);
 
+        // Architectural studio shell: restrained dark surfaces and precise light lines.
+        const wallMaterial = new THREE.MeshStandardMaterial({ color: "#101617", roughness: 0.72, metalness: 0.24 });
+        const rearWall = new THREE.Mesh(new THREE.PlaneGeometry(24, 9), wallMaterial);
+        rearWall.position.set(0, 3.2, -8.5);
+        scene.add(rearWall);
+        const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 9), wallMaterial);
+        leftWall.rotation.y = Math.PI / 2;
+        leftWall.position.set(-9, 3.2, 0);
+        scene.add(leftWall);
+        const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(18, 9), wallMaterial);
+        rightWall.rotation.y = -Math.PI / 2;
+        rightWall.position.set(9, 3.2, 0);
+        scene.add(rightWall);
+
+        const makeLightBar = (width: number, height: number, depth: number, x: number, y: number, z: number, opacity = 0.72) => {
+          const bar = new THREE.Mesh(
+            new THREE.BoxGeometry(width, height, depth),
+            new THREE.MeshBasicMaterial({ color: "#f1dfbd", transparent: true, opacity })
+          );
+          bar.position.set(x, y, z);
+          scene.add(bar);
+          return bar;
+        };
+        makeLightBar(12, 0.025, 0.055, 0, 7.45, -5.8, 0.62);
+        makeLightBar(0.035, 5.8, 0.06, -7.8, 2.7, -5.4, 0.5);
+        makeLightBar(0.035, 5.8, 0.06, 7.8, 2.7, -5.4, 0.5);
+        makeLightBar(7.5, 0.018, 0.045, -4.4, 5.9, -2.8, 0.4);
+        makeLightBar(7.5, 0.018, 0.045, 4.4, 5.9, -2.8, 0.4);
+
         const halo = new THREE.Mesh(
           new THREE.TorusGeometry(4.2, 0.012, 8, 180),
           new THREE.MeshBasicMaterial({ color: "#a88a50", transparent: true, opacity: 0.42 })
@@ -130,7 +176,7 @@ export default function ThreeDScenePage() {
         car.position.sub(center);
         car.position.y -= 0.18;
         const maxDimension = Math.max(size.x, size.y, size.z);
-        const scale = 6.8 / Math.max(maxDimension, 0.001);
+        const scale = 8.0 / Math.max(maxDimension, 0.001);
         car.scale.setScalar(scale);
         car.traverse((object: any) => {
           if (object.isMesh) {
@@ -166,10 +212,10 @@ export default function ThreeDScenePage() {
           pointerY += (targetY - pointerY) * 0.035;
           const time = performance.now() * 0.00012;
           if (car) {
-            car.rotation.y = (reduceMotion ? 0.12 : time * 0.48) + pointerX * 0.16;
-            car.rotation.x = -pointerY * 0.025;
+            car.rotation.y = (reduceMotion ? 0.12 : time * 0.22) + pointerX * 0.08 + dragRotation;
+            car.rotation.x = -pointerY * 0.018;
           }
-          camera.position.y += ((3.0 - pointerY * 0.28) - camera.position.y) * 0.025;
+          camera.position.y += ((2.55 - pointerY * 0.18) - camera.position.y) * 0.025;
           camera.lookAt(0, -0.1, 0);
           renderer.render(scene, camera);
         };
@@ -188,7 +234,13 @@ export default function ThreeDScenePage() {
       disposed = true;
       window.cancelAnimationFrame(frame);
       resizeObserver?.disconnect();
-      if (mountRef.current) mountRef.current.removeEventListener("pointermove", onPointerMove);
+      if (mountRef.current) {
+        mountRef.current.removeEventListener("pointerdown", onPointerDown);
+        mountRef.current.removeEventListener("pointerup", onPointerUp);
+        mountRef.current.removeEventListener("pointercancel", onPointerUp);
+        mountRef.current.removeEventListener("pointerleave", onPointerUp);
+        mountRef.current.removeEventListener("pointermove", onPointerMove);
+      }
       if (renderer) {
         renderer.dispose();
         renderer.domElement.remove();
@@ -263,8 +315,8 @@ export default function ThreeDScenePage() {
               <button onClick={exploreCollection} className="pointer-events-auto mt-8 inline-flex items-center gap-5 border-b border-[#d7b76a]/70 pb-3 text-[9px] tracking-[.2em] text-[#e5d6b6] transition hover:gap-8">EXPLORE THE EXPERIENCE <span>↗</span></button>
             </div>
             <div className="hidden pb-2 text-right md:block">
-              <p className="text-[8px] tracking-[.24em] text-white/35">MOVE YOUR POINTER</p>
-              <p className="mt-2 text-[9px] tracking-[.16em] text-white/60">TO EXPLORE THE FORM</p>
+              <p className="text-[8px] tracking-[.24em] text-white/35">INTERACTIVE 3D DISPLAY</p>
+              <p className="mt-2 text-[9px] tracking-[.16em] text-white/60">DRAG TO EXPLORE THE FORM</p>
               <div className="ml-auto mt-5 h-px w-20 bg-[#d7b76a]/70" />
             </div>
           </div>
