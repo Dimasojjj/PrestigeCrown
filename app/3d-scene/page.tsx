@@ -59,9 +59,7 @@ export default function ThreeDScenePage() {
           document.head.appendChild(importMap);
         }
 
-        // @ts-expect-error Browser-native ESM imports are intentionally loaded from the CDN.
         THREE = await import(/* webpackIgnore: true */ THREE_URL);
-        // @ts-expect-error Browser-native ESM imports are intentionally loaded from the CDN.
         const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
           import(/* webpackIgnore: true */ LOADER_URL),
           import(/* webpackIgnore: true */ MESHOPT_URL),
