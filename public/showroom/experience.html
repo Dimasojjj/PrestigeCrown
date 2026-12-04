@@ -10,7 +10,8 @@
 #hud{position:absolute;inset:0;pointer-events:none}.panel{position:absolute;background:rgba(10,14,15,.76);border:1px solid rgba(220,198,153,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 15px}
 #brand{top:17px;left:17px}#brand b{font-size:10px;letter-spacing:.22em;color:#d2b77c}#brand span{display:block;font-size:8px;color:#a9aeaa;margin-top:5px;letter-spacing:.16em}
 #help{left:17px;bottom:17px;max-width:295px;font-size:9px;line-height:1.9;color:#d7d8d3}#help strong{color:#d2b77c;font-weight:600}
-#count{right:17px;bottom:17px;font-size:9px;letter-spacing:.14em;color:#d7d8d3}\n#paging{position:absolute;right:17px;bottom:43px;display:none;align-items:center;gap:8px;pointer-events:auto}#paging button{border:1px solid rgba(220,198,153,.35);background:rgba(10,14,15,.78);color:#e8e3d8;padding:8px 11px;font-size:8px;letter-spacing:.12em;cursor:pointer}#paging button:disabled{opacity:.3;cursor:default}#pageLabel{min-width:72px;text-align:center;font-size:8px;letter-spacing:.12em;color:#d7d8d3}
+#count{right:17px;bottom:17px;font-size:9px;letter-spacing:.14em;color:#d7d8d3}
+#paging{position:absolute;right:17px;bottom:43px;display:none;align-items:center;gap:8px;pointer-events:auto}#paging button{border:1px solid rgba(220,198,153,.35);background:rgba(10,14,15,.78);color:#e8e3d8;padding:8px 11px;font-size:8px;letter-spacing:.12em;cursor:pointer}#paging button:disabled{opacity:.3;cursor:default}#pageLabel{min-width:72px;text-align:center;font-size:8px;letter-spacing:.12em;color:#d7d8d3}
 #fullscreen{position:absolute;right:17px;top:78px;pointer-events:auto;border:1px solid rgba(220,198,153,.35);background:rgba(10,14,15,.72);color:#e8e3d8;padding:10px 13px;font-size:8px;letter-spacing:.14em;cursor:pointer}
 #fullscreen:hover{border-color:#c5a66a;color:#d2b77c}
 #selected{right:17px;top:17px;max-width:250px;min-width:190px;display:none;pointer-events:auto}#selected small{font-size:8px;letter-spacing:.2em;color:#c5a66a}#selected b{display:block;font-size:17px;font-weight:400;margin-top:7px}#selectedMeta{display:block;margin-top:5px;color:#aeb4af;font-size:8px;letter-spacing:.1em;line-height:1.6}#selected button{margin-top:11px;background:#c5a66a;border:1px solid #c5a66a;color:#101416;padding:10px 12px;font-size:8px;font-weight:bold;letter-spacing:.12em;cursor:pointer}
@@ -65,7 +66,7 @@ const positions=[];for(let row=0;row<3;row++){for(let col=0;col<4;col++){positio
 for(const p of positions){const platform=new THREE.Mesh(new THREE.CylinderGeometry(3.05,3.15,.2,64),material(0x343638,.28,.42));platform.position.set(p.x,.13,p.z);platform.receiveShadow=true;platform.castShadow=true;scene.add(platform);const ring=new THREE.Mesh(new THREE.TorusGeometry(2.93,.025,8,80),gold);ring.rotation.x=Math.PI/2;ring.position.set(p.x,.245,p.z);scene.add(ring);const glow=new THREE.PointLight(0xc5a66a,2.5,7);glow.position.set(p.x,1.2,p.z);scene.add(glow)}
 // Gallery zones are marked subtly on the floor.
 function floorLabel(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');g.fillStyle='#c5a66a';g.font='24px Arial';g.textAlign='center';g.letterSpacing='8px';g.fillText(text,256,58);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(5.8,1.05),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,.025,z);scene.add(m)}
-floorLabel('SPORT & PERFORMANCE',-12,15);floorLabel('THE COLLECTION',0,15);floorLabel('GRAND TOURING',12,15);
+floorLabel('SPORT & PERFORMANCE',-12,15);floorLabel('THE COLLECTION',0,15);floorLabel('GRAND TOURING',12,15);floorLabel('LUXURY COLLECTION',-12,-15);
  // Architectural wall rhythm: recessed panels, vertical fins and illuminated portals.
  for(const side of [-1,1]){
    for(const z of [-15,-5,5,15]){
@@ -84,6 +85,35 @@ floorLabel('SPORT & PERFORMANCE',-12,15);floorLabel('THE COLLECTION',0,15);floor
    addBox(7.2,.18,.32,x+(x<0?3.5:-3.5),5.55,4.2,gold);
    addBox(7.2,.18,.32,x+(x<0?3.5:-3.5),5.55,-5.8,gold);
  }
+// Concierge arrival lounge: a low reception desk, illuminated service marker and waiting seats.
+const deskGroup=new THREE.Group();scene.add(deskGroup);
+addBox(4.8,1.05,1.35,-16.1,.62,15.3,charcoal,deskGroup);
+addBox(4.65,.08,1.28,-16.1,1.2,15.3,gold,deskGroup);
+addBox(3.9,.62,.08,-16.1,.48,14.6,ivory,deskGroup);
+addBox(1.15,.12,.72,-16.1,1.31,15.25,black,deskGroup);
+const deskGlow=new THREE.PointLight(0xd8b779,2.2,5);deskGlow.position.set(-16.1,2.1,15.2);scene.add(deskGlow);
+const conciergeCanvas=document.createElement('canvas');conciergeCanvas.width=512;conciergeCanvas.height=128;const cc=conciergeCanvas.getContext('2d');cc.fillStyle='#151a1b';cc.fillRect(0,0,512,128);cc.fillStyle='#d7bd86';cc.textAlign='center';cc.font='26px Arial';cc.fillText('CONCIERGE',256,76);const conciergeTex=new THREE.CanvasTexture(conciergeCanvas);conciergeTex.colorSpace=THREE.SRGBColorSpace;const conciergeSign=new THREE.Mesh(new THREE.PlaneGeometry(2.7,.68),new THREE.MeshBasicMaterial({map:conciergeTex,transparent:true}));conciergeSign.position.set(-16.1,2.25,14.95);scene.add(conciergeSign);
+function addLoungeSeat(x,z,rotation=0){
+ const group=new THREE.Group();group.position.set(x,0,z);group.rotation.y=rotation;scene.add(group);
+ addBox(2.25,.42,1.05,0,.52,0,material(0x393a36,.82,.02),group);
+ addBox(2.25,.95,.22,0,.98,-.43,material(0x292e2d,.78,.02),group);
+ for(const lx of [-.88,.88])for(const lz of [-.34,.34])addBox(.09,.5,.09,lx,.25,lz,gold,group);
+}
+addLoungeSeat(15.7,15.2,Math.PI);addLoungeSeat(15.7,11.9,Math.PI);
+addBox(1.5,.32,1.15,15.7,.17,13.5,material(0x282e2e,.25,.5));
+const loungeGlow=new THREE.PointLight(0xd8b779,1.8,7);loungeGlow.position.set(15.7,2.4,13.8);scene.add(loungeGlow);
+// Tall glass-like wall insets add depth without closing the side circulation lanes.
+const glassMat=new THREE.MeshPhysicalMaterial({color:0x82949a,roughness:.16,metalness:.24,transparent:true,opacity:.19,clearcoat:.8});
+for(const side of [-1,1]){
+ for(const z of [-10,0,10]){
+  const pane=new THREE.Mesh(new THREE.PlaneGeometry(4.8,3.65),glassMat);
+  pane.rotation.y=side*Math.PI/2;pane.position.set(side*20.66,5.15,z);scene.add(pane);
+  addBox(.07,3.9,.08,side*20.55,5.15,z-2.45,gold);
+  addBox(.07,3.9,.08,side*20.55,5.15,z+2.45,gold);
+  addBox(.08,.08,4.9,side*20.55,3.2,z,ivory);
+  addBox(.08,.08,4.9,side*20.55,7.1,z,ivory);
+ }
+}
 const loader=new GLTFLoader(),clickable=[],loadedModels=new Set(),displayGroup=new THREE.Group();scene.add(displayGroup);let selected=null,vehicleTotal=0,allVehicles=[],pageIndex=0,displayGeneration=0;
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 function addVehicle(v,index,generation){
