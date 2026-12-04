@@ -22,7 +22,7 @@ canvas{display:block;width:100%;height:100%;outline:0}
 #selected small{font-size:9px;letter-spacing:.18em;color:#c5a66a}
 #selected b{display:block;font-size:18px;font-weight:400;margin-top:8px}
 #selected button{margin-top:12px;background:transparent;border:1px solid #c5a66a;color:#f3f0e8;padding:9px 12px;font-size:9px;letter-spacing:.1em;cursor:pointer}
-#count{position:absolute;right:18px;bottom:18px;font-size:9px;letter-spacing:.12em;color:#ddd}
+#count{position:absolute;right:18px;bottom:18px;font-size:9px;letter-spacing:.12em;color:#ddd}\n#crosshair{position:absolute;left:50%;top:50%;width:8px;height:8px;border:1px solid rgba(235,220,190,.8);border-radius:50%;transform:translate(-50%,-50%);opacity:.55}
 @media(max-width:600px){#help{max-width:220px;font-size:9px}#selected{top:auto;bottom:86px;right:12px;max-width:190px}#brand{top:12px;left:12px}#help{left:12px;bottom:12px}}
 </style>
 </head>
@@ -32,7 +32,7 @@ canvas{display:block;width:100%;height:100%;outline:0}
  <div id="brand" class="panel"><b>PRESTIGE CROWN</b><span>VIRTUAL SHOWROOM · FIRST PERSON</span></div>
  <div id="help" class="panel"><strong>W A S D</strong> Move &nbsp;·&nbsp; <strong>MOUSE</strong> Look around<br><strong>CLICK</strong> a vehicle to inspect<br><strong>ESC</strong> Release the view</div>
  <div id="selected" class="panel"><small>SELECTED VEHICLE</small><b id="selectedName"></b><button id="details">VIEW VEHICLE DETAILS ↗</button></div>
- <div id="count">LOADING VEHICLES</div>
+ <div id="count">LOADING VEHICLES</div><div id="crosshair" aria-hidden="true"></div>
  <div id="enter"><div><button id="enterButton">ENTER SHOWROOM</button><p>Use a mouse and keyboard for the full experience</p></div></div>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
@@ -68,7 +68,7 @@ button.onclick=()=>renderer.domElement.requestPointerLock();
 document.addEventListener('pointerlockchange',()=>{enter.style.display=document.pointerLockElement===renderer.domElement?'none':'grid'});
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement!==renderer.domElement)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0018;pitch=Math.max(-1.1,Math.min(1.1,pitch))});
 document.addEventListener('keydown',e=>{keys[e.code]=true});document.addEventListener('keyup',e=>{keys[e.code]=false});
-renderer.domElement.addEventListener('click',e=>{if(document.pointerLockElement===renderer.domElement)return;const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.vehicle)o=o.parent;if(o?.userData.vehicle)sendSelection(o.userData.vehicle)}});
+renderer.domElement.addEventListener('click',e=>{if(document.pointerLockElement===renderer.domElement){pointer.set(0,0)}else{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1}raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.vehicle)o=o.parent;if(o?.userData.vehicle)sendSelection(o.userData.vehicle)}});
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const speed=keys.ShiftLeft?8:4.2;if(keys.KeyW||keys.ArrowUp)camera.position.addScaledVector(forward,speed*dt);if(keys.KeyS||keys.ArrowDown)camera.position.addScaledVector(forward,-speed*dt);if(keys.KeyD||keys.ArrowRight)camera.position.addScaledVector(right,speed*dt);if(keys.KeyA||keys.ArrowLeft)camera.position.addScaledVector(right,-speed*dt);camera.position.x=THREE.MathUtils.clamp(camera.position.x,-15.5,15.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-13.5,13.5);camera.position.y=1.7;renderer.render(scene,camera)}animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 document.getElementById('loading').style.display='none';
