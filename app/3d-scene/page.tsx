@@ -247,7 +247,7 @@ export default function ThreeDScenePage() {
         });
         addEnginePart("ENGINE_COVER_RIGHT", 0.23, 0.27, [1.05, 0.55, 0], (g) => {
           addEngineBox(g, [0.22, 0.09, 0.79], [0.30, 0.37, 0], engineRed);
-          for (let i = 0; i < 6; i++) addEngineBox(g, [0.12, 0.025, 0.075], [0.30, 0.425, -0.30 + i * 0.12], engineGold, 0.01);
+          for (let i = 0; i < 6; i++) addEngineBox(g, [0.12, 0.025, 0.075], [0.30, 0.425, -0.30 + i * 0.12], engineGold);
         });
         addEnginePart("ENGINE_INTAKE", 0.27, 0.31, [0, 1.0, 0], (g) => {
           addEngineBox(g, [0.27, 0.15, 0.62], [0, 0.43, 0], engineAccent);
