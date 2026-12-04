@@ -81,7 +81,7 @@ export default function AuctionSettlementsPage() {
           </p>
         </header>
 
-        <div className="mb-6 border border-[#2457C5]/20 bg-[#2457C5]/[0.06] p-5">
+        <div className="mb-6 border border-[#8B6828]/20 bg-[#8B6828]/[0.06] p-5">
           <p className="text-[10px] font-semibold tracking-[0.2em] text-[#946B24]">
             INFORMASI STATUS
           </p>
@@ -123,7 +123,7 @@ export default function AuctionSettlementsPage() {
                     </p>
                     <p className="mt-1 text-[9px] text-[#7A8496]">{item.auction_id}</p>
                   </div>
-                  <span className="border border-[#2457C5]/25 bg-[#2457C5]/10 px-3 py-2 text-[9px] tracking-wider text-[#946B24]">
+                  <span className="border border-[#8B6828]/25 bg-[#8B6828]/10 px-3 py-2 text-[9px] tracking-wider text-[#946B24]">
                     {item.status === "awaiting_admin_record" ? "AWAITING ADMIN" : item.status.toUpperCase()}
                   </span>
                 </div>
@@ -165,13 +165,13 @@ export default function AuctionSettlementsPage() {
                 <div className="mt-5 flex flex-wrap gap-3 border-t border-[#E5EAF1] pt-5">
                   <Link
                     href="/auctions/follow-up"
-                    className="inline-flex items-center justify-center border border-[#2457C5] bg-[#2457C5] px-5 py-3 text-[9px] font-semibold tracking-[0.16em] text-white transition hover:bg-transparent hover:text-[#946B24]"
+                    className="inline-flex items-center justify-center border border-[#8B6828] bg-[#8B6828] px-5 py-3 text-[9px] font-semibold tracking-[0.16em] text-white transition hover:bg-transparent hover:text-[#946B24]"
                   >
                     VIEW SETTLEMENT PROGRESS →
                   </Link>
                   <Link
                     href="/account/concierge"
-                    className="inline-flex items-center justify-center border border-[#DCE2EC] px-5 py-3 text-[9px] tracking-[0.16em] text-[#344054] transition hover:border-[#2457C5] hover:text-[#946B24]"
+                    className="inline-flex items-center justify-center border border-[#DCE2EC] px-5 py-3 text-[9px] tracking-[0.16em] text-[#344054] transition hover:border-[#8B6828] hover:text-[#946B24]"
                   >
                     CONTACT CONCIERGE
                   </Link>
