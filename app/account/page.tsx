@@ -298,7 +298,7 @@ export default function CustomerAccountPage() {
             </p>
 
             <h1 className="text-[clamp(2rem,5vw,3.8rem)] font-light tracking-[-0.045em]">
-              SELAMAT DATANG,
+              WELCOME,
               <br />
               <span className="text-[#A77B2E]">
                 {profile.full_name.toUpperCase()}
@@ -356,6 +356,27 @@ export default function CustomerAccountPage() {
             </div>
           </div>
 
+          <section className="mb-8 border border-[#E3D5B7] bg-[#FBF8F0] p-6 sm:p-8">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <p className="text-[9px] font-semibold tracking-[0.3em] text-[#A77B2E]">AUCTION PARTICIPANT ACCESS</p>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                  <h2 className="text-xl font-light tracking-wide">Participant verification</h2>
+                  <span className={`text-[9px] font-semibold tracking-[0.16em] ${auctionStatusConfig.color}`}>{auctionStatusConfig.title}</span>
+                </div>
+                <p className="mt-3 max-w-2xl text-xs leading-6 text-[#657087]">{auctionStatusConfig.description}</p>
+                {auctionAdminNote && (
+                  <div className="mt-4 border-l-2 border-[#C5A66A] pl-4">
+                    <p className="text-[9px] font-semibold tracking-[0.18em] text-[#946B24]">ADMINISTRATOR FEEDBACK</p>
+                    <p className="mt-2 whitespace-pre-wrap text-xs leading-6 text-[#657087]">{auctionAdminNote}</p>
+                  </div>
+                )}
+              </div>
+              <Link href={auctionActionHref} className="inline-flex min-h-11 shrink-0 items-center justify-center border border-[#A77B2E] px-5 py-3 text-[9px] font-semibold tracking-[0.18em] text-[#8B6828] transition hover:bg-[#8B6828] hover:text-white">
+                {auctionStatusConfig.action}<span className="ml-4 text-base" aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </section>
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
             <section className="border border-[#E3E8F0] bg-white p-7 sm:p-9">
               <div className="mb-8 flex items-center justify-between">
