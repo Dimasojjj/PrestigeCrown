@@ -18,7 +18,7 @@ const journey = [
     title: "Discover",
     statement: "Start with the car that speaks to you.",
     description:
-      "Explore a considered collection of pre-owned vehicles. Clear photographs, useful specifications, and vehicle details help you narrow the field without the noise.",
+      "Explore a curated collection of vehicles. Clear photographs, useful specifications, and vehicle details help you narrow the field without the noise.",
     detail: "THE COLLECTION",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=88",
@@ -161,7 +161,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <div className="pc-experience-selector mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" role="tablist" aria-label="Tahapan Experience">
+          <div className="pc-experience-selector mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" role="tablist" aria-label="Experience journey stages">
             {journey.map((step, index) => (
               <button
                 key={step.id}
@@ -307,7 +307,7 @@ export default function ServicesPage() {
               <span className="block">starts with a conversation.</span>
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-7 text-[#626B70]">
-              Explore the collection, then continue in Concierge. Once you and the team agree on the next step, your purchase and down-payment details or test-drive appointment are managed in the relevant workflow.
+              Explore the collection, then continue in Concierge. Once you and the team agree on the next step, purchase and down-payment details or a test-drive appointment are handled in the dedicated workflow.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:min-w-[230px]">
