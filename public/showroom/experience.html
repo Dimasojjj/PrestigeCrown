@@ -85,6 +85,30 @@ floorLabel('SPORT & PERFORMANCE',-12,15);floorLabel('THE COLLECTION',0,15);floor
    addBox(7.2,.18,.32,x+(x<0?3.5:-3.5),5.55,4.2,gold);
    addBox(7.2,.18,.32,x+(x<0?3.5:-3.5),5.55,-5.8,gold);
  }
+// Signature arrival portal and a restrained central lighting sculpture.
+addBox(.32,7.1,.42,-6.2,3.55,19.72,gold);
+addBox(.32,7.1,.42,6.2,3.55,19.72,gold);
+addBox(12.7,.34,.42,0,7.08,19.72,gold);
+addBox(11.9,.08,.18,0,6.83,19.48,ivory);
+addBox(8,.035,7.8,0,.035,15.8,material(0x34302a,.22,.62));
+for(const x of [-4.8,4.8]){const strip=new THREE.Mesh(new THREE.BoxGeometry(.045,5.8,.055),material(0xd8bd86,.24,.7,{emissive:0x6d542b,emissiveIntensity:.6}));strip.position.set(x,4.7,19.45);scene.add(strip)}
+function addPendant(x,z){
+ const cable= new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,1.5,8),black);cable.position.set(x,8.35,z);scene.add(cable);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.35,.055,10,80),gold);ring.rotation.x=Math.PI/2;ring.position.set(x,7.55,z);scene.add(ring);
+ const inner=new THREE.Mesh(new THREE.TorusGeometry(.92,.025,8,64),ivory);inner.rotation.x=Math.PI/2;inner.position.set(x,7.53,z);scene.add(inner);
+ const lamp=new THREE.PointLight(0xffdca4,3.2,9);lamp.position.set(x,7.2,z);scene.add(lamp);
+}
+addPendant(-15,15);addPendant(15,14);
+function addIndoorPlant(x,z){
+ const potMat=material(0x242a29,.35,.42),leafMat=material(0x354b40,.82,.02);
+ const pot=new THREE.Mesh(new THREE.CylinderGeometry(.34,.26,.62,20),potMat);pot.position.set(x,.31,z);scene.add(pot);
+ for(let i=0;i<7;i++){
+  const angle=i*Math.PI*2/7,leaf=new THREE.Mesh(new THREE.ConeGeometry(.18,1.65,8),leafMat);
+  leaf.position.set(x+Math.cos(angle)*.3,1.12,z+Math.sin(angle)*.3);leaf.rotation.z=Math.cos(angle)*-.35;leaf.rotation.x=Math.sin(angle)*.35;scene.add(leaf);
+ }
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,1.5,8),material(0x5a4934,.8,.02));stem.position.set(x,1.03,z);scene.add(stem);
+}
+addIndoorPlant(-18.1,12.8);addIndoorPlant(-13.7,18.2);addIndoorPlant(18.1,12.5);addIndoorPlant(13.5,18.2);
 // Concierge arrival lounge: a low reception desk, illuminated service marker and waiting seats.
 const deskGroup=new THREE.Group();scene.add(deskGroup);
 addBox(4.8,1.05,1.35,-16.1,.62,15.3,charcoal,deskGroup);
