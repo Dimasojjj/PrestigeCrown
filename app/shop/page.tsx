@@ -289,12 +289,10 @@ function SectionEyebrow({
   );
 }
 
-function VehicleSkeleton({ index }: { index: number }) {
+function VehicleSkeleton() {
   return (
-    <div className={index === 0 ? "lg:col-span-2" : ""} aria-hidden="true">
-      <div className={`pc-skeleton pc-skeleton--light overflow-hidden ${
-        index === 0 ? "aspect-[16/8]" : "aspect-[16/10]"
-      }`} />
+    <div aria-hidden="true">
+      <div className="pc-skeleton pc-skeleton--light aspect-[16/10] overflow-hidden" />
       <div className="pc-skeleton pc-skeleton--light mt-5 h-2 w-24" />
       <div className="pc-skeleton pc-skeleton--light mt-4 h-6 w-3/4" />
       <div className="pc-skeleton pc-skeleton--light mt-3 h-3 w-1/3" />
@@ -1140,10 +1138,7 @@ export default function ShopPage() {
         {vehiclesLoading ? (
           <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
             {[0, 1, 2, 3, 4, 5].map((index) => (
-              <VehicleSkeleton
-                key={index}
-                index={index}
-              />
+              <VehicleSkeleton key={index} />
             ))}
           </div>
         ) : vehiclesError ? (
@@ -1293,17 +1288,10 @@ export default function ShopPage() {
 
                   <div className="flex items-start justify-between gap-4 pt-5">
                     <div className="min-w-0">
-                      <p className="text-[9px] font-semibold tracking-[.2em] text-[#C5A66A]">
+                      <p className="text-[10px] font-semibold tracking-[.18em] text-[#8C6D35]">
                         {car.brand}
                       </p>
-                      {featured && (
-                        <p className="mt-2 inline-flex items-center gap-2 text-[8px] font-semibold tracking-[.16em] text-[#8C6D35]">
-                          <span aria-hidden="true" className="h-px w-5 bg-[#C5A66A]" />
-                          CURATOR’S SELECTION
-                        </p>
-                      )}
-
-                      <h3 className="mt-2 text-xl font-medium leading-[1.08] tracking-[-.045em]">
+                      <h3 className="mt-2 min-h-[2.25em] text-xl font-medium leading-[1.08] tracking-[-.045em]">
                         {car.name}
                       </h3>
 
@@ -1314,7 +1302,7 @@ export default function ShopPage() {
                       </p>
                     </div>
 
-                    <p className="shrink-0 pt-1 text-right text-[11px] font-semibold tracking-[-.02em] md:text-xs">
+                    <p className="shrink-0 pt-1 text-right text-xs font-semibold tracking-[-.02em] md:text-sm">
                       {car.price}
                     </p>
                   </div>
@@ -1769,7 +1757,7 @@ export default function ShopPage() {
                           key={label}
                           className="border-b border-[#D9D5CA] py-3"
                         >
-                          <p className="text-[8px] tracking-[.14em] text-[#626B70]">
+                          <p className="text-[10px] tracking-[.1em] text-[#626B70]">
                             {label}
                           </p>
                           <p className="mt-1 text-xs font-medium">
