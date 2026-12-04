@@ -435,7 +435,7 @@ const loadData = useCallback(async (silent = false) => {
 
     <Link
       href="/account/register"
-      className="rounded-full bg-[#8B6828] px-5 py-3 text-[10px] tracking-[0.2em] text-white transition hover:bg-white"
+      className="rounded-full bg-[#8B6828] px-5 py-3 text-[10px] tracking-[0.2em] text-white transition hover:bg-[#73551F]"
     >
       CREATE ACCOUNT
     </Link>
@@ -915,7 +915,7 @@ const loadData = useCallback(async (silent = false) => {
                           onClick={() => setSelectedId(conversation.id)}
                           className={`w-full border-b border-[#E3E0D8] p-5 text-left transition ${
                             selectedId === conversation.id
-                              ? "border-l-2 border-l-[#C5A66A] bg-white/[0.05]"
+                              ? "border-l-2 border-l-[#C5A66A] bg-[#FBF8F0]"
                               : "hover:bg-white"
                           }`}
                         >
@@ -1044,13 +1044,13 @@ const loadData = useCallback(async (silent = false) => {
                           <button
                             type="submit"
                             disabled={!message.trim() || sending}
-                            className="rounded-xl bg-[#8B6828] px-5 py-4 text-xs font-semibold tracking-wider text-white transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                            className="rounded-xl bg-[#8B6828] px-5 py-4 text-xs font-semibold tracking-wider text-white transition hover:bg-[#73551F] disabled:cursor-not-allowed disabled:opacity-40"
                           >
                             {sending ? "..." : "SEND"}
                           </button>
                         </div>
 
-                        <p className="mt-3 text-right text-[9px] text-[#9AA4B5]">
+                        <p className="mt-3 text-right text-[9px] text-[#8490A3]">
                           {message.length}/3000 KARAKTER
                         </p>
                       </form>
