@@ -92,8 +92,6 @@ export default function VirtualShowroomPage() {
     () => activeCategory === "ALL MODELS" ? vehicles : vehicles.filter((vehicle) => vehicle.category.toUpperCase() === activeCategory),
     [vehicles, activeCategory]
   );
-  const activeVehicle = vehicles.find((vehicle) => vehicle.slug === activeSlug) || null;
-
   return (
     <main className="min-h-screen overflow-x-clip bg-[#101416] text-[#F3F0E8]">
       <SiteHeader />
