@@ -36,16 +36,16 @@ async function CustomerAuctionCenterContent() {
             <p className="text-[8px] font-semibold tracking-[0.22em] text-[#946B24]">ACCOUNT OVERVIEW</p>
             <p className="mt-3 text-sm font-light text-[#172033]">Auction records & assistance</p>
             <p className="mt-2 text-[10px] leading-5 text-[#778399]">Information shown here reflects your account records and the latest administrator updates.</p>
-            <Link href="/auctions" className="mt-5 inline-flex min-h-10 items-center border border-[#2457C5]/50 px-4 py-3 text-[8px] font-semibold tracking-[0.15em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-white">EXPLORE AUCTIONS ↗</Link>
+            <Link href="/auctions" className="mt-5 inline-flex min-h-10 items-center border border-[#8B6828]/50 px-4 py-3 text-[8px] font-semibold tracking-[0.15em] text-[#946B24] transition hover:bg-[#8B6828] hover:text-white">EXPLORE AUCTIONS ↗</Link>
           </aside>
         </header>
 
         <section className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 xl:gap-4">
           {sections.map((item, index) => (
-            <Link key={item.href} href={item.href} className={`group relative flex min-h-[220px] min-w-0 flex-col overflow-hidden border border-[#E3E8F0] bg-white p-5 transition duration-500 hover:-translate-y-1 hover:border-[#2457C5]/50 hover:bg-[#F8FAFD] sm:p-6 ${index === 0 ? "xl:col-span-2 xl:min-h-[250px]" : ""}`}>
+            <Link key={item.href} href={item.href} className={`group relative flex min-h-[220px] min-w-0 flex-col overflow-hidden border border-[#E3E8F0] bg-white p-5 transition duration-500 hover:-translate-y-1 hover:border-[#8B6828]/50 hover:bg-[#F8FAFD] sm:p-6 ${index === 0 ? "xl:col-span-2 xl:min-h-[250px]" : ""}`}>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-[8px] font-semibold tracking-[0.2em] text-[#946B24]">{item.eyebrow}</span>
-                <span className="flex h-9 w-9 items-center justify-center border border-[#E3E8F0] text-sm text-[#946B24] transition duration-300 group-hover:border-[#2457C5]/50 group-hover:bg-[#2457C5] group-hover:text-white">{item.mark}</span>
+                <span className="flex h-9 w-9 items-center justify-center border border-[#E3E8F0] text-sm text-[#946B24] transition duration-300 group-hover:border-[#8B6828]/50 group-hover:bg-[#8B6828] group-hover:text-white">{item.mark}</span>
               </div>
               <h2 className="mt-8 text-xl font-light tracking-[-0.025em] sm:text-2xl">{item.title}</h2>
               <p className="mt-3 max-w-md flex-1 text-[11px] leading-6 text-[#172033]/45 sm:text-xs">{item.description}</p>
@@ -59,7 +59,7 @@ async function CustomerAuctionCenterContent() {
 
         <footer className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#E3E8F0] pt-6">
           <p className="max-w-xl text-[10px] leading-5 text-[#8A94A7]">For questions about your records or status, contact Crown Concierge so our team can review the relevant details.</p>
-          <Link href="/account" className="inline-flex min-h-10 items-center border border-[#DCE2EC] px-5 py-3 text-[8px] font-semibold tracking-[0.15em] text-[#526078] transition hover:border-[#2457C5]/60 hover:text-[#172033]">ACCOUNT PROFILE ↗</Link>
+          <Link href="/account" className="inline-flex min-h-10 items-center border border-[#DCE2EC] px-5 py-3 text-[8px] font-semibold tracking-[0.15em] text-[#526078] transition hover:border-[#8B6828]/60 hover:text-[#172033]">ACCOUNT PROFILE ↗</Link>
         </footer>
       </div>
     </main>
@@ -71,16 +71,16 @@ function CustomerAuctionCenterSkeleton() {
   return (
     <main className="min-h-screen bg-[#F4F6FA] px-5 pb-14 pt-8 text-[#172033] sm:px-8 sm:pt-12 lg:px-14">
       <div className="mx-auto max-w-[1440px] animate-pulse">
-        <div className="h-3 w-32 bg-white/10" />
-        <div className="mt-12 h-14 max-w-xl bg-white/10" />
-        <div className="mt-5 h-4 max-w-2xl bg-white/5" />
+        <div className="h-3 w-32 bg-[#E8EDF5]" />
+        <div className="mt-12 h-14 max-w-xl bg-[#E8EDF5]" />
+        <div className="mt-5 h-4 max-w-2xl bg-[#EDF1F7]" />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {[1, 2, 3, 4, 5, 6].map((item) => (
             <div key={item} className="min-h-[220px] border border-[#E3E8F0] bg-white p-6">
-              <div className="h-3 w-24 bg-white/10" />
-              <div className="mt-12 h-6 w-2/3 bg-white/10" />
-              <div className="mt-5 h-3 w-full bg-white/5" />
-              <div className="mt-3 h-3 w-4/5 bg-white/5" />
+              <div className="h-3 w-24 bg-[#E8EDF5]" />
+              <div className="mt-12 h-6 w-2/3 bg-[#E8EDF5]" />
+              <div className="mt-5 h-3 w-full bg-[#EDF1F7]" />
+              <div className="mt-3 h-3 w-4/5 bg-[#EDF1F7]" />
             </div>
           ))}
         </div>
