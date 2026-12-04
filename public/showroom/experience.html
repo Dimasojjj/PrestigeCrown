@@ -154,7 +154,7 @@ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 function addVehicle(v,index,generation){
  if(loadedModels.has(v.slug))return;loadedModels.add(v.slug);
  const slot=positions[index],x=slot.x,z=slot.z;
- const baseY=slot.y||0;const plaque=addBox(1.8,.07,.48,x,baseY+.34,z+2.65,gold,displayGroup);
+ const baseY=(slot.y||0)+.23;const plaque=addBox(1.8,.07,.48,x,baseY+.34,z+2.65,gold,displayGroup);
  const nameCanvas=document.createElement('canvas');nameCanvas.width=512;nameCanvas.height=128;const c=nameCanvas.getContext('2d');c.fillStyle='#151a1b';c.fillRect(0,0,512,128);c.fillStyle='#d7bd86';c.textAlign='center';c.font='22px Arial';c.fillText(((v.brand?v.brand+' ':'')+(v.name||'PRESTIGE COLLECTION')).toUpperCase().slice(0,32),256,75);const tex=new THREE.CanvasTexture(nameCanvas);tex.colorSpace=THREE.SRGBColorSpace;const label=new THREE.Mesh(new THREE.PlaneGeometry(1.72,.43),new THREE.MeshBasicMaterial({map:tex}));label.position.set(x,baseY+.39,z+2.65);displayGroup.add(label);
  loader.load(v.modelUrl,gltf=>{
    if(generation!==displayGeneration){
@@ -178,7 +178,7 @@ function chooseVehicle(v){
  const slot=positions[index%positions.length],side=slot.x>8?-1:1;
  if(!inspectionMode)inspectionReturn={position:camera.position.clone(),yaw,pitch};
  inspectionMode=true;
- const destination=new THREE.Vector3(slot.x+side*4.15,(slot.y||0)+1.72,slot.z+3.65);
+ const destination=new THREE.Vector3(slot.x+side*4.15,(slot.y||0)+1.95,slot.z+3.65);
  const dx=slot.x-destination.x,dz=slot.z-destination.z;
  const desiredYaw=Math.atan2(-dx,-dz),targetYaw=yaw+Math.atan2(Math.sin(desiredYaw-yaw),Math.cos(desiredYaw-yaw));
  const targetPitch=.075;
