@@ -75,7 +75,7 @@ function addVehicle(v,index){
    const horizontal=Math.max(size.x,size.z)||1;const scale=Math.min(5.6/horizontal,2.5/(size.y||1));root.scale.setScalar(scale);root.position.set(x-center.x*scale,-bounds.min.y*scale,z-center.z*scale);
    root.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;if(node.material){const mats=Array.isArray(node.material)?node.material:[node.material];for(const m of mats){if('envMapIntensity'in m)m.envMapIntensity=1.15}}}});
    root.userData.vehicle=v;scene.add(root);clickable.push(root);
-   $('loadingText').textContent='Arranging '+(index+1)+' / '+vehicleTotal+' vehicles…';
+   if($('loadingText'))$('loadingText').textContent='Arranging '+(index+1)+' / '+vehicleTotal+' vehicles…';
  },undefined,error=>{console.warn('Showroom model failed:',v.name,error);});
 }
 function chooseVehicle(v){selected=v;$('selected').style.display='block';$('selectedName').textContent=v.name||'Selected vehicle';}
