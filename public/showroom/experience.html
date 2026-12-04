@@ -14,7 +14,7 @@
 #paging{position:absolute;right:17px;bottom:43px;display:none;align-items:center;gap:8px;pointer-events:auto}#paging button{border:1px solid rgba(220,198,153,.35);background:rgba(10,14,15,.78);color:#e8e3d8;padding:8px 11px;font-size:8px;letter-spacing:.12em;cursor:pointer}#paging button:disabled{opacity:.3;cursor:default}#pageLabel{min-width:72px;text-align:center;font-size:8px;letter-spacing:.12em;color:#d7d8d3}
 #fullscreen{position:absolute;right:17px;top:78px;pointer-events:auto;border:1px solid rgba(220,198,153,.35);background:rgba(10,14,15,.72);color:#e8e3d8;padding:10px 13px;font-size:8px;letter-spacing:.14em;cursor:pointer}
 #fullscreen:hover{border-color:#c5a66a;color:#d2b77c}
-#selected{right:17px;top:17px;max-width:250px;min-width:190px;display:none;pointer-events:auto}#selected small{font-size:8px;letter-spacing:.2em;color:#c5a66a}#selected b{display:block;font-size:17px;font-weight:400;margin-top:7px}#selectedMeta{display:block;margin-top:5px;color:#aeb4af;font-size:8px;letter-spacing:.1em;line-height:1.6}#selected button{margin-top:11px;background:#c5a66a;border:1px solid #c5a66a;color:#101416;padding:10px 12px;font-size:8px;font-weight:bold;letter-spacing:.12em;cursor:pointer}
+#selected{right:17px;top:17px;max-width:250px;min-width:190px;display:none;pointer-events:auto}#selected small{font-size:8px;letter-spacing:.2em;color:#c5a66a}#selected b{display:block;font-size:17px;font-weight:400;margin-top:7px}#selectedMeta{display:block;margin-top:5px;color:#aeb4af;font-size:8px;letter-spacing:.1em;line-height:1.6}#selected button{display:block;margin-top:9px;background:#c5a66a;border:1px solid #c5a66a;color:#101416;padding:10px 12px;font-size:8px;font-weight:bold;letter-spacing:.12em;cursor:pointer}#selected #returnWalk{background:transparent;border-color:rgba(220,198,153,.4);color:#e8e3d8}#selected #returnWalk:hover{border-color:#c5a66a;color:#d2b77c}
 #enter{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(10,14,15,.25),rgba(8,11,12,.72));pointer-events:auto}#enter .intro{max-width:420px;padding:28px;text-align:center}#enter small{font-size:9px;letter-spacing:.25em;color:#d2b77c}#enter h1{margin:14px 0 8px;font-size:clamp(30px,6vw,54px);font-weight:400;letter-spacing:-.06em}#enter p{margin:0 auto 20px;max-width:330px;font-size:11px;line-height:1.7;color:#c1c5c0}#enter button{border:1px solid #c5a66a;background:#c5a66a;color:#101416;padding:15px 23px;font-size:9px;font-weight:bold;letter-spacing:.18em;cursor:pointer}
 #crosshair{position:absolute;left:50%;top:50%;width:9px;height:9px;border:1px solid rgba(235,220,190,.85);border-radius:50%;transform:translate(-50%,-50%);opacity:.65}
 #touchControls{display:none;position:absolute;inset:0;pointer-events:none}#joystick{position:absolute;left:22px;bottom:25px;width:112px;height:112px;border:1px solid rgba(220,198,153,.5);border-radius:50%;background:rgba(10,14,15,.28);pointer-events:auto;touch-action:none}#stick{position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);border:1px solid #c5a66a;border-radius:50%;background:rgba(197,166,106,.35)}#lookPad{position:absolute;right:0;bottom:0;width:58%;height:58%;pointer-events:auto;touch-action:none}#mobileHint{position:absolute;right:15px;bottom:18px;max-width:135px;text-align:right;font-size:8px;line-height:1.6;color:#ddd;pointer-events:none}
@@ -27,7 +27,7 @@
 <div id="hud">
  <div id="brand" class="panel"><b>PRESTIGE CROWN</b><span>THE PRIVATE MOTOR GALLERY</span></div>
  <div id="help" class="panel"><strong>W A S D</strong> Move &nbsp;·&nbsp; <strong>MOUSE</strong> Look around<br><strong>CLICK / E</strong> Select a vehicle<br><strong>SHIFT</strong> Walk faster &nbsp;·&nbsp; <strong>ESC</strong> Release view</div>
- <div id="selected" class="panel"><small>VEHICLE SELECTED</small><b id="selectedName"></b><span id="selectedMeta"></span><button id="details">EXPLORE VEHICLE ↗</button></div>
+ <div id="selected" class="panel"><small>VEHICLE SELECTED</small><b id="selectedName"></b><span id="selectedMeta"></span><button id="details">EXPLORE VEHICLE ↗</button><button id="returnWalk" type="button">RETURN TO WALK</button></div>
  <div id="count">WAITING FOR COLLECTION</div><div id="paging"><button id="previousPage" type="button">← PREVIOUS</button><span id="pageLabel">01 / 01</span><button id="nextPage" type="button">NEXT →</button></div><button id="fullscreen" type="button">FULL SCREEN ↗</button><div id="crosshair" aria-hidden="true"></div>
  <div id="enter"><div class="intro"><small>AN IMMERSIVE AUTOMOTIVE EXPERIENCE</small><h1>Enter the<br>extraordinary.</h1><p>Explore the Prestige Crown collection in a private virtual gallery. Approach a vehicle and select it to discover more.</p><button id="enterButton">ENTER SHOWROOM</button></div></div>
  <div id="touchControls"><div id="joystick"><div id="stick"></div></div><div id="lookPad" aria-label="Drag to look around"></div><div id="mobileHint">MOVE · LEFT CONTROL<br>LOOK · DRAG RIGHT SIDE<br>TAP A VEHICLE TO SELECT</div></div>
@@ -133,8 +133,29 @@ function addVehicle(v,index,generation){
    if($('loadingText'))$('loadingText').textContent='Arranging '+(index+1)+' / '+vehicleTotal+' vehicles…';
  },undefined,error=>{console.warn('Showroom model failed:',v.name,error);});
 }
-function chooseVehicle(v){selected=v;$('selected').style.display='block';$('selectedName').textContent=v.name||'Selected vehicle';$('selectedMeta').textContent=[v.brand,v.category,v.year,v.condition].filter(Boolean).join(' · ');}
+let inspectionMode=false,inspectionReturn=null,cameraMove=null;
+function moveCameraTo(position,nextYaw,nextPitch){
+ cameraMove={from:camera.position.clone(),to:position.clone(),startYaw:yaw,endYaw:nextYaw,startPitch:pitch,endPitch:nextPitch,started:performance.now()};
+}
+function chooseVehicle(v){
+ selected=v;$('selected').style.display='block';$('selectedName').textContent=v.name||'Selected vehicle';$('selectedMeta').textContent=[v.brand,v.category,v.year,v.condition].filter(Boolean).join(' · ');
+ const index=allVehicles.findIndex(item=>item.slug===v.slug);if(index<0)return;
+ const slot=positions[index%positions.length],side=slot.x>8?-1:1;
+ if(!inspectionMode)inspectionReturn={position:camera.position.clone(),yaw,pitch};
+ inspectionMode=true;
+ const destination=new THREE.Vector3(slot.x+side*4.15,1.68,slot.z+3.65);
+ const dx=slot.x-destination.x,dz=slot.z-destination.z;
+ const targetYaw=Math.atan2(-dx,-dz);
+ const targetPitch=.075;
+ moveCameraTo(destination,targetYaw,targetPitch);
+}
 $('details').addEventListener('click',()=>{if(selected)parent.postMessage({type:'prestige-showroom-details',slug:selected.slug},location.origin)});
+$('returnWalk').addEventListener('click',()=>{
+ if(!inspectionReturn)return;
+ const destination=inspectionReturn;
+ moveCameraTo(destination.position,destination.yaw,destination.pitch);
+ inspectionMode=false;inspectionReturn=null;$('selected').style.display='none';
+});
 function pickAt(x,y){pointer.set(x,y);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(clickable,true);if(!hits.length)return;let node=hits[0].object;while(node&&!node.userData.vehicle)node=node.parent;if(node?.userData.vehicle){chooseVehicle(node.userData.vehicle);parent.postMessage({type:'prestige-showroom-select',slug:node.userData.vehicle.slug},location.origin)}}
 function clearDisplayedVehicles(){
  displayGeneration++;
@@ -170,8 +191,7 @@ addEventListener('message',event=>{
    if(index<0)return;
    const targetPage=Math.floor(index/positions.length);
    if(targetPage!==pageIndex){pageIndex=targetPage;renderVehiclePage()}
-   const slot=positions[index%positions.length],vehicle=allVehicles[index];
-   camera.position.set(slot.x,1.68,slot.z+4.7);yaw=0;pitch=0;
+   const vehicle=allVehicles[index];
    chooseVehicle(vehicle);
    parent.postMessage({type:'prestige-showroom-select',slug:vehicle.slug},location.origin);
  }
@@ -194,7 +214,7 @@ lookPad.addEventListener('pointermove',event=>{if(event.pointerId!==lookPointer)
 lookPad.addEventListener('pointerup',event=>{if(lookPointer!==null){const dx=event.clientX-lookStart.x,dy=event.clientY-lookStart.y;if(Math.hypot(dx,dy)<12){const rect=renderer.domElement.getBoundingClientRect();pickAt(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1)}}lookPointer=null});lookPad.addEventListener('pointercancel',()=>{lookPointer=null});
 renderer.domElement.addEventListener('pointerup',event=>{if(event.pointerType!=='touch')return;const rect=renderer.domElement.getBoundingClientRect();pickAt(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1)});
 const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let mx=0,my=0;if(keys.KeyW||keys.ArrowUp)my+=1;if(keys.KeyS||keys.ArrowDown)my-=1;if(keys.KeyD||keys.ArrowRight)mx+=1;if(keys.KeyA||keys.ArrowLeft)mx-=1;mx+=joy.x;my+=-joy.y;const len=Math.hypot(mx,my);if(len>1){mx/=len;my/=len}const speed=(keys.ShiftLeft?7:4.1)*(coarse?1.35:1);const next=camera.position.clone().addScaledVector(forward,my*speed*dt).addScaledVector(right,mx*speed*dt);next.x=THREE.MathUtils.clamp(next.x,-19.2,19.2);next.z=THREE.MathUtils.clamp(next.z,-19.2,19.2);let blocked=false;for(const slot of positions){if(Math.hypot(next.x-slot.x,next.z-slot.z)<2.35){blocked=true;break}}if(!blocked){camera.position.x=next.x;camera.position.z=next.z}camera.position.y=1.68;renderer.render(scene,camera)}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04);camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let mx=0,my=0;if(keys.KeyW||keys.ArrowUp)my+=1;if(keys.KeyS||keys.ArrowDown)my-=1;if(keys.KeyD||keys.ArrowRight)mx+=1;if(keys.KeyA||keys.ArrowLeft)mx-=1;mx+=joy.x;my+=-joy.y;const len=Math.hypot(mx,my);if(len>1){mx/=len;my/=len}if(cameraMove){const t=THREE.MathUtils.clamp((performance.now()-cameraMove.started)/720,0,1),ease=t*t*(3-2*t);camera.position.lerpVectors(cameraMove.from,cameraMove.to,ease);yaw=cameraMove.startYaw+(cameraMove.endYaw-cameraMove.startYaw)*ease;pitch=cameraMove.startPitch+(cameraMove.endPitch-cameraMove.startPitch)*ease;if(t>=1)cameraMove=null}if(!inspectionMode&&!cameraMove){const speed=(keys.ShiftLeft?7:4.1)*(coarse?1.35:1);const next=camera.position.clone().addScaledVector(forward,my*speed*dt).addScaledVector(right,mx*speed*dt);next.x=THREE.MathUtils.clamp(next.x,-19.2,19.2);next.z=THREE.MathUtils.clamp(next.z,-19.2,19.2);let blocked=false;for(const slot of positions){if(Math.hypot(next.x-slot.x,next.z-slot.z)<2.35){blocked=true;break}}if(!blocked){camera.position.x=next.x;camera.position.z=next.z}camera.position.y=1.68}renderer.render(scene,camera)}
 animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.6))});
 $('loading').classList.add('done');setTimeout(()=>$('loading').remove(),600);
