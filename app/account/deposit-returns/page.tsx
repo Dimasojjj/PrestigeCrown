@@ -41,7 +41,7 @@ function returnState(deposit: Deposit) {
   if (auction?.status === "ended" && !auction.customer_won && finalResult) {
     return { label: "AWAITING FOLLOW-UP", detail: "Hasil lelang sudah tersedia dan akun ini bukan pemenang. Status pengembalian belum diperbarui oleh Admin.", tone: "text-[#946200] border-amber-200/25" };
   }
-  if (auction?.customer_won) return { label: "TIDAK TERMASUK PENGEMBALIAN", detail: "Akun ini tercatat sebagai pemenang. Lihat menu Data Pelunasan untuk tindak lanjut pemenang.", tone: "text-[#946B24] border-[#2457C5]/25" };
+  if (auction?.customer_won) return { label: "TIDAK TERMASUK PENGEMBALIAN", detail: "Akun ini tercatat sebagai pemenang. Lihat menu Data Pelunasan untuk tindak lanjut pemenang.", tone: "text-[#946B24] border-[#8B6828]/25" };
   return { label: "FINAL RESULT NOT AVAILABLE", detail: "Status pengembalian akan ditampilkan setelah hasil lelang dan pemeriksaan Admin diperbarui.", tone: "text-[#667085] border-[#DCE2EC]" };
 }
 
@@ -118,7 +118,7 @@ export default function DepositReturnsPage() {
                     <p className="text-[9px] tracking-[0.18em] text-[#7A8496]">NOMINAL PADA CATATAN</p>
                     <p className="mt-2 text-xl font-light text-[#946B24]">{rupiah(item.amount)}</p>
                     <p className="mt-3 text-xs leading-6 text-[#667085]">{state.detail}</p>
-                    {item.payment_note && <p className="mt-4 border-l border-[#2457C5]/40 pl-3 text-xs leading-6 text-[#667085]">{item.payment_note}</p>}
+                    {item.payment_note && <p className="mt-4 border-l border-[#8B6828]/40 pl-3 text-xs leading-6 text-[#667085]">{item.payment_note}</p>}
                   </div>
                 </article>
               );
@@ -127,9 +127,9 @@ export default function DepositReturnsPage() {
         )}
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/auctions/deposits" className="border border-[#2457C5] px-5 py-3 text-[9px] tracking-[0.16em] text-[#946B24] hover:bg-[#2457C5] hover:text-[#172033]">DEPOSIT HISTORY →</Link>
-          <Link href="/account/auction-settlements" className="border border-[#DCE2EC] px-5 py-3 text-[9px] tracking-[0.16em] text-[#475467] hover:border-[#2457C5] hover:text-[#946B24]">SETTLEMENT DETAILS →</Link>
-          <Link href="/account/concierge" className="border border-[#2457C5] bg-[#2457C5] px-5 py-3 text-[9px] tracking-[0.16em] text-white hover:bg-transparent hover:text-[#946B24]">CONTACT CONCIERGE →</Link>
+          <Link href="/auctions/deposits" className="border border-[#8B6828] px-5 py-3 text-[9px] tracking-[0.16em] text-[#946B24] hover:bg-[#8B6828] hover:text-[#172033]">DEPOSIT HISTORY →</Link>
+          <Link href="/account/auction-settlements" className="border border-[#DCE2EC] px-5 py-3 text-[9px] tracking-[0.16em] text-[#475467] hover:border-[#8B6828] hover:text-[#946B24]">SETTLEMENT DETAILS →</Link>
+          <Link href="/account/concierge" className="border border-[#8B6828] bg-[#8B6828] px-5 py-3 text-[9px] tracking-[0.16em] text-white hover:bg-transparent hover:text-[#946B24]">CONTACT CONCIERGE →</Link>
         </div>
         <p className="mt-6 text-[9px] leading-5 text-[#7A8496]">Halaman ini menampilkan catatan status. Tidak ada transfer atau pengembalian dana yang diproses melalui halaman ini.</p>
       </div>
