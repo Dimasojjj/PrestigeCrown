@@ -129,9 +129,21 @@ function renderVehiclePage(){
 $('previousPage').addEventListener('click',()=>{if(pageIndex>0){pageIndex--;renderVehiclePage()}});
 $('nextPage').addEventListener('click',()=>{if(pageIndex<Math.ceil(allVehicles.length/positions.length)-1){pageIndex++;renderVehiclePage()}});
 addEventListener('message',event=>{
- if(event.origin!==location.origin||event.data?.type!=='prestige-showroom-vehicles'||!Array.isArray(event.data.vehicles))return;
- allVehicles=event.data.vehicles.filter(v=>v&&typeof v.modelUrl==='string'&&v.modelUrl.trim());
- vehicleTotal=allVehicles.length;pageIndex=0;renderVehiclePage();
+ if(event.origin!==location.origin)return;
+ if(event.data?.type==='prestige-showroom-vehicles'&&Array.isArray(event.data.vehicles)){
+   allVehicles=event.data.vehicles.filter(v=>v&&typeof v.modelUrl==='string'&&v.modelUrl.trim());
+   vehicleTotal=allVehicles.length;pageIndex=0;renderVehiclePage();return;
+ }
+ if(event.data?.type==='prestige-showroom-focus'&&typeof event.data.slug==='string'){
+   const index=allVehicles.findIndex(vehicle=>vehicle.slug===event.data.slug);
+   if(index<0)return;
+   const targetPage=Math.floor(index/positions.length);
+   if(targetPage!==pageIndex){pageIndex=targetPage;renderVehiclePage()}
+   const slot=positions[index%positions.length],vehicle=allVehicles[index];
+   camera.position.set(slot.x,1.68,slot.z+4.7);yaw=0;pitch=0;
+   chooseVehicle(vehicle);
+   parent.postMessage({type:'prestige-showroom-select',slug:vehicle.slug},location.origin);
+ }
 });
 let yaw=0,pitch=0,keys={},locked=false;const coarse=matchMedia('(pointer: coarse)').matches;const enter=$('enter'),touchControls=$('touchControls'),joystick=$('joystick'),stick=$('stick'),lookPad=$('lookPad');
 $('enterButton').addEventListener('click',()=>{if(coarse){enter.style.display='none';touchControls.style.display='block';return}renderer.domElement.requestPointerLock?.()});
