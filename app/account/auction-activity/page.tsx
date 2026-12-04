@@ -134,9 +134,9 @@ export default function AuctionActivityPage() {
           <div className="mt-8 space-y-5" aria-label="Loading auction activity">
             {[1, 2, 3].map((item) => (
               <div key={item} className="animate-pulse border border-[#E3E8F0] bg-white p-7">
-                <div className="h-3 w-36 rounded bg-white/10" />
-                <div className="mt-5 h-6 w-2/3 rounded bg-white/10" />
-                <div className="mt-6 h-20 rounded bg-white/5" />
+                <div className="h-3 w-36 rounded bg-[#E8EDF5]" />
+                <div className="mt-5 h-6 w-2/3 rounded bg-[#E8EDF5]" />
+                <div className="mt-6 h-20 rounded bg-[#EDF1F7]" />
               </div>
             ))}
           </div>
@@ -146,7 +146,7 @@ export default function AuctionActivityPage() {
             <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#778399]">
               Your recorded auction activity will appear here when available.
             </p>
-            <Link href="/auctions" className="mt-7 inline-flex border border-[#946B24] px-7 py-4 text-[9px] tracking-[0.2em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-white">
+            <Link href="/auctions" className="mt-7 inline-flex border border-[#946B24] px-7 py-4 text-[9px] tracking-[0.2em] text-[#946B24] transition hover:bg-[#8B6828] hover:text-white">
               EXPLORE AUCTIONS
             </Link>
           </div>
@@ -163,7 +163,7 @@ export default function AuctionActivityPage() {
               const reserveNotMet = auction.status === "ended" && auction.result_status === "reserve_not_met";
 
               return (
-                <article key={auction.id} className="group border border-[#E3E8F0] bg-white p-5 transition duration-300 hover:border-[#2457C5]/60/30 sm:p-7 lg:p-8">
+                <article key={auction.id} className="group border border-[#E3E8F0] bg-white p-5 transition duration-300 hover:border-[#8B6828]/60 sm:p-7 lg:p-8">
                   <div className="flex flex-col justify-between gap-4 border-b border-[#E3E8F0] pb-5 sm:flex-row sm:items-start">
                     <div>
                       <p className="text-[9px] tracking-[0.25em] text-[#946B24]">
@@ -203,7 +203,7 @@ export default function AuctionActivityPage() {
                       <p className="mt-2 text-sm font-medium text-[#172033]">Proceed to settlement</p>
                       <p className="mt-2 text-xs leading-6 text-[#657087]">Open Settlement to review the result record and the status of the next steps.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <Link href={`/auctions/${auction.id}`} className="inline-flex border border-[#946B24]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-white">VIEW AUCTION RESULT →</Link>
+                        <Link href={`/auctions/${auction.id}`} className="inline-flex border border-[#946B24]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#946B24] transition hover:bg-[#8B6828] hover:text-white">VIEW AUCTION RESULT →</Link>
                         <Link href="/auctions/settlement" className="inline-flex border border-[#946B24] bg-[#946B24] px-4 py-3 text-[9px] tracking-[0.15em] text-white transition hover:bg-white hover:text-[#946B24]">OPEN SETTLEMENT →</Link>
                       </div>
                     </div>
@@ -213,8 +213,8 @@ export default function AuctionActivityPage() {
                       <p className="mt-2 text-sm font-medium text-[#172033]">Review deposit status and auction history</p>
                       <p className="mt-2 text-xs leading-6 text-[#657087]">Your bid history remains available. Open deposit history to review any recorded return-status updates.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <Link href={`/auctions/${auction.id}`} className="inline-flex border border-[#DCE2EC] px-4 py-3 text-[9px] tracking-[0.15em] text-[#526078] transition hover:border-[#2457C5]/60 hover:text-[#946B24]">VIEW AUCTION RESULT</Link>
-                        <Link href="/auctions/deposits#deposit-history" className="inline-flex border border-red-300/40 px-4 py-3 text-[9px] tracking-[0.15em] text-[#B42318] transition hover:bg-[#B42318] hover:text-white">VIEW DEPOSIT HISTORY →</Link><Link href="/auctions" className="inline-flex border border-[#946B24]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-white">EXPLORE AUCTIONS</Link>
+                        <Link href={`/auctions/${auction.id}`} className="inline-flex border border-[#DCE2EC] px-4 py-3 text-[9px] tracking-[0.15em] text-[#526078] transition hover:border-[#8B6828]/60 hover:text-[#946B24]">VIEW AUCTION RESULT</Link>
+                        <Link href="/auctions/deposits#deposit-history" className="inline-flex border border-red-300/40 px-4 py-3 text-[9px] tracking-[0.15em] text-[#B42318] transition hover:bg-[#B42318] hover:text-white">VIEW DEPOSIT HISTORY →</Link><Link href="/auctions" className="inline-flex border border-[#946B24]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#946B24] transition hover:bg-[#8B6828] hover:text-white">EXPLORE AUCTIONS</Link>
                       </div>
                     </div>
                   ) : reserveNotMet ? (
@@ -222,7 +222,7 @@ export default function AuctionActivityPage() {
                       <p className="text-[9px] tracking-[0.2em] text-[#946B24]">NEXT STEP</p>
                       <p className="mt-2 text-sm font-medium text-[#172033]">Awaiting result update</p>
                       <p className="mt-2 text-xs leading-6 text-[#657087]">The reserve price was not met, so no winner has been recorded. Check deposit history for the latest account status.</p>
-                      <Link href="/auctions/deposits#deposit-history" className="mt-4 inline-flex border border-[#946B24]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#946B24] transition hover:bg-[#2457C5] hover:text-white">VIEW DEPOSIT HISTORY →</Link>
+                      <Link href="/auctions/deposits#deposit-history" className="mt-4 inline-flex border border-[#946B24]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#946B24] transition hover:bg-[#8B6828] hover:text-white">VIEW DEPOSIT HISTORY →</Link>
                     </div>
                   ) : null}
 
