@@ -35,6 +35,7 @@ canvas{display:block;width:100%;height:100%;outline:0}
  <div id="count">LOADING VEHICLES</div>
  <div id="enter"><div><button id="enterButton">ENTER SHOWROOM</button><p>Use a mouse and keyboard for the full experience</p></div></div>
 </div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
@@ -61,7 +62,7 @@ function addVehicle(v,index){const col=index%5,row=Math.floor(index/5),x=(col-2)
 }
 function sendSelection(v){selected=v;document.getElementById('selected').style.display='block';document.getElementById('selectedName').textContent=v.name;parent.postMessage({type:'prestige-showroom-select',slug:v.slug},location.origin)}
 document.getElementById('details').onclick=()=>{if(selected)parent.postMessage({type:'prestige-showroom-details',slug:selected.slug},location.origin)};
-addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='prestige-showroom-vehicles'||!Array.isArray(e.data.vehicles))return;for(const v of e.data.vehicles){if(v.modelUrl)addVehicle(v,vehicles.length)}document.getElementById('count').textContent=e.data.vehicles.length+' VEHICLES IN THE COLLECTION';if(!e.data.vehicles.length)document.getElementById('count').textContent='NO 3D VEHICLES AVAILABLE';});
+addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='prestige-showroom-vehicles'||!Array.isArray(e.data.vehicles))return;e.data.vehicles.forEach((v,index)=>{if(v.modelUrl)addVehicle(v,index)})document.getElementById('count').textContent=e.data.vehicles.length+' VEHICLES IN THE COLLECTION';if(!e.data.vehicles.length)document.getElementById('count').textContent='NO 3D VEHICLES AVAILABLE';});
 let yaw=0,pitch=0,keys={};const enter=document.getElementById('enter'),button=document.getElementById('enterButton');
 button.onclick=()=>renderer.domElement.requestPointerLock();
 document.addEventListener('pointerlockchange',()=>{enter.style.display=document.pointerLockElement===renderer.domElement?'none':'grid'});
