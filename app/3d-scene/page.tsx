@@ -273,21 +273,37 @@ export default function ThreeDScenePage() {
         <div className="h-full bg-[#d7b76a]" style={{ width: (scrollProgress * 100) + "%" }} />
       </div>
 
-      <div className={"fixed inset-0 z-[80] flex flex-col items-center justify-center overflow-hidden bg-[#080b0c] px-6 text-center transition-[opacity,visibility,transform] duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] " + (entered ? "pointer-events-none invisible -translate-y-3 opacity-0" : "visible opacity-100")}>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(174,137,70,.13),transparent_42%)]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d7b76a]/60 to-transparent" />
-        <div className="relative flex flex-col items-center">
-          <div className="mb-9 flex h-16 w-16 items-center justify-center border border-[#d7b76a]/50 text-3xl text-[#d7b76a]">♛</div>
-          <p className="text-[9px] tracking-[.48em] text-[#d7b76a]">A DIFFERENT KIND OF DRIVE</p>
-          <h1 className="mt-7 text-[clamp(2.8rem,8vw,6.7rem)] font-light leading-[.9] tracking-[-.075em]">PRESTIGE <span className="font-serif italic text-[#d7b76a]">CROWN</span></h1>
-          <p className="mt-6 text-[9px] tracking-[.3em] text-white/40">DRIVE YOUR PRESTIGE</p>
-          <button onClick={enterExperience} className="group mt-14 inline-flex min-h-14 items-center gap-7 border border-[#d7b76a]/55 px-8 text-[9px] tracking-[.25em] text-[#e4d4b0] transition duration-500 hover:border-[#d7b76a] hover:bg-[#d7b76a] hover:text-[#101315]">
-            ENTER EXPERIENCE <span className="text-base transition-transform duration-500 group-hover:translate-x-2">↗</span>
+      <div className={"fixed inset-0 z-[80] flex flex-col items-center justify-center overflow-hidden px-6 text-center transition-[opacity,visibility,transform] duration-[1500ms] ease-[cubic-bezier(.22,1,.36,1)] " + (entered ? "pointer-events-none invisible scale-[1.025] opacity-0" : "visible opacity-100")}>
+        <div className="absolute inset-0 bg-[#080b0c]/75" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_43%,rgba(190,157,98,.2),transparent_38%),linear-gradient(180deg,rgba(5,8,9,.32)_0%,rgba(5,8,9,.08)_48%,rgba(5,8,9,.78)_100%)]" />
+        <div className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(215,183,106,.055)_1px,transparent_1px),linear-gradient(90deg,rgba(215,183,106,.055)_1px,transparent_1px)] [background-size:84px_84px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_76%)]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d7b76a]/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+        <div className="absolute left-7 top-7 hidden text-[8px] tracking-[.28em] text-white/35 sm:block">PRESTIGE CROWN <span className="mx-2 text-[#d7b76a]/70">/</span> PRIVATE MOTORING</div>
+        <div className="absolute right-7 top-7 hidden items-center gap-2 text-[8px] tracking-[.2em] text-white/40 sm:flex"><span className="h-1 w-1 rounded-full bg-[#d7b76a] shadow-[0_0_12px_#d7b76a]" /> {status === "ready" ? "EXPERIENCE READY" : "PREPARING EXPERIENCE"}</div>
+        <div className="relative flex w-full max-w-5xl flex-col items-center">
+          <div className="mb-8 flex h-[76px] w-[76px] items-center justify-center rounded-full border border-[#d7b76a]/45 bg-black/20 shadow-[0_0_70px_rgba(215,183,106,.12)]">
+            <svg viewBox="0 0 48 48" className="h-9 w-9" fill="none" aria-hidden="true">
+              <path d="M7 34.5h34M10 31l3.2-17 10.8 10 4-13 4.2 13L39 14l-2 17H10Z" stroke="#D7B76A" strokeWidth="1.35" strokeLinejoin="round"/>
+              <path d="M14 38h20" stroke="#D7B76A" strokeWidth="1.1" strokeLinecap="round" opacity=".65"/>
+            </svg>
+          </div>
+          <p className="text-[9px] font-medium tracking-[.52em] text-[#d7b76a]">A DIFFERENT KIND OF DRIVE</p>
+          <h1 className="mt-8 text-[clamp(2.8rem,8.2vw,7.4rem)] font-light leading-[.86] tracking-[-.078em] text-[#f4f0e7]">PRESTIGE <span className="font-serif italic font-normal text-[#d7b76a]">CROWN</span></h1>
+          <div className="mt-7 flex items-center gap-4">
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#d7b76a]/70" />
+            <p className="text-[9px] tracking-[.36em] text-white/55">DRIVE YOUR PRESTIGE</p>
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#d7b76a]/70" />
+          </div>
+          <button onClick={enterExperience} className="group relative mt-14 inline-flex min-h-[58px] items-center gap-8 overflow-hidden border border-[#d7b76a]/65 bg-[#0b0e0e]/45 px-9 text-[9px] font-medium tracking-[.28em] text-[#eadbb9] backdrop-blur-md transition-all duration-700 hover:border-[#e5cb91] hover:bg-[#d7b76a] hover:text-[#101315]">
+            <span className="absolute inset-y-0 left-0 w-0 bg-[#d7b76a] transition-all duration-700 group-hover:w-full" />
+            <span className="relative z-10">ENTER EXPERIENCE</span>
+            <span className="relative z-10 text-base transition-transform duration-500 group-hover:translate-x-2">↗</span>
           </button>
-          <p className="mt-8 text-[8px] tracking-[.18em] text-white/25">AN AUTOMOTIVE EXPERIENCE</p>
+          <p className="mt-7 text-[8px] tracking-[.22em] text-white/35">AN AUTOMOTIVE EXPERIENCE, CURATED WITH INTENTION</p>
         </div>
-        <div className="absolute bottom-8 left-8 hidden text-[8px] tracking-[.22em] text-white/25 sm:block">EST. FOR THE EXCEPTIONAL</div>
-        <div className="absolute bottom-8 right-8 hidden text-[8px] tracking-[.22em] text-white/25 sm:block">INDONESIA</div>
+        <div className="absolute bottom-8 left-8 hidden text-[8px] tracking-[.24em] text-white/30 sm:block">EST. FOR THE EXCEPTIONAL</div>
+        <div className="absolute bottom-8 right-8 hidden text-[8px] tracking-[.24em] text-white/30 sm:block">INDONESIA <span className="ml-2 text-[#d7b76a]/60">—</span> 01</div>
       </div>
 
       <header className="absolute inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-6 sm:px-10 lg:px-16">
