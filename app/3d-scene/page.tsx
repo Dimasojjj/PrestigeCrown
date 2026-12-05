@@ -304,8 +304,7 @@ export default function ThreeDScenePage() {
             onClick={enterExperience}
             className="mt-10 inline-flex min-h-14 items-center gap-8 border border-[#c5a66a]/75 px-7 text-[11px] font-medium tracking-[.12em] text-[#f3f0e8] transition-colors duration-300 hover:bg-[#c5a66a] hover:text-[#101416] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c5a66a]"
           >
-            ENTER THE GALLERY
-            <span aria-hidden="true" className="text-base">↗</span>
+            Enter the gallery
           </button>
         </div>
       </div>
