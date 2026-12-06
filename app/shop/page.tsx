@@ -817,7 +817,7 @@ export default function ShopPage() {
 
       setRequestSuccess(true);
       setRequestFeedback(
-        "Your request has been submitted successfully. Our concierge team will contact you."
+        "Your request has been submitted successfully. Our concierge team will contact  "
       );
     } catch (error) {
       setRequestSuccess(false);
@@ -1462,9 +1462,9 @@ export default function ShopPage() {
             </h2>
 
             <p className="mt-7 max-w-md text-xs leading-7 text-white/55">
-              Discover a more considered approach to finding
-              your next automobile. Personal attention,
-              distinctive choices, and a journey shaped around
+              Temukan kendaraan dengan pendekatan yang lebih terarah.
+              Perhatikan informasi unit dan pilih sesuai kebutuhan Anda.
+              Tim Concierge siap membantu ketika Anda ingin melanjutkan.
               you.
             </p>
           </div>
