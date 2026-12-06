@@ -45,7 +45,7 @@ const contactPaths = [
     title: "Kunjungan showroom",
     description:
       "Bicarakan pengaturan kunjungan untuk melihat kendaraan bersama tim Concierge.",
-    href: "/services",
+    href: "/concierge",
     action: "LIHAT EXPERIENCE",
   },
   {
