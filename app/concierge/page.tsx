@@ -75,14 +75,14 @@ export default function ConciergePage() {
 
           <div className="border-t border-[#CFCBC0]">
             {enquiryPaths.map((item) => (
-              <article key={item.title} className="grid gap-4 border-b border-[#CFCBC0] py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:py-8">
+              <article key={item.title} className="group grid gap-4 border-b border-[#CFCBC0] py-6 transition-colors sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8 sm:py-8">
                 <div>
                   <h3 className="text-2xl font-light tracking-[-0.035em] sm:text-3xl">{item.title}</h3>
                   <p className="mt-3 max-w-2xl text-sm leading-7 text-[#626B70]">{item.detail}</p>
                 </div>
                 <Link href={item.href} className="inline-flex min-h-11 w-fit items-center border-b border-[#C5A66A] text-[10px] font-semibold tracking-[0.1em] transition-colors hover:text-[#8B7652]">
                   {item.action}
-                  <span className="ml-4" aria-hidden="true">↗</span>
+                  <span className="ml-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">↗</span>
                 </Link>
               </article>
             ))}
@@ -133,6 +133,7 @@ export default function ConciergePage() {
             <Link href="/compare" className="transition-colors hover:text-[#C5A66A]">Compare</Link>
             <Link href="/wishlist" className="transition-colors hover:text-[#C5A66A]">Wishlist</Link>
             <Link href="/contact" className="transition-colors hover:text-[#C5A66A]">Contact</Link>
+            <Link href="/account" className="transition-colors hover:text-[#C5A66A]">Customer Portal</Link>
             <Link href="/auctions" className="transition-colors hover:text-[#C5A66A]">Auction</Link>
             <Link href="/about" className="transition-colors hover:text-[#C5A66A]">About</Link>
           </div>
