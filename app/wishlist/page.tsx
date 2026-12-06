@@ -21,9 +21,6 @@ type Vehicle = {
   status: string;
 };
 
-const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85";
-
 function formatPrice(price: number) {
   if (!Number.isFinite(price) || price <= 0) {
     return "Price on request";
@@ -47,7 +44,7 @@ function mapVehicle(vehicle: Record<string, unknown>): Vehicle | null {
   const image =
     typeof vehicle.image === "string" && vehicle.image.trim()
       ? vehicle.image
-      : FALLBACK_IMAGE;
+      : "";
 
   return {
     id: typeof vehicle.id === "string" ? vehicle.id : undefined,
@@ -64,6 +61,18 @@ function mapVehicle(vehicle: Record<string, unknown>): Vehicle | null {
     image,
     status: String(vehicle.status || "published"),
   };
+}
+
+function VehiclePhoto({ src, alt }: { src: string; alt: string }) {
+  if (!src) {
+    return (
+      <div role="img" aria-label={`${alt}, foto belum tersedia`} className="flex h-full w-full items-center justify-center bg-[#171D20] px-4 text-center text-[9px] font-semibold tracking-[.14em] text-white/45">
+        FOTO BELUM TERSEDIA
+      </div>
+    );
+  }
+
+  return <img src={src} alt={alt} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]" loading="lazy" />;
 }
 
 export default function WishlistPage() {
@@ -188,10 +197,10 @@ export default function WishlistPage() {
       <SiteHeader />
 
       <section className="relative overflow-hidden border-b border-white/10 px-5 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-28 md:px-12 md:pb-20 lg:pt-32">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#D7B76A]/10 blur-[110px]" />
+        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#C5A66A]/10 blur-[110px]" />
 
         <div className="relative mx-auto max-w-[1400px]">
-          <p className="mb-5 text-[10px] tracking-[0.4em] text-[#D7B76A]">
+          <p className="mb-5 text-[10px] tracking-[0.4em] text-[#C5A66A]">
             YOUR PERSONAL COLLECTION
           </p>
 
@@ -221,7 +230,7 @@ export default function WishlistPage() {
               {favoriteVehicles.length > 0 && (
                 <button
                   onClick={clearWishlist}
-                  className="border border-white/15 px-5 py-3 text-[9px] tracking-[0.2em] text-white/60 transition hover:border-[#D7B76A] hover:text-[#D7B76A]"
+                  className="border border-white/15 px-5 py-3 text-[9px] tracking-[0.2em] text-white/60 transition hover:border-[#C5A66A] hover:text-[#C5A66A]"
                 >
                   CLEAR ALL
                 </button>
@@ -238,7 +247,7 @@ export default function WishlistPage() {
           </div>
         ) : vehiclesError ? (
           <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
-            <p className="text-[10px] tracking-[0.3em] text-[#D7B76A]">
+            <p className="text-[10px] tracking-[0.3em] text-[#C5A66A]">
               COLLECTION UNAVAILABLE
             </p>
 
@@ -248,7 +257,7 @@ export default function WishlistPage() {
 
             <button
               onClick={() => void loadVehicles()}
-              className="mt-8 bg-[#D7B76A] px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-[#151719] transition hover:bg-[#F0D69B]"
+              className="mt-8 bg-[#C5A66A] px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-[#151719] transition hover:bg-[#F0D69B]"
             >
               TRY AGAIN
             </button>
@@ -267,7 +276,7 @@ export default function WishlistPage() {
               </svg>
             </div>
 
-            <p className="mb-4 text-[10px] tracking-[0.35em] text-[#D7B76A]">
+            <p className="mb-4 text-[10px] tracking-[0.35em] text-[#C5A66A]">
               NOTHING SAVED YET
             </p>
 
@@ -282,7 +291,7 @@ export default function WishlistPage() {
 
             <Link
               href="/shop"
-              className="mt-9 bg-[#D7B76A] px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-[#151719] transition hover:bg-[#F0D69B]"
+              className="mt-9 bg-[#C5A66A] px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-[#151719] transition hover:bg-[#F0D69B]"
             >
               EXPLORE COLLECTION
             </Link>
@@ -304,17 +313,13 @@ export default function WishlistPage() {
                 <article key={car.slug} className="group min-w-0">
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#222629]">
                     <Link href={`/shop/${car.slug}`}>
-                      <img
-                        src={car.image}
-                        alt={car.name}
-                        className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                      />
+                      <VehiclePhoto src={car.image} alt={car.name} />
                     </Link>
 
                     <button
                       onClick={() => removeFavorite(car.slug)}
                       aria-label={`Remove ${car.name} from wishlist`}
-                      className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/50 text-[#D7B76A] backdrop-blur-md transition hover:bg-[#D7B76A] hover:text-[#151719]"
+                      className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/50 text-[#C5A66A] backdrop-blur-md transition hover:bg-[#C5A66A] hover:text-[#151719]"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -332,7 +337,7 @@ export default function WishlistPage() {
 
                   <div className="border-b border-white/10 py-6">
                     <div className="mb-3 flex items-center justify-between gap-3">
-                      <p className="text-[9px] tracking-[0.25em] text-[#D7B76A]">
+                      <p className="text-[9px] tracking-[0.25em] text-[#C5A66A]">
                         {car.brand.toUpperCase()}
                       </p>
 
@@ -356,7 +361,7 @@ export default function WishlistPage() {
                     <div className="mt-6 flex items-center justify-between gap-3">
                       <Link
                         href={`/shop/${car.slug}`}
-                        className="border border-[#D7B76A]/60 px-5 py-3 text-[9px] tracking-[0.2em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]"
+                        className="border border-[#C5A66A]/60 px-5 py-3 text-[9px] tracking-[0.2em] text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#151719]"
                       >
                         VIEW DETAILS
                       </Link>
