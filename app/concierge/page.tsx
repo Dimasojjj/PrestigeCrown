@@ -130,6 +130,9 @@ export default function ConciergePage() {
           <div className="flex flex-wrap gap-x-6 gap-y-3">
             <Link href="/shop" className="transition-colors hover:text-[#C5A66A]">Collection</Link>
             <Link href="/services" className="transition-colors hover:text-[#C5A66A]">Experience</Link>
+            <Link href="/compare" className="transition-colors hover:text-[#C5A66A]">Compare</Link>
+            <Link href="/wishlist" className="transition-colors hover:text-[#C5A66A]">Wishlist</Link>
+            <Link href="/contact" className="transition-colors hover:text-[#C5A66A]">Contact</Link>
             <Link href="/auctions" className="transition-colors hover:text-[#C5A66A]">Auction</Link>
             <Link href="/about" className="transition-colors hover:text-[#C5A66A]">About</Link>
           </div>
