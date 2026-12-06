@@ -365,7 +365,7 @@ const loadData = useCallback(async (silent = false) => {
       setError(
         err instanceof Error
           ? err.message
-          : "Pesan belum dapat dikirim."
+          : "Your message could not be sent."
       );
     } finally {
       setSending(false);
@@ -777,7 +777,7 @@ const loadData = useCallback(async (silent = false) => {
                                   });
                               } else {
                                 setError(
-                                  "Percakapan untuk permintaan ini belum tersedia."
+                                  "A conversation for this request is not available yet."
                                 );
                               }
                             }}
@@ -799,10 +799,10 @@ const loadData = useCallback(async (silent = false) => {
                   KOMUNIKASI LANGSUNG
                 </p>
                 <h2 className="mt-2 text-2xl font-light">
-                  Pesan Concierge
+                  Concierge Messages
                 </h2>
                 <p className="mt-2 text-sm text-white/40">
-                  Percakapan Anda dengan tim showroom.
+                  Your conversations with the showroom team.
                 </p>
               </div>
 
@@ -811,7 +811,7 @@ const loadData = useCallback(async (silent = false) => {
                 <aside className="border-b border-white/[0.08] lg:border-b-0 lg:border-r">
                   <div className="border-b border-white/[0.08] p-5">
                     <p className="text-[10px] tracking-[0.25em] text-white/40">
-                      PERCAKAPAN ANDA
+                      YOUR CONVERSATIONS
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {[
@@ -844,7 +844,7 @@ const loadData = useCallback(async (silent = false) => {
                     {visibleConversations.length === 0 ? (
                       <div className="p-8 text-center">
                         <p className="text-sm text-white/40">
-                          Belum ada percakapan.
+                          No conversations yet.
                         </p>
                       </div>
                     ) : (
@@ -872,7 +872,7 @@ const loadData = useCallback(async (silent = false) => {
                           <p className="mt-2 line-clamp-1 text-[10px] text-white/35">
                             {conversation.messages?.[
                               conversation.messages.length - 1
-                            ]?.message || "Belum ada pesan"}
+                            ]?.message || "No messages yet"}
                           </p>
 
                           <p className="mt-3 text-[9px] text-white/30">
@@ -974,7 +974,7 @@ const loadData = useCallback(async (silent = false) => {
                             onChange={(event) =>
                               setMessage(event.target.value)
                             }
-                            placeholder="Tulis pesan..."
+                            placeholder="Write a message..."
                             maxLength={3000}
                             rows={2}
                             className="min-h-[55px] flex-1 resize-none rounded-xl border border-white/10 bg-[#202527] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#C5A66A]/50"
@@ -1001,7 +1001,7 @@ const loadData = useCallback(async (silent = false) => {
                         Your Concierge Awaits
                       </h3>
                       <p className="mt-3 max-w-sm text-sm leading-6 text-white/40">
-                        Pilih percakapan untuk melihat pesan,
+                        Select a conversation to view messages.
                         or submit a vehicle request to start a new one.
                       </p>
                     </div>

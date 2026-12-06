@@ -96,7 +96,7 @@ function getStatusStyle(status: VehicleStatus) {
     case "published":
       return "bg-[#1E6B4B] text-[#F7F7F4]";
     case "coming_soon":
-      return "bg-[#1C3D6E] text-[#F7F7F4]";
+      return "bg-[#8B6E3F] text-[#F7F7F4]";
     case "reserved":
       return "bg-[#8A530D] text-[#F7F7F4]";
     case "sold":
@@ -625,14 +625,14 @@ export default function CollectionPage() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#F4F3EE] text-[#111519]">
+    <main className="pc-shop-page min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#202527]">
       <SiteHeader />
 
       {/* COLLECTION HEADER */}
       <section className="pc-dark-surface px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-32 lg:px-10">
         <div className="mx-auto grid max-w-[1440px] gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>
-            <h1 className="pc-display max-w-4xl text-4xl font-bold text-[#F7F7F4] sm:text-5xl lg:text-[4rem]">
+            <h1 className="pc-display max-w-4xl text-4xl font-bold text-[#F7F7F4] sm:text-5xl lg:text-[3.25rem]">
               The Prestige Crown Collection
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[#B5BEC7]">
@@ -678,8 +678,8 @@ export default function CollectionPage() {
                   aria-pressed={active}
                   className={`min-h-11 rounded-[2px] border px-4 text-xs font-semibold transition-colors ${
                     active
-                      ? "border-[#1C3D6E] bg-[#1C3D6E] text-[#F7F7F4]"
-                      : "border-[#111519]/15 bg-[#F4F3EE] text-[#111519] hover:border-[#1C3D6E]"
+                      ? "border-[#8B6E3F] bg-[#8B6E3F] text-[#F7F7F4]"
+                      : "border-[#111519]/15 bg-[#F4F3EE] text-[#111519] hover:border-[#8B6E3F]"
                   }`}
                 >
                   {category === "ALL" ? "All categories" : category}
@@ -697,7 +697,7 @@ export default function CollectionPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Model, brand, or year..."
-                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#8B6E3F]"
               />
             </label>
 
@@ -706,7 +706,7 @@ export default function CollectionPage() {
               <select
                 value={activeBrand}
                 onChange={(event) => setActiveBrand(event.target.value)}
-                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#1C3D6E]"
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#8B6E3F]"
               >
                 <option value="ALL">All brands</option>
                 {brands.map((brand) => (
@@ -722,7 +722,7 @@ export default function CollectionPage() {
               <select
                 value={activeYear}
                 onChange={(event) => setActiveYear(event.target.value)}
-                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#1C3D6E]"
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#8B6E3F]"
               >
                 <option value="ALL">All years</option>
                 {years.map((year) => (
@@ -738,7 +738,7 @@ export default function CollectionPage() {
               <select
                 value={saleType}
                 onChange={(event) => setSaleType(event.target.value)}
-                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#1C3D6E]"
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#8B6E3F]"
               >
                 <option value="ALL">All channels</option>
                 <option value="DIRECT">Direct showroom</option>
@@ -751,7 +751,7 @@ export default function CollectionPage() {
               <select
                 value={sortOrder}
                 onChange={(event) => setSortOrder(event.target.value)}
-                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#1C3D6E]"
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#8B6E3F]"
               >
                 <option value="FEATURED">Selected first</option>
                 <option value="NEWEST">Newest year</option>
@@ -772,7 +772,7 @@ export default function CollectionPage() {
                 value={minimumPrice}
                 onChange={(event) => setMinimumPrice(event.target.value)}
                 placeholder="No minimum"
-                className="pc-numeric min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
+                className="pc-numeric min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#8B6E3F]"
               />
             </label>
 
@@ -786,7 +786,7 @@ export default function CollectionPage() {
                 value={maximumPrice}
                 onChange={(event) => setMaximumPrice(event.target.value)}
                 placeholder="No maximum"
-                className="pc-numeric min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
+                className="pc-numeric min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#8B6E3F]"
               />
             </label>
 
@@ -862,7 +862,7 @@ export default function CollectionPage() {
                 const leadComp = compareCars.includes(lead.slug);
                 const leadAuction = auctionSlugs.includes(lead.slug);
                 return (
-                  <article className="grid overflow-hidden rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] lg:grid-cols-[1.35fr_0.65fr]">
+                  <article className="pc-shop-featured group grid overflow-hidden rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] lg:grid-cols-[1.35fr_0.65fr]">
                     <Link
                       href={`/shop/${lead.slug}`}
                       className="pc-image-frame relative block min-h-[260px] sm:min-h-[380px] lg:min-h-[440px]"
@@ -887,11 +887,11 @@ export default function CollectionPage() {
                     <div className="flex flex-col justify-between border-t border-[#111519]/12 p-6 sm:p-8 lg:border-l lg:border-t-0">
                       <div>
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-semibold text-[#1C3D6E]">{lead.brand}</span>
+                          <span className="font-semibold text-[#8B6E3F]">{lead.brand}</span>
                           <span className="pc-numeric text-[#4E565E]">{lead.year} · {lead.condition}</span>
                         </div>
                         <h2 className="pc-display mt-2 text-2xl font-bold text-[#111519] sm:text-3xl">
-                          <Link href={`/shop/${lead.slug}`} className="hover:text-[#1C3D6E]">
+                          <Link href={`/shop/${lead.slug}`} className="hover:text-[#8B6E3F]">
                             {lead.name}
                           </Link>
                         </h2>
@@ -930,7 +930,7 @@ export default function CollectionPage() {
                             onClick={() => toggleFavorite(lead.slug)}
                             aria-pressed={leadFav}
                             className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold ${
-                              leadFav ? "border-[#B92B27] bg-[#B92B27]/10 text-[#B92B27]" : "border-[#111519]/15 text-[#4E565E]"
+                              leadFav ? "border-[#8B6E3F] bg-[#C5A66A]/15 text-[#765A30]" : "border-[#111519]/15 text-[#4E565E]"
                             }`}
                           >
                             <HeartIcon filled={leadFav} />
@@ -942,7 +942,7 @@ export default function CollectionPage() {
                             aria-pressed={leadComp}
                             disabled={!leadComp && compareCars.length >= MAX_COMPARE_VEHICLES}
                             className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold disabled:opacity-45 ${
-                              leadComp ? "border-[#1C3D6E] bg-[#1C3D6E]/10 text-[#1C3D6E]" : "border-[#111519]/15 text-[#4E565E]"
+                              leadComp ? "border-[#8B6E3F] bg-[#8B6E3F]/10 text-[#8B6E3F]" : "border-[#111519]/15 text-[#4E565E]"
                             }`}
                           >
                             <CompareIcon />
@@ -965,7 +965,7 @@ export default function CollectionPage() {
                 return (
                   <article
                     key={car.slug}
-                    className="pc-card flex flex-col overflow-hidden"
+                    className="pc-card pc-shop-card group flex flex-col overflow-hidden"
                   >
                     <Link
                       href={`/shop/${car.slug}`}
@@ -997,14 +997,14 @@ export default function CollectionPage() {
                     <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-[#1C3D6E]">{car.brand}</span>
+                          <span className="text-xs font-semibold text-[#8B6E3F]">{car.brand}</span>
                           <span className="pc-numeric text-xs font-medium text-[#4E565E]">
                             {car.year || "—"} · {car.condition}
                           </span>
                         </div>
 
                         <h2 className="pc-display mt-1.5 text-xl font-bold text-[#111519]">
-                          <Link href={`/shop/${car.slug}`} className="hover:text-[#1C3D6E]">
+                          <Link href={`/shop/${car.slug}`} className="hover:text-[#8B6E3F]">
                             {car.name}
                           </Link>
                         </h2>
@@ -1054,7 +1054,7 @@ export default function CollectionPage() {
                             aria-pressed={isFav}
                             className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold transition-colors ${
                               isFav
-                                ? "border-[#B92B27] bg-[#B92B27]/10 text-[#B92B27]"
+                                ? "border-[#8B6E3F] bg-[#C5A66A]/15 text-[#765A30]"
                                 : "border-[#111519]/15 text-[#4E565E] hover:border-[#111519]/40 hover:text-[#111519]"
                             }`}
                           >
@@ -1069,7 +1069,7 @@ export default function CollectionPage() {
                             disabled={!isComp && compareCars.length >= MAX_COMPARE_VEHICLES}
                             className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold transition-colors disabled:opacity-45 ${
                               isComp
-                                ? "border-[#1C3D6E] bg-[#1C3D6E]/10 text-[#1C3D6E]"
+                                ? "border-[#8B6E3F] bg-[#8B6E3F]/10 text-[#8B6E3F]"
                                 : "border-[#111519]/15 text-[#4E565E] hover:border-[#111519]/40 hover:text-[#111519]"
                             }`}
                           >
@@ -1112,7 +1112,7 @@ export default function CollectionPage() {
             >
               <div className="flex items-center justify-between border-b border-[#111519]/12 bg-[#11161C] px-6 py-4 text-[#F7F7F4]">
                 <div>
-                  <p className="text-xs font-semibold text-[#82AEEB]">{selectedCar.brand}</p>
+                  <p className="text-xs font-semibold text-[#E0CCA0]">{selectedCar.brand}</p>
                   <h2 className="pc-display text-xl font-bold">{selectedCar.name}</h2>
                 </div>
                 <button
@@ -1166,7 +1166,7 @@ export default function CollectionPage() {
                           aria-label={`View photo ${idx + 1}`}
                           className={`h-12 w-16 overflow-hidden rounded-[2px] border-2 ${
                             selectedViewMode === "photo" && activeImage === idx
-                              ? "border-[#82AEEB]"
+                              ? "border-[#E0CCA0]"
                               : "border-white/20 opacity-70 hover:opacity-100"
                           }`}
                         >
@@ -1193,7 +1193,7 @@ export default function CollectionPage() {
                           onClick={() => setSelectedViewMode("3d")}
                           className={`min-h-9 rounded-[2px] px-3 text-xs font-semibold ${
                             selectedViewMode === "3d"
-                              ? "bg-[#1C3D6E] text-[#F7F7F4]"
+                              ? "bg-[#8B6E3F] text-[#F7F7F4]"
                               : "text-[#F7F7F4]"
                           }`}
                         >
@@ -1289,7 +1289,7 @@ export default function CollectionPage() {
                         key={sim.slug}
                         type="button"
                         onClick={() => openCar(sim)}
-                        className="flex items-center gap-3 rounded-[4px] border border-[#111519]/15 bg-white p-2.5 text-left hover:border-[#1C3D6E]"
+                        className="flex items-center gap-3 rounded-[4px] border border-[#111519]/15 bg-white p-2.5 text-left hover:border-[#8B6E3F]"
                       >
                         <img
                           src={sim.image}
@@ -1297,7 +1297,7 @@ export default function CollectionPage() {
                           className="h-12 w-16 shrink-0 rounded-[2px] object-cover"
                         />
                         <span className="min-w-0">
-                          <span className="block truncate text-xs font-semibold text-[#1C3D6E]">
+                          <span className="block truncate text-xs font-semibold text-[#8B6E3F]">
                             {sim.brand}
                           </span>
                           <span className="block truncate text-sm font-semibold text-[#111519]">
@@ -1387,7 +1387,7 @@ export default function CollectionPage() {
                         className="h-16 w-24 shrink-0 rounded-[2px] object-cover"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-semibold text-[#1C3D6E]">{car.brand}</p>
+                        <p className="text-xs font-semibold text-[#8B6E3F]">{car.brand}</p>
                         <Link
                           href={`/shop/${car.slug}`}
                           onClick={() => setWishlistOpen(false)}
@@ -1401,7 +1401,7 @@ export default function CollectionPage() {
                         type="button"
                         onClick={() => toggleFavorite(car.slug)}
                         aria-label={`Remove ${car.name} from wishlist`}
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[#111519]/15 text-[#B42824] hover:bg-[#B42824]/10"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[#111519]/15 text-[#8B6E3F] hover:bg-[#C5A66A]/15"
                       >
                         ×
                       </button>
@@ -1443,7 +1443,7 @@ export default function CollectionPage() {
             >
               <div className="flex items-center justify-between bg-[#11161C] px-6 py-4 text-[#F7F7F4]">
                 <div>
-                  <p className="text-xs font-semibold text-[#82AEEB]">
+                  <p className="text-xs font-semibold text-[#E0CCA0]">
                     {selectedCar.brand} {selectedCar.name}
                   </p>
                   <h2 className="pc-display text-xl font-bold">

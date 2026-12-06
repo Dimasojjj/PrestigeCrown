@@ -1,90 +1,117 @@
-/* PRESTIGE CROWN — ATELIER EXHIBITION MONOGRAPH & HOMOLOGATION DOSSIER
-   Committed visual world: Gallery Plaster / Midnight Slate / Atelier Cobalt / Pit Signal Rosso.
+/* PRESTIGE CROWN — ATELIER OF MOTION
+   Architectural automotive editorial design system.
 */
+
 :root {
   color-scheme: light;
 
-  /* Brand & Architectural Surface Primitives */
-  --pc-color-plaster: #F4F3EE;
-  --pc-color-sheet: #FFFFFF;
-  --pc-color-concrete: #E6E4DD;
-  --pc-color-slate: #11161C;
-  --pc-color-slate-raised: #1A2129;
-  --pc-color-ink: #111519;
-  --pc-color-ink-muted: #4E565E;
-  --pc-color-chalk: #F7F7F4;
-  --pc-color-chalk-muted: #B5BEC7;
+  /* Architectural surfaces */
+  --pc-color-obsidian: #101416;
+  --pc-color-carbon: #171D20;
+  --pc-color-graphite: #252D30;
+  --pc-color-graphite-raised: #343E42;
 
-  /* Committed Brand Accents */
-  --pc-color-cobalt: #1C3D6E;
-  --pc-color-cobalt-light: #82AEEB;
-  --pc-color-rosso: #B92B27;
-  --pc-color-rosso-light: #F06459;
+  --pc-color-porcelain: #F3F0E8;
+  --pc-color-chalk: #FCFAF5;
+  --pc-color-steel: #A5ADAE;
+  --pc-color-ink: #202527;
+  --pc-color-muted-ink: #626C6F;
 
-  /* Semantic Statuses (always pair with text or icon) */
-  --pc-color-success: #1E6B4B;
-  --pc-color-warning: #8A530D;
-  --pc-color-danger: #B42824;
-  --pc-color-info: #1C3D6E;
+  /* Brand */
+  --pc-color-brass: #C5A66A;
+  --pc-color-pale-brass: #E0CCA0;
+  --pc-color-bronze: #8B6E3F;
+  --pc-color-bronze-warm: #9C7844;
 
-  /* Semantic Surface & Text Roles */
-  --pc-bg-light: var(--pc-color-plaster);
-  --pc-surface-light: var(--pc-color-sheet);
-  --pc-surface-recessed: var(--pc-color-concrete);
+  /* Semantic states — never use as decorative accents */
+  --pc-color-success: #567A68;
+  --pc-color-warning: #A77B3D;
+  --pc-color-danger: #A9564F;
+  --pc-color-info: #52636B;
+
+  /* Legacy aliases — preserve compatibility while components migrate */
+  --pc-color-plaster: var(--pc-color-porcelain);
+  --pc-color-sheet: var(--pc-color-chalk);
+  --pc-color-concrete: #E9E5DC;
+  --pc-color-slate: var(--pc-color-obsidian);
+  --pc-color-slate-raised: var(--pc-color-carbon);
+  --pc-color-ink-muted: var(--pc-color-muted-ink);
+  --pc-color-chalk-muted: var(--pc-color-steel);
+
+  --pc-color-cobalt: var(--pc-color-graphite);
+  --pc-color-cobalt-light: var(--pc-color-steel);
+  --pc-color-rosso: var(--pc-color-danger);
+  --pc-color-rosso-light: #C47B70;
+
+  /* Semantic surfaces */
+  --pc-bg-light: var(--pc-color-porcelain);
+  --pc-surface-light: var(--pc-color-chalk);
+  --pc-surface-recessed: #E9E5DC;
   --pc-text-on-light: var(--pc-color-ink);
-  --pc-text-muted-on-light: var(--pc-color-ink-muted);
+  --pc-text-muted-on-light: var(--pc-color-muted-ink);
 
-  --pc-bg-dark: var(--pc-color-slate);
-  --pc-surface-dark: var(--pc-color-slate-raised);
-  --pc-text-on-dark: var(--pc-color-chalk);
-  --pc-text-muted-on-dark: var(--pc-color-chalk-muted);
+  --pc-bg-dark: var(--pc-color-obsidian);
+  --pc-surface-dark: var(--pc-color-carbon);
+  --pc-text-on-dark: var(--pc-color-porcelain);
+  --pc-text-muted-on-dark: var(--pc-color-steel);
 
-  --pc-accent-primary: var(--pc-color-cobalt);
-  --pc-accent-signal: var(--pc-color-rosso);
-  --pc-border-light: rgb(17 21 25 / 14%);
-  --pc-border-strong-light: rgb(17 21 25 / 26%);
-  --pc-border-dark: rgb(247 247 244 / 16%);
-  --pc-border-strong-dark: rgb(247 247 244 / 28%);
+  /* Accent roles */
+  --pc-accent-primary: var(--pc-color-brass);
+  --pc-accent-primary-on-light: var(--pc-color-bronze);
+  --pc-accent-primary-on-dark: var(--pc-color-pale-brass);
+  --pc-accent-signal: var(--pc-color-danger);
+
+  /* Borders */
+  --pc-border-light: rgb(32 37 39 / 14%);
+  --pc-border-strong-light: rgb(32 37 39 / 26%);
+  --pc-border-dark: rgb(243 240 232 / 12%);
+  --pc-border-strong-dark: rgb(243 240 232 / 24%);
+  --pc-border-brass: rgb(197 166 106 / 42%);
 
   /* Typography */
-  --pc-font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
-  --pc-font-interface: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
-  --pc-font-numeric: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
+  --pc-font-display: var(--font-cormorant), Georgia, serif;
+  --pc-font-interface: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
+  --pc-font-numeric: var(--font-manrope), "Helvetica Neue", Arial, sans-serif;
   --pc-font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  /* Geometry & Elevation */
+  /* Geometry */
   --pc-radius-control: 2px;
   --pc-radius-card: 4px;
-  --pc-radius-overlay: 6px;
-  --pc-shadow-raised: 0 16px 36px rgb(17 22 28 / 10%);
-  --pc-shadow-overlay: 0 24px 56px rgb(17 22 28 / 22%);
+  --pc-radius-overlay: 8px;
+
+  /* Elevation */
+  --pc-shadow-raised: 0 16px 36px rgb(16 20 22 / 10%);
+  --pc-shadow-overlay: 0 24px 56px rgb(16 20 22 / 24%);
 
   /* Motion */
-  --pc-motion-fast: 150ms;
-  --pc-motion-standard: 240ms;
-  --pc-motion-editorial: 520ms;
+  --pc-motion-fast: 160ms;
+  --pc-motion-standard: 260ms;
+  --pc-motion-editorial: 640ms;
   --pc-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --pc-ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Layout Rhythm */
+  /* Layout */
   --pc-content-max: 1440px;
   --pc-page-gutter: clamp(16px, 4vw, 64px);
-  --pc-header-height: 76px;
+  --pc-header-height: 84px;
   --pc-control-height: 44px;
 }
 
 @media (max-width: 768px) {
   :root {
-    --pc-header-height: 68px;
+    --pc-header-height: 74px;
   }
 }
 
 :focus-visible {
-  outline: 2px solid var(--pc-color-cobalt);
+  outline: 2px solid var(--pc-color-bronze);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

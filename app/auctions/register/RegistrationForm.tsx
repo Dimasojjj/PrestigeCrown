@@ -46,7 +46,7 @@ export default function RegistrationForm({
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || "Registrasi gagal.");
+        throw new Error(result.error || "Registration failed.");
       }
 
       setStatus(result.status);
@@ -76,8 +76,8 @@ export default function RegistrationForm({
       </h1>
 
       <p className="mt-3 text-xs leading-7 text-[#85867f]">
-        Daftarkan nama peserta yang akan digunakan saat mengikuti proses
-        penawaran lelang PRESTIGE CROWN.
+        Register the participant name you will use when taking part in
+        PRESTIGE CROWN auctions.
       </p>
 
       {approved ? (
@@ -86,7 +86,7 @@ export default function RegistrationForm({
             Registration Approved
           </p>
           <p className="mt-2 text-xs leading-6 text-green-700">
-            Akun Anda sudah disetujui. Anda dapat mengikuti lelang yang sedang
+            Your account has been approved. You can participate in auctions that are currently
             berlangsung setelah memenuhi persyaratan deposit.
           </p>
         </div>
@@ -98,8 +98,8 @@ export default function RegistrationForm({
                 Registration Pending
               </p>
               <p className="mt-2 text-xs leading-6 text-[#85867f]">
-                Pendaftaran Anda masih menunggu pemeriksaan administrator.
-                Anda dapat memperbarui nama peserta sebelum disetujui.
+                Your registration is awaiting administrator review.
+                You can update your participant name before approval.
               </p>
             </div>
           )}
@@ -125,7 +125,7 @@ export default function RegistrationForm({
             />
 
             <p className="mt-2 text-[10px] text-black/40">
-              Nama ini akan terlihat pada riwayat penawaran lelang.
+              This name will appear in the auction bid history.
             </p>
 
             {error && (

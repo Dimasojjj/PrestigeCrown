@@ -184,13 +184,13 @@ export default function ComparePage() {
   };
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#F4F3EE] text-[#111519]">
+    <main className="pc-compare-page min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#202527]">
       <SiteHeader />
 
       <section className="pc-dark-surface px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:px-10">
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <h1 className="pc-display text-3xl font-bold text-[#F7F7F4] sm:text-5xl">
+            <h1 className="pc-display text-3xl font-bold text-[#F7F7F4] sm:text-4xl">
               Compare Vehicles
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-[#B5BEC7] sm:text-base">
@@ -224,7 +224,7 @@ export default function ComparePage() {
       <section className="px-4 py-10 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-[1440px] space-y-8">
           {showSelector && (
-            <div className="rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-5">
+            <div className="pc-compare-selector rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#111519]/12 pb-4">
                 <h2 className="pc-display text-xl font-bold">Select a vehicle to add</h2>
                 <input
@@ -241,7 +241,7 @@ export default function ComparePage() {
                     key={car.slug}
                     type="button"
                     onClick={() => addVehicle(car.slug)}
-                    className="flex items-center gap-3 rounded-[4px] border border-[#111519]/15 p-2.5 text-left hover:border-[#1C3D6E]"
+                    className="pc-compare-option flex items-center gap-3 rounded-[4px] border border-[#111519]/15 p-2.5 text-left hover:border-[#8B6E3F]"
                   >
                     {car.image && (
                       <img
@@ -251,7 +251,7 @@ export default function ComparePage() {
                       />
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-semibold text-[#1C3D6E]">
+                      <span className="block truncate text-xs font-semibold text-[#8B6E3F]">
                         {car.brand}
                       </span>
                       <span className="block truncate text-sm font-bold text-[#111519]">
@@ -283,7 +283,7 @@ export default function ComparePage() {
               </Link>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF]">
+            <div className="pc-compare-table overflow-x-auto rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF]">
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-[#111519]/15 bg-[#F4F3EE]">
@@ -301,7 +301,7 @@ export default function ComparePage() {
                             />
                           </Link>
                         )}
-                        <p className="mt-3 text-xs font-semibold text-[#1C3D6E]">{car.brand}</p>
+                        <p className="mt-3 text-xs font-semibold text-[#8B6E3F]">{car.brand}</p>
                         <Link
                           href={`/shop/${car.slug}`}
                           className="pc-display mt-0.5 block text-lg font-bold text-[#111519] hover:underline"

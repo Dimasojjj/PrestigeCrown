@@ -62,7 +62,7 @@ export default function AuctionActivityPage() {
       }
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Gagal memuat aktivitas lelang.");
+        throw new Error(result.message || "Failed to load auction activity.");
       }
 
       setBids(result.bids ?? []);
@@ -102,7 +102,7 @@ export default function AuctionActivityPage() {
             MY AUCTION HISTORY
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/45">
-            Catatan historis penawaran dan hasil lelang yang terkait dengan akun Anda.
+            Historical bid and auction result records associated with your account.
           </p>
           <div className="mt-6 flex flex-wrap gap-6 lg:mt-0">
             <div>
@@ -119,7 +119,7 @@ export default function AuctionActivityPage() {
         <div className="mt-6 border border-[#D7B76A]/20 bg-[#D7B76A]/[0.045] p-4 sm:p-5">
           <p className="text-[9px] font-semibold tracking-[0.2em] text-[#D7B76A]">READ-ONLY AUCTION HISTORY</p>
           <p className="mt-2 text-xs leading-6 text-white/50">
-            Catatan ini merupakan riwayat yang sudah tersimpan. Pratinjau penawaran saat ini tidak dikirim, tidak disimpan, dan tidak mengikat.
+            These are saved historical records. Current bid previews are not submitted, saved, or binding.
           </p>
         </div>
 
@@ -131,7 +131,7 @@ export default function AuctionActivityPage() {
         )}
 
         {loading ? (
-          <div className="mt-8 space-y-5" aria-label="Memuat aktivitas lelang">
+          <div className="mt-8 space-y-5" aria-label="Loading auction activity">
             {[1, 2, 3].map((item) => (
               <div key={item} className="animate-pulse border border-white/10 bg-[#202326] p-7">
                 <div className="h-3 w-36 rounded bg-white/10" />
@@ -142,9 +142,9 @@ export default function AuctionActivityPage() {
           </div>
         ) : grouped.length === 0 ? (
           <div className="mt-8 border border-white/10 bg-[#202326] px-6 py-16 text-center">
-            <p className="text-lg font-light tracking-wider">BELUM ADA AKTIVITAS LELANG</p>
+            <p className="text-lg font-light tracking-wider">NO AUCTION ACTIVITY YET</p>
             <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-white/40">
-              Catatan lelang historis yang terkait dengan akun Anda akan tampil di halaman ini jika tersedia.
+              Historical auction records associated with your account will appear here when available.
             </p>
             <Link href="/auctions" className="mt-7 inline-flex border border-[#D7B76A] px-7 py-4 text-[9px] tracking-[0.2em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">
               EXPLORE AUCTIONS
@@ -187,7 +187,7 @@ export default function AuctionActivityPage() {
                       <p className="mt-2 text-xl font-light">{auctionBids.length}</p>
                     </div>
                     <div>
-                      <p className="text-[9px] tracking-[0.2em] text-white/35">PENAWARAN TERTINGGI ANDA</p>
+                      <p className="text-[9px] tracking-[0.2em] text-white/35">YOUR HIGHEST BID</p>
                       <p className="mt-2 text-lg font-light text-[#D7B76A]">{rupiah(highestOwnBid)}</p>
                     </div>
                     <div>
@@ -199,9 +199,9 @@ export default function AuctionActivityPage() {
 
                   {won ? (
                     <div className="border-t border-[#D7B76A]/20 bg-[#D7B76A]/[0.07] px-5 py-5">
-                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">TAHAP SELANJUTNYA</p>
+                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">NEXT STEPS</p>
                       <p className="mt-2 text-sm font-medium text-white">Lanjut ke menu pelunasan</p>
-                      <p className="mt-2 text-xs leading-6 text-white/45">Buka halaman Pelunasan untuk melihat catatan hasil dan status tahap berikutnya.</p>
+                      <p className="mt-2 text-xs leading-6 text-white/45">Open Settlement to view result records and the status of the next steps.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <Link href={`/auctions/${auction.id}`} className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">LIHAT HASIL LELANG →</Link>
                         <Link href="/auctions/settlement" className="inline-flex border border-[#D7B76A] bg-[#D7B76A] px-4 py-3 text-[9px] tracking-[0.15em] text-[#151719] transition hover:bg-transparent hover:text-[#D7B76A]">BUKA MENU PELUNASAN →</Link>
@@ -209,9 +209,9 @@ export default function AuctionActivityPage() {
                     </div>
                   ) : lost ? (
                     <div className="border-t border-red-400/15 bg-red-400/[0.04] px-5 py-5">
-                      <p className="text-[9px] tracking-[0.2em] text-red-300">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium text-white">Lihat status deposit dan riwayat lelang</p>
-                      <p className="mt-2 text-xs leading-6 text-white/45">Riwayat penawaran tetap tersimpan. Buka riwayat deposit untuk melihat catatan status pengembalian yang tersedia.</p>
+                      <p className="text-[9px] tracking-[0.2em] text-red-300">NEXT STEPS</p>
+                      <p className="mt-2 text-sm font-medium text-white">View deposit status and auction history</p>
+                      <p className="mt-2 text-xs leading-6 text-white/45">Your bid history remains saved. Open Deposit History to view available refund status records.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
                         <Link href={`/auctions/${auction.id}`} className="inline-flex border border-white/20 px-4 py-3 text-[9px] tracking-[0.15em] text-white/70 transition hover:border-[#D7B76A] hover:text-[#D7B76A]">LIHAT HASIL LELANG</Link>
                         <Link href="/auctions/deposits#deposit-history" className="inline-flex border border-red-300/40 px-4 py-3 text-[9px] tracking-[0.15em] text-red-300 transition hover:bg-red-300 hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link><Link href="/auctions" className="inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">JELAJAHI LELANG</Link>
@@ -219,15 +219,15 @@ export default function AuctionActivityPage() {
                     </div>
                   ) : reserveNotMet ? (
                     <div className="border-t border-white/10 px-5 py-5">
-                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">TAHAP SELANJUTNYA</p>
+                      <p className="text-[9px] tracking-[0.2em] text-[#D7B76A]">NEXT STEPS</p>
                       <p className="mt-2 text-sm font-medium text-white">Menunggu pembaruan hasil</p>
-                      <p className="mt-2 text-xs leading-6 text-white/45">Harga cadangan belum tercapai sehingga belum ada pemenang. Lihat riwayat deposit untuk memeriksa catatan status akun.</p>
+                      <p className="mt-2 text-xs leading-6 text-white/45">The reserve price was not met, so no winner has been declared. View Deposit History to check your account status records.</p>
                       <Link href="/auctions/deposits#deposit-history" className="mt-4 inline-flex border border-[#D7B76A]/60 px-4 py-3 text-[9px] tracking-[0.15em] text-[#D7B76A] transition hover:bg-[#D7B76A] hover:text-[#151719]">LIHAT RIWAYAT DEPOSIT →</Link>
                     </div>
                   ) : null}
 
                   <div className="border-t border-white/10 pt-5">
-                    <p className="mb-4 text-[9px] tracking-[0.2em] text-white/35">RIWAYAT PENAWARAN ANDA</p>
+                    <p className="mb-4 text-[9px] tracking-[0.2em] text-white/35">YOUR BID HISTORY</p>
                     <div className="space-y-3">
                       {auctionBids.map((bid) => (
                         <div key={bid.id} className="flex flex-col justify-between gap-1 border-b border-white/5 pb-3 last:border-0 sm:flex-row sm:items-center">

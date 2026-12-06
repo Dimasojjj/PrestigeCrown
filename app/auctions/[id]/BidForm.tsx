@@ -44,7 +44,7 @@ export default function BidForm({
 
     if (!isLive) {
       setIsError(true);
-      setMessage("This auction session is not currently live.");
+      setMessage("This auction session is not currently active.");
       return;
     }
 
@@ -73,7 +73,7 @@ export default function BidForm({
       if (!response.ok || !result.success) {
         setIsError(true);
         setMessage(
-          result.message || "Unable to record bid. Please refresh and try again."
+          result.message || "Your bid could not be recorded. Refresh the page and try again."
         );
         return;
       }
@@ -81,10 +81,10 @@ export default function BidForm({
       const recordedAmount = Number(result.bid?.amount ?? value);
       setLatestOffer(recordedAmount);
       setAmount(String(recordedAmount + bidIncrement));
-      setMessage("Demonstration bid recorded. Bid history has been updated.");
+      setMessage("Bid successfully recorded. Bid history has been updated.");
     } catch {
       setIsError(true);
-      setMessage("Connection error. Check the bid history before retrying.");
+      setMessage("Connection issue. Check your bid history before trying again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -97,20 +97,20 @@ export default function BidForm({
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-      <div className="rounded-[4px] border border-[#82AEEB]/35 bg-[#1C3D6E]/25 px-4 py-3">
-        <p className="text-xs font-semibold text-[#82AEEB]">Demonstration bidding</p>
-        <p className="mt-1 text-xs leading-5 text-[#B5BEC7]">
-          Bids submitted here are demonstration records only. No binding offer or payment is
+      <div className="border-l-[3px] border border-[#D8D4CA] bg-[#F3F0E8] px-4 py-3">
+        <p className="text-xs font-semibold text-[#8B6E3F]">Bid Submission</p>
+        <p className="mt-1 text-xs leading-5 text-[#666B67]">
+          Bids submitted here are recorded for account activity only. They do not create a binding offer or process a payment.
           executed.
         </p>
       </div>
 
       <div>
-        <label htmlFor="bid-amount" className="block text-xs font-semibold text-[#B5BEC7]">
-          Bid amount (IDR)
+        <label htmlFor="bid-amount" className="block text-xs font-semibold text-[#666B67]">
+          Bid Amount (IDR)
         </label>
-        <div className="mt-2 flex items-center rounded-[2px] border border-white/20 bg-[#11161C]">
-          <span className="border-r border-white/15 px-3.5 py-3 text-xs font-semibold text-[#B5BEC7]">
+        <div className="mt-2 flex items-center rounded-[2px] border border-[#D8D4CA] bg-[#FCFAF5]">
+          <span className="border-r border-[#D8D4CA] px-3.5 py-3 text-xs font-semibold text-[#666B67]">
             IDR
           </span>
           <input
@@ -122,7 +122,7 @@ export default function BidForm({
             onChange={(event) => setAmount(event.target.value)}
             disabled={!isLive || isSubmitting}
             required
-            className="pc-numeric min-h-11 w-full min-w-0 bg-transparent px-3.5 text-sm font-semibold text-[#F7F7F4] outline-none disabled:opacity-50"
+            className="pc-numeric min-h-11 w-full min-w-0 bg-transparent px-3.5 text-sm font-semibold text-[#202527] outline-none disabled:opacity-50"
           />
         </div>
       </div>
@@ -134,20 +134,20 @@ export default function BidForm({
           onClick={() => void submitOffer(minimumBid)}
           className="pc-btn pc-btn-outline-dark disabled:opacity-45"
         >
-          Quick bid ({formatRupiah(minimumBid)})
+          Quick Bid ({formatRupiah(minimumBid)})
         </button>
         <button
           type="submit"
           disabled={!isLive || isSubmitting}
           className="pc-btn pc-btn-signal disabled:opacity-45"
         >
-          {isSubmitting ? "Submitting..." : "Place demo bid"}
+          {isSubmitting ? "Submitting..." : "Submit Bid"}
         </button>
       </div>
 
       {latestOffer !== null && (
-        <p className="pc-numeric text-xs text-[#B5BEC7]">
-          Last submitted demo bid: <strong className="text-[#F7F7F4]">{formatRupiah(latestOffer)}</strong>
+        <p className="pc-numeric text-xs text-[#666B67]">
+          Last recorded bid: <strong className="text-[#202527]">{formatRupiah(latestOffer)}</strong>
         </p>
       )}
 

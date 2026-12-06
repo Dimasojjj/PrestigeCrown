@@ -50,7 +50,7 @@ export default function AuctionSettlementsPage() {
         return;
       }
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Gagal mengambil riwayat lelang.");
+        throw new Error(result.message || "Failed to retrieve auction history.");
       }
       setSettlements(result.settlements ?? []);
     } catch (err) {
@@ -77,7 +77,7 @@ export default function AuctionSettlementsPage() {
             WINNER SETTLEMENT
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-7 text-white/45">
-            Pusat status tindak lanjut untuk lelang yang dimenangkan oleh akun Anda.
+            Your follow-up status center for auctions won by your account.
           </p>
         </header>
 
@@ -86,7 +86,7 @@ export default function AuctionSettlementsPage() {
             INFORMASI STATUS
           </p>
           <p className="mt-2 text-xs leading-6 text-white/55">
-            Halaman ini menampilkan hasil pemenang dan catatan status tindak lanjut. Tidak ada pembayaran atau transaksi finansial yang diproses di sini.
+            This page displays winner results and follow-up status records. No payments or financial transactions are processed here.
           </p>
         </div>
 
@@ -104,9 +104,9 @@ export default function AuctionSettlementsPage() {
           </div>
         ) : settlements.length === 0 ? (
           <div className="border border-white/10 bg-[#111] px-6 py-16 text-center">
-            <p className="text-lg font-medium">Belum Ada Hasil Kemenangan</p>
+            <p className="text-lg font-medium">No Winning Results Yet</p>
             <p className="mt-3 text-sm text-white/40">
-              Jika akun Anda memenangkan lelang yang telah berakhir, detail kendaraan dan status tindak lanjut akan muncul di halaman ini.
+              If your account wins an ended auction, the vehicle details and follow-up status will appear here.
             </p>
           </div>
         ) : (
@@ -131,7 +131,7 @@ export default function AuctionSettlementsPage() {
                 <div className="grid gap-5 py-5 sm:grid-cols-2">
                   <div>
                     <p className="text-[9px] tracking-[0.2em] text-white/35">
-                      NILAI PENAWARAN PEMENANG
+                      WINNING BID AMOUNT
                     </p>
                     <p className="mt-2 text-2xl font-light text-[#d5b77f]">
                       {formatRupiah(Number(item.amount) || 0)}
@@ -147,7 +147,7 @@ export default function AuctionSettlementsPage() {
 
                 {item.status === "awaiting_admin_record" && (
                   <div className="border-t border-white/10 pt-4">
-                    <p className="text-[9px] tracking-[0.18em] text-[#d5b77f]">TAHAP SELANJUTNYA</p>
+                    <p className="text-[9px] tracking-[0.18em] text-[#d5b77f]">NEXT STEPS</p>
                     <p className="mt-2 text-xs leading-6 text-white/55">Hasil kemenangan telah tercatat. Menunggu pembaruan status tindak lanjut dari Admin pada pusat ini.</p>
                   </div>
                 )}

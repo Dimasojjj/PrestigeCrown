@@ -306,7 +306,7 @@ export default function CustomerAccountPage() {
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-white/45">
-              Kelola profil, kendaraan tersimpan, dan percakapan Anda dengan tim PRESTIGE CROWN.
+              Manage your profile, saved vehicles, and conversations with the PRESTIGE CROWN team.
             </p>
           </div>
 
@@ -327,7 +327,7 @@ export default function CustomerAccountPage() {
               <p className="mt-2 text-xs text-white/35">
                 {account.emailVerified
                   ? "Email telah diverifikasi"
-                  : "Silakan verifikasi alamat email Anda"}
+                  : "Please verify your email address"}
               </p>
             </div>
 
@@ -395,7 +395,7 @@ export default function CustomerAccountPage() {
                     NOMOR TELEPON
                   </p>
                   <p className="text-sm">
-                    {profile.phone || "Belum diisi"}
+                    {profile.phone || "Not provided"}
                   </p>
                 </div>
 
@@ -421,9 +421,9 @@ export default function CustomerAccountPage() {
                   className="group flex items-center justify-between border border-white/10 bg-[#171D20] p-6 transition hover:border-[#C5A66A]/60"
                 >
                   <div>
-                    <p className="text-sm tracking-wider">Daftar Favorit</p>
+                    <p className="text-sm tracking-wider">Wishlist</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Lihat kendaraan yang disimpan
+                      View your saved vehicles
                     </p>
                   </div>
                   <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">
@@ -437,10 +437,10 @@ export default function CustomerAccountPage() {
                 >
                   <div>
                     <p className="text-sm tracking-wider">
-                      Jelajahi Showroom
+                      Explore the Showroom
                     </p>
                     <p className="mt-2 text-xs text-white/40">
-                      Lihat kendaraan yang tersedia
+                      View available vehicles
                     </p>
                   </div>
                   <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">
@@ -481,7 +481,7 @@ export default function CustomerAccountPage() {
                   <div>
                     <p className="text-sm tracking-wider">Test Drive</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Lihat permintaan, persetujuan, dan jadwal test drive.
+                      View your requests, approvals, and test drive schedules.
                     </p>
                   </div>
                   <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">→</span>
@@ -494,7 +494,7 @@ export default function CustomerAccountPage() {
                   <div>
                     <p className="text-sm tracking-wider">Vehicle Purchase & DP</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Pantau uang muka, bukti pembayaran, dan proses pembelian kendaraan.
+                      Track deposits, payment records, and vehicle purchase progress.
                     </p>
                   </div>
                   <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">→</span>
@@ -507,7 +507,7 @@ export default function CustomerAccountPage() {
                   <div>
                     <p className="text-sm tracking-wider">Concierge & Support</p>
                     <p className="mt-2 text-xs text-white/40">
-                      Hubungi tim Prestige Crown untuk bantuan dan pertanyaan.
+                      Contact the Prestige Crown team for assistance and enquiries.
                     </p>
                   </div>
                   <span className="text-xl text-[#C5A66A] transition group-hover:translate-x-1">→</span>

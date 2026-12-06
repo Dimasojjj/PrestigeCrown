@@ -76,7 +76,7 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
                 ? "bg-[#B92B27] text-[#F7F7F4]"
                 : auction.status === "ended"
                   ? "bg-[#4E565E] text-[#F7F7F4]"
-                  : "bg-[#1C3D6E] text-[#F7F7F4]"
+                  : "bg-[#C5A66A] text-[#202527]"
             }`}
           >
             {auction.status === "live" && (
@@ -94,7 +94,7 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
           <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-[#1C3D6E]">
+            <span className="font-semibold text-[#8B6E3F]">
               {auction.vehicle.brand} · {auction.vehicle.year}
             </span>
             <span className="pc-mono text-[#4E565E]">
@@ -103,7 +103,7 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
           </div>
 
           <h3 className="pc-display mt-2 text-xl font-bold text-[#111519] sm:text-2xl">
-            <Link href={`/auctions/${auction.id}`} className="hover:text-[#1C3D6E]">
+            <Link href={`/auctions/${auction.id}`} className="hover:text-[#8B6E3F]">
               {auction.vehicle.name}
             </Link>
           </h3>
@@ -146,7 +146,7 @@ function AuctionCard({ auction, featured = false }: { auction: Auction; featured
               {formatDate(eventDate)}
             </p>
           </div>
-          <Link href={`/auctions/${auction.id}`} className="pc-btn pc-btn-cobalt">
+          <Link href={`/auctions/${auction.id}`} className="pc-btn pc-btn-signal">
             {auction.status === "ended" ? "View result" : "Enter auction room"}
           </Link>
         </div>
@@ -200,7 +200,7 @@ export default function AuctionCollection({
             Auction Lots
           </h2>
           <p className="mt-2 max-w-xl text-sm text-[#4E565E]">
-            Browse active, scheduled, and completed demonstration lots.
+            Browse active, scheduled, and completed auction listings.
           </p>
         </div>
         <p className="pc-numeric text-sm font-semibold text-[#4E565E]">
@@ -226,14 +226,14 @@ export default function AuctionCollection({
               onClick={() => setActiveTab(tab.id)}
               className={`inline-flex min-h-11 items-center gap-2 rounded-[2px] border px-4 text-xs font-semibold transition-colors ${
                 selected
-                  ? "border-[#1C3D6E] bg-[#1C3D6E] text-[#F7F7F4]"
-                  : "border-[#111519]/15 bg-[#FFFFFF] text-[#111519] hover:border-[#1C3D6E]"
+                  ? "border-[#C5A66A] bg-[#C5A66A] text-[#202527]"
+                  : "border-[#111519]/15 bg-[#FFFFFF] text-[#111519] hover:border-[#C5A66A]"
               }`}
             >
               <span>{tab.label}</span>
               <span
                 className={`pc-numeric rounded-[2px] px-1.5 py-0.5 text-xs ${
-                  selected ? "bg-white/20 text-[#F7F7F4]" : "bg-[#E6E4DD] text-[#111519]"
+                  selected ? "bg-[#202527]/10 text-[#202527]" : "bg-[#E6E4DD] text-[#111519]"
                 }`}
               >
                 {tab.count}
@@ -283,7 +283,7 @@ export default function AuctionCollection({
                       View upcoming ({counts.upcoming})
                     </button>
                   )}
-                  <Link href="/shop" className="pc-btn pc-btn-cobalt">
+                  <Link href="/shop" className="pc-btn pc-btn-signal">
                     Browse Collection
                   </Link>
                 </div>

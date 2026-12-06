@@ -8,7 +8,7 @@ type VehicleConciergeProps = {
     slug: string;
     name: string;
   };
-  configuration: {
+  configuration?: {
     paint: string;
     wheel: string;
     interior: string;
@@ -93,7 +93,7 @@ export default function VehicleConcierge({
     };
 
     const payload =
-      formType === "configuration"
+      formType === "configuration" && configuration
         ? {
             ...commonPayload,
             type: "configuration",
@@ -196,7 +196,7 @@ export default function VehicleConcierge({
                     <p className="mt-2 max-w-md text-sm leading-6 text-[#B5BEC7]">
                       {success
                         ? "Your request is logged with the Prestige Crown concierge desk."
-                        : "Ask about availability, request a private viewing, or attach your selected trim notes."}
+                        : "Ask about vehicle availability, request a private viewing, or get further vehicle information."}
                     </p>
                   </div>
 
@@ -239,6 +239,7 @@ export default function VehicleConcierge({
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-5">
+                    {mode === "both" && (
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
@@ -270,7 +271,9 @@ export default function VehicleConcierge({
                       </button>
                     </div>
 
-                    {formType === "configuration" && (
+                    )}
+
+                    {formType === "configuration" && configuration && (
                       <div className="rounded-[4px] border border-[#111519]/15 bg-[#F4F3EE] p-4">
                         <p className="text-xs font-semibold text-[#1C3D6E]">
                           Selected specification reference

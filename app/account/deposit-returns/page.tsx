@@ -34,15 +34,15 @@ function date(value: string) {
 }
 
 function returnState(deposit: Deposit) {
-  if (deposit.status === "refunded") return { label: "STATUS TERCATAT SELESAI", detail: "Catatan pengembalian telah diperbarui oleh Admin.", tone: "text-emerald-300 border-emerald-300/25" };
-  if (deposit.status === "refund_pending") return { label: "MENUNGGU PEMBARUAN ADMIN", detail: "Catatan pengembalian masih menunggu tindak lanjut Admin.", tone: "text-amber-200 border-amber-200/25" };
+  if (deposit.status === "refunded") return { label: "STATUS RECORDED AS COMPLETE", detail: "The refund record has been updated by the Admin.", tone: "text-emerald-300 border-emerald-300/25" };
+  if (deposit.status === "refund_pending") return { label: "AWAITING ADMIN UPDATE", detail: "The refund record is awaiting further action from the Admin.", tone: "text-amber-200 border-amber-200/25" };
   const auction = deposit.auction;
   const finalResult = ["winner_selected", "reserve_not_met", "no_bids"].includes(auction?.result_status || "");
   if (auction?.status === "ended" && !auction.customer_won && finalResult) {
-    return { label: "MENUNGGU TINDAK LANJUT", detail: "Hasil lelang sudah tersedia dan akun ini bukan pemenang. Status pengembalian belum diperbarui oleh Admin.", tone: "text-amber-200 border-amber-200/25" };
+    return { label: "AWAITING FOLLOW-UP", detail: "The auction result is available and this account was not the winner. The refund status has not yet been updated by the administrator.", tone: "text-amber-200 border-amber-200/25" };
   }
-  if (auction?.customer_won) return { label: "TIDAK TERMASUK PENGEMBALIAN", detail: "Akun ini tercatat sebagai pemenang. Lihat menu Data Pelunasan untuk tindak lanjut pemenang.", tone: "text-[#D7B76A] border-[#D7B76A]/25" };
-  return { label: "BELUM ADA HASIL AKHIR", detail: "Status pengembalian akan ditampilkan setelah hasil lelang dan pemeriksaan Admin diperbarui.", tone: "text-white/55 border-white/15" };
+  if (auction?.customer_won) return { label: "NOT ELIGIBLE FOR REFUND", detail: "This account is recorded as the winner. Visit Settlement Details for winner follow-up.", tone: "text-[#D7B76A] border-[#D7B76A]/25" };
+  return { label: "FINAL RESULT NOT YET AVAILABLE", detail: "The refund status will appear after the auction result and administrator review have been updated.", tone: "text-white/55 border-white/15" };
 }
 
 export default function DepositReturnsPage() {
@@ -60,7 +60,7 @@ export default function DepositReturnsPage() {
         window.location.href = "/account/login?next=/account/deposit-returns";
         return;
       }
-      if (!response.ok || !result.success) throw new Error(result.message || "Gagal memuat catatan pengembalian.");
+      if (!response.ok || !result.success) throw new Error(result.message || "Failed to load refund records.");
       setDeposits(result.deposits ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
@@ -88,7 +88,7 @@ export default function DepositReturnsPage() {
         <header className="mb-10 mt-8">
           <p className="text-[10px] font-semibold tracking-[0.35em] text-[#D7B76A]">CUSTOMER AUCTION ACCOUNT</p>
           <h1 className="mt-4 text-[clamp(1.8rem,4vw,3rem)] font-light tracking-[-0.045em]">PENGEMBALIAN DEPOSIT</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">Pantau catatan status pengembalian deposit dari setiap lelang yang Anda ikuti.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/45">Track deposit refund status records for every auction you participate in.</p>
         </header>
 
         {error && <div className="mb-5 border border-red-400/20 bg-red-400/10 p-4 text-sm text-red-300">{error}</div>}
@@ -97,8 +97,8 @@ export default function DepositReturnsPage() {
           <div className="animate-pulse space-y-4">{[1,2,3].map((n) => <div key={n} className="h-36 border border-white/10 bg-[#202326]" />)}</div>
         ) : returnItems.length === 0 ? (
           <div className="border border-white/10 bg-[#202326] px-6 py-16 text-center">
-            <p className="text-lg font-light">Belum Ada Catatan Pengembalian</p>
-            <p className="mt-3 text-sm text-white/40">Catatan akan muncul jika hasil lelang dan status deposit Anda memerlukan tindak lanjut pengembalian.</p>
+            <p className="text-lg font-light">No Refund Records Yet</p>
+            <p className="mt-3 text-sm text-white/40">Records will appear if your auction result and deposit status require a refund follow-up.</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -131,7 +131,7 @@ export default function DepositReturnsPage() {
           <Link href="/account/auction-settlements" className="border border-white/15 px-5 py-3 text-[9px] tracking-[0.16em] text-white/65 hover:border-[#D7B76A] hover:text-[#D7B76A]">DATA PELUNASAN →</Link>
           <Link href="/account/concierge" className="border border-[#D7B76A] bg-[#D7B76A] px-5 py-3 text-[9px] tracking-[0.16em] text-[#151719] hover:bg-transparent hover:text-[#D7B76A]">CHAT DENGAN ADMIN →</Link>
         </div>
-        <p className="mt-6 text-[9px] leading-5 text-white/30">Halaman ini menampilkan catatan status. Tidak ada transfer atau pengembalian dana yang diproses melalui halaman ini.</p>
+        <p className="mt-6 text-[9px] leading-5 text-white/30">This page displays status records only. No transfers or refunds are processed through this page.</p>
       </div>
     </main>
   );

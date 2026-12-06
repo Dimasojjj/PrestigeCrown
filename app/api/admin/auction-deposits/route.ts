@@ -137,7 +137,7 @@ export async function PATCH(request: NextRequest) {
           status: "verified",
           verified_at: new Date().toISOString(),
           verified_by: admin.id,
-          payment_note: "Contoh deposit demonstrasi disetujui Admin; bukan konfirmasi pembayaran nyata.",
+          payment_note: "Deposit status record approved by the administrator; this is not confirmation of payment.",
           updated_at: new Date().toISOString(),
         }
       : {
@@ -159,7 +159,7 @@ export async function PATCH(request: NextRequest) {
     return response({
       success: true,
       message: decision === "approve"
-        ? "Contoh deposit demonstrasi disetujui. Tidak ada pembayaran nyata yang diverifikasi."
+        ? "Deposit status record approved. No payment has been verified."
         : "Lampiran dikembalikan untuk diperbaiki.",
     });
   } catch (error) {

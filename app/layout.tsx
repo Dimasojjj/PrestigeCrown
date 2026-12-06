@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
-import { Archivo, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Manrope,
+  JetBrains_Mono,
+} from "next/font/google";
+
 import "./globals.css";
 import MotionProvider from "./components/MotionProvider";
 
-const displayFont = Archivo({
-  variable: "--font-archivo",
+const displayFont = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const interfaceFont = Hanken_Grotesk({
-  variable: "--font-hanken",
+const interfaceFont = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -30,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s | PRESTIGE CROWN",
   },
   description:
-    "Explore a curated collection of pre-owned collector and performance vehicles, documented specifications, transparent demonstration auctions, and personal concierge support.",
+    "Explore a curated collection of pre-owned collector and performance vehicles, detailed specifications, personal concierge assistance, and a transparent auction experience.",
   applicationName: "PRESTIGE CROWN",
   other: {
     "page-type": "product",

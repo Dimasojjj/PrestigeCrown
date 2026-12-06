@@ -133,7 +133,7 @@ async function AuctionContent() {
     errorMessage =
       error instanceof Error
         ? error.message
-        : "Auction listings are temporarily unavailable.";
+        : "The auction list is temporarily unavailable.";
   }
 
   return (
@@ -144,24 +144,18 @@ async function AuctionContent() {
       <section className="pc-dark-surface px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-32 lg:px-10">
         <div className="mx-auto grid max-w-[1440px] items-end gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
           <div>
-            <span className="inline-block rounded-[2px] bg-[#B92B27] px-2.5 py-1 text-xs font-semibold text-[#F7F7F4]">
-              Demonstration Prototype
-            </span>
             <h1 className="pc-display mt-4 max-w-3xl text-4xl font-bold text-[#F7F7F4] sm:text-5xl lg:text-[4rem]">
               Prestige Crown Auctions
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-[#B5BEC7]">
-              Inspect vehicle lots, session schedules, bid increments, and server-recorded bid
-              history. All auction activity on this site is demonstration-only; no real payments
-              or binding transactions are executed.
+                       <p className="mt-6 max-w-xl text-sm leading-7 text-white/60">
+              Explore auction vehicles, review the schedule, and follow recorded bidding activity through the Prestige Crown Auction Centre.
             </p>
-
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#auction-list" className="pc-btn pc-btn-signal">
-                Browse auction lots
+                Explore Auction Lots
               </a>
               <Link href="/auctions/account" className="pc-btn pc-btn-outline-dark">
-                Auction Center
+                Auction Centre
               </Link>
               <Link href="/auctions/terms" className="pc-btn pc-btn-outline-dark">
                 Terms &amp; Procedures
@@ -169,15 +163,15 @@ async function AuctionContent() {
 
               {participantStatus === "suspended" ? (
                 <Link href="/account/concierge" className="pc-btn bg-[#B42824] text-white">
-                  Access suspended · Contact Concierge
+                  Access Suspended · Contact Concierge
                 </Link>
               ) : participantStatus === "approved" ? (
-                <Link href="/account" className="pc-btn pc-btn-cobalt">
-                  Approved participant · Account
+                <Link href="/account" className="pc-btn pc-btn-signal">
+                  Approved Participant · Account
                 </Link>
               ) : participantStatus === "guest" ? (
                 <Link href="/login" className="pc-btn bg-[#F7F7F4] text-[#111519] hover:bg-[#E6E4DD]">
-                  Sign in to participate
+                  Sign In to Participate
                 </Link>
               ) : (
                 <Link
@@ -185,35 +179,32 @@ async function AuctionContent() {
                   className="pc-btn bg-[#F7F7F4] text-[#111519] hover:bg-[#E6E4DD]"
                 >
                   {participantStatus === "not_registered"
-                    ? "Register as participant"
-                    : "Check registration status"}
+                    ? "Register as a Participant"
+                    : "Check Registration Status"}
                 </Link>
               )}
             </div>
           </div>
 
-          <aside className="rounded-[4px] border border-white/15 bg-[#1A2129] p-6">
-            <h2 className="pc-display text-lg font-bold text-[#F7F7F4]">How participation works</h2>
+          <aside className="rounded-[4px] border border-white/15 bg-[#171D20] p-6">
+            <h2 className="pc-display text-lg font-bold text-[#F7F7F4]">How to Participate</h2>
             <ol className="mt-4 space-y-3 text-sm">
               <li className="flex gap-3">
-                <span className="pc-mono font-semibold text-[#82AEEB]">01</span>
-                <span className="text-[#B5BEC7]">
-                  <strong className="text-[#F7F7F4]">Review the lot</strong> — check photos, specs,
-                  and published auction terms before bidding.
+                <span className="pc-mono font-semibold text-[#C5A66A]">01</span>
+                <span className="text-[#A5ADAE]">
+                  <strong className="text-[#F7F7F4]">Review the Vehicle</strong> — review photographs, specifications, and auction terms before placing a bid.
                 </span>
               </li>
               <li className="flex gap-3">
-                <span className="pc-mono font-semibold text-[#82AEEB]">02</span>
-                <span className="text-[#B5BEC7]">
-                  <strong className="text-[#F7F7F4]">Verify demo eligibility</strong> — submit
-                  demonstration participant details for admin review.
+                <span className="pc-mono font-semibold text-[#C5A66A]">02</span>
+                <span className="text-[#A5ADAE]">
+                  <strong className="text-[#F7F7F4]">Complete Participant Review</strong> — complete your participant information for administrative review.
                 </span>
               </li>
               <li className="flex gap-3">
-                <span className="pc-mono font-semibold text-[#82AEEB]">03</span>
-                <span className="text-[#B5BEC7]">
-                  <strong className="text-[#F7F7F4]">Track results</strong> — follow server-recorded
-                  bid order and post-session status updates.
+                <span className="pc-mono font-semibold text-[#C5A66A]">03</span>
+                <span className="text-[#A5ADAE]">
+                  <strong className="text-[#F7F7F4]">Follow the Results</strong> — follow the recorded bidding sequence and status updates after the session ends.
                 </span>
               </li>
             </ol>

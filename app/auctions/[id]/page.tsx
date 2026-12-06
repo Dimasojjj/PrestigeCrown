@@ -8,6 +8,8 @@ import { createSupabaseAuthServer } from "../../../lib/supabase/auth-server";
 import BidForm from "./BidForm";
 import AuctionRealtime from "./AuctionRealtime";
 import AuctionBidHistory from "./AuctionBidHistory";
+import SiteHeader from "../../components/SiteHeader";
+import SiteFooter from "../../components/SiteFooter";
 
 type AuctionPageProps = {
   params: Promise<{ id: string }>;
@@ -176,7 +178,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
     if (demoDepositError) {
       console.error("Auction demo deposit error:", demoDepositError);
-      throw new Error("Failed to load demonstration deposit status.");
+      throw new Error("Failed to load deposit status.");
     }
 
     demoDepositStatus =
@@ -252,21 +254,21 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
   return (
     <main className="min-h-screen overflow-x-clip bg-[#f4f2ed] text-[#20201e]">
+      <SiteHeader />
       <AuctionRealtime auctionId={auction.id} />
 
       {/* HEADER */}
-      <section className="relative isolate overflow-hidden bg-[#151918] px-5 pb-10 pt-8 text-white sm:px-8 sm:pb-14 sm:pt-10 lg:px-14 lg:pb-16">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border border-[#D7B76A]/10" />
+      <section className="relative isolate overflow-hidden bg-[#101416] px-5 pb-12 pt-10 text-white sm:px-8 sm:pb-16 sm:pt-12 lg:px-14 lg:pb-20">
         <div className="relative mx-auto max-w-[1440px]">
           <Link
             href="/auctions"
-            className="text-[9px] tracking-[0.2em] text-white/50 transition hover:text-[#C8A96E]"
+            className="text-[10px] tracking-[0.16em] text-[#A5ADAE] transition-colors hover:text-[#E0CCA0]"
           >
             ← KEMBALI KE RUANG LELANG
           </Link>
 
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
-            <span className="border border-[#C8A96E]/40 px-3 py-2 text-[8px] tracking-[0.2em] text-[#C8A96E]">
+            <span className="border border-[#C5A66A]/45 px-3 py-2 text-[9px] tracking-[0.16em] text-[#E0CCA0]">
               LELANG PRESTIGE CROWN
             </span>
 
@@ -279,23 +281,23 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     : "bg-[#C8A96E]/15 text-[#C8A96E]"
               }`}
             >
-              {isLive ? "● SEDANG BERLANGSUNG" : isCurrentUserWinner ? "PEMENANG" : hasAnotherWinner ? "ANDA TIDAK MENANG" : isEnded ? "LELANG SELESAI" : "AKAN DATANG"}
+              {isLive ? "● LIVE NOW" : isCurrentUserWinner ? "WINNER" : hasAnotherWinner ? "YOU DID NOT WIN" : isEnded ? "AUCTION ENDED" : "UPCOMING"}
             </span>
           </div>
 
-          <h1 className="mt-5 max-w-4xl text-[clamp(2rem,5.4vw,4.6rem)] font-light leading-[1.02] tracking-[-0.05em]">
+          <h1 className="pc-display mt-6 max-w-4xl text-[clamp(2.4rem,5.6vw,5rem)] font-medium leading-[0.98] tracking-[-0.035em]">
             {vehicle.name}
           </h1>
 
-          <p className="mt-3 text-xs tracking-wide text-white/45">
+          <p className="mt-4 text-[11px] font-medium tracking-[0.14em] text-[#A5ADAE]">
             {vehicle.brand} / {vehicle.year}
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-14">
-        <p className="border border-[#C8A96E]/25 bg-[#16181D] px-4 py-3 text-[10px] leading-5 text-white/60">
-          Catatan penawaran pada halaman ini hanya untuk demonstrasi. Tidak ada pembayaran atau perpindahan dana melalui situs ini.
+      <div className="mx-auto max-w-[1440px] px-5 pt-6 sm:px-8 lg:px-14">
+        <p className="border-l-2 border-[#C5A66A] bg-[#EAE7DE] px-5 py-4 text-[11px] leading-6 text-[#555A57]">
+          This page records bidding activity. No payments or fund transfers are processed through this website.
         </p>
       </div>
 
@@ -303,14 +305,18 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
       <section className="mx-auto grid max-w-[1440px] items-start gap-7 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,.75fr)] lg:gap-10 lg:px-14 lg:py-14">
         <div>
           {/* GALERI KENDARAAN */}
-          <div className="grid gap-3">
+          <div className="grid gap-4">
+            <div className="flex items-center justify-between border-b border-[#D8D4CA] pb-3">
+              <p className="text-[10px] font-semibold tracking-[0.2em] text-[#8B6E3F]">VISUAL ARCHIVE</p>
+              <p className="text-[9px] tracking-[0.12em] text-[#92948E]">{gallery.length} PHOTOGRAPHS</p>
+            </div>
             {gallery.length > 0 ? (
               <>
-                <div className="aspect-[4/3] overflow-hidden bg-[#e8e5de] sm:aspect-[16/9]">
+                <div className="group relative aspect-[4/3] overflow-hidden bg-[#E7E3D9] sm:aspect-[16/9]">
                   <img
                     src={gallery[0]}
                     alt={vehicle.name}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.025]"
                   />
                 </div>
 
@@ -319,12 +325,12 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                     {gallery.slice(1).map((image, index) => (
                       <div
                         key={`${image}-${index}`}
-                        className="aspect-[16/10] overflow-hidden bg-[#e8e5de]"
+                        className="group aspect-[16/10] overflow-hidden border border-[#D8D4CA] bg-[#E7E3D9]"
                       >
                         <img
                           src={image}
                           alt={`${vehicle.name} gallery ${index + 2}`}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         />
                       </div>
                     ))}
@@ -339,29 +345,29 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
           </div>
 
           {/* VEHICLE INFORMATION */}
-          <div className="mt-8 border-b border-[#dcd9d1] pb-6 sm:mt-10">
-            <p className="text-[9px] tracking-[0.25em] text-[#9b8252]">
-              INFORMASI LOT
+          <div className="mt-12 border-b border-[#D8D4CA] pb-8 sm:mt-14">
+            <p className="text-[10px] font-semibold tracking-[0.2em] text-[#8B6E3F]">
+              VEHICLE DOSSIER
             </p>
 
-            <h2 className="mt-3 text-xl font-light tracking-[-0.025em] sm:text-2xl">
-              Ringkasan kendaraan
+            <h2 className="pc-display mt-3 text-3xl font-medium tracking-[-0.025em] text-[#202527] sm:text-4xl">
+              Vehicle Overview
             </h2>
 
             {vehicle.description && (
-              <p className="mt-5 whitespace-pre-line text-xs leading-7 text-[#777873]">
+              <p className="mt-6 max-w-3xl whitespace-pre-line text-sm leading-8 text-[#666B67]">
                 {vehicle.description}
               </p>
             )}
           </div>
 
           {/* SPECIFICATIONS */}
-          <div className="mt-8">
-            <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
+          <div className="mt-10">
+            <p className="text-[10px] font-semibold tracking-[0.2em] text-[#8B6E3F]">
               SPESIFIKASI KENDARAAN
             </p>
 
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="mt-5 grid grid-cols-2 gap-px border border-[#D8D4CA] bg-[#D8D4CA] sm:grid-cols-3">
               {[
                 ["YEAR", vehicle.year],
                 ["CATEGORY", vehicle.category || "—"],
@@ -376,12 +382,12 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               ].map(([label, value]) => (
                 <div
                   key={String(label)}
-                  className="min-w-0 border border-[#dedbd3] bg-white p-4 sm:p-5"
+                  className="min-w-0 bg-[#FCFAF5] p-4 sm:p-5"
                 >
-                  <p className="text-[8px] tracking-[0.18em] text-[#999a94]">
+                  <p className="text-[9px] font-medium tracking-[0.14em] text-[#8A8E88]">
                     {label}
                   </p>
-                  <p className="mt-3 text-sm">{value}</p>
+                  <p className="mt-3 break-words text-sm font-semibold text-[#202527]">{value}</p>
                 </div>
               ))}
             </div>
@@ -392,68 +398,68 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             <section className={`mt-10 border p-6 sm:p-7 ${
               isEnded
                 ? isCurrentUserWinner
-                  ? "border-[#b89b5e] bg-[#f7f2e6]"
+                  ? "border-[#C5A66A] bg-[#F3F0E8]"
                   : hasAnotherWinner
-                    ? "border-[#d9b9b4] bg-[#faf1ef]"
-                    : "border-[#dedbd3] bg-white"
+                    ? "border-[#D8D4CA] bg-[#F5EFEC]"
+                    : "border-[#D8D4CA] bg-white"
                 : isCurrentUserLeading
-                  ? "border-[#b89b5e] bg-[#f7f2e6]"
+                  ? "border-[#C5A66A] bg-[#F3F0E8]"
                   : hasOwnBid
-                    ? "border-[#d9b9b4] bg-[#faf1ef]"
-                    : "border-[#dedbd3] bg-white"
+                    ? "border-[#D8D4CA] bg-[#F5EFEC]"
+                    : "border-[#D8D4CA] bg-white"
             }`}>
-              <p className="text-[9px] tracking-[0.22em] text-[#9b8252]">POSISI PENAWARAN ANDA</p>
+              <p className="text-[9px] font-semibold tracking-[0.2em] text-[#8B6E3F]">YOUR BID POSITION</p>
               {isEnded ? (
                 isCurrentUserWinner ? (
                   <>
-                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#806a3d]">PEMENANG</p>
-                    <p className="mt-2 text-xs leading-6 text-[#777873]">Selamat, akun Anda tercatat sebagai pemenang pada hasil akhir lelang ini.</p>
-                    <div className="mt-5 border-t border-[#b89b5e]/30 pt-4">
-                      <p className="text-[8px] tracking-[0.18em] text-[#9b8252]">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium">Lanjut ke menu pelunasan</p>
-                      <p className="mt-2 text-[10px] leading-6 text-[#777873]">Lihat catatan hasil dan status tahap berikutnya melalui halaman Pelunasan di akun Anda.</p>
-                      <Link href="/account/auction-settlements" className="mt-4 inline-flex border border-[#806a3d] bg-[#806a3d] px-5 py-3 text-[9px] tracking-[0.16em] text-white transition hover:bg-[#171817]">BUKA MENU PELUNASAN →</Link>
+                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#8B6E3F]">WINNER</p>
+                    <p className="mt-2 text-xs leading-6 text-[#666B67]">Congratulations. Your account is recorded as the winner of this auction.</p>
+                    <div className="mt-5 border-t border-[#C5A66A]/30 pt-4">
+                      <p className="text-[8px] font-semibold tracking-[0.18em] text-[#8B6E3F]">NEXT STEPS</p>
+                      <p className="mt-2 text-sm font-medium">Continue to Settlement</p>
+                      <p className="mt-2 text-[11px] leading-6 text-[#666B67]">View the result records and next-step status on the Settlement page in your account.</p>
+                      <Link href="/account/auction-settlements" className="mt-4 inline-flex border border-[#8B6E3F] bg-[#8B6E3F] px-5 py-3 text-[9px] font-semibold tracking-[0.16em] text-white transition hover:bg-[#202527]">OPEN SETTLEMENT →</Link>
                     </div>
                   </>
                 ) : hasAnotherWinner ? (
                   <>
-                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#963f35]">ANDA TIDAK MENANG</p>
-                    <p className="mt-2 text-xs leading-6 text-[#777873]">Akun Anda tidak tercatat sebagai pemenang pada hasil akhir lelang ini.</p>
-                    <div className="mt-5 border-t border-[#d9b9b4] pt-4">
-                      <p className="text-[8px] tracking-[0.18em] text-[#963f35]">TAHAP SELANJUTNYA</p>
-                      <p className="mt-2 text-sm font-medium">Lihat status deposit dan riwayat lelang Anda</p>
-                      <p className="mt-2 text-[10px] leading-6 text-[#777873]">Hasil lelang ini tersimpan pada riwayat akun. Buka riwayat deposit untuk melihat catatan status pengembalian yang tersedia.</p>
-                      <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#963f35] px-5 py-3 text-[9px] tracking-[0.16em] text-[#963f35] transition hover:bg-[#963f35] hover:text-white">LIHAT STATUS DEPOSIT →</Link><Link href="/auctions" className="mt-4 inline-flex border border-[#171817] px-5 py-3 text-[9px] tracking-[0.16em] transition hover:bg-[#171817] hover:text-white">JELAJAHI LELANG LAIN</Link>
+                    <p className="mt-3 text-2xl font-semibold tracking-wide text-[#8F5148]">YOU DID NOT WIN</p>
+                    <p className="mt-2 text-xs leading-6 text-[#666B67]">Your account is not recorded as the winner of this auction.</p>
+                    <div className="mt-5 border-t border-[#D8D4CA] pt-4">
+                      <p className="text-[8px] font-semibold tracking-[0.18em] text-[#8F5148]">NEXT STEPS</p>
+                      <p className="mt-2 text-sm font-medium">View your deposit status and auction history</p>
+                      <p className="mt-2 text-[11px] leading-6 text-[#666B67]">This auction result is saved in your account history. Open Deposit History to view available refund status records.</p>
+                      <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#8F5148] px-5 py-3 text-[9px] font-semibold tracking-[0.16em] text-[#8F5148] transition hover:bg-[#8F5148] hover:text-white">VIEW DEPOSIT STATUS →</Link><Link href="/auctions" className="mt-4 inline-flex border border-[#202527] px-5 py-3 text-[9px] font-semibold tracking-[0.16em] transition hover:bg-[#202527] hover:text-white">EXPLORE OTHER AUCTIONS</Link>
                     </div>
                   </>
                 ) : auction.result_status === "reserve_not_met" ? (
                   <>
-                    <p className="mt-3 text-xl font-medium text-[#806a3d]">BELUM ADA HASIL PEMENANG</p>
-                    <p className="mt-2 text-xs leading-6 text-[#777873]">Harga cadangan belum tercapai sehingga belum ada pemenang yang ditetapkan. Periksa riwayat deposit untuk melihat catatan status akun Anda.</p>
-                    <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#806a3d] px-5 py-3 text-[9px] tracking-[0.16em] text-[#806a3d] transition hover:bg-[#806a3d] hover:text-white">LIHAT STATUS DEPOSIT →</Link>
+                    <p className="mt-3 text-xl font-medium text-[#8B6E3F]">NO WINNER DECLARED</p>
+                    <p className="mt-2 text-xs leading-6 text-[#666B67]">The reserve price was not met, so no winner has been appointed. Check Deposit History to view your account status records.</p>
+                    <Link href="/account/auction-deposits#deposit-history" className="mt-4 inline-flex border border-[#8B6E3F] px-5 py-3 text-[9px] font-semibold tracking-[0.16em] text-[#8B6E3F] transition hover:bg-[#8B6E3F] hover:text-white">VIEW DEPOSIT STATUS →</Link>
                   </>
                 ) : (
                   <>
-                    <p className="mt-3 text-xl font-medium">LELANG TELAH BERAKHIR</p>
-                    <p className="mt-2 text-xs leading-6 text-[#777873]">Tidak ada penawaran dari akun Anda pada lelang ini.</p>
+                    <p className="mt-3 text-xl font-medium">AUCTION ENDED</p>
+                    <p className="mt-2 text-xs leading-6 text-[#666B67]">There are no bids from your account in this auction.</p>
                   </>
                 )
               ) : isCurrentUserLeading ? (
                 <>
-                  <p className="mt-3 text-xl font-medium text-[#806a3d]">ANDA MEMIMPIN PENAWARAN</p>
-                  <p className="mt-2 text-xs leading-6 text-[#777873]">Penawaran akun Anda saat ini berada di posisi tertinggi. Posisi dapat berubah jika ada penawaran berikutnya sebelum waktu berakhir.</p>
-                  <p className="mt-4 text-lg font-medium text-[#806a3d]">{formatRupiah(highestBid)}</p>
+                  <p className="mt-3 text-xl font-medium text-[#8B6E3F]">YOU ARE LEADING THE BIDDING</p>
+                  <p className="mt-2 text-xs leading-6 text-[#666B67]">Your bid is currently the highest. This position may change if another bid is placed before the auction ends.</p>
+                  <p className="mt-4 text-lg font-medium text-[#8B6E3F]">{formatRupiah(highestBid)}</p>
                 </>
               ) : hasOwnBid ? (
                 <>
-                  <p className="mt-3 text-xl font-medium text-[#963f35]">PENAWARAN ANDA TELAH TERLAMPAUI</p>
-                  <p className="mt-2 text-xs leading-6 text-[#777873]">Peserta lain telah mengajukan penawaran yang lebih tinggi. Anda masih dapat mengirim penawaran baru selama lelang berlangsung.</p>
-                  <p className="mt-4 text-lg font-medium text-[#963f35]">Penawaran tertinggi: {formatRupiah(highestBid)}</p>
+                  <p className="mt-3 text-xl font-medium text-[#8F5148]">YOU HAVE BEEN OUTBID</p>
+                  <p className="mt-2 text-xs leading-6 text-[#666B67]">Another participant has placed a higher bid. You can still submit a new bid while the auction is active.</p>
+                  <p className="mt-4 text-lg font-medium text-[#8F5148]">Highest Bid: {formatRupiah(highestBid)}</p>
                 </>
               ) : (
                 <>
-                  <p className="mt-3 text-xl font-medium">ANDA BELUM MENAWAR</p>
-                  <p className="mt-2 text-xs leading-6 text-[#777873]">Status akun Anda akan diperbarui setelah penawaran pertama tercatat.</p>
+                  <p className="mt-3 text-xl font-medium">YOU HAVE NOT PLACED A BID</p>
+                  <p className="mt-2 text-xs leading-6 text-[#666B67]">Your account status will be updated once your first bid is recorded.</p>
                 </>
               )}
             </section>
@@ -467,9 +473,9 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 
         {/* AUCTION PANEL */}
         <aside>
-          <div className="border border-[#dedbd3] bg-white p-5 shadow-[0_18px_50px_rgba(30,29,25,0.045)] sm:p-7 lg:sticky lg:top-6">
+          <div className="overflow-hidden border border-[#D8D4CA] border-t-[3px] border-t-[#C5A66A] bg-[#FCFAF5] p-5 shadow-[0_20px_55px_rgba(32,37,39,0.07)] sm:p-7 lg:sticky lg:top-24">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
+              <p className="text-[10px] font-semibold tracking-[0.18em] text-[#8B6E3F]">
                 RINGKASAN LELANG
               </p>
 
@@ -478,19 +484,19 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   isLive
                     ? "bg-[#8c3027] text-white"
                     : isEnded
-                      ? "bg-[#e8e5de] text-[#777873]"
-                      : "bg-[#f0ede5] text-[#806a3d]"
+                      ? "bg-[#F3F0E8] text-[#666B67]"
+                      : "bg-[#F3F0E8] text-[#8B6E3F]"
                 }`}
               >
-                {isLive ? "● LIVE" : isCurrentUserWinner ? "PEMENANG" : hasAnotherWinner ? "NOT WON" : isEnded ? "ENDED" : "AKAN DATANG"}
+                {isLive ? "● LIVE" : isCurrentUserWinner ? "WINNER" : hasAnotherWinner ? "DID NOT WIN" : isEnded ? "ENDED" : "UPCOMING"}
               </span>
             </div>
 
-            <p className="mt-9 text-[8px] tracking-[0.2em] text-[#999a94]">
+            <p className="mt-10 text-[9px] font-semibold tracking-[0.18em] text-[#8A8E88]">
               {bidRows.length > 0 ? "PENAWARAN TERTINGGI" : "HARGA PEMBUKA"}
             </p>
 
-            <p className="mt-3 break-words text-[clamp(1.65rem,3vw,2.25rem)] font-light tracking-tight text-[#806a3d]">
+            <p className="pc-display mt-3 break-words text-[clamp(2rem,3.5vw,2.8rem)] font-medium leading-tight tracking-[-0.035em] text-[#8B6E3F]">
               {formatRupiah(
                 bidRows.length > 0
                   ? highestBid
@@ -498,10 +504,10 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               )}
             </p>
 
-            <div className="mt-7 space-y-5 border-y border-[#eeede8] py-6">
+            <div className="mt-8 space-y-5 border-y border-[#D8D4CA] py-6">
               <div className="flex justify-between gap-4">
-                <span className="text-[10px] text-[#85867f]">
-                  Harga pembuka
+                <span className="text-[10px] text-[#666B67]">
+                  Starting Price
                 </span>
                 <span className="text-xs">
                   {formatRupiah(Number(auction.starting_bid))}
@@ -509,8 +515,8 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               </div>
 
               <div className="flex justify-between gap-4">
-                <span className="text-[10px] text-[#85867f]">
-                  Kelipatan penawaran
+                <span className="text-[10px] text-[#666B67]">
+                  Bid Increment
                 </span>
                 <span className="text-xs">
                   {formatRupiah(Number(auction.bid_increment))}
@@ -518,24 +524,24 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               </div>
 
               <div className="flex justify-between gap-4">
-                <span className="text-[10px] text-[#85867f]">
-                  Minimum penawaran berikutnya
+                <span className="text-[10px] text-[#666B67]">
+                  Next Minimum Bid
                 </span>
-                <span className="text-xs font-semibold text-[#806a3d]">
+                <span className="text-xs font-semibold text-[#8B6E3F]">
                   {formatRupiah(nextMinimumBid)}
                 </span>
               </div>
 
               <div className="flex justify-between gap-4">
-                <span className="text-[10px] text-[#85867f]">Participation</span>
-                <span className="text-xs">Approved access</span>
+                <span className="text-[10px] text-[#666B67]">Status peserta</span>
+                <span className="text-xs font-medium text-[#8B6E3F]">Disetujui</span>
               </div>
             </div>
 
             {/* AUCTION SCHEDULE */}
-            <div className="mt-7 space-y-5">
+            <div className="mt-8 space-y-6">
               <div>
-                <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
+                <p className="text-[8px] tracking-[0.15em] text-[#85867F]">
                   LELANG DIMULAI
                 </p>
                 <p className="mt-2 text-xs">
@@ -544,8 +550,8 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               </div>
 
               <div>
-                <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
-                  LELANG BERAKHIR
+                <p className="text-[8px] tracking-[0.15em] text-[#85867F]">
+                  LELANG ENDED
                 </p>
                 <p className="mt-2 text-xs">
                   {formatDate(auction.end_at)}
@@ -554,19 +560,19 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             </div>
 
             {isEnded && (
-              <div className="mt-7 border border-[#dedbd3] bg-[#f8f7f3] p-5">
-                <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
+              <div className="mt-7 border border-[#D8D4CA] border-t-[2px] border-t-[#C5A66A] bg-[#F3F0E8] p-5 sm:p-6">
+                <p className="text-[9px] font-semibold tracking-[0.2em] text-[#8B6E3F]">
                   HASIL LELANG
                 </p>
 
                 {auction.result_status === "winner_selected" && winnerBid ? (
                   <>
-                    <p className="mt-3 text-sm font-semibold text-[#806a3d]">
+                    <p className="mt-3 text-sm font-semibold text-[#8B6E3F]">
                       PENAWARAN TERTINGGI TERCATAT
                     </p>
                     <div className="mt-4 space-y-3">
                       <div>
-                        <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
+                        <p className="text-[9px] font-medium tracking-[0.15em] text-[#85867F]">
                           PENAWAR TERTINGGI
                         </p>
                         <p className="mt-1 text-sm font-medium">
@@ -574,10 +580,10 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                         </p>
                       </div>
                       <div>
-                        <p className="text-[8px] tracking-[0.15em] text-[#999a94]">
+                        <p className="text-[9px] font-medium tracking-[0.15em] text-[#85867F]">
                           PENAWARAN AKHIR
                         </p>
-                        <p className="mt-1 text-xl font-semibold text-[#806a3d]">
+                        <p className="mt-1 text-xl font-semibold text-[#8B6E3F]">
                           {formatRupiah(Number(winnerBid.amount))}
                         </p>
                       </div>
@@ -585,35 +591,35 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                   </>
                 ) : auction.result_status === "reserve_not_met" ? (
                   <>
-                    <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      HARGA RESERVASI TIDAK TERCAPAI
+                    <p className="mt-3 text-sm font-semibold text-[#8B6E3F]">
+                      RESERVE PRICE NOT MET
                     </p>
-                    <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                      Lelang telah berakhir, tetapi penawaran tertinggi belum mencapai harga minimum yang ditetapkan.
+                    <p className="mt-2 text-[11px] leading-6 text-[#666B67]">
+                      The auction has ended, but the highest bid did not meet the required reserve price.
                     </p>
                   </>
                 ) : auction.result_status === "no_bids" ? (
                   <>
-                    <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      BELUM ADA PENAWARAN
+                    <p className="mt-3 text-sm font-semibold text-[#8B6E3F]">
+                      NO BIDS PLACED
                     </p>
-                    <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                      Tidak ada penawaran yang tercatat pada lelang ini.
+                    <p className="mt-2 text-[11px] leading-6 text-[#666B67]">
+                      No bids were recorded in this auction.
                     </p>
                   </>
                 ) : (
                   <>
-                    <p className="mt-3 text-sm font-semibold text-[#806a3d]">
-                      HASIL SEDANG DITINJAU
+                    <p className="mt-3 text-sm font-semibold text-[#8B6E3F]">
+                      RESULT UNDER REVIEW
                     </p>
-                    <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                      Lelang telah melewati waktu berakhir. Hasil resmi sedang menunggu pemrosesan sistem.
+                    <p className="mt-2 text-[11px] leading-6 text-[#666B67]">
+                      The auction has passed its end time. The official result is awaiting system processing.
                     </p>
                   </>
                 )}
 
                 {auction.ended_at && (
-                  <p className="mt-4 border-t border-[#dedbd3] pt-3 text-[9px] text-[#999a94]">
+                  <p className="mt-4 border-t border-[#D8D4CA] pt-3 text-[9px] text-[#85867F]">
                     ENDED: {formatDate(auction.ended_at)}
                   </p>
                 )}
@@ -621,22 +627,22 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
             )}
 
             {/* PARTISIPASI STATUS */}
-            <div className="mt-8 border-t border-[#eeede8] pt-7">
-              <p className="text-[9px] tracking-[0.2em] text-[#9b8252]">
+            <div className="mt-8 border-t border-[#D8D4CA] pt-7">
+              <p className="text-[9px] font-semibold tracking-[0.2em] text-[#8B6E3F]">
                 PARTISIPASI
               </p>
 
               {!user ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Masuk untuk berpartisipasi
+                    Sign In to Participate
                   </h3>
-                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Masuk dan daftarkan akun sebagai peserta untuk mengikuti proses penawaran.
+                  <p className="mt-2 text-[11px] leading-6 text-[#666B67]">
+                    Sign in and register your account as a participant to take part in bidding.
                   </p>
                   <Link
                     href="/login"
-                    className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]"
+                    className="mt-6 flex items-center justify-center bg-[#202527] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition-colors hover:bg-[#8B6E3F]"
                   >
                     MASUK UNTUK MELANJUTKAN →
                   </Link>
@@ -644,93 +650,93 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
               ) : !customer ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Pendaftaran peserta
+                    Participant Registration
                   </h3>
-                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Anda belum memiliki profil peserta lelang. Silakan
+                  <p className="mt-2 text-[11px] leading-6 text-[#666B67]">
+                    You do not have an auction participant profile yet. Please
                     melakukan registrasi terlebih dahulu.
                   </p>
                   <Link
                     href="/auctions/register"
-                    className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]"
+                    className="mt-6 flex items-center justify-center bg-[#202527] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition-colors hover:bg-[#8B6E3F]"
                   >
-                    REGISTER TO PARTICIPATE →
+                    DAFTAR SEBAGAI PESERTA →
                   </Link>
                 </>
               ) : !isApproved ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
                     {customer.auction_access_status === "suspended"
-                      ? "Auction access suspended"
+                      ? "Auction Access Suspended"
                       : customer.auction_access_status === "pending"
-                        ? "Application under review"
+                        ? "Pendaftaran sedang ditinjau"
                         : customer.auction_access_status === "rejected"
-                          ? "Registration not approved"
-                          : "Complete your registration"}
+                          ? "Registration Not Approved"
+                          : "Complete Registration"}
                   </h3>
 
-                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                  <p className="mt-2 text-[11px] leading-6 text-[#666B67]">
                     {customer.auction_access_status === "suspended"
-                      ? "Akses lelang akun Anda sedang ditangguhkan oleh Admin. Hubungi Concierge untuk informasi lebih lanjut."
+                      ? "Auction access for your account has been suspended by the administrator. Contact Concierge for more information."
                       : customer.auction_access_status === "pending"
-                        ? "Registrasi Anda sedang menunggu pemeriksaan dan persetujuan admin. Anda belum dapat melakukan penawaran."
+                        ? "Your registration is awaiting administrator review and approval. You cannot place bids yet."
                         : customer.auction_access_status === "rejected"
-                          ? "Registrasi peserta Anda belum disetujui. Silakan periksa kembali informasi registrasi."
-                          : "Anda perlu menyelesaikan registrasi dan mendapatkan persetujuan admin sebelum dapat melakukan penawaran."}
+                          ? "Your participant registration has not been approved. Please review your registration information."
+                          : "You must complete registration and receive administrator approval before placing bids."}
                   </p>
 
                   {customer.auction_access_status === "suspended" ? (
-                    <Link href="/account/concierge" className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]">
-                      CONTACT CONCIERGE →
+                    <Link href="/account/concierge" className="mt-6 flex items-center justify-center bg-[#202527] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition-colors hover:bg-[#8B6E3F]">
+                      HUBUNGI CONCIERGE →
                     </Link>
                   ) : customer.auction_access_status !== "pending" && (
                     <Link
                       href="/auctions/register"
-                      className="mt-6 flex items-center justify-center border border-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] transition hover:bg-[#171817] hover:text-white"
+                      className="mt-6 flex items-center justify-center border border-[#202527] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] transition-colors hover:bg-[#202527] hover:text-white"
                     >
                       {customer.auction_access_status === "rejected"
-                        ? "REVIEW REGISTRATION →"
-                        : "REGISTER TO PARTICIPATE →"}
+                        ? "PERIKSA REGISTRASI →"
+                        : "DAFTAR SEBAGAI PESERTA →"}
                     </Link>
                   )}
                 </>
               ) : !hasVerifiedDemoDeposit && !isEnded ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Participant requirements
+                    Participant Requirements
                   </h3>
-                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Persyaratan administrasi untuk lot ini belum tercatat lengkap. Periksa informasi administrasi peserta melalui pusat akun sebelum mengikuti sesi.
+                  <p className="mt-2 text-[11px] leading-6 text-[#666B67]">
+                    The administrative requirements for this lot are not yet complete. Review your participant information in the account center before joining the session.
                   </p>
                   <Link
                     href="/account/auction-deposits"
-                    className="mt-6 flex items-center justify-center bg-[#171817] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition hover:bg-[#806a3d]"
+                    className="mt-6 flex items-center justify-center bg-[#202527] px-5 py-4 text-[9px] font-semibold tracking-[0.15em] text-white transition-colors hover:bg-[#8B6E3F]"
                   >
-                    VIEW PARTICIPANT REQUIREMENTS →
+                    LIHAT PERSYARATAN PESERTA →
                   </Link>
                 </>
               ) : !isLive ? (
                 <>
                   <h3 className="mt-3 text-lg font-light">
                     {isEnded
-                      ? "Auction has ended"
-                      : "You are ready to participate"}
+                      ? "Auction Ended"
+                      : "You Are Ready to Participate"}
                   </h3>
-                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
+                  <p className="mt-2 text-[11px] leading-6 text-[#666B67]">
                     {isEnded
-                      ? "Periode penawaran untuk lelang ini telah berakhir."
+                      ? "The bidding period for this auction has ended."
                       : hasVerifiedDemoDeposit
-                      ? "Persyaratan peserta telah disetujui. Ruang penawaran akan tersedia ketika lelang dimulai."
-                      : "Selesaikan persyaratan administrasi peserta sebelum lelang dimulai."}
+                      ? "Your participant requirements have been approved. The bidding room will be available when the auction begins."
+                      : "Complete the participant requirements before the auction begins."}
                   </p>
                 </>
               ) : (
                 <>
                   <h3 className="mt-3 text-lg font-light">
-                    Akses penawaran aktif
+                    Bidding Access Active
                   </h3>
-                  <p className="mt-2 text-[10px] leading-6 text-[#85867f]">
-                    Akses penawaran Anda telah aktif. Pastikan setiap nilai penawaran telah diperiksa sebelum dikirim. Penetapan hasil dan tindak lanjut mengikuti konfirmasi resmi penyelenggara.
+                  <p className="mt-2 text-[11px] leading-6 text-[#666B67]">
+                    Your bidding access is active. Review each bid amount before submitting. Results and follow-up actions are subject to official confirmation from the organizer.
                   </p>
 
                   {canBid && (
@@ -745,13 +751,15 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
                 </>
               )}
 
-              <p className="mt-5 border-t border-[#eeede8] pt-4 text-[9px] leading-5 text-[#999a94]">
-                Riwayat pada halaman ini merupakan catatan aktivitas penawaran. Pencatatan tersebut bukan bukti pembayaran atau perjanjian jual beli; hasil akhir dan tindak lanjut wajib mengikuti konfirmasi resmi penyelenggara.
+              <p className="mt-5 border-t border-[#D8D4CA] pt-4 text-[9px] leading-5 text-[#85867F]">
+                The history on this page records bidding activity only. It is not proof of payment or a purchase agreement. Final results and follow-up actions are subject to official confirmation from the organizer.
               </p>
             </div>
           </div>
         </aside>
       </section>
+
+      <SiteFooter />
     </main>
   );
 }
@@ -759,7 +767,7 @@ async function AuctionDetailContent({ params }: AuctionPageProps) {
 function AuctionDetailLoading() {
   return (
     <main className="min-h-screen animate-pulse bg-[#f4f2ed]">
-      <div className="bg-[#171817] px-6 py-16 sm:px-10">
+      <div className="bg-[#101416] px-6 py-16 sm:px-10">
         <div className="h-3 w-40 rounded bg-white/10" />
         <div className="mt-10 h-10 max-w-md rounded bg-white/10" />
         <div className="mt-4 h-3 w-48 rounded bg-white/10" />

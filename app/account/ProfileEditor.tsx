@@ -37,7 +37,7 @@ export default function ProfileEditor({
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Gagal memuat profil.");
+        throw new Error(result.message || "Failed to load profile.");
       }
 
       setProfile(result.data);
@@ -46,7 +46,7 @@ export default function ProfileEditor({
       setAuctionDisplayName(result.data.auction_display_name || "");
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Gagal memuat profil."
+        err instanceof Error ? err.message : "Failed to load profile."
       );
     } finally {
       setLoading(false);
@@ -80,19 +80,19 @@ export default function ProfileEditor({
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Gagal menyimpan profil.");
+        throw new Error(result.message || "Failed to save profile.");
       }
 
       setProfile(result.data);
       setFullName(result.data.full_name || "");
       setPhone(result.data.phone || "");
       setAuctionDisplayName(result.data.auction_display_name || "");
-      setMessage("Profil berhasil diperbarui.");
+      setMessage("Profile updated successfully.");
 
       await onProfileUpdated?.();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Gagal menyimpan profil."
+        err instanceof Error ? err.message : "Failed to save profile."
       );
     } finally {
       setSaving(false);
@@ -111,7 +111,7 @@ export default function ProfileEditor({
     return (
       <div className="border border-red-400/20 bg-[#202326] p-8">
         <p className="text-sm text-red-300">
-          {error || "Profil tidak tersedia."}
+          {error || "Profile is unavailable."}
         </p>
         <button
           onClick={loadProfile}
@@ -165,8 +165,8 @@ export default function ProfileEditor({
           className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none focus:border-[#D7B76A]"
         />
         <p className="mt-2 text-[10px] leading-5 text-white/35">
-          Nama yang akan ditampilkan kepada peserta lain selama lelang.
-          Gunakan nama samaran yang tidak memuat informasi pribadi.
+          The name that will be displayed to other participants during auctions.
+          Use a display name that does not contain personal information.
         </p>
       </div>
 
@@ -180,7 +180,7 @@ export default function ProfileEditor({
           className="w-full border border-white/10 bg-black/10 px-4 py-3 text-sm text-white/40 outline-none"
         />
         <p className="mt-2 text-[10px] text-white/30">
-          Email tidak dapat diubah melalui formulir ini.
+          Your email address cannot be changed through this form.
         </p>
       </div>
 

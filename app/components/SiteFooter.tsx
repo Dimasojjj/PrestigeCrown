@@ -1,100 +1,76 @@
 import Link from "next/link";
 import { CrownMark } from "./SiteHeader";
 
+const footerLinkClass =
+  "inline-flex min-h-9 items-center text-sm text-[#A5ADAE] transition-colors duration-200 hover:text-[#E0CCA0]";
+
 export default function SiteFooter() {
   return (
-    <footer className="pc-dark-surface border-t border-white/12 px-4 pb-10 pt-14 sm:px-6 lg:px-10">
+    <footer className="pc-dark-surface border-t border-white/10 px-4 pb-8 pt-14 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1440px]">
-        <div className="grid gap-10 border-b border-white/12 pb-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 border-b border-white/10 pb-12 md:grid-cols-[1.5fr_0.8fr_1fr] lg:gap-20">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3 text-[#F7F7F4]">
-              <span className="flex h-10 w-10 items-center justify-center rounded-[2px] bg-[#1C3D6E] border border-[#82AEEB]/40 text-[#F7F7F4]">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3 text-[#F3F0E8]"
+            >
+              <span className="flex h-10 w-10 items-center justify-center border border-[#E0CCA0] bg-[#C5A66A] text-[#101416]">
                 <CrownMark size={22} />
               </span>
               <span className="leading-none">
                 <span className="pc-display block text-base font-bold tracking-[0.06em]">
                   PRESTIGE CROWN
                 </span>
-                <span className="mt-1 block text-xs text-[#B5BEC7]">
-                  Curated Automotive Showroom
+                <span className="mt-1 block text-[10px] tracking-[0.16em] text-[#A5ADAE]">
+                  CURATED AUTOMOTIVE SHOWROOM
                 </span>
               </span>
             </Link>
-            <p className="mt-5 max-w-md text-sm leading-6 text-[#B5BEC7]">
-              Curated pre-owned collector and performance vehicles presented with real photography,
-              recorded specifications, transparent demonstration auctions, and personal concierge support.
+
+            <p className="mt-6 max-w-md text-sm leading-7 text-[#A5ADAE]">
+              A considered collection of pre-owned performance and collector
+              vehicles, supported by documented details and personal
+              concierge assistance.
+            </p>
+
+            <p className="mt-7 text-[10px] font-semibold tracking-[0.2em] text-[#C5A66A]">
+              DRIVE YOUR PRESTIGE
             </p>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold text-[#F7F7F4]">Showroom</h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#B5BEC7]">
-              <li>
-                <Link href="/shop" className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]">
-                  Collection
-                </Link>
-              </li>
-              <li>
-                <Link href="/compare" className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]">
-                  Compare vehicles
-                </Link>
-              </li>
-              <li>
-                <Link href="/wishlist" className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]">
-                  Saved shortlist
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]">
-                  Showroom services
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]">
-                  About Prestige Crown
-                </Link>
-              </li>
+            <h2 className="text-xs font-semibold tracking-[0.16em] text-[#F3F0E8]">
+              THE SHOWROOM
+            </h2>
+            <ul className="mt-5 space-y-2">
+              <li><Link href="/shop" className={footerLinkClass}>Collection</Link></li>
+              <li><Link href="/compare" className={footerLinkClass}>Compare vehicles</Link></li>
+              <li><Link href="/wishlist" className={footerLinkClass}>Saved shortlist</Link></li>
+              <li><Link href="/services" className={footerLinkClass}>Showroom services</Link></li>
+              <li><Link href="/about" className={footerLinkClass}>About Prestige Crown</Link></li>
             </ul>
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold text-[#F7F7F4]">Auctions & Concierge</h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#B5BEC7]">
-              <li>
-                <Link href="/auctions" className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]">
-                  Auction lots
-                </Link>
-              </li>
-              <li>
-                <Link href="/auctions/terms" className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]">
-                  Auction terms & procedures
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]">
-                  Contact concierge
-                </Link>
-              </li>
-              <li>
-                <Link href="/login" className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]">
-                  Account sign in
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="mailto:hello@prestigecrown.example"
-                  className="inline-flex min-h-9 items-center transition-colors hover:text-[#F7F7F4]"
-                >
-                  hello@prestigecrown.example
-                </a>
-              </li>
+            <h2 className="text-xs font-semibold tracking-[0.16em] text-[#F3F0E8]">
+              ASSISTANCE
+            </h2>
+            <ul className="mt-5 space-y-2">
+              <li><Link href="/auctions" className={footerLinkClass}>Auction lots</Link></li>
+              <li><Link href="/auctions/terms" className={footerLinkClass}>Auction terms & procedures</Link></li>
+              <li><Link href="/concierge" className={footerLinkClass}>Private concierge</Link></li>
+              <li><Link href="/contact" className={footerLinkClass}>Contact showroom</Link></li>
+              <li><Link href="/login" className={footerLinkClass}>Account sign in</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-3 text-xs text-[#B5BEC7] sm:flex-row sm:items-center">
+        <div className="mt-7 flex flex-col gap-3 text-xs text-[#A5ADAE] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Prestige Crown. All rights reserved.</p>
-          <p>Auction deposit and verification records on this site are demonstration-only.</p>
+          <p className="max-w-xl leading-5 sm:text-right">
+            Auction deposit and verification records on this site are
+            for account record purposes only. No payments or identity verification are processed.
+          </p>
         </div>
       </div>
     </footer>

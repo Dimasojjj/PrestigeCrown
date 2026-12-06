@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 const categories = [
   { id: "auction_support", label: "Auction Support", description: "Pertanyaan umum mengenai informasi dan bantuan Auction." },
   { id: "account_support", label: "Account Support", description: "Bantuan akses akun dan profil pelanggan." },
-  { id: "general_support", label: "General Support", description: "Pertanyaan umum lainnya untuk tim PRESTIGE CROWN." },
+  { id: "general_support", label: "General Support", description: "Other general questions for the PRESTIGE CROWN team." },
 ] as const;
 
 type Category = (typeof categories)[number]["id"];
@@ -48,7 +48,7 @@ export default function SupportContactForm({ onSubmitted }: { onSubmitted: () =>
         <p className="text-[10px] tracking-[0.3em] text-[#D7B76A]">CONTACT OUR TEAM</p>
         <h2 className="mt-2 text-2xl font-light">Dedicated Support</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-white/40">
-          Pilih kategori bantuan agar pesanmu masuk ke bagian Concierge yang tepat. Pertanyaan kendaraan tetap tersedia melalui Vehicle Inquiry di halaman Shop.
+          Choose a support category so your message reaches the right Concierge team. Vehicle questions can still be submitted through Vehicle Inquiry on the Shop page.
         </p>
       </div>
 

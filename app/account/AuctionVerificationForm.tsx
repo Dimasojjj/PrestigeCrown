@@ -14,20 +14,20 @@ const CONTENT = {
   initial: {
     title: "Auction Participant Registration",
     description:
-      "Submit demonstration participant details for administrator review. Do not enter real government IDs, NPWP, or sensitive identity documents.",
+      "Submit participant details for administrator review. Use fictional information only. Never submit government identification numbers or sensitive identity documents.",
     button: "Submit registration",
     loading: "Submitting...",
   },
   revision: {
     title: "Update Participant Details",
     description:
-      "Update your demonstration participant details according to administrator notes.",
+      "Update your participant details according to the administrator's notes.",
     button: "Submit revision",
     loading: "Submitting revision...",
   },
   resubmission: {
     title: "Submit a New Application",
-    description: "Review your demonstration participant details before resubmitting.",
+    description: "Review your participant details before resubmitting.",
     button: "Submit new application",
     loading: "Submitting...",
   },
@@ -72,7 +72,7 @@ export default function AuctionVerificationForm({
     }
 
     if (!identityDocument || !profileDocument) {
-      setError("Please attach both sample demonstration files before submitting.");
+      setError("Please attach both required files before submitting.");
       return;
     }
 
@@ -110,7 +110,7 @@ export default function AuctionVerificationForm({
     <section className="w-full rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-6 text-[#111519] sm:p-8">
       <div className="mb-6 border-b border-[#111519]/12 pb-5">
         <span className="inline-block rounded-[2px] bg-[#B92B27] px-2.5 py-1 text-xs font-semibold text-[#F7F7F4]">
-          Demonstration Only
+          Participant Information
         </span>
         <h2 className="pc-display mt-3 text-2xl font-bold text-[#111519]">{content.title}</h2>
         <p className="mt-2 text-sm leading-6 text-[#4E565E]">{content.description}</p>
@@ -158,7 +158,7 @@ export default function AuctionVerificationForm({
 
             <div className="sm:col-span-2">
               <label htmlFor="legalName" className="block text-xs font-semibold text-[#111519]">
-                Participant name (demo) *
+                Participant Name *
               </label>
               <input
                 id="legalName"
@@ -171,7 +171,7 @@ export default function AuctionVerificationForm({
                 value={legalName}
                 onChange={(e) => setLegalName(e.target.value)}
                 className={inputClass}
-                placeholder="Enter a demo participant name"
+                placeholder="Enter a participant name"
               />
             </div>
 
@@ -193,7 +193,7 @@ export default function AuctionVerificationForm({
 
             <div>
               <label htmlFor="identityReference" className="block text-xs font-semibold text-[#111519]">
-                Demo reference code (16 digits) *
+                Reference Code (16 digits) *
               </label>
               <input
                 id="identityReference"
@@ -217,7 +217,7 @@ export default function AuctionVerificationForm({
 
             <div className="sm:col-span-2">
               <label htmlFor="address" className="block text-xs font-semibold text-[#111519]">
-                City / District (demo) *
+                City / District *
               </label>
               <textarea
                 id="address"
@@ -230,19 +230,19 @@ export default function AuctionVerificationForm({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 className="mt-1.5 w-full rounded-[2px] border border-[#111519]/25 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
-                placeholder="Enter a sample city or district"
+                placeholder="Enter a city or district"
               />
             </div>
           </div>
 
           <div className="space-y-4 rounded-[4px] border border-[#111519]/15 bg-[#F4F3EE] p-4 sm:p-5">
             <p className="text-xs font-semibold text-[#1C3D6E]">
-              Sample Attachments (Placeholder files only — never upload real IDs)
+              Supporting Attachments (Do not upload identity documents)
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block">
                 <span className="text-xs font-medium text-[#111519]">
-                  Sample reference image (JPG/PNG/PDF) *
+                  Reference Attachment (JPG/PNG/PDF) *
                 </span>
                 <input
                   type="file"
@@ -254,7 +254,7 @@ export default function AuctionVerificationForm({
               </label>
               <label className="block">
                 <span className="text-xs font-medium text-[#111519]">
-                  Sample avatar image (JPG/PNG) *
+                  Profile Attachment (JPG/PNG) *
                 </span>
                 <input
                   type="file"
@@ -276,7 +276,7 @@ export default function AuctionVerificationForm({
               className="mt-1 h-4 w-4 shrink-0"
             />
             <span>
-              I understand this is a demonstration prototype, have read the{" "}
+              I understand that this submission is for participant eligibility review only, and I have read the{" "}
               <Link href="/auctions/terms" className="font-semibold text-[#1C3D6E] underline">
                 Auction Terms &amp; Procedures
               </Link>

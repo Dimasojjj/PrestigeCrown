@@ -5,7 +5,7 @@ import SiteFooter from "../../components/SiteFooter";
 const hubItems = [
   {
     title: "Participant Registration",
-    description: "Check your demonstration eligibility status or submit participant details.",
+    description: "Check your participant eligibility status or submit your details.",
     href: "/auctions/register",
     action: "Open registration",
   },
@@ -16,20 +16,20 @@ const hubItems = [
     action: "View bid history",
   },
   {
-    title: "Demo Deposit Status",
-    description: "Inspect demonstration deposit status records (no real funds collected).",
+    title: "Deposit Status",
+    description: "Review your deposit status records. No payments are processed on this website.",
     href: "/auctions/deposits",
     action: "View deposits",
   },
   {
-    title: "Demo Deposit Returns",
-    description: "Track demonstration refund status records for non-winning lots.",
+    title: "Deposit Returns",
+    description: "Track refund status records for auctions you did not win.",
     href: "/auctions/returns",
     action: "View returns",
   },
   {
-    title: "Demo Winner Settlement",
-    description: "Review demonstration settlement status records for winning lots.",
+    title: "Winner Settlement",
+    description: "Review settlement status records for auctions you have won.",
     href: "/auctions/settlement",
     action: "View settlements",
   },
@@ -50,13 +50,13 @@ export default function AuctionAccountHubPage() {
         <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="inline-block rounded-[2px] bg-[#B92B27] px-2.5 py-1 text-xs font-semibold text-[#F7F7F4]">
-              Demonstration Prototype
+              Auction Account
             </span>
             <h1 className="pc-display mt-4 text-3xl font-bold text-[#F7F7F4] sm:text-5xl">
               My Auction Center
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-[#B5BEC7] sm:text-base">
-              Manage your demonstration participant status, bid history, and post-auction records
+              Manage your participant status, bid history, and post-auction records
               from one place.
             </p>
           </div>

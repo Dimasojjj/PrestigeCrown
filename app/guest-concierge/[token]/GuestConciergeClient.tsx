@@ -51,7 +51,7 @@ export default function GuestConciergeClient({
       if (!response.ok) {
         throw new Error(
           data.error ||
-            "Tautan percakapan tidak valid atau sudah kedaluwarsa."
+            "This conversation link is invalid or has expired."
         );
       }
 
@@ -61,7 +61,7 @@ export default function GuestConciergeClient({
       setError(
         err instanceof Error
           ? err.message
-          : "Gagal memuat percakapan."
+          : "Failed to load the conversation."
       );
     } finally {
       setLoading(false);
@@ -99,7 +99,7 @@ export default function GuestConciergeClient({
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Pesan gagal dikirim.");
+        throw new Error(data.error || "Failed to send the message.");
       }
 
       setMessages((previous) => [
@@ -113,7 +113,7 @@ export default function GuestConciergeClient({
       setError(
         err instanceof Error
           ? err.message
-          : "Terjadi kesalahan saat mengirim pesan."
+          : "An error occurred while sending the message."
       );
     } finally {
       setSending(false);

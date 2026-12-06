@@ -42,31 +42,6 @@ const WISHLIST_KEY = "prestige-crown-wishlist";
 const COMPARE_KEY = "prestige-crown-compare";
 const UPDATE_EVENT = "prestige-crown-vehicles-updated";
 
-const paintOptions = [
-  { value: "Carrara White", hex: "#F4F3EE" },
-  { value: "Jet Black", hex: "#11161C" },
-  { value: "Guards Red", hex: "#B92B27" },
-  { value: "Racing Blue", hex: "#1C3D6E" },
-  { value: "Crown Gold", hex: "#9E7130" },
-];
-
-const wheelOptions = [
-  { value: "Classic", hex: "#B5BEC7" },
-  { value: "Sport", hex: "#4E565E" },
-  { value: "Performance", hex: "#11161C" },
-];
-
-const interiorOptions = [
-  { value: "Black Leather", hex: "#11161C" },
-  { value: "Tan Leather", hex: "#8A530D" },
-  { value: "Bordeaux", hex: "#6E232B" },
-];
-
-function matchChoice(value: string, choices: { value: string }[], fallback: string) {
-  const normalized = value.toLowerCase();
-  return choices.find((choice) => normalized.includes(choice.value.toLowerCase()))?.value || fallback;
-}
-
 function readStoredList(key: string): string[] {
   try {
     const value = localStorage.getItem(key);
@@ -159,11 +134,6 @@ function VehicleDetailContent() {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [lightboxZoom, setLightboxZoom] = useState(1);
   const gallerySwipeStart = useRef<{ x: number; y: number } | null>(null);
-  const [configuration, setConfiguration] = useState({
-    paint: "Carrara White",
-    wheel: "Classic",
-    interior: "Black Leather",
-  });
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [compare, setCompare] = useState<string[]>([]);
   const [storageReady, setStorageReady] = useState(false);
@@ -207,12 +177,7 @@ function VehicleDetailContent() {
         const price = Number(vehicle.price || 0);
 
         if (active) {
-          setConfiguration({
-            paint: matchChoice(String(vehicle.exterior_color || ""), paintOptions, "Carrara White"),
-            wheel: matchChoice(String(vehicle.wheel_design || ""), wheelOptions, "Classic"),
-            interior: matchChoice(String(vehicle.interior_trim || ""), interiorOptions, "Black Leather"),
-          });
-          setCar({
+setCar({
             slug: String(vehicle.slug),
             name: String(vehicle.name || ""),
             brand: String(vehicle.brand || ""),
@@ -399,11 +364,11 @@ function VehicleDetailContent() {
       <section className="border-b border-[#111519]/12 bg-[#FFFFFF] px-4 pb-8 pt-24 sm:px-6 sm:pt-28 lg:px-10">
         <div className="mx-auto max-w-[1440px]">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#4E565E]">
-            <Link href="/" className="hover:text-[#1C3D6E]">
+            <Link href="/" className="hover:text-[#8B6E3F]">
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/shop" className="hover:text-[#1C3D6E]">
+            <Link href="/shop" className="hover:text-[#8B6E3F]">
               Collection
             </Link>
             <span aria-hidden="true">/</span>
@@ -413,7 +378,7 @@ function VehicleDetailContent() {
           <div className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="text-sm font-semibold text-[#1C3D6E]">{car.brand}</span>
+                <span className="text-sm font-semibold text-[#8B6E3F]">{car.brand}</span>
                 <span className="rounded-[2px] bg-[#E6E4DD] px-2.5 py-0.5 text-xs font-semibold text-[#111519]">
                   {isNew ? "New" : "Pre-Owned"}
                 </span>
@@ -421,7 +386,7 @@ function VehicleDetailContent() {
                   {car.year || "—"}
                 </span>
               </div>
-              <h1 className="pc-display mt-2 text-3xl font-bold text-[#111519] sm:text-5xl">
+              <h1 className="pc-display mt-2 text-3xl font-bold text-[#111519] sm:text-4xl">
                 {car.name}
               </h1>
             </div>
@@ -451,7 +416,6 @@ function VehicleDetailContent() {
                   modelUrl={car.model_3d_url}
                   imageUrl={car.image}
                   alt={`${car.brand} ${car.name} 3D model`}
-                  configuration={configuration}
                 />
               ) : (
                 <>
@@ -466,7 +430,7 @@ function VehicleDetailContent() {
                         type="button"
                         onClick={showPreviousImage}
                         aria-label="Previous photo"
-                        className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-[2px] border border-white/25 bg-[#11161C]/85 text-[#F7F7F4] hover:bg-[#1C3D6E]"
+                        className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-[2px] border border-white/25 bg-[#11161C]/85 text-[#F7F7F4] hover:bg-[#8B6E3F]"
                       >
                         <ArrowIcon direction="left" />
                       </button>
@@ -474,7 +438,7 @@ function VehicleDetailContent() {
                         type="button"
                         onClick={showNextImage}
                         aria-label="Next photo"
-                        className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-[2px] border border-white/25 bg-[#11161C]/85 text-[#F7F7F4] hover:bg-[#1C3D6E]"
+                        className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-[2px] border border-white/25 bg-[#11161C]/85 text-[#F7F7F4] hover:bg-[#8B6E3F]"
                       >
                         <ArrowIcon direction="right" />
                       </button>
@@ -486,7 +450,7 @@ function VehicleDetailContent() {
                       setLightboxZoom(1);
                       setGalleryOpen(true);
                     }}
-                    className="absolute bottom-4 right-4 min-h-10 rounded-[2px] border border-white/25 bg-[#11161C]/85 px-3.5 text-xs font-semibold text-[#F7F7F4] hover:bg-[#1C3D6E]"
+                    className="absolute bottom-4 right-4 min-h-10 rounded-[2px] border border-white/25 bg-[#11161C]/85 px-3.5 text-xs font-semibold text-[#F7F7F4] hover:bg-[#8B6E3F]"
                   >
                     Expand photo
                   </button>
@@ -510,7 +474,7 @@ function VehicleDetailContent() {
                     onClick={() => setShow3d(true)}
                     aria-pressed={show3d}
                     className={`min-h-9 rounded-[2px] px-3 text-xs font-semibold ${
-                      show3d ? "bg-[#1C3D6E] text-[#F7F7F4]" : "text-[#F7F7F4]"
+                      show3d ? "bg-[#8B6E3F] text-[#F7F7F4]" : "text-[#F7F7F4]"
                     }`}
                   >
                     3D Reference
@@ -532,7 +496,7 @@ function VehicleDetailContent() {
                     aria-label={`Select photo ${index + 1}`}
                     className={`h-16 w-24 shrink-0 overflow-hidden rounded-[2px] border-2 transition ${
                       !show3d && activeImage === index
-                        ? "border-[#82AEEB]"
+                        ? "border-[#E0CCA0]"
                         : "border-transparent opacity-65 hover:opacity-100"
                     }`}
                   >
@@ -544,208 +508,211 @@ function VehicleDetailContent() {
         </div>
       </section>
 
-      {/* TWO-COLUMN ARCHITECTURAL DOSSIER */}
-      <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
-        <div className="mx-auto grid max-w-[1440px] items-start gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          {/* LEFT STICKY CONCIERGE & SUMMARY */}
-          <aside className="rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-6 sm:p-8 lg:sticky lg:top-24">
-            <div>
-              <h2 className="pc-display text-xl font-bold text-[#111519]">Vehicle dossier</h2>
-              <p className="mt-2 text-sm leading-6 text-[#4E565E]">
-                {car.description ||
-                  "Recorded showroom specification and condition notes are listed below."}
-              </p>
+      {/* VEHICLE OWNERSHIP DOSSIER */}
+      <section className="bg-[#F3F0E8] px-4 py-14 text-[#202527] sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8B6E3F]">
+              Prestige Crown / Vehicle Archive
+            </p>
 
-              <dl className="mt-6 divide-y divide-[#111519]/12 border-y border-[#111519]/12 text-sm">
-                <div className="flex justify-between py-3">
-                  <dt className="text-[#4E565E]">Category</dt>
-                  <dd className="font-semibold text-[#111519]">{car.category || "—"}</dd>
-                </div>
-                <div className="flex justify-between py-3">
-                  <dt className="text-[#4E565E]">Power output</dt>
-                  <dd className="font-semibold text-[#111519]">{car.power}</dd>
-                </div>
-                <div className="flex justify-between py-3">
-                  <dt className="text-[#4E565E]">Transmission</dt>
-                  <dd className="font-semibold text-[#111519]">{car.transmission}</dd>
-                </div>
-                <div className="flex justify-between py-3">
-                  <dt className="text-[#4E565E]">Odometer</dt>
-                  <dd className="pc-numeric font-semibold text-[#111519]">
-                    {car.mileage !== "Not recorded" ? `${car.mileage} km` : "Not recorded"}
-                  </dd>
-                </div>
-              </dl>
+            <h2 className="pc-display mt-4 text-3xl font-medium leading-[1.08] text-[#202527] sm:text-4xl">
+              Vehicle
+              <br />
+              dossier<span className="text-[#C5A66A]">.</span>
+            </h2>
 
-              {storageReady && (
-                <div className="mt-5 grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={toggleWishlist}
-                    aria-pressed={isFavorite}
-                    className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold ${
-                      isFavorite
-                        ? "border-[#B92B27] bg-[#B92B27]/10 text-[#B92B27]"
-                        : "border-[#111519]/20 text-[#111519] hover:border-[#1C3D6E]"
-                    }`}
-                  >
-                    <HeartIcon filled={isFavorite} />
-                    <span>{isFavorite ? "Saved" : "Save"}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleCompare}
-                    aria-pressed={isCompared}
-                    className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold ${
-                      isCompared
-                        ? "border-[#1C3D6E] bg-[#1C3D6E]/10 text-[#1C3D6E]"
-                        : "border-[#111519]/20 text-[#111519] hover:border-[#1C3D6E]"
-                    }`}
-                  >
-                    <CompareIcon />
-                    <span>{isCompared ? "In compare" : "Compare"}</span>
-                  </button>
-                </div>
-              )}
+            <p className="mt-6 max-w-lg text-sm leading-7 text-[#62696A]">
+              {car.description ||
+                "Explore the recorded vehicle details and contact our concierge team for further information."}
+            </p>
 
-              {notice && (
-                <p role="status" aria-live="polite" className="mt-3 text-xs font-medium text-[#1C3D6E]">
-                  {notice}
-                </p>
-              )}
+            <div className="mt-8 border-y border-[#202527]/15">
+              <div className="flex items-center justify-between gap-4 py-4">
+                <span className="text-xs text-[#747B7B]">Model year</span>
+                <span className="pc-numeric text-sm font-semibold">{car.year || "—"}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-t border-[#202527]/10 py-4">
+                <span className="text-xs text-[#747B7B]">Condition</span>
+                <span className="text-sm font-semibold">{car.condition || "Pre-Owned"}</span>
+              </div>
+              <div className="flex items-center justify-between gap-4 border-t border-[#202527]/10 py-4">
+                <span className="text-xs text-[#747B7B]">Category</span>
+                <span className="text-sm font-semibold">{car.category || "—"}</span>
+              </div>
             </div>
 
-            <div className="mt-6 border-t border-[#111519]/12 pt-5">
-              <VehicleConcierge vehicle={conciergeVehicle} configuration={configuration} />
+            {storageReady && (
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={toggleWishlist}
+                  aria-pressed={isFavorite}
+                  className={`flex min-h-12 items-center justify-center gap-2 border px-3 text-xs font-semibold transition-colors ${
+                    isFavorite
+                      ? "border-[#8B6E3F] bg-[#C5A66A]/15 text-[#765A30]"
+                      : "border-[#202527]/20 text-[#202527] hover:border-[#8B6E3F]"
+                  }`}
+                >
+                  <HeartIcon filled={isFavorite} />
+                  <span>{isFavorite ? "Saved" : "Add to wishlist"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleCompare}
+                  aria-pressed={isCompared}
+                  className={`flex min-h-12 items-center justify-center gap-2 border px-3 text-xs font-semibold transition-colors ${
+                    isCompared
+                      ? "border-[#8B6E3F] bg-[#C5A66A]/15 text-[#765A30]"
+                      : "border-[#202527]/20 text-[#202527] hover:border-[#8B6E3F]"
+                  }`}
+                >
+                  <CompareIcon />
+                  <span>{isCompared ? "In compare" : "Compare vehicle"}</span>
+                </button>
+              </div>
+            )}
+
+            {notice && (
+              <p role="status" aria-live="polite" className="mt-3 text-xs font-medium text-[#765A30]">
+                {notice}
+              </p>
+            )}
+
+            <div className="mt-8 border-t border-[#202527]/15 pt-7">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8B6E3F]">
+                Personal assistance
+              </p>
+              <h3 className="pc-display mt-2 text-2xl font-medium">
+                Know the car better.
+              </h3>
+              <p className="mt-2 mb-5 text-sm leading-6 text-[#62696A]">
+                Ask about availability, request additional details, or arrange a private viewing.
+              </p>
+              <VehicleConcierge vehicle={conciergeVehicle} mode="enquiry" />
             </div>
           </aside>
 
-          {/* RIGHT TECHNICAL SPECIFICATION & TRIM DOSSIER */}
-          <div className="space-y-8 rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-6 sm:p-8">
-            <div>
-              <h2 className="pc-display text-2xl font-bold text-[#111519]">
-                Recorded specifications &amp; trim notes
-              </h2>
-              <p className="mt-2 text-sm text-[#4E565E]">
-                Verified intake records for exterior finish, wheel hardware, and cabin upholstery.
-              </p>
-
-              <div className="mt-5 divide-y divide-[#111519]/14 border-y border-[#111519]/14">
-                {[
-                  {
-                    id: "exterior",
-                    title: "Exterior & Paintwork",
-                    value: car.exterior_color,
-                    detail:
-                      "Recorded exterior finish from showroom intake. Request close-up photography via Concierge if needed.",
-                  },
-                  {
-                    id: "wheels",
-                    title: "Wheel Design",
-                    value: car.wheel_design,
-                    detail: "Recorded wheel specification currently fitted to the vehicle.",
-                  },
-                  {
-                    id: "interior",
-                    title: "Interior Trim",
-                    value: car.interior_trim,
-                    detail: "Recorded cabin upholstery and trim finish.",
-                  },
-                ].map((item) => {
-                  const open = expandedSpec === item.id;
-                  return (
-                    <div key={item.id} className="py-4">
-                      <button
-                        type="button"
-                        aria-expanded={open}
-                        onClick={() => setExpandedSpec(open ? "" : item.id)}
-                        className="flex min-h-11 w-full items-center justify-between gap-4 text-left"
-                      >
-                        <span className="text-base font-semibold text-[#111519]">{item.title}</span>
-                        <span className="text-sm font-medium text-[#1C3D6E]">{item.value}</span>
-                      </button>
-                      {open && (
-                        <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4E565E]">
-                          {item.detail}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#202527]/20 pb-5">
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8B6E3F]">
+                  Recorded vehicle information
+                </p>
+                <h3 className="pc-display mt-2 text-2xl font-medium sm:text-3xl">
+                  Specifications &amp; details
+                </h3>
               </div>
+              <span className="text-[10px] uppercase tracking-[0.16em] text-[#747B7B]">
+                {car.brand} / {car.year || "Year not recorded"}
+              </span>
             </div>
 
-            <div className="rounded-[4px] border border-[#111519]/12 bg-[#F4F3EE] p-5">
-              <h3 className="text-sm font-semibold text-[#111519]">
-                Concierge specification note
-              </h3>
-              <p className="mt-1 text-xs leading-5 text-[#4E565E]">
-                Choose reference finishes below to attach to your Concierge note (or preview on the
-                3D model when supported).
+            <div className="mt-2 divide-y divide-[#202527]/15">
+              {[
+                {
+                  id: "performance",
+                  number: "01",
+                  title: "Performance",
+                  rows: [
+                    ["Power output", car.power],
+                    ["Transmission", car.transmission],
+                    ["Category", car.category],
+                  ],
+                  detail: "Vehicle performance and drivetrain information recorded in the showroom inventory.",
+                },
+                {
+                  id: "exterior",
+                  number: "02",
+                  title: "Exterior & paintwork",
+                  rows: [
+                    ["Exterior finish", car.exterior_color],
+                    ["Wheel design", car.wheel_design],
+                  ],
+                  detail: "Recorded exterior finish and wheel specification of the vehicle currently listed.",
+                },
+                {
+                  id: "interior",
+                  number: "03",
+                  title: "Interior",
+                  rows: [
+                    ["Interior trim", car.interior_trim],
+                  ],
+                  detail: "Recorded cabin upholstery and interior trim information.",
+                },
+                {
+                  id: "ownership",
+                  number: "04",
+                  title: "Usage & ownership",
+                  rows: [
+                    ["Odometer", car.mileage !== "Not recorded" ? `${car.mileage} km` : "Not recorded"],
+                    ["Vehicle condition", car.condition],
+                    ["Model year", String(car.year || "Not recorded")],
+                  ],
+                  detail: "Usage and listing information supplied in the vehicle inventory. Contact Concierge if you need further clarification.",
+                },
+              ].map((item) => {
+                const open = expandedSpec === item.id;
+                return (
+                  <div key={item.id} className="py-5 sm:py-6">
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setExpandedSpec(open ? "" : item.id)}
+                      className="flex min-h-12 w-full items-center gap-4 text-left"
+                    >
+                      <span className="pc-numeric w-7 shrink-0 text-xs text-[#9A8359]">
+                        {item.number}
+                      </span>
+                      <span className="pc-display min-w-0 flex-1 text-xl font-medium sm:text-2xl">
+                        {item.title}
+                      </span>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#202527]/20 text-lg text-[#8B6E3F]">
+                        {open ? "−" : "+"}
+                      </span>
+                    </button>
+
+                    {open && (
+                      <div className="ml-11 mt-4">
+                        <dl className="divide-y divide-[#202527]/10 border-y border-[#202527]/10">
+                          {item.rows.map(([label, value]) => (
+                            <div key={label} className="flex flex-wrap justify-between gap-3 py-3">
+                              <dt className="text-xs text-[#747B7B]">{label}</dt>
+                              <dd className="text-right text-sm font-semibold text-[#202527]">
+                                {value || "Not recorded"}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                        <p className="mt-4 max-w-xl text-xs leading-6 text-[#747B7B]">
+                          {item.detail}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-10 border border-[#202527]/15 bg-[#E9E5DB] p-5 sm:p-7">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8B6E3F]">
+                A considered purchase
               </p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                <div>
-                  <p className="mb-2 text-xs font-semibold text-[#4E565E]">Paint</p>
-                  <div className="flex flex-wrap gap-2">
-                    {paintOptions.map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setConfiguration((c) => ({ ...c, paint: opt.value }))}
-                        aria-label={opt.value}
-                        aria-pressed={configuration.paint === opt.value}
-                        title={opt.value}
-                        className={`h-8 w-8 rounded-full border-2 ${
-                          configuration.paint === opt.value
-                            ? "border-[#1C3D6E] ring-2 ring-[#1C3D6E]/30"
-                            : "border-[#111519]/25"
-                        }`}
-                        style={{ backgroundColor: opt.hex }}
-                      />
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="mb-2 text-xs font-semibold text-[#4E565E]">Wheel</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {wheelOptions.map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setConfiguration((c) => ({ ...c, wheel: opt.value }))}
-                        aria-pressed={configuration.wheel === opt.value}
-                        className={`min-h-9 rounded-[2px] border px-2.5 text-xs font-semibold ${
-                          configuration.wheel === opt.value
-                            ? "border-[#1C3D6E] bg-[#1C3D6E] text-[#F7F7F4]"
-                            : "border-[#111519]/20 bg-white text-[#111519]"
-                        }`}
-                      >
-                        {opt.value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <p className="mb-2 text-xs font-semibold text-[#4E565E]">Interior</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {interiorOptions.map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setConfiguration((c) => ({ ...c, interior: opt.value }))}
-                        aria-pressed={configuration.interior === opt.value}
-                        className={`min-h-9 rounded-[2px] border px-2.5 text-xs font-semibold ${
-                          configuration.interior === opt.value
-                            ? "border-[#1C3D6E] bg-[#1C3D6E] text-[#F7F7F4]"
-                            : "border-[#111519]/20 bg-white text-[#111519]"
-                        }`}
-                      >
-                        {opt.value}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <h3 className="pc-display mt-3 text-2xl font-medium sm:text-3xl">
+                Every detail deserves a closer look.
+              </h3>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-[#62696A]">
+                Vehicle records provide a starting point. Our Concierge team can help clarify
+                specifications and arrange a closer look before you make a decision.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-6 inline-flex min-h-11 items-center border-b border-[#8B6E3F] pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#765A30] transition-colors hover:text-[#202527]"
+              >
+                Contact the showroom
+                <span className="ml-3" aria-hidden="true">↗</span>
+              </Link>
             </div>
           </div>
         </div>

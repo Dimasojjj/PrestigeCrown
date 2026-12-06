@@ -34,7 +34,7 @@ const menuItems = [
   },
   {
     title: "Auctions",
-    subtitle: "Explore live, scheduled, and completed demonstration auction lots and rules.",
+    subtitle: "Explore live, scheduled, and completed auction listings and review the auction rules.",
     href: "/auctions",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
@@ -159,17 +159,17 @@ function BrandLogo() {
     <Link
       href="/"
       aria-label="Prestige Crown Home"
-      className="flex items-center gap-3 text-[#F7F7F4] shrink-0"
+      className="flex items-center gap-3 text-[#F3F0E8] shrink-0"
     >
-      <span className="flex h-10 w-10 items-center justify-center rounded-[2px] bg-[#1C3D6E] border border-[#82AEEB]/40 text-[#F7F7F4]">
+      <span className="flex h-11 w-11 items-center justify-center rounded-[2px] bg-[#C5A66A] border border-[#E0CCA0] text-[#101416]">
         <CrownMark size={22} />
       </span>
       <span className="leading-none">
-        <span className="pc-display block text-[15px] font-bold tracking-[0.06em] text-[#F7F7F4]">
+        <span className="pc-display block text-base font-bold tracking-[0.06em] text-[#F3F0E8]">
           PRESTIGE CROWN
         </span>
-        <span className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-[#B5BEC7]">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#F06459]" aria-hidden="true" />
+        <span className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-[#A5ADAE]">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#C5A66A]" aria-hidden="true" />
           Automotive Atelier
         </span>
       </span>
@@ -180,7 +180,7 @@ function BrandLogo() {
 function CountBadge({ count }: { count: number }) {
   if (count === 0) return null;
   return (
-    <span className="pc-numeric absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#B92B27] px-1 text-[10px] font-bold text-[#F7F7F4]">
+    <span className="pc-numeric absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#C5A66A] px-1 text-[10px] font-bold text-[#101416]">
       {count > 9 ? "9+" : count}
     </span>
   );
@@ -319,13 +319,13 @@ export default function SiteHeader() {
     <>
       <header
         className={`pc-site-header fixed inset-x-0 top-0 z-[60] transition-colors duration-200 ${
-          menuOpen ? "bg-[#11161C] border-b border-white/15" : "pc-glass-header"
+          menuOpen ? "bg-[#101416] border-b border-white/15" : "pc-glass-header"
         }`}
       >
-        <div className="mx-auto flex h-[68px] md:h-[76px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto flex h-[74px] md:h-[84px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
           <BrandLogo />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-7 xl:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 xl:flex">
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">
               Home
             </Link>
@@ -337,18 +337,25 @@ export default function SiteHeader() {
               Collection
             </Link>
             <Link
-              href="/auctions"
-              aria-current={pathname.startsWith("/auctions") ? "page" : undefined}
-              className="pc-nav-link"
-            >
-              Auctions
-            </Link>
-            <Link
               href="/services"
               aria-current={pathname === "/services" ? "page" : undefined}
               className="pc-nav-link"
             >
-              Services
+              Experience
+            </Link>
+            <Link
+              href="/concierge"
+              aria-current={pathname === "/concierge" ? "page" : undefined}
+              className="pc-nav-link"
+            >
+              Concierge
+            </Link>
+            <Link
+              href="/auctions"
+              aria-current={pathname.startsWith("/auctions") ? "page" : undefined}
+              className="pc-nav-link"
+            >
+              Auction
             </Link>
             <Link
               href="/about"
@@ -364,7 +371,7 @@ export default function SiteHeader() {
             >
               Compare
               {compareCount > 0 && (
-                <span className="pc-numeric ml-1.5 rounded-[2px] bg-[#1C3D6E] px-1.5 py-0.5 text-[11px] font-semibold text-[#F7F7F4]">
+                <span className="pc-numeric ml-1.5 rounded-[2px] bg-[#C5A66A] px-1.5 py-0.5 text-[11px] font-semibold text-[#101416]">
                   {compareCount}/{MAX_COMPARE_VEHICLES}
                 </span>
               )}
@@ -376,7 +383,7 @@ export default function SiteHeader() {
               href="/wishlist"
               aria-label={`Wishlist, ${wishlistCount} saved vehicles`}
               title="Wishlist"
-              className="relative flex h-11 w-11 items-center justify-center rounded-[2px] text-[#F7F7F4]/85 transition-colors hover:bg-white/10 hover:text-[#F7F7F4]"
+              className="relative flex h-11 w-11 items-center justify-center rounded-[2px] text-[#F3F0E8]/85 transition-colors hover:bg-white/10 hover:text-[#F3F0E8]"
             >
               <HeartIcon />
               <CountBadge count={wishlistCount} />
@@ -386,7 +393,7 @@ export default function SiteHeader() {
               href="/compare"
               aria-label={`Compare, ${compareCount} selected vehicles`}
               title="Compare vehicles"
-              className="relative flex h-11 w-11 items-center justify-center rounded-[2px] text-[#F7F7F4]/85 transition-colors hover:bg-white/10 hover:text-[#F7F7F4] xl:hidden"
+              className="relative flex h-11 w-11 items-center justify-center rounded-[2px] text-[#F3F0E8]/85 transition-colors hover:bg-white/10 hover:text-[#F3F0E8] xl:hidden"
             >
               <CompareIcon />
               <CountBadge count={compareCount} />
@@ -401,7 +408,7 @@ export default function SiteHeader() {
                   setAccountMenuOpen(false);
                   setNotificationOpen((open) => !open);
                 }}
-                className="relative flex h-11 w-11 items-center justify-center rounded-[2px] text-[#F7F7F4]/85 transition-colors hover:bg-white/10 hover:text-[#F7F7F4]"
+                className="relative flex h-11 w-11 items-center justify-center rounded-[2px] text-[#F3F0E8]/85 transition-colors hover:bg-white/10 hover:text-[#F3F0E8]"
               >
                 <BellIcon />
                 <CountBadge count={unreadCount} />
@@ -421,10 +428,10 @@ export default function SiteHeader() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
                       transition={{ duration: 0.16 }}
-                      className="absolute right-0 top-13 z-[80] w-[min(380px,calc(100vw-24px))] overflow-hidden rounded-[4px] border border-white/15 bg-[#1A2129] text-[#F7F7F4] shadow-[0_24px_56px_rgb(17_22_28/45%)]"
+                      className="absolute right-0 top-13 z-[80] w-[min(380px,calc(100vw-24px))] overflow-hidden rounded-[4px] border border-white/15 bg-[#171D20] text-[#F3F0E8] shadow-[0_24px_56px_rgb(17_22_28/45%)]"
                     >
                       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3.5">
-                        <h3 className="text-sm font-semibold text-[#F7F7F4]">Notifications</h3>
+                        <h3 className="text-sm font-semibold text-[#F3F0E8]">Notifications</h3>
                         <button
                           type="button"
                           disabled={unreadCount === 0}
@@ -433,7 +440,7 @@ export default function SiteHeader() {
                               notifications.filter((item) => !item.read).map((item) => item.key)
                             )
                           }
-                          className="min-h-9 px-2 text-xs font-semibold text-[#82AEEB] transition hover:text-[#F7F7F4] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="min-h-9 px-2 text-xs font-semibold text-[#E0CCA0] transition hover:text-[#F3F0E8] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           Mark all read
                         </button>
@@ -442,8 +449,8 @@ export default function SiteHeader() {
                       <div className="max-h-[min(60vh,420px)] overflow-y-auto">
                         {notifications.length === 0 ? (
                           <div className="px-5 py-10 text-center">
-                            <p className="text-sm font-medium text-[#F7F7F4]">No notifications yet</p>
-                            <p className="mt-1.5 text-xs leading-5 text-[#B5BEC7]">
+                            <p className="text-sm font-medium text-[#F3F0E8]">No notifications yet</p>
+                            <p className="mt-1.5 text-xs leading-5 text-[#A5ADAE]">
                               Auction and concierge updates appear here when you are signed in.
                             </p>
                           </div>
@@ -457,25 +464,25 @@ export default function SiteHeader() {
                                 setNotificationOpen(false);
                               }}
                               className={`block border-b border-white/10 px-4 py-3.5 transition-colors hover:bg-white/[0.06] ${
-                                item.read ? "opacity-70" : "bg-[#1C3D6E]/25"
+                                item.read ? "opacity-70" : "bg-[#C5A66A]/25"
                               }`}
                             >
                               <div className="flex items-start gap-3">
                                 <span
                                   className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                                    item.read ? "bg-white/25" : "bg-[#F06459]"
+                                    item.read ? "bg-white/25" : "bg-[#C5A66A]"
                                   }`}
                                 />
                                 <span className="min-w-0 flex-1">
-                                  <span className="block text-sm font-medium text-[#F7F7F4]">
+                                  <span className="block text-sm font-medium text-[#F3F0E8]">
                                     {item.title}
                                   </span>
-                                  <span className="mt-1 block text-xs leading-5 text-[#B5BEC7]">
+                                  <span className="mt-1 block text-xs leading-5 text-[#A5ADAE]">
                                     {item.message}
                                   </span>
                                   <time
                                     dateTime={item.created_at}
-                                    className="pc-numeric mt-1.5 block text-xs text-[#B5BEC7]/75"
+                                    className="pc-numeric mt-1.5 block text-xs text-[#A5ADAE]/75"
                                   >
                                     {new Intl.DateTimeFormat("en-US", {
                                       dateStyle: "medium",
@@ -504,7 +511,7 @@ export default function SiteHeader() {
                     setNotificationOpen(false);
                     setAccountMenuOpen((open) => !open);
                   }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-white/25 px-3.5 text-xs font-semibold text-[#F7F7F4] transition-colors hover:border-[#82AEEB] hover:bg-white/10"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-white/25 px-3.5 text-xs font-semibold text-[#F3F0E8] transition-colors hover:border-[#E0CCA0] hover:bg-white/10"
                 >
                   {accountDestination === "/admin" ? "Admin" : "Account"}
                 </button>
@@ -516,13 +523,13 @@ export default function SiteHeader() {
                       exit={{ opacity: 0, y: 4 }}
                       transition={{ duration: 0.14 }}
                       role="menu"
-                      className="absolute right-0 top-full z-[90] mt-2 min-w-48 rounded-[4px] border border-white/15 bg-[#1A2129] p-1.5 shadow-xl"
+                      className="absolute right-0 top-full z-[90] mt-2 min-w-48 rounded-[4px] border border-white/15 bg-[#171D20] p-1.5 shadow-xl"
                     >
                       <Link
                         href={accountDestination}
                         role="menuitem"
                         onClick={() => setAccountMenuOpen(false)}
-                        className="flex min-h-11 items-center rounded-[2px] px-3 text-sm font-medium text-[#F7F7F4] transition-colors hover:bg-white/10"
+                        className="flex min-h-11 items-center rounded-[2px] px-3 text-sm font-medium text-[#F3F0E8] transition-colors hover:bg-white/10"
                       >
                         {accountDestination === "/admin" ? "Admin workspace" : "Customer account"}
                       </Link>
@@ -530,7 +537,7 @@ export default function SiteHeader() {
                         type="button"
                         role="menuitem"
                         onClick={() => void handleLogout()}
-                        className="flex min-h-11 w-full items-center rounded-[2px] px-3 text-left text-sm font-medium text-[#B5BEC7] transition-colors hover:bg-white/10 hover:text-[#F7F7F4]"
+                        className="flex min-h-11 w-full items-center rounded-[2px] px-3 text-left text-sm font-medium text-[#A5ADAE] transition-colors hover:bg-white/10 hover:text-[#F3F0E8]"
                       >
                         Sign out
                       </button>
@@ -541,7 +548,7 @@ export default function SiteHeader() {
             ) : (
               <Link
                 href="/login"
-                className="hidden min-h-11 items-center justify-center rounded-[2px] border border-white/25 px-3.5 text-xs font-semibold text-[#F7F7F4] transition-colors hover:border-[#82AEEB] hover:bg-white/10 xl:inline-flex"
+                className="hidden min-h-11 items-center justify-center rounded-[2px] border border-white/25 px-3.5 text-xs font-semibold text-[#F3F0E8] transition-colors hover:border-[#E0CCA0] hover:bg-white/10 xl:inline-flex"
               >
                 Sign in
               </Link>
@@ -549,7 +556,7 @@ export default function SiteHeader() {
 
             <Link
               href="/contact"
-              className="hidden min-h-11 items-center gap-2 rounded-[2px] bg-[#B92B27] px-4 text-xs font-semibold text-[#F7F7F4] transition-colors hover:bg-[#9E2320] xl:inline-flex"
+              className="hidden min-h-11 items-center gap-2 rounded-[2px] bg-[#C5A66A] px-4 text-xs font-semibold text-[#101416] transition-colors hover:bg-[#E0CCA0] xl:inline-flex"
             >
               Contact
               <ArrowIcon diagonal />
@@ -560,7 +567,7 @@ export default function SiteHeader() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
-              className="flex h-11 items-center gap-2 rounded-[2px] border border-white/25 px-3 text-xs font-semibold text-[#F7F7F4] transition-colors hover:border-[#82AEEB] hover:bg-white/10"
+              className="flex h-11 items-center gap-2 rounded-[2px] border border-white/25 px-3 text-xs font-semibold text-[#F3F0E8] transition-colors hover:border-[#E0CCA0] hover:bg-white/10"
             >
               <span className="hidden sm:inline">{menuOpen ? "Close" : "Menu"}</span>
               <span className="flex flex-col gap-1.5" aria-hidden="true">
@@ -587,12 +594,12 @@ export default function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: reduceMotion ? 0.12 : 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="pc-dark-surface fixed inset-0 z-50 overflow-y-auto pt-[68px] md:pt-[76px]"
+            className="pc-dark-surface fixed inset-0 z-50 overflow-y-auto pt-[74px] md:pt-[84px]"
           >
-            <div className="mx-auto grid min-h-[calc(100vh-76px)] max-w-[1440px] lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="mx-auto grid min-h-[calc(100vh-84px)] max-w-[1440px] lg:grid-cols-[1.05fr_0.95fr]">
               <div className="flex flex-col justify-between px-5 py-10 sm:px-8 lg:px-14 lg:py-14">
                 <div>
-                  <p className="text-xs font-semibold text-[#82AEEB]">Showroom Directory</p>
+                  <p className="text-xs font-semibold text-[#E0CCA0]">Showroom Directory</p>
                   <nav aria-label="Full navigation" className="mt-6 divide-y divide-white/12 border-y border-white/12">
                     {menuItems.map((item, index) => (
                       <Link
@@ -607,17 +614,17 @@ export default function SiteHeader() {
                           <span
                             className={`pc-display block text-2xl font-semibold sm:text-3xl transition-colors ${
                               activeMenu === index
-                                ? "text-[#F7F7F4]"
-                                : "text-[#B5BEC7] group-hover:text-[#F7F7F4]"
+                                ? "text-[#F3F0E8]"
+                                : "text-[#A5ADAE] group-hover:text-[#F3F0E8]"
                             }`}
                           >
                             {item.title}
                           </span>
-                          <span className="mt-1 block text-xs text-[#B5BEC7]">
+                          <span className="mt-1 block text-xs text-[#A5ADAE]">
                             {item.subtitle}
                           </span>
                         </span>
-                        <span className="shrink-0 text-[#82AEEB] transition-transform group-hover:translate-x-1">
+                        <span className="shrink-0 text-[#E0CCA0] transition-transform group-hover:translate-x-1">
                           <ArrowIcon diagonal />
                         </span>
                       </Link>
@@ -684,12 +691,12 @@ export default function SiteHeader() {
                     style={{ backgroundImage: `url('${menuItems[activeMenu].image}')` }}
                   />
                 </AnimatePresence>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#11161C] via-[#11161C]/35 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#101416] via-[#101416]/35 to-transparent" />
                 <div className="absolute inset-x-10 bottom-10">
-                  <h3 className="pc-display text-3xl font-bold text-[#F7F7F4]">
+                  <h3 className="pc-display text-3xl font-bold text-[#F3F0E8]">
                     {menuItems[activeMenu].title}
                   </h3>
-                  <p className="mt-2 max-w-md text-sm leading-6 text-[#B5BEC7]">
+                  <p className="mt-2 max-w-md text-sm leading-6 text-[#A5ADAE]">
                     {menuItems[activeMenu].subtitle}
                   </p>
                 </div>

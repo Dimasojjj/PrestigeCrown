@@ -72,7 +72,7 @@ export async function POST(request: Request, context: RouteContext) {
     });
 
     if (error) {
-      const message = error.message || "Penawaran demonstrasi tidak dapat diproses.";
+      const message = error.message || "Your bid could not be processed.";
       const normalized = message.toLowerCase();
       const status =
         normalized.includes("not found") ? 404 :
@@ -93,12 +93,12 @@ export async function POST(request: Request, context: RouteContext) {
       {
         success: true,
         bid: data,
-        message: "Penawaran demonstrasi berhasil dicatat.",
+        message: "Your bid has been recorded successfully.",
       },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {
-    console.error("Demo auction bid error:", error);
+    console.error("Auction bid processing error:", error);
     return NextResponse.json(
       { success: false, message: "Terjadi kesalahan saat mencatat penawaran." },
       { status: 500, headers: { "Cache-Control": "no-store" } }

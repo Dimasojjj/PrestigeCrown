@@ -45,7 +45,7 @@ async function AuctionRegistrationContent() {
           </h1>
 
           <p className="mt-4 text-xs leading-6 text-[#85867f]">
-            Data pelanggan belum terhubung dengan akun Anda. Silakan hubungi
+            Your customer profile is not yet linked to your account. Please contact
             administrator.
           </p>
 
@@ -102,7 +102,7 @@ async function AuctionRegistrationContent() {
           </h1>
 
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#85867f]">
-            Lengkapi data peserta dan kirim dokumen untuk pemeriksaan administrator PRESTIGE CROWN.
+            Complete your participant details for review by the PRESTIGE CROWN administration team.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ async function AuctionRegistrationContent() {
               </h2>
 
               <p className="mt-4 text-sm leading-6 text-[#85867f]">
-                Pendaftaran peserta Anda telah disetujui.
+                Your participant registration has been approved.
               </p>
 
               <div className="mt-7 border-y border-[#eeeae2] py-5 text-left">
@@ -165,7 +165,7 @@ async function AuctionRegistrationContent() {
               </h2>
 
               <p className="mt-4 text-sm leading-6 text-[#85867f]">
-                Pengajuan nama tampilan Anda sudah diterima dan sedang diperiksa
+                Your display name submission has been received and is under review
                 oleh administrator PRESTIGE CROWN.
               </p>
 
@@ -175,7 +175,7 @@ async function AuctionRegistrationContent() {
                 </p>
 
                 <p className="mt-2 text-xs leading-5 text-[#85867f]">
-                  Akses peserta akan tersedia setelah profil disetujui Admin.
+                  Participant access will be available once your profile is approved by the administrator.
                 </p>
               </div>
 
@@ -200,8 +200,8 @@ async function AuctionRegistrationContent() {
               </h2>
 
               <p className="mt-4 text-sm leading-6 text-[#85867f]">
-                Akses partisipasi lelang akun ini sedang ditangguhkan.
-                Pengajuan verifikasi baru tidak dapat dilakukan saat ini.
+                Auction participation access for this account is currently suspended.
+                A new verification request cannot be submitted at this time.
               </p>
 
               <Link
@@ -222,7 +222,7 @@ async function AuctionRegistrationContent() {
                 Revision Required
               </h2>
               <p className="mt-3 text-sm leading-6 text-[#85867f]">
-                Administrator meminta perbaikan pada pengajuan Anda. Baca catatan berikut, lalu lengkapi formulir revisi di bawah ini.
+                The administrator has requested changes to your submission. Review the notes below, then complete the revision form.
               </p>
               <div className="mt-6 border border-[#eee5d5] bg-[#faf8f4] p-5">
                 <p className="text-[10px] font-semibold tracking-widest text-[#806a3d]">
@@ -230,7 +230,7 @@ async function AuctionRegistrationContent() {
                 </p>
                 <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#5f574b]">
                   {submission?.admin_note ||
-                    "Administrator belum memberikan catatan tambahan. Silakan periksa kembali nama tampilan yang diajukan."}
+                    "The administrator has not provided additional notes. Please review your submitted display name."}
                 </p>
               </div>
             </section>
@@ -252,7 +252,7 @@ async function AuctionRegistrationContent() {
                 Application Declined
               </h2>
               <p className="mt-4 text-sm leading-6 text-[#85867f]">
-                Pengajuan sebelumnya belum disetujui. Silakan tinjau catatan administrator sebelum mengajukan kembali.
+                Your previous submission was not approved. Please review the administrator's notes before submitting again.
               </p>
               {submission?.admin_note && (
                 <div className="mt-7 border border-[#eee5d5] bg-[#faf8f4] p-5 text-left">
