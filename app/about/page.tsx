@@ -7,39 +7,39 @@ import SiteHeader from "../components/SiteHeader";
 const principles = [
   {
     number: "01",
-    title: "Character over quantity",
+    title: "Karakter di atas jumlah",
     description:
-      "A collection should be shaped by the character of each vehicle, not by the number of listings. Every unit deserves clear context and considered presentation.",
+      "Koleksi dibentuk oleh karakter setiap kendaraan, bukan banyaknya daftar unit. Setiap kendaraan perlu disajikan dengan konteks dan informasi yang jelas.",
   },
   {
     number: "02",
-    title: "Clarity is part of the experience",
+    title: "Kejelasan adalah bagian dari pengalaman",
     description:
-      "Photography, recorded specifications, condition information, and availability should help visitors understand what is being presented.",
+      "Foto, spesifikasi yang tercatat, informasi kondisi, dan ketersediaan membantu pengunjung memahami kendaraan yang ditampilkan.",
   },
   {
     number: "03",
-    title: "People make the difference",
+    title: "Pendampingan tetap penting",
     description:
-      "A vehicle enquiry should lead to a useful conversation. Our Concierge is the point of contact for questions, viewing requests, and further information.",
+      "Pertanyaan mengenai kendaraan perlu mendapat tindak lanjut yang jelas. Concierge menjadi titik kontak untuk pertanyaan, kunjungan, dan informasi tambahan.",
   },
 ];
 
 const identity = [
   {
     code: "THE CROWN",
-    title: "A mark of consideration",
-    text: "The crown represents the standard we aim to bring to every interaction: care, responsibility, and attention to detail.",
+    title: "Simbol perhatian pada detail",
+    text: "Crown mewakili standar yang ingin kami jaga dalam setiap interaksi: kepedulian, tanggung jawab, dan perhatian pada detail.",
   },
   {
     code: "THE DOSSIER",
-    title: "Every vehicle has a story",
-    text: "A considered record brings together imagery, specifications, condition notes, and the details that help a visitor make an informed assessment.",
+    title: "Setiap kendaraan memiliki cerita",
+    text: "Catatan setiap unit menggabungkan foto, spesifikasi, keterangan kondisi, dan detail yang membantu pengunjung menilai kendaraan dengan lebih baik.",
   },
   {
     code: "THE ATELIER",
-    title: "Precision in every detail",
-    text: "Our visual language draws from automotive engineering, material craft, and editorial design—confident, purposeful, and never excessive.",
+    title: "Ketelitian pada setiap detail",
+    text: "Bahasa visual kami mengambil inspirasi dari rekayasa otomotif, material, dan desain editorial. Tampil tegas, terarah, dan tidak berlebihan.",
   },
 ];
 
@@ -66,7 +66,7 @@ export default function AboutPage() {
           >
             <p className="text-[9px] font-semibold tracking-[.24em] text-[#D8C49A]">PRESTIGE CROWN / ABOUT US</p>
             <h1 className="pc-about-display mt-6 max-w-5xl text-[clamp(3rem,8vw,7.6rem)] font-light leading-[.88] tracking-[-.07em]">
-              A world shaped by <span className="font-serif italic text-[#D8C49A]">automotive character.</span>
+              Dunia yang dibentuk oleh <span className="font-serif italic text-[#D8C49A]">karakter otomotif.</span>
             </h1>
           </motion.div>
           <motion.div
@@ -76,7 +76,7 @@ export default function AboutPage() {
             className="max-w-lg lg:justify-self-end"
           >
             <p className="text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
-              Prestige Crown is a considered automotive showroom built around the appreciation of distinctive vehicles, clear information, and a more personal way to explore a collection.
+              Prestige Crown adalah showroom otomotif yang berfokus pada kendaraan berkarakter, informasi yang jelas, dan cara yang lebih personal untuk menjelajahi koleksi.
             </p>
             <p className="mt-7 border-t border-white/20 pt-4 text-[9px] font-semibold tracking-[.2em] text-white/45">
               OUR STORY / OUR POINT OF VIEW
@@ -95,7 +95,7 @@ export default function AboutPage() {
             transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
           >
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">01 / WHO WE ARE</p>
-            <p className="mt-5 max-w-xs font-serif text-3xl italic leading-tight text-[#101416]">A showroom with a collector's point of view.</p>
+            <p className="mt-5 max-w-xs font-serif text-3xl italic leading-tight text-[#101416]">Showroom dengan sudut pandang seorang kolektor.</p>
           </motion.div>
           <motion.div
             variants={reveal}
@@ -105,10 +105,10 @@ export default function AboutPage() {
             transition={{ duration: reduceMotion ? 0.01 : 0.7, delay: reduceMotion ? 0 : 0.08 }}
           >
             <h2 className="pc-about-display max-w-5xl text-3xl font-light leading-[1.08] tracking-[-.05em] sm:text-4xl lg:text-6xl">
-              We believe the right vehicle is more than a specification sheet. It is a combination of design, engineering, condition, and the feeling it creates.
+              Kami melihat kendaraan sebagai perpaduan desain, rekayasa, kondisi, dan pengalaman berkendara, bukan sekadar lembar spesifikasi.
             </h2>
             <p className="mt-8 max-w-3xl text-sm leading-7 text-[#626B70] sm:text-base sm:leading-8">
-              That belief shapes how Prestige Crown presents its collection. We bring the important details forward, make room for a closer look, and give every enquiry a clear path to a real conversation. We do not claim a vehicle is perfect; we aim to present the information available so each visitor can ask better questions.
+              Prinsip tersebut membentuk cara Prestige Crown menyajikan koleksi. Kami menampilkan detail penting, memberi ruang untuk pemeriksaan lebih dekat, dan menyediakan jalur percakapan untuk setiap pertanyaan. Kami tidak menyebut kendaraan selalu sempurna; informasi yang tersedia disajikan agar pengunjung dapat mempertimbangkan unit dengan lebih baik.
             </p>
           </motion.div>
         </div>
@@ -119,9 +119,9 @@ export default function AboutPage() {
           <div className="flex flex-col justify-between gap-5 border-b border-[#202527]/20 pb-7 sm:flex-row sm:items-end">
             <div>
               <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">02 / OUR PRINCIPLES</p>
-              <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">What defines the way we work.</h2>
+              <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">Prinsip yang membentuk cara kami bekerja.</h2>
             </div>
-            <p className="max-w-sm text-xs leading-6 text-[#626B70]">A consistent standard across the collection, the information, and the people who help you explore it.</p>
+            <p className="max-w-sm text-xs leading-6 text-[#626B70]">Standar yang sama diterapkan pada koleksi, informasi kendaraan, dan pendampingan yang tersedia.</p>
           </div>
           <motion.div
             className="pc-about-principles grid gap-8 pt-8 md:grid-cols-3 md:gap-10"
@@ -157,7 +157,7 @@ export default function AboutPage() {
             className="max-w-3xl"
           >
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#D8C49A]">03 / BRAND IDENTITY</p>
-            <h2 className="pc-about-display mt-4 text-3xl font-light tracking-[-.05em] sm:text-5xl">The meaning behind the Crown.</h2>
+            <h2 className="pc-about-display mt-4 text-3xl font-light tracking-[-.05em] sm:text-5xl">Makna di balik Crown.</h2>
           </motion.div>
           <motion.div
             className="mt-10 grid gap-0 border-y border-white/20 md:grid-cols-3 md:divide-x md:divide-white/20"
@@ -193,10 +193,10 @@ export default function AboutPage() {
         >
           <div>
             <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">CONTINUE EXPLORING</p>
-            <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">Discover the collection. Experience the difference.</h2>
+            <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">Kenali koleksi dan layanan Prestige Crown.</h2>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/shop" className="pc-about-cta pc-about-cta--primary">EXPLORE COLLECTION <span aria-hidden="true">↗</span></Link>
+            <Link href="/shop" className="pc-about-cta pc-about-cta--primary">JELAJAHI COLLECTION <span aria-hidden="true">↗</span></Link>
             <Link href="/services" className="pc-about-cta pc-about-cta--secondary">THE EXPERIENCE <span aria-hidden="true">↗</span></Link>
           </div>
         </motion.div>
