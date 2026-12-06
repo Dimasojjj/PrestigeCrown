@@ -50,7 +50,7 @@ const menuItems = [
     number: "04",
     title: "Concierge",
     subtitle: "Continue a personal vehicle enquiry with our concierge",
-    href: "/account/concierge",
+    href: "/concierge",
     image:
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
   },
@@ -384,7 +384,7 @@ export default function SiteHeader() {
             <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
             <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="pc-nav-link">Experience</Link>
             <Link href="/auctions" aria-current={pathname.startsWith("/auctions") ? "page" : undefined} className="pc-nav-link">Auction</Link>
-            <Link href="/account/concierge" aria-current={pathname.startsWith("/account/concierge") ? "page" : undefined} className="pc-nav-link">Concierge</Link>
+            <Link href="/concierge" aria-current={pathname === "/concierge" ? "page" : undefined} className="pc-nav-link">Concierge</Link>
           </nav>
 
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
