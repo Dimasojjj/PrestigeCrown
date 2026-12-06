@@ -274,7 +274,7 @@ export default function ComparePage() {
 
   if (!mounted || vehiclesLoading) {
     return (
-      <main className="min-h-screen overflow-x-clip bg-[#f4f2ed]">
+      <main className="min-h-screen overflow-x-clip bg-[#F3F0E8]">
         <SiteHeader />
         <section className="mx-auto max-w-[1500px] space-y-5 px-5 pb-16 pt-28 sm:px-8 md:px-12 md:pb-20 lg:px-[7.5vw] lg:pt-32">
           <div className="pc-skeleton pc-skeleton--light h-3 w-32" />
@@ -290,11 +290,11 @@ export default function ComparePage() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f8f8f6] text-[#17191b]">
+    <main className="min-h-screen overflow-hidden bg-[#FCFAF5] text-[#101416]">
       <SiteHeader />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-[#17191b] px-5 pb-16 pt-36 text-white md:px-12 md:pb-24 md:pt-44 lg:px-[7.5vw]">
+      <section className="relative overflow-hidden bg-[#101416] px-5 pb-16 pt-36 text-white md:px-12 md:pb-24 md:pt-44 lg:px-[7.5vw]">
         <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full border border-white/[.06]" />
         <div className="pointer-events-none absolute -right-8 -top-8 h-72 w-72 rounded-full border border-white/[.06]" />
 
@@ -322,9 +322,7 @@ export default function ComparePage() {
               </h1>
 
               <p className="mt-7 max-w-xl text-sm leading-8 text-white/50">
-                Explore the differences between your selected vehicles.
-                Compare specifications, pricing, and characteristics before
-                choosing your next journey.
+                Bandingkan spesifikasi, harga, kondisi, dan karakteristik kendaraan yang Anda pilih sebelum menentukan langkah berikutnya.
               </p>
             </div>
 
@@ -358,8 +356,8 @@ export default function ComparePage() {
             <h2 className="mt-4 text-3xl font-light tracking-[-.045em] md:text-4xl">
               Your comparison list.
             </h2>
-            <p className="mt-3 text-xs leading-6 text-[#858680]">
-              Add up to three vehicles to explore their differences.
+            <p className="mt-3 text-xs leading-6 text-[#626B70]">
+              Tambahkan maksimal tiga kendaraan untuk membandingkan detail pentingnya.
             </p>
           </div>
 
@@ -367,7 +365,7 @@ export default function ComparePage() {
             {selectedCars.length > 0 && (
               <button
                 onClick={clearAll}
-                className="min-h-11 border border-[#deddd6] px-5 text-[9px] font-semibold tracking-[.14em] transition hover:border-red-400 hover:text-red-600"
+                className="min-h-11 border border-[#D9D5CA] px-5 text-[9px] font-semibold tracking-[.14em] transition hover:border-red-400 hover:text-red-600"
               >
                 CLEAR ALL
               </button>
@@ -376,7 +374,7 @@ export default function ComparePage() {
             <button
               onClick={() => setShowSelector(!showSelector)}
               disabled={selectedCars.length >= MAX_COMPARE}
-              className="min-h-11 bg-[#17191b] px-6 text-[9px] font-semibold tracking-[.14em] text-white transition hover:bg-[#C5A66A] disabled:cursor-not-allowed disabled:opacity-40"
+              className="min-h-11 bg-[#101416] px-6 text-[9px] font-semibold tracking-[.14em] text-white transition hover:bg-[#C5A66A] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {showSelector ? "CLOSE SELECTOR" : "+ ADD VEHICLE"}
             </button>
@@ -399,7 +397,7 @@ export default function ComparePage() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search name, brand, category..."
-                  className="h-11 w-full border border-[#deddd6] bg-[#fafaf8] px-4 text-xs outline-none transition focus:border-[#C5A66A]"
+                  className="h-11 w-full border border-[#D9D5CA] bg-[#fafaf8] px-4 text-xs outline-none transition focus:border-[#C5A66A]"
                 />
               </div>
             </div>
@@ -409,7 +407,7 @@ export default function ComparePage() {
                 <button
                   key={car.slug}
                   onClick={() => addCar(car.slug)}
-                  className="group flex items-center gap-4 border border-[#e8e7e1] p-3 text-left transition hover:border-[#C5A66A] hover:bg-[#faf9f5]"
+                  className="group flex items-center gap-4 border border-[#D9D5CA] p-3 text-left transition hover:border-[#C5A66A] hover:bg-[#faf9f5]"
                 >
                   <VehiclePhoto src={car.image} alt={car.name} className="h-20 w-28 shrink-0 object-cover" />
 
@@ -420,7 +418,7 @@ export default function ComparePage() {
                     <span className="mt-2 block truncate text-xs font-semibold">
                       {car.name}
                     </span>
-                    <span className="mt-1 block text-[10px] text-[#858680]">
+                    <span className="mt-1 block text-[10px] text-[#626B70]">
                       {car.priceLabel}
                     </span>
                   </span>
@@ -432,8 +430,8 @@ export default function ComparePage() {
               ))}
 
               {availableCars.length === 0 && (
-                <p className="col-span-full py-8 text-center text-xs text-[#858680]">
-                  No matching vehicles found.
+                <p className="col-span-full py-8 text-center text-xs text-[#626B70]">
+                  Tidak ada kendaraan yang sesuai dengan pencarian.
                 </p>
               )}
             </div>
@@ -442,7 +440,7 @@ export default function ComparePage() {
 
         {/* SELECTED VEHICLE CARDS */}
         {selectedCars.length === 0 ? (
-          <div className="mt-10 border border-dashed border-[#d6d4cb] bg-white px-6 py-20 text-center">
+          <div className="mt-10 border border-dashed border-[#D9D5CA] bg-white px-6 py-20 text-center">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#e5e3da] text-2xl font-light text-[#C5A66A]">
               +
             </div>
@@ -450,25 +448,24 @@ export default function ComparePage() {
             <SectionLabel>YOUR GARAGE AWAITS</SectionLabel>
 
             <h3 className="mt-5 text-3xl font-light tracking-tight">
-              Start your comparison.
+              Mulai bandingkan kendaraan.
             </h3>
 
-            <p className="mx-auto mt-4 max-w-md text-xs leading-7 text-[#858680]">
-              Your selected vehicles will appear here. Visit our collection
-              and add the vehicles you want to compare.
+            <p className="mx-auto mt-4 max-w-md text-xs leading-7 text-[#626B70]">
+              Kendaraan yang dipilih akan tampil di sini. Buka Collection untuk menambahkan unit yang ingin Anda bandingkan.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
                 href="/shop"
-                className="flex min-h-12 items-center bg-[#17191b] px-7 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#C5A66A]"
+                className="flex min-h-12 items-center bg-[#101416] px-7 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#C5A66A]"
               >
                 EXPLORE COLLECTION ↗
               </Link>
 
               <button
                 onClick={() => setShowSelector(true)}
-                className="min-h-12 border border-[#d9d8d1] px-7 text-[9px] font-semibold tracking-[.15em] transition hover:border-[#17191b]"
+                className="min-h-12 border border-[#d9d8d1] px-7 text-[9px] font-semibold tracking-[.15em] transition hover:border-[#101416]"
               >
                 SELECT VEHICLES
               </button>
@@ -488,12 +485,12 @@ export default function ComparePage() {
               {selectedCars.map((car, index) => (
                 <article
                   key={car.slug}
-                  className="group overflow-hidden border border-[#e5e4de] bg-white"
+                  className="group overflow-hidden border border-[#D9D5CA] bg-white"
                 >
-                  <div className="relative overflow-hidden bg-[#eeeee9]">
+                  <div className="relative overflow-hidden bg-[#E7E3D9]">
                     <VehiclePhoto src={car.image} alt={car.name} className="aspect-[1.55/1] w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
 
-                    <span className="absolute left-4 top-4 bg-[#17191b]/90 px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-white">
+                    <span className="absolute left-4 top-4 bg-[#101416]/90 px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-white">
                       VEHICLE 0{index + 1}
                     </span>
 
@@ -519,7 +516,7 @@ export default function ComparePage() {
                       {car.priceLabel}
                     </p>
 
-                    <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#e8e7e1] pt-5">
+                    <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[#D9D5CA] pt-5">
                       <div>
                         <p className="text-[8px] tracking-[.13em] text-[#999991]">
                           YEAR
@@ -536,7 +533,7 @@ export default function ComparePage() {
 
                     <Link
                       href={`/shop/${car.slug}`}
-                      className="mt-6 flex min-h-11 items-center justify-between border border-[#deddd6] px-4 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#17191b]"
+                      className="mt-6 flex min-h-11 items-center justify-between border border-[#D9D5CA] px-4 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#101416]"
                     >
                       VIEW VEHICLE DETAILS <span>↗</span>
                     </Link>
@@ -547,7 +544,7 @@ export default function ComparePage() {
               {selectedCars.length < MAX_COMPARE && (
                 <button
                   onClick={() => setShowSelector(true)}
-                  className="flex min-h-64 flex-col items-center justify-center border border-dashed border-[#d6d4cb] bg-white p-6 transition hover:border-[#C5A66A] hover:bg-[#faf9f5]"
+                  className="flex min-h-64 flex-col items-center justify-center border border-dashed border-[#D9D5CA] bg-white p-6 transition hover:border-[#C5A66A] hover:bg-[#faf9f5]"
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#e1dfd6] text-2xl font-light text-[#C5A66A]">
                     +
@@ -571,8 +568,8 @@ export default function ComparePage() {
                 </h2>
 
                 <div className="mt-7 grid gap-3 md:grid-cols-3">
-                  <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[8px] font-semibold tracking-[.16em] text-[#858680]">
+                  <div className="border border-[#D9D5CA] bg-white p-6">
+                    <p className="text-[8px] font-semibold tracking-[.16em] text-[#626B70]">
                       LOWEST LISTED PRICE
                     </p>
                     <p className="mt-4 text-xl font-light">
@@ -583,8 +580,8 @@ export default function ComparePage() {
                     </p>
                   </div>
 
-                  <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[8px] font-semibold tracking-[.16em] text-[#858680]">
+                  <div className="border border-[#D9D5CA] bg-white p-6">
+                    <p className="text-[8px] font-semibold tracking-[.16em] text-[#626B70]">
                       HIGHEST ENGINE POWER
                     </p>
                     <p className="mt-4 text-xl font-light">
@@ -600,8 +597,8 @@ export default function ComparePage() {
                     </p>
                   </div>
 
-                  <div className="border border-[#e5e4de] bg-white p-6">
-                    <p className="text-[8px] font-semibold tracking-[.16em] text-[#858680]">
+                  <div className="border border-[#D9D5CA] bg-white p-6">
+                    <p className="text-[8px] font-semibold tracking-[.16em] text-[#626B70]">
                       LATEST MODEL YEAR
                     </p>
                     <p className="mt-4 text-xl font-light">
@@ -633,7 +630,7 @@ export default function ComparePage() {
               <div className="mt-8 overflow-x-auto border border-[#e4e3dd] bg-white">
                 <table className="w-full min-w-[650px] border-collapse text-left">
                   <thead>
-                    <tr className="bg-[#17191b] text-white">
+                    <tr className="bg-[#101416] text-white">
                       <th className="w-36 px-5 py-5 text-[8px] font-semibold tracking-[.16em] md:w-48">
                         SPECIFICATION
                       </th>
@@ -663,7 +660,7 @@ export default function ComparePage() {
                           key={spec.label}
                           className="border-b border-[#eeede8] last:border-0"
                         >
-                          <td className="bg-[#f8f8f6] px-5 py-5 text-[8px] font-semibold tracking-[.13em] text-[#858680]">
+                          <td className="bg-[#FCFAF5] px-5 py-5 text-[8px] font-semibold tracking-[.13em] text-[#626B70]">
                             <span>{spec.label}</span>
                             {different && (
                               <span className="mt-2 block text-[7px] font-semibold tracking-[.1em] text-[#C5A66A]">
@@ -717,7 +714,7 @@ export default function ComparePage() {
             </section>
 
             {/* FINAL ACTION */}
-            <section className="mt-16 overflow-hidden bg-[#17191b] px-6 py-12 text-white md:px-12 md:py-16">
+            <section className="mt-16 overflow-hidden bg-[#101416] px-6 py-12 text-white md:px-12 md:py-16">
               <div className="grid items-end gap-8 md:grid-cols-[1fr_auto]">
                 <div>
                   <SectionLabel>04 / YOUR NEXT JOURNEY</SectionLabel>
@@ -740,7 +737,7 @@ export default function ComparePage() {
 
                   <Link
                     href="/contact"
-                    className="flex min-h-12 items-center bg-[#C5A66A] px-6 text-[9px] font-semibold tracking-[.14em] text-[#17191b] transition hover:bg-white"
+                    className="flex min-h-12 items-center bg-[#C5A66A] px-6 text-[9px] font-semibold tracking-[.14em] text-[#101416] transition hover:bg-white"
                   >
                     CONTACT OUR TEAM ↗
                   </Link>
