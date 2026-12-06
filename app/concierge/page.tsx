@@ -16,7 +16,7 @@ const enquiryPaths = [
   },
   {
     title: "Kunjungan dan test drive",
-    detail: "Pilih kendaraan terlebih dahulu, lalu buka detail unit untuk mengajukan jadwal kunjungan atau test drive. Permintaan jadwal test drive dikirim melalui akun customer dan menunggu konfirmasi tim.",
+    detail: "Untuk kunjungan showroom, hubungi tim Concierge. Untuk test drive, pilih unit dan kirim tanggal serta waktu yang diinginkan melalui formulir pada halaman detail kendaraan. Permintaan test drive memerlukan akun customer dan menunggu konfirmasi tim.",
     action: "Pilih kendaraan",
     href: "/shop",
   },
@@ -29,7 +29,7 @@ const enquiryPaths = [
   {
     title: "Bantuan akun dan lelang",
     detail: "Gunakan pusat Concierge pada akun untuk pertanyaan seputar pendaftaran, aktivitas penawaran, catatan administrasi, dan tindak lanjut lelang.",
-    action: "Buka Concierge akun",
+    action: "Masuk ke Concierge akun",
     href: "/account/concierge",
   },
 ];
@@ -119,7 +119,7 @@ export default function ConciergePage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/shop" className="pc-dark-button">Jelajahi Collection</Link>
-            <Link href="/account/concierge" className="pc-outline-button">Buka customer Concierge</Link>
+            <Link href="/account/concierge" className="pc-outline-button">Masuk ke Concierge akun</Link>
           </div>
         </div>
       </section>
