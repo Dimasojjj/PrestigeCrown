@@ -54,7 +54,7 @@ const journey = [
     title: "Connect",
     statement: "Lanjutkan melalui percakapan.",
     description:
-      "Hubungi tim Concierge untuk menanyakan ketersediaan, kunjungan showroom, pencarian kendaraan, atau informasi yang perlu diperjelas.",
+      "Hubungi tim Concierge untuk menanyakan ketersediaan, kunjungan showroom, atau informasi kendaraan yang perlu diperjelas.",
     detail: "PERSONAL CONCIERGE",
     image:
       "https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1800&q=88",
