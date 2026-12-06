@@ -34,27 +34,27 @@ const principles = [
 const contactPaths = [
   {
     number: "01",
-    title: "Vehicle enquiry",
+    title: "Pertanyaan kendaraan",
     description:
-      "Ask about availability, recorded specifications, or details shown on a vehicle page.",
+      "Tanyakan ketersediaan, spesifikasi yang tercatat, atau detail pada halaman kendaraan.",
     href: "/shop",
-    action: "EXPLORE THE COLLECTION",
+    action: "JELAJAHI COLLECTION",
   },
   {
     number: "02",
-    title: "Private viewing",
+    title: "Kunjungan showroom",
     description:
-      "Discuss arranging a closer look at a vehicle with the Concierge team.",
+      "Bicarakan pengaturan kunjungan untuk melihat kendaraan bersama tim Concierge.",
     href: "/services",
-    action: "VIEW OUR SERVICES",
+    action: "LIHAT EXPERIENCE",
   },
   {
     number: "03",
-    title: "General assistance",
+    title: "Bantuan umum",
     description:
-      "Find the right starting point for questions about the showroom experience.",
+      "Temukan jalur yang tepat untuk pertanyaan mengenai layanan showroom.",
     href: "/account/concierge",
-    action: "OPEN CONCIERGE",
+    action: "BUKA CONCIERGE",
   },
 ];
 
@@ -86,8 +86,8 @@ export default function InteriorPage({
             </p>
             <p className="mt-5 text-[9px] tracking-[.18em] text-white/35">
               {isContact
-                ? "A CLEAR WAY TO CONNECT WITH PRESTIGE"
-                : "A MORE CONSIDERED AUTOMOTIVE EXPERIENCE"}
+                ? "JALUR KOMUNIKASI PRESTIGE CROWN"
+                : "PENGALAMAN SHOWROOM YANG TERARAH"}
             </p>
           </div>
         </div>
@@ -100,10 +100,10 @@ export default function InteriorPage({
               <div className="mb-7 flex flex-col justify-between gap-3 border-b border-[#D2D0C6] pb-5 sm:flex-row sm:items-end">
                 <div>
                   <p className="text-[9px] font-semibold tracking-[.22em] text-[#A98D5C]">
-                    HOW CAN WE HELP
+                    PILIH KEBUTUHAN ANDA
                   </p>
                   <h2 className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-3xl">
-                    Choose where to begin.
+                    Pilih kebutuhan yang ingin Anda sampaikan.
                   </h2>
                 </div>
                 <span className="text-[9px] tracking-[.16em] text-[#92918a]">
@@ -147,14 +147,14 @@ export default function InteriorPage({
                   THE PRESTIGE COLLECTION
                 </p>
                 <h2 className="mt-3 max-w-2xl text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl">
-                  The right conversation starts with the right information.
+                  Percakapan yang baik dimulai dari informasi yang jelas.
                 </h2>
               </div>
               <Link
                 href="/shop"
                 className="inline-flex min-h-11 w-fit items-center justify-center bg-[#252D28] px-5 py-3 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#806D46]"
               >
-                BROWSE COLLECTION <span className="ml-4">↗</span>
+                JELAJAHI COLLECTION <span className="ml-4">↗</span>
               </Link>
             </div>
           </section>
