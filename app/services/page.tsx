@@ -16,9 +16,9 @@ const journey = [
     id: "discover",
     number: "01",
     title: "Discover",
-    statement: "Start with the car that speaks to you.",
+    statement: "Mulai dari kendaraan yang menarik perhatian Anda.",
     description:
-      "Explore a considered collection of pre-owned vehicles. Clear photographs, useful specifications, and vehicle details help you narrow the field without the noise.",
+      "Jelajahi koleksi kendaraan pre-owned. Foto, spesifikasi, dan informasi unit membantu Anda memahami pilihan sebelum menghubungi showroom.",
     detail: "THE COLLECTION",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=88",
@@ -28,9 +28,9 @@ const journey = [
     id: "curate",
     number: "02",
     title: "Curate",
-    statement: "Make room for the right choice.",
+    statement: "Susun pilihan dengan lebih terarah.",
     description:
-      "Save vehicles that interest you and compare the details that matter. Build a shortlist at your own pace, with the information kept close at hand.",
+      "Simpan kendaraan yang menarik dan bandingkan detail pentingnya melalui fitur Wishlist dan Compare.",
     detail: "YOUR SHORTLIST",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=88",
@@ -40,9 +40,9 @@ const journey = [
     id: "consider",
     number: "03",
     title: "Consider",
-    statement: "Look closer. Ask better questions.",
+    statement: "Periksa detail sebelum menentukan langkah.",
     description:
-      "Review the available gallery, specifications, and disclosed condition notes. Where available, explore the optional 3D model as an additional visual reference.",
+      "Periksa galeri foto, spesifikasi, dan keterangan kondisi yang tersedia. Model 3D, jika tersedia, menjadi referensi tambahan dan bukan pengganti foto kendaraan.",
     detail: "VEHICLE DETAILS",
     image:
       "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1800&q=88",
@@ -52,9 +52,9 @@ const journey = [
     id: "connect",
     number: "04",
     title: "Connect",
-    statement: "A conversation, shaped around you.",
+    statement: "Lanjutkan melalui percakapan.",
     description:
-      "Speak with the Concierge team about availability, a private viewing, vehicle sourcing, or the details you would like clarified before your next step.",
+      "Hubungi tim Concierge untuk menanyakan ketersediaan, kunjungan showroom, pencarian kendaraan, atau informasi yang perlu diperjelas.",
     detail: "PERSONAL CONCIERGE",
     image:
       "https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1800&q=88",
@@ -106,9 +106,9 @@ export default function ServicesPage() {
               PRESTIGE CROWN · THE EXPERIENCE
             </p>
             <h1 className="pc-experience-display max-w-4xl text-[clamp(3.4rem,9.5vw,9rem)] font-light leading-[.83] tracking-[-.055em]">
-              More than
-              <span className="block">the moment</span>
-              <span className="block text-[#C5A66A]">of arrival.</span>
+              Lebih dari sekadar
+              <span className="block">momen</span>
+              <span className="block text-[#C5A66A]">kedatangan.</span>
             </h1>
           </motion.div>
           <motion.div
@@ -118,27 +118,21 @@ export default function ServicesPage() {
             className="max-w-md lg:justify-self-end lg:pb-2"
           >
             <p className="text-base leading-8 text-white/70 sm:text-lg">
-              Finding the right vehicle should feel considered at every step.
-              Explore at your pace, understand the details, and speak with a
-              team when you are ready.
+              Temukan kendaraan dengan informasi yang jelas di setiap tahap.
+              Jelajahi sesuai waktu Anda, periksa detailnya, lalu hubungi tim
+              kami ketika siap melanjutkan.
             </p>
             <a
               href="#journey"
               className="pc-experience-discover mt-8 inline-flex min-h-12 items-center gap-5 border-b border-[#C5A66A] pb-3 text-[10px] font-semibold tracking-[.16em] text-[#FCFAF5]"
             >
-              EXPLORE THE JOURNEY
-              <motion.span
-                aria-hidden="true"
-                animate={reduceMotion ? undefined : { y: [0, 5, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              >
-                ↓
-              </motion.span>
+              LIHAT ALUR EXPERIENCE
+              <span aria-hidden="true">↓</span>
             </a>
           </motion.div>
         </div>
         <div className="pointer-events-none absolute bottom-7 right-5 hidden text-[9px] tracking-[.2em] text-white/30 md:block lg:right-14">
-          A MORE PERSONAL WAY TO DISCOVER
+          CARA YANG LEBIH PERSONAL UNTUK MENJELAJAHI
         </div>
       </section>
 
@@ -151,13 +145,13 @@ export default function ServicesPage() {
           <div className="grid gap-5 border-b border-[#202527]/15 pb-8 sm:grid-cols-[1fr_auto] sm:items-end sm:pb-10">
             <div>
               <h2 className="pc-experience-display max-w-3xl text-4xl font-light leading-[.98] tracking-[-.045em] sm:text-6xl">
-                A journey with
-                <span className="block">room to explore.</span>
+                Alur yang memberi
+                <span className="block">ruang untuk memilih.</span>
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-7 text-[#626B70]">
-              Four considered stages. Move through them in your own order and
-              discover the support available along the way.
+              Empat tahap yang dapat Anda jelajahi sesuai kebutuhan, dengan
+              dukungan yang tersedia saat diperlukan.
             </p>
           </div>
 
@@ -239,7 +233,7 @@ export default function ServicesPage() {
               </div>
 
               <div className="flex items-center justify-between gap-4 border-t border-white/15 pt-5">
-                <span className="text-[9px] tracking-[.16em] text-white/40">SELECT A STAGE TO EXPLORE</span>
+                <span className="text-[9px] tracking-[.16em] text-white/40">PILIH TAHAP UNTUK DILIHAT</span>
                 <div className="flex gap-2">
                   <button
                     type="button"
@@ -264,36 +258,69 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <section id="visit-and-test-drive" className="bg-[#F3F0E8] px-5 py-16 sm:px-8 sm:py-24 lg:px-14 lg:py-28">
+        <div className="mx-auto max-w-[1320px]">
+          <div className="grid gap-8 border-b border-[#202527]/15 pb-8 lg:grid-cols-[1fr_.8fr] lg:items-end">
+            <div>
+              <p className="text-[10px] font-semibold tracking-[.18em] text-[#8B7652]">PRIVATE VIEWING & TEST DRIVE</p>
+              <h2 className="pc-experience-display mt-4 max-w-3xl text-4xl font-light leading-[.98] tracking-[-.045em] text-[#202527] sm:text-6xl">Kenali kendaraan secara langsung.</h2>
+            </div>
+            <p className="max-w-lg text-sm leading-7 text-[#626B70]">Setelah menemukan unit yang ingin dilihat, ajukan kunjungan atau permintaan test drive melalui halaman detail kendaraan. Tim akan meninjau permintaan dan mengonfirmasi jadwal.</p>
+          </div>
+          <div className="mt-8 grid gap-7 md:grid-cols-3">
+            <article className="border-t border-[#202527]/20 pt-5">
+              <p className="text-[10px] tracking-[.16em] text-[#8B7652]">01</p>
+              <h3 className="mt-4 text-2xl font-light">Pilih kendaraan</h3>
+              <p className="mt-3 text-sm leading-7 text-[#626B70]">Buka Collection dan pilih unit yang ingin Anda periksa lebih lanjut.</p>
+            </article>
+            <article className="border-t border-[#202527]/20 pt-5">
+              <p className="text-[10px] tracking-[.16em] text-[#8B7652]">02</p>
+              <h3 className="mt-4 text-2xl font-light">Ajukan jadwal</h3>
+              <p className="mt-3 text-sm leading-7 text-[#626B70]">Pada detail kendaraan, pilih pertanyaan test drive dan masukkan tanggal serta waktu yang diinginkan.</p>
+            </article>
+            <article className="border-t border-[#202527]/20 pt-5">
+              <p className="text-[10px] tracking-[.16em] text-[#8B7652]">03</p>
+              <h3 className="mt-4 text-2xl font-light">Tunggu konfirmasi</h3>
+              <p className="mt-3 text-sm leading-7 text-[#626B70]">Masuk menggunakan akun customer untuk mengirim permintaan. Jadwal belum dianggap terkonfirmasi sampai tim memberikan balasan.</p>
+            </article>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[#202527]/15 pt-6">
+            <Link href="/shop" className="pc-experience-cta pc-experience-cta--primary">PILIH KENDARAAN <span aria-hidden="true">↗</span></Link>
+            <Link href="/concierge" className="text-[10px] font-semibold tracking-[.12em] text-[#626B70] transition-colors hover:text-[#8B7652]">BACA PANDUAN CONCIERGE</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="pc-experience-principles relative overflow-hidden bg-[#101416] px-5 py-20 text-[#FCFAF5] sm:px-8 sm:py-28 lg:px-14">
         <div className="pc-experience-principles__orbit" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
           <div>
             <h2 className="pc-experience-display max-w-xl text-4xl font-light leading-[.98] tracking-[-.045em] sm:text-6xl">
-              Confidence comes
-              <span className="block text-[#C5A66A]">from clarity.</span>
+              Keputusan yang baik
+              <span className="block text-[#C5A66A]">dimulai dari kejelasan.</span>
             </h2>
             <p className="mt-6 max-w-md text-sm leading-7 text-white/60">
-              We believe a good experience begins with useful information,
-              honest vehicle details, and the freedom to make a considered
-              decision.
+              Pengalaman yang baik dimulai dari informasi yang berguna,
+              detail kendaraan yang disampaikan dengan jelas, dan ruang untuk
+              mempertimbangkan pilihan.
             </p>
           </div>
           <div className="grid gap-0 border-y border-white/15 sm:grid-cols-2">
             <div className="pc-experience-principle">
-              <h3>Evidence before impression.</h3>
-              <p>Real photographs and disclosed vehicle information lead the story.</p>
+              <h3>Informasi sebelum kesan.</h3>
+              <p>Foto kendaraan dan informasi kondisi menjadi dasar untuk mengenal setiap unit.</p>
             </div>
             <div className="pc-experience-principle">
-              <h3>Guidance without pressure.</h3>
-              <p>Explore independently, then connect with the team when it is useful.</p>
+              <h3>Pendampingan tanpa tekanan.</h3>
+              <p>Jelajahi secara mandiri, lalu hubungi tim saat Anda membutuhkan bantuan.</p>
             </div>
             <div className="pc-experience-principle">
-              <h3>Details within reach.</h3>
-              <p>Specifications, galleries, and available 3D views support discovery.</p>
+              <h3>Detail mudah dijangkau.</h3>
+              <p>Spesifikasi, galeri foto, dan tampilan 3D yang tersedia membantu proses pencarian.</p>
             </div>
             <div className="pc-experience-principle">
-              <h3>Every vehicle has its story.</h3>
-              <p>Our collection is curated with attention to condition and character.</p>
+              <h3>Setiap kendaraan memiliki detailnya.</h3>
+              <p>Koleksi disusun dengan memperhatikan karakter dan informasi kondisi kendaraan.</p>
             </div>
           </div>
         </div>
@@ -303,12 +330,12 @@ export default function ServicesPage() {
         <div className="mx-auto flex max-w-[1320px] flex-col gap-10 border-b border-[#202527]/15 pb-12 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
             <h2 className="pc-experience-display text-4xl font-light leading-[.98] tracking-[-.045em] sm:text-6xl">
-              Your next chapter
-              <span className="block">starts with a conversation.</span>
+              Langkah berikutnya
+              <span className="block">dapat dimulai dari percakapan.</span>
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-7 text-[#626B70]">
-              Browse the collection or speak with our Concierge team about the
-              vehicle and experience you have in mind.
+              Jelajahi koleksi atau bicarakan kendaraan dan pengalaman yang Anda
+              inginkan bersama tim Concierge.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:min-w-[230px]">
@@ -316,7 +343,7 @@ export default function ServicesPage() {
               EXPLORE COLLECTION <span aria-hidden="true"><MotionArrow /></span>
             </Link>
             <Link href="/contact" className="pc-experience-cta pc-experience-cta--secondary">
-              CONTACT CONCIERGE <span aria-hidden="true">↗</span>
+              HUBUNGI CONCIERGE <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
