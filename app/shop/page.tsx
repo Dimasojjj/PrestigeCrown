@@ -1465,7 +1465,6 @@ export default function ShopPage() {
               Temukan kendaraan dengan pendekatan yang lebih terarah.
               Perhatikan informasi unit dan pilih sesuai kebutuhan Anda.
               Tim Concierge siap membantu ketika Anda ingin melanjutkan.
-              you.
             </p>
           </div>
 
