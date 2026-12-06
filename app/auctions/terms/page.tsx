@@ -75,17 +75,17 @@ const sections = [
 
 export default function AuctionTermsPage() {
   return (
-    <main className="min-h-screen bg-[#f4f2ec] text-[#17191b]">
+    <main className="min-h-screen bg-[#F3F0E8] text-[#202527]">
       <SiteHeader />
 
-      <section className="bg-[#111416] px-5 pb-12 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14">
+      <section className="bg-[#101416] px-5 pb-12 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14">
         <div className="mx-auto max-w-[1120px]">
-          <p className="text-[9px] font-semibold tracking-[.24em] text-[#d7b76a]">
+          <p className="text-[9px] font-semibold tracking-[.24em] text-[#C5A66A]">
             PRESTIGE CROWN / AUCTION INFORMATION
           </p>
           <h1 className="mt-5 max-w-3xl text-[clamp(2.1rem,5.5vw,4.6rem)] font-light leading-[1.02] tracking-[-.05em]">
             Syarat, ketentuan
-            <span className="block text-[#d7b76a]">dan tata cara lelang.</span>
+            <span className="block text-[#C5A66A]">dan tata cara lelang.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-xs leading-6 text-white/60 sm:text-sm sm:leading-7">
             Panduan pendaftaran peserta, pemeriksaan lot, tata cara penawaran,
@@ -94,7 +94,7 @@ export default function AuctionTermsPage() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/auctions"
-              className="inline-flex min-h-11 items-center justify-center border border-[#d7b76a]/70 px-5 py-3 text-[9px] font-semibold tracking-[.15em] text-[#e8d6ac] transition hover:bg-[#d7b76a] hover:text-[#17191b]"
+              className="inline-flex min-h-11 items-center justify-center border border-[#C5A66A]/70 px-5 py-3 text-[9px] font-semibold tracking-[.15em] text-[#D8C49A] transition hover:bg-[#C5A66A] hover:text-[#202527]"
             >
               KEMBALI KE LELANG
             </Link>
@@ -111,7 +111,7 @@ export default function AuctionTermsPage() {
       <section className="px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
         <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-14">
           <aside className="h-fit border-y border-[#d8d5cc] py-5 lg:sticky lg:top-28 lg:border-y-0 lg:border-r lg:pr-7">
-            <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
+            <p className="text-[9px] font-semibold tracking-[.2em] text-[#8B7652]">
               DAFTAR KETENTUAN
             </p>
             <ol className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-1">
@@ -119,9 +119,9 @@ export default function AuctionTermsPage() {
                 <li key={section.number}>
                   <a
                     href={`#auction-term-${section.number}`}
-                    className="flex min-h-9 items-center gap-2 text-[10px] leading-4 text-[#777873] transition hover:text-[#806a3d]"
+                    className="flex min-h-9 items-center gap-2 text-[10px] leading-4 text-[#777873] transition hover:text-[#8B7652]"
                   >
-                    <span className="text-[9px] text-[#a18a5c]">{section.number}</span>
+                    <span className="text-[9px] text-[#C5A66A]">{section.number}</span>
                     <span>{section.title}</span>
                   </a>
                 </li>
@@ -130,8 +130,8 @@ export default function AuctionTermsPage() {
           </aside>
 
           <div className="min-w-0">
-            <div className="mb-7 border-l-2 border-[#b49a62] bg-[#ebe7dc] px-4 py-4 sm:px-5">
-              <p className="text-[9px] font-semibold tracking-[.18em] text-[#806a3d]">
+            <div className="mb-7 border-l-2 border-[#C5A66A] bg-[#ebe7dc] px-4 py-4 sm:px-5">
+              <p className="text-[9px] font-semibold tracking-[.18em] text-[#8B7652]">
                 INFORMASI PENYELENGGARAAN
               </p>
               <p className="mt-2 text-xs leading-6 text-[#686861]">
@@ -151,7 +151,7 @@ export default function AuctionTermsPage() {
                   className="scroll-mt-28 py-6 sm:py-8"
                 >
                   <div className="grid gap-3 sm:grid-cols-[52px_minmax(0,1fr)] sm:gap-5">
-                    <p className="text-[10px] font-semibold tracking-[.16em] text-[#a18a5c]">
+                    <p className="text-[10px] font-semibold tracking-[.16em] text-[#C5A66A]">
                       {section.number}
                     </p>
                     <div>
@@ -180,7 +180,7 @@ export default function AuctionTermsPage() {
           </div>
         </div>
       </section>
-      <footer className="bg-[#111416] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
+      <footer className="bg-[#101416] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
         <div className="mx-auto flex max-w-[1120px] flex-col gap-3 text-[9px] tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 PRESTIGE CROWN</span>
           <span>DRIVE YOUR PRESTIGE.</span>

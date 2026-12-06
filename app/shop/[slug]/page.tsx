@@ -731,7 +731,7 @@ function VehicleDetailContent() {
                       configuration={car.condition === "New" ? configuration : undefined}
                     />
                   </motion.div>
-                ) : (
+                ) : gallery[activeImage] || car.image ? (
                   <motion.img
                     key={`vehicle-photo-${gallery[activeImage] || car.image}`}
                     src={gallery[activeImage] || car.image}
@@ -742,11 +742,21 @@ function VehicleDetailContent() {
                     transition={{ duration: reduceMotion ? 0.12 : 0.42, ease: [0.22, 1, 0.36, 1] }}
                     className="aspect-[4/3] max-h-[640px] w-full object-cover sm:aspect-[16/10]"
                   />
+                ) : (
+                  <motion.div
+                    key="vehicle-photo-unavailable"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="flex aspect-[4/3] max-h-[640px] w-full items-center justify-center bg-[#171D20] text-[10px] font-semibold tracking-[.16em] text-white/45 sm:aspect-[16/10]"
+                  >
+                    FOTO KENDARAAN BELUM TERSEDIA
+                  </motion.div>
                 )}
               </AnimatePresence>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
 
-            {!show3d && (
+            {!show3d && gallery.length > 0 && (
               <button
                 type="button"
                 onClick={() => { setLightboxZoom(1); setGalleryOpen(true); }}
@@ -759,8 +769,8 @@ function VehicleDetailContent() {
 
             <div className="absolute bottom-5 left-5 flex items-center gap-3 md:bottom-8 md:left-8">
               <span className="bg-white/90 px-4 py-3 text-[8px] font-semibold tracking-[.18em] backdrop-blur-md">
-                {show3d ? "3D" : String(activeImage + 1).padStart(2, "0")}{" "}
-                {!show3d && `/ ${String(gallery.length).padStart(2, "0")}`}
+                {show3d ? "3D" : gallery.length ? String(activeImage + 1).padStart(2, "0") : "—"}{" "}
+                {!show3d && gallery.length > 0 && `/ ${String(gallery.length).padStart(2, "0")}`}
               </span>
 
               <span className="bg-[#101416]/80 px-4 py-3 text-[8px] tracking-[.18em] text-white backdrop-blur-md">
@@ -847,7 +857,9 @@ function VehicleDetailContent() {
           <p className="mt-2 text-[8px] tracking-[.12em] text-[#626B70]">
             {gallery.length > 1
               ? "Geser foto di layar sentuh, pilih thumbnail, atau gunakan tombol panah untuk melihat gambar lainnya"
-              : "Foto utama kendaraan. Galeri tambahan dikelola melalui panel Admin."}
+              : gallery.length === 1
+                ? "Foto utama kendaraan. Galeri tambahan dikelola melalui panel Admin."
+                : "Foto kendaraan belum tersedia. Hubungi Concierge untuk informasi lebih lanjut."}
           </p>
 
         </motion.div>

@@ -24,35 +24,38 @@ type HeaderNotification = {
 const menuItems = [
   {
     number: "01",
-    title: "Koleksi",
-    subtitle: "Jelajahi seluruh unit kendaraan",
+    title: "Collection",
+    subtitle: "Seluruh kendaraan yang tersedia di showroom",
     href: "/shop",
-    image:
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
+    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "02",
     title: "Experience",
-    subtitle: "Pendampingan dan pengalaman bersama showroom",
+    subtitle: "Layanan, kunjungan, dan pendampingan kendaraan",
     href: "/services",
-    image:
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
+    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "03",
-    title: "Lelang",
-    subtitle: "Agenda dan informasi lelang",
-    href: "/auctions",
-    image:
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
+    title: "Concierge",
+    subtitle: "Bantuan untuk pertanyaan, kunjungan, dan test drive",
+    href: "/concierge",
+    image: "https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "04",
-    title: "Tentang Kami",
-    subtitle: "Kenali Prestige Crown",
+    title: "Auction",
+    subtitle: "Jadwal, ketentuan, dan aktivitas lelang",
+    href: "/auctions",
+    image: "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "05",
+    title: "About",
+    subtitle: "Prinsip kurasi dan identitas Prestige Crown",
     href: "/about",
-    image:
-      "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
+    image: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1800&q=85",
   },
 ];
 
@@ -339,12 +342,13 @@ export default function SiteHeader() {
         <div className="mx-auto flex h-[68px] sm:h-[72px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
           <BrandLogo />
 
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-4 xl:flex">
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
             <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
             <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="pc-nav-link">Experience</Link>
-            <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className="pc-nav-link">About</Link>
+            <Link href="/concierge" aria-current={pathname === "/concierge" ? "page" : undefined} className="pc-nav-link">Concierge</Link>
             <Link href="/auctions" aria-current={pathname.startsWith("/auctions") ? "page" : undefined} className="pc-nav-link">Auction</Link>
+            <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className="pc-nav-link">About</Link>
           </nav>
 
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
@@ -362,7 +366,7 @@ export default function SiteHeader() {
               href="/compare"
               aria-label={`Compare, ${compareCount} selected vehicles`}
               title="Compare vehicles"
-              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C5A66A] xl:hidden"
+              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C5A66A]"
             >
               <CompareIcon />
               <CountBadge count={compareCount} />
@@ -540,7 +544,7 @@ export default function SiteHeader() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#101416] pt-[68px] sm:pt-[72px] text-white"
+            className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-[#101416] pt-[68px] sm:pt-[72px] text-white"
           >
             <div className="mx-auto grid min-h-[calc(100vh-68px)] sm:min-h-[calc(100vh-72px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
               <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
@@ -602,6 +606,17 @@ export default function SiteHeader() {
                       </Link>
                     </motion.div>
                   ))}
+                </div>
+
+                <div className="mt-7 border-t border-white/10 pt-5">
+                  <p className="text-[8px] font-semibold tracking-[0.2em] text-white/35">QUICK ACCESS</p>
+                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-[10px] text-white/65">
+                    <Link href="/compare" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Compare vehicles</Link>
+                    <Link href="/wishlist" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Wishlist</Link>
+                    <Link href="/account" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Customer Portal</Link>
+                    <Link href="/contact" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Contact</Link>
+                    <Link href="/auctions/terms" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Auction terms</Link>
+                  </div>
                 </div>
 
                 <div className="mt-12 flex flex-wrap gap-8 text-[9px] tracking-[0.18em] text-white/45">

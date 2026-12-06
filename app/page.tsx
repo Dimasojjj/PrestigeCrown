@@ -737,12 +737,14 @@ export default function Home() {
             </div>
             <p className="max-w-sm text-sm leading-6 text-[#626B70]">Informasi lengkap kami susun dalam halaman tersendiri agar lebih mudah dijelajahi.</p>
           </div>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { number: "01", title: "Collection", description: "Jelajahi seluruh kendaraan pilihan.", href: "/shop" },
-              { number: "02", title: "Experience", description: "Kenali layanan dan pendampingan kami.", href: "/services" },
-              { number: "03", title: "About Us", description: "Cerita, prinsip, dan identitas showroom.", href: "/about" },
-              { number: "04", title: "Auction", description: "Lihat agenda dan informasi lelang.", href: "/auctions" },
+              { number: "01", title: "Collection", description: "Jelajahi unit, foto, spesifikasi, dan kondisi kendaraan.", href: "/shop" },
+              { number: "02", title: "Experience", description: "Lihat layanan showroom dan cara mengatur kunjungan.", href: "/services" },
+              { number: "03", title: "Concierge", description: "Mulai pertanyaan, permintaan informasi, atau test drive.", href: "/concierge" },
+              { number: "04", title: "Compare", description: "Bandingkan hingga tiga kendaraan dalam satu tampilan.", href: "/compare" },
+              { number: "05", title: "About Us", description: "Kenali prinsip kurasi dan identitas showroom.", href: "/about" },
+              { number: "06", title: "Auction", description: "Baca jadwal, alur, dan ketentuan lelang.", href: "/auctions" },
             ].map((item) => (
               <Link key={item.number} href={item.href} className="pc-route-card group flex min-h-[170px] flex-col justify-between border border-[#D9D5CA] bg-white p-5 transition-colors duration-300 hover:border-[#C5A66A] sm:p-6">
                 <div className="flex items-center justify-between">
@@ -765,8 +767,8 @@ export default function Home() {
             <div className="lg:col-span-2">
               <BrandLogo />
               <p className="mt-7 max-w-sm text-xs leading-7 text-white/40">
-                An automotive destination for those who appreciate
-                extraordinary design, performance, and individuality.
+                Showroom kendaraan pilihan dengan informasi yang jelas,
+                ruang untuk mengenal setiap unit, dan pendampingan Concierge.
               </p>
             </div>
 
@@ -776,7 +778,9 @@ export default function Home() {
                 <a href="#home" className="pc-footer-link">Home</a>
                 <Link href="/shop" className="pc-footer-link">Collection</Link>
                 <Link href="/auctions" className="pc-footer-link">Auctions</Link>
-                <Link href="/services" className="pc-footer-link">Services</Link>
+                <Link href="/services" className="pc-footer-link">Experience</Link>
+                <Link href="/concierge" className="pc-footer-link">Concierge</Link>
+                <Link href="/compare" className="pc-footer-link">Compare</Link>
                 <Link href="/about" className="pc-footer-link">Our Story</Link>
                 <Link href="/auctions/terms" className="pc-footer-link">Auction Terms</Link>
               </div>
@@ -785,7 +789,7 @@ export default function Home() {
             <div>
               <p className="pc-footer-heading">KONTAK</p>
               <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
-                <a href="#contact" className="pc-footer-link">Contact</a>
+                <Link href="/contact" className="pc-footer-link">Contact</Link>
                 <a href="mailto:hello@prestigecrown.com" className="pc-footer-link">
                   Email us
                 </a>

@@ -182,20 +182,20 @@ async function AuctionContent() {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-screen bg-[#0D0E11] text-[#F3F0E8]">
+      <main className="min-h-screen bg-[#101416] text-[#F3F0E8]">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#16181D] px-5 pb-12 pt-28 text-white sm:px-8 sm:pb-16 sm:pt-32 lg:px-14 lg:pb-20 lg:pt-36">
+      <section className="relative isolate overflow-hidden bg-[#171D20] px-5 pb-12 pt-28 text-white sm:px-8 sm:pb-16 sm:pt-32 lg:px-14 lg:pb-20 lg:pt-36">
 
         <div className="relative mx-auto grid max-w-[1440px] items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(260px,.75fr)] lg:gap-16">
           <div className="min-w-0">
-            <p className="text-[8px] font-semibold tracking-[0.32em] text-[#C8A96E] sm:text-[9px]">
+            <p className="text-[8px] font-semibold tracking-[0.32em] text-[#C5A66A] sm:text-[9px]">
               PRESTIGE CROWN / LELANG KENDARAAN PRESTIGE
             </p>
 
             <h1 className="mt-5 max-w-3xl text-[clamp(2.6rem,7vw,5.8rem)] font-light leading-[0.98] tracking-[-0.055em]">
               Ruang untuk
               <br />
-              <span className="italic text-[#C8A96E]">penawaran pilihan.</span>
+              <span className="italic text-[#C5A66A]">penawaran pilihan.</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-xs leading-6 text-white/60 sm:text-sm sm:leading-7">
@@ -204,18 +204,18 @@ async function AuctionContent() {
           </div>
 
           <aside className="border border-white/10 bg-[#22252C] p-5 sm:p-6">
-            <p className="text-[8px] font-semibold tracking-[0.24em] text-[#C8A96E]">CARA MENGIKUTI</p>
+            <p className="text-[8px] font-semibold tracking-[0.24em] text-[#C5A66A]">CARA MENGIKUTI</p>
             <ol className="mt-5 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
               <li className="flex gap-3">
-                <span className="text-sm font-light text-[#C8A96E]">01</span>
+                <span className="text-sm font-light text-[#C5A66A]">01</span>
                 <span><strong className="block text-[10px] font-medium tracking-wide text-white">Pelajari setiap lot</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Periksa detail kendaraan, jadwal, dan ketentuan lelang.</span></span>
               </li>
               <li className="flex gap-3">
-                <span className="text-sm font-light text-[#C8A96E]">02</span>
+                <span className="text-sm font-light text-[#C5A66A]">02</span>
                 <span><strong className="block text-[10px] font-medium tracking-wide text-white">Periksa akses akun</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Baca informasi partisipasi sebelum mengikuti sesi.</span></span>
               </li>
               <li className="flex gap-3">
-                <span className="text-sm font-light text-[#C8A96E]">03</span>
+                <span className="text-sm font-light text-[#C5A66A]">03</span>
                 <span><strong className="block text-[10px] font-medium tracking-wide text-white">Pantau hasil</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Lihat aktivitas dan hasil lelang yang telah dicatat.</span></span>
               </li>
             </ol>
@@ -227,19 +227,19 @@ async function AuctionContent() {
           <div className="flex flex-wrap gap-2.5 lg:col-span-2">
             <a
               href="#auction-list"
-              className="inline-flex border border-[#C8A96E]/50 px-7 py-4 text-[9px] tracking-[0.2em] text-[#E4D1A5] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]"
+              className="inline-flex border border-[#C5A66A]/50 px-7 py-4 text-[9px] tracking-[0.2em] text-[#E4D1A5] transition hover:bg-[#C5A66A] hover:text-[#101416]"
             >
               LIHAT DAFTAR LELANG ↓
             </a>
             <Link
               href="/auctions/account"
-              className="inline-flex border border-white/25 px-7 py-4 text-[9px] tracking-[0.2em] text-white/80 transition hover:border-[#C8A96E] hover:text-[#E4D1A5]"
+              className="inline-flex border border-white/25 px-7 py-4 text-[9px] tracking-[0.2em] text-white/80 transition hover:border-[#C5A66A] hover:text-[#E4D1A5]"
             >
               PUSAT LELANG SAYA →
             </Link>
             <Link
               href="/auctions/terms"
-              className="inline-flex min-h-11 items-center border border-white/15 px-5 py-4 text-[9px] tracking-[0.16em] text-white/65 transition hover:border-[#C8A96E] hover:text-[#E4D1A5]"
+              className="inline-flex min-h-11 items-center border border-white/15 px-5 py-4 text-[9px] tracking-[0.16em] text-white/65 transition hover:border-[#C5A66A] hover:text-[#E4D1A5]"
             >
               SYARAT &amp; KETENTUAN ↗
             </Link>
@@ -258,7 +258,7 @@ async function AuctionContent() {
                 </span>
                 <Link
                   href="/account"
-                  className="inline-flex border border-white/25 px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-white transition hover:border-[#C8A96E] hover:text-[#E4D1A5]"
+                  className="inline-flex border border-white/25 px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-white transition hover:border-[#C5A66A] hover:text-[#E4D1A5]"
                 >
                   BUKA AKUN →
                 </Link>
@@ -266,21 +266,21 @@ async function AuctionContent() {
             ) : participantStatus === "guest" ? (
               <Link
                 href="/login"
-                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
+                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#101416] transition hover:bg-[#e8dfcf]"
               >
                 MASUK UNTUK MELANJUTKAN →
               </Link>
             ) : participantStatus === "not_registered" ? (
               <Link
                 href="/auctions/register"
-                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
+                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#101416] transition hover:bg-[#e8dfcf]"
               >
                 DAFTAR SEBAGAI PESERTA →
               </Link>
             ) : (
               <Link
                 href="/auctions/register"
-                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
+                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#101416] transition hover:bg-[#e8dfcf]"
               >
                 LIHAT STATUS AKUN →
               </Link>
@@ -292,8 +292,8 @@ async function AuctionContent() {
       <AuctionCollection auctions={auctions} errorMessage={errorMessage} />
 
       {/* FOOTER CTA */}
-      <section className="bg-[#16181D] px-6 py-16 text-center sm:px-10">
-        <p className="text-[9px] tracking-[0.3em] text-[#C8A96E]">
+      <section className="bg-[#171D20] px-6 py-16 text-center sm:px-10">
+        <p className="text-[9px] tracking-[0.3em] text-[#C5A66A]">
           PRESTIGE CROWN
         </p>
         <h2 className="mt-4 text-2xl font-light sm:text-3xl">
@@ -301,7 +301,7 @@ async function AuctionContent() {
         </h2>
         <Link
           href="/shop"
-          className="mt-7 inline-flex bg-[#C8A96E] px-7 py-4 text-[9px] tracking-[0.15em] text-[#0D0E11] transition hover:bg-[#E4D1A5]"
+          className="mt-7 inline-flex bg-[#C5A66A] px-7 py-4 text-[9px] tracking-[0.15em] text-[#101416] transition hover:bg-[#E4D1A5]"
         >
           JELAJAHI KOLEKSI →
         </Link>
@@ -314,8 +314,8 @@ async function AuctionContent() {
 
 function AuctionLoading() {
   return (
-    <main className="min-h-screen bg-[#0D0E11]">
-      <div className="bg-[#16181D] px-8 py-28">
+    <main className="min-h-screen bg-[#101416]">
+      <div className="bg-[#171D20] px-8 py-28">
         <div className="pc-skeleton h-3 w-48" />
         <div className="pc-skeleton mt-8 h-16 max-w-xl" />
         <div className="pc-skeleton mt-5 h-3 max-w-sm" />
@@ -327,7 +327,7 @@ function AuctionLoading() {
           {Array.from({ length: 6 }).map((_, index) => (
             <div
               key={index}
-              className="overflow-hidden border border-white/10 bg-[#16181D]"
+              className="overflow-hidden border border-white/10 bg-[#171D20]"
             >
               <div className="pc-skeleton aspect-[16/10] rounded-none" />
               <div className="space-y-4 p-6">
