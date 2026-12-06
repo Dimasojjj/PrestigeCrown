@@ -134,14 +134,14 @@ export default function AdminMobileNavigation({
               />
             </label>
 
-            <nav aria-label="Tautan administrasi" className="mt-4 grid gap-1">
+            <nav aria-label="Admin navigation links" className="mt-4 grid gap-1">
               {filteredItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   aria-current={item.active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`flex min-h-12 items-center gap-4 border-b border-white/10 px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A66A] ${item.active ? "bg-[#252D30] text-[#FCFAF5]" : "text-white/65 hover:bg-white/5 hover:text-white"}`}
+                  className={`flex min-h-12 items-center gap-4 border-b border-white/10 px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#82AEEB] ${item.active ? "bg-[#1C3D6E] text-[#F7F7F4]" : "text-[#B5BEC7] hover:bg-white/5 hover:text-white"}`}
                 >
                   <span className={item.active ? "h-1.5 w-1.5 rounded-full bg-[#C5A66A]" : "h-1.5 w-1.5 rounded-full bg-white/25"} aria-hidden="true" />
                   {item.label}

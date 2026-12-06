@@ -54,9 +54,9 @@ export default function AccountGuard({
 
   if (checking || !authorized) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#151719]">
-        <p className="text-xs tracking-[0.3em] text-[#D7B76A]">
-          VERIFYING CUSTOMER ACCESS...
+      <main className="flex min-h-screen items-center justify-center bg-[#F4F3EE]">
+        <p className="text-sm font-semibold text-[#1C3D6E]">
+          Verifying customer access...
         </p>
       </main>
     );

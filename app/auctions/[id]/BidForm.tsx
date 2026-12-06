@@ -35,12 +35,16 @@ export default function BidForm({
   const [amount, setAmount] = useState(String(minimumBid));
   const [latestOffer, setLatestOffer] = useState<number | null>(null);
   const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-async function submitOffer(value: number) {
+
+  async function submitOffer(value: number) {
     setMessage("");
+    setIsError(false);
 
     if (!isLive) {
-      setMessage("Lelang tidak sedang berlangsung.");
+      setIsError(true);
+      setMessage("This auction session is not currently live.");
       return;
     }
 
@@ -50,8 +54,9 @@ async function submitOffer(value: number) {
       bidIncrement <= 0 ||
       (value - minimumBid) % bidIncrement !== 0
     ) {
+      setIsError(true);
       setMessage(
-        `Masukkan nominal mulai ${formatRupiah(minimumBid)} dengan kelipatan ${formatRupiah(bidIncrement)}.`
+        `Enter an amount starting at ${formatRupiah(minimumBid)} in increments of ${formatRupiah(bidIncrement)}.`
       );
       return;
     }
@@ -66,16 +71,20 @@ async function submitOffer(value: number) {
 
       const result = (await response.json()) as BidResponse;
       if (!response.ok || !result.success) {
-        setMessage(result.message || "Penawaran belum dapat dicatat. Muat ulang halaman dan coba kembali.");
+        setIsError(true);
+        setMessage(
+          result.message || "Unable to record bid. Please refresh and try again."
+        );
         return;
       }
 
       const recordedAmount = Number(result.bid?.amount ?? value);
       setLatestOffer(recordedAmount);
       setAmount(String(recordedAmount + bidIncrement));
-      setMessage("Catatan penawaran demonstrasi berhasil disimpan. Riwayat lelang telah diperbarui.");
+      setMessage("Demonstration bid recorded. Bid history has been updated.");
     } catch {
-      setMessage("Koneksi terganggu. Periksa riwayat sebelum mengirim ulang.");
+      setIsError(true);
+      setMessage("Connection error. Check the bid history before retrying.");
     } finally {
       setIsSubmitting(false);
     }
@@ -87,90 +96,71 @@ async function submitOffer(value: number) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-7">
-      <div className="mb-5 border border-[#c8a96e]/30 bg-[#c8a96e]/[0.07] px-4 py-3">
-        <p className="text-[9px] font-semibold tracking-[0.16em] text-[#c8a96e]">
-          PENAWARAN DEMONSTRASI
-        </p>
-        <p className="mt-1 text-xs leading-5 text-white/55">
-          Nominal di bawah ini hanya dicatat sebagai data demonstrasi. Catatan ini bukan penawaran mengikat dan tidak memproses pembayaran.
+    <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <div className="rounded-[4px] border border-[#82AEEB]/35 bg-[#1C3D6E]/25 px-4 py-3">
+        <p className="text-xs font-semibold text-[#82AEEB]">Demonstration bidding</p>
+        <p className="mt-1 text-xs leading-5 text-[#B5BEC7]">
+          Bids submitted here are demonstration records only. No binding offer or payment is
+          executed.
         </p>
       </div>
 
-      <label
-        htmlFor="bid-amount"
-        className="text-[9px] tracking-[0.15em] text-[#85867f]"
-      >
-        NOMINAL PENAWARAN (RP)
-      </label>
+      <div>
+        <label htmlFor="bid-amount" className="block text-xs font-semibold text-[#B5BEC7]">
+          Bid amount (IDR)
+        </label>
+        <div className="mt-2 flex items-center rounded-[2px] border border-white/20 bg-[#11161C]">
+          <span className="border-r border-white/15 px-3.5 py-3 text-xs font-semibold text-[#B5BEC7]">
+            IDR
+          </span>
+          <input
+            id="bid-amount"
+            type="number"
+            min={minimumBid}
+            step={bidIncrement}
+            value={amount}
+            onChange={(event) => setAmount(event.target.value)}
+            disabled={!isLive || isSubmitting}
+            required
+            className="pc-numeric min-h-11 w-full min-w-0 bg-transparent px-3.5 text-sm font-semibold text-[#F7F7F4] outline-none disabled:opacity-50"
+          />
+        </div>
+      </div>
 
-      <div className="mt-3 flex items-center border border-white/15 bg-[#111]">
-        <span className="border-r border-white/10 px-4 py-4 text-xs text-white/45">
-          Rp
-        </span>
-        <input
-          id="bid-amount"
-          type="number"
-          min={minimumBid}
-          step={bidIncrement}
-          value={amount}
-          onChange={(event) => setAmount(event.target.value)}
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
           disabled={!isLive || isSubmitting}
-          required
-          className="w-full min-w-0 bg-transparent px-4 py-4 text-sm text-white outline-none disabled:opacity-50"
-          placeholder="Masukkan nominal penawaran"
-        />
-      </div>
-
-      <p className="mt-3 text-[9px] text-white/40">
-        Minimum berikutnya: {formatRupiah(minimumBid)} · Kelipatan: {formatRupiah(bidIncrement)}
-      </p>
-
-      <div className="mt-5 grid grid-cols-2 gap-3">
-        <button
-          type="button"
-          onClick={() => {
-            const steps = Math.ceil(5_000_000 / bidIncrement);
-            setAmount(String(minimumBid + steps * bidIncrement));
-          }}
-          disabled={!isLive || isSubmitting || bidIncrement <= 0}
-          className="flex min-h-12 items-center justify-center border border-[#c8a96e]/55 px-3 py-3 text-[9px] font-semibold tracking-[0.1em] text-[#e4d1a5] transition-colors hover:bg-[#c8a96e]/10 disabled:cursor-not-allowed disabled:opacity-40"
+          onClick={() => void submitOffer(minimumBid)}
+          className="pc-btn pc-btn-outline-dark disabled:opacity-45"
         >
-          MIN. + RP5 JUTA
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            const steps = Math.ceil(10_000_000 / bidIncrement);
-            setAmount(String(minimumBid + steps * bidIncrement));
-          }}
-          disabled={!isLive || isSubmitting || bidIncrement <= 0}
-          className="flex min-h-12 items-center justify-center border border-[#c8a96e]/55 px-3 py-3 text-[9px] font-semibold tracking-[0.1em] text-[#e4d1a5] transition-colors hover:bg-[#c8a96e]/10 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          MIN. + RP10 JUTA
+          Quick bid ({formatRupiah(minimumBid)})
         </button>
         <button
           type="submit"
           disabled={!isLive || isSubmitting}
-          className="col-span-2 flex min-h-14 items-center justify-center bg-[#c8a96e] px-5 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0d0e11] transition-colors hover:bg-[#e4d1a5] disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/35"
+          className="pc-btn pc-btn-signal disabled:opacity-45"
         >
-          {isSubmitting ? "MENYIMPAN..." : "SIMPAN CATATAN PENAWARAN"}
+          {isSubmitting ? "Submitting..." : "Place demo bid"}
         </button>
       </div>
 
       {latestOffer !== null && (
-        <div className="mt-5 border border-white/10 bg-white/[0.03] p-4">
-          <p className="text-[9px] tracking-[0.16em] text-white/40">
-            LAST RECORDED BID
-          </p>
-          <p className="mt-2 text-lg font-semibold text-[#e4d1a5]">
-            {formatRupiah(latestOffer)}
-          </p>
-        </div>
+        <p className="pc-numeric text-xs text-[#B5BEC7]">
+          Last submitted demo bid: <strong className="text-[#F7F7F4]">{formatRupiah(latestOffer)}</strong>
+        </p>
       )}
 
       {message && (
-        <p role="status" aria-live="polite" className="mt-4 text-center text-xs text-[#c8a96e]">
+        <p
+          role="status"
+          aria-live="polite"
+          className={`rounded-[2px] px-3.5 py-2.5 text-xs font-medium ${
+            isError
+              ? "bg-[#B42824]/20 text-[#F06459]"
+              : "bg-[#1E6B4B]/25 text-[#8EE0B8]"
+          }`}
+        >
           {message}
         </p>
       )}

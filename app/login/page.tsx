@@ -1,14 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createSupabaseAuthBrowser } from "@/lib/supabase/auth-browser";
+import { CrownMark } from "../components/SiteHeader";
 
 export default function LoginPage() {
   const router = useRouter();
-  const reduceMotion = useReducedMotion();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -30,19 +29,15 @@ export default function LoginPage() {
 
       if (authError) {
         const message = authError.message.toLowerCase();
-
         if (
           authError.code === "email_not_confirmed" ||
           message.includes("email not confirmed")
         ) {
           throw new Error(
-            "Email kamu belum diverifikasi. Silakan periksa inbox atau folder spam untuk menemukan email konfirmasi dari PRESTIGE CROWN."
+            "Your email address is not verified yet. Please check your inbox or spam folder for the confirmation link."
           );
         }
-
-        throw new Error(
-          "Email atau password tidak valid. Silakan periksa kembali."
-        );
+        throw new Error("Invalid email or password. Please check your credentials and try again.");
       }
 
       const response = await fetch("/api/auth/redirect", {
@@ -51,11 +46,10 @@ export default function LoginPage() {
       });
 
       const result = await response.json();
-
       if (!response.ok || !result.destination) {
         await supabase.auth.signOut();
         throw new Error(
-          result.error || "Gagal menentukan akses akun. Silakan coba kembali."
+          result.error || "Unable to determine account access. Please try again."
         );
       }
 
@@ -63,9 +57,7 @@ export default function LoginPage() {
       router.refresh();
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Terjadi kesalahan. Silakan coba kembali."
+        err instanceof Error ? err.message : "An error occurred. Please try again."
       );
     } finally {
       setLoading(false);
@@ -73,114 +65,79 @@ export default function LoginPage() {
   }
 
   return (
-    <motion.main
-      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduceMotion ? 0.12 : 0.42, ease: [0.22, 1, 0.36, 1] }}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0D0E11] px-5 py-12 text-[#F4F2EC] sm:py-16"
-    >
-      <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-[#C8A96E]/10 blur-[120px]" />
-
-      <div className="relative z-10 w-full max-w-[430px]">
+    <main className="flex min-h-screen flex-col justify-center bg-[#F4F3EE] px-4 py-12 text-[#111519]">
+      <div className="mx-auto w-full max-w-[440px]">
         <Link
-          href="/shop"
-          className="mb-10 inline-block text-xs tracking-[0.25em] text-[#C8A96E] hover:text-white"
+          href="/"
+          className="mb-8 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-[#1C3D6E] hover:text-[#B92B27]"
         >
-          ← KEMBALI KE SHOWROOM
+          ← Back to showroom
         </Link>
 
-        <div className="mb-9 text-center">
-          <p className="mb-3 text-[10px] tracking-[0.45em] text-[#C8A96E]">
-            PRESTIGE CROWN
-          </p>
+        <div className="overflow-hidden rounded-[6px] border border-[#111519]/15 bg-[#FFFFFF] shadow-[0_16px_36px_rgb(17_22_28/8%)]">
+          <div className="flex items-center gap-3 bg-[#11161C] px-6 py-5 text-[#F7F7F4]">
+            <span className="flex h-10 w-10 items-center justify-center rounded-[2px] bg-[#1C3D6E] border border-[#82AEEB]/40">
+              <CrownMark size={20} />
+            </span>
+            <div>
+              <h1 className="pc-display text-lg font-bold tracking-[0.04em]">Sign in</h1>
+              <p className="text-xs text-[#B5BEC7]">Prestige Crown Client &amp; Admin Portal</p>
+            </div>
+          </div>
 
-          <h1 className="text-3xl font-light tracking-[0.16em]">
-            SELAMAT DATANG KEMBALI
-          </h1>
-
-          <p className="mt-4 text-sm text-white/45">
-            Masuk untuk melihat akun dan aktivitas Anda.
-          </p>
-        </div>
-
-        <form
-          onSubmit={handleLogin}
-          className="space-y-6 border border-white/10 bg-[#16181D]/90 p-7 shadow-2xl sm:p-9"
-        >
-          <div>
-            <label className="mb-2 block text-[10px] tracking-[0.2em] text-white/55">
-              ALAMAT EMAIL
+          <form onSubmit={handleLogin} className="space-y-5 p-6 sm:p-8">
+            <label className="block">
+              <span className="text-xs font-semibold text-[#111519]">Email address</span>
+              <input
+                required
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="name@example.com"
+                className="mt-1.5 min-h-11 w-full rounded-[2px] border border-[#111519]/25 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
+              />
             </label>
 
-            <input
-              required
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              autoComplete="email"
-              placeholder="name@example.com"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
-            />
-          </div>
+            <label className="block">
+              <span className="text-xs font-semibold text-[#111519]">Password</span>
+              <input
+                required
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Enter your password"
+                className="mt-1.5 min-h-11 w-full rounded-[2px] border border-[#111519]/25 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
+              />
+            </label>
 
-          <div>
-            <div className="mb-2 flex items-center justify-between">
-              <label className="block text-[10px] tracking-[0.2em] text-white/55">
-                KATA SANDI
-              </label>
-
-              <Link
-                href="/account/forgot-password"
-                className="text-[10px] text-[#C8A96E] transition hover:text-white"
+            {error && (
+              <p
+                role="alert"
+                className="rounded-[2px] border border-[#B42824]/30 bg-[#B42824]/10 px-4 py-3 text-sm text-[#B42824]"
               >
-                Lupa kata sandi?
+                {error}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="pc-btn pc-btn-signal w-full disabled:opacity-60"
+            >
+              {loading ? "Signing in..." : "Sign in"}
+            </button>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#111519]/12 pt-4 text-xs text-[#4E565E]">
+              <span>New to Prestige Crown?</span>
+              <Link href="/account/register" className="font-semibold text-[#1C3D6E] hover:underline">
+                Create an account
               </Link>
             </div>
-
-            <input
-              required
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              autoComplete="current-password"
-              placeholder="Masukkan kata sandi"
-              className="w-full border border-white/10 bg-black/20 px-4 py-3 text-sm outline-none transition focus:border-[#C8A96E]"
-            />
-          </div>
-
-          {error && (
-            <div
-              role="alert"
-              className="border border-red-400/20 bg-red-400/10 p-3 text-xs text-red-300"
-            >
-              {error}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-[#C8A96E] px-5 py-4 text-xs font-semibold tracking-[0.22em] text-[#0D0E11] transition hover:bg-[#E4D1A5] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {loading ? "MEMERIKSA AKUN..." : "MASUK"}
-          </button>
-
-          <p className="text-center text-xs text-white/45">
-            Belum memiliki akun?{" "}
-            <Link
-              href="/account/register"
-              className="text-[#C8A96E] hover:text-white"
-            >
-              Buat akun
-            </Link>
-          </p>
-        </form>
-
-        <p className="mt-7 text-center text-[9px] tracking-[0.2em] text-white/25">
-          PRESTIGE CROWN · DRIVE YOUR PRESTIGE
-        </p>
+          </form>
+        </div>
       </div>
-    </motion.main>
+    </main>
   );
 }

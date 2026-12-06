@@ -35,6 +35,7 @@ const navigationGroups = [
       { label: "Results", href: "/admin/auction-results" },
       { label: "Settlements", href: "/admin/auction-settlements" },
       { label: "Post-sale operations", href: "/admin/post-sale" },
+      { label: "Auction Terms", href: "/auctions/terms" },
     ],
   },
 ];
@@ -62,8 +63,8 @@ export default function AdminShell({
   }));
 
   return (
-    <main className="pc-admin min-h-screen overflow-x-clip bg-[#F3F0E8] text-[#202527] lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh min-h-0 flex-col bg-[#101416] text-[#FCFAF5] lg:flex">
+    <main className="pc-admin min-h-screen overflow-x-clip bg-[#F4F3EE] text-[#111519] lg:grid lg:grid-cols-[260px_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh min-h-0 flex-col bg-[#11161C] text-[#F7F7F4] lg:flex">
         <div className="border-b border-white/10 px-7 py-7">
           <Link href="/" className="flex items-center gap-3" aria-label="Prestige Crown website">
             <span className="flex h-10 w-10 items-center justify-center border border-[#C5A66A] text-[#C5A66A]">
@@ -97,8 +98,8 @@ export default function AdminShell({
                       aria-current={active ? "page" : undefined}
                       className={`group flex min-h-11 items-center gap-3 px-3 text-[13px] transition-colors duration-200 ${
                         active
-                          ? "bg-[#252D30] text-[#FCFAF5]"
-                          : "text-white/60 hover:bg-white/[.06] hover:text-white"
+                          ? "bg-[#1C3D6E] text-[#F7F7F4]"
+                          : "text-[#B5BEC7] hover:bg-white/[.06] hover:text-white"
                       }`}
                     >
                       <span className={`h-1.5 w-1.5 rounded-full ${

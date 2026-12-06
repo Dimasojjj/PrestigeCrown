@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -27,36 +26,39 @@ type HeaderNotification = {
 
 const menuItems = [
   {
-    number: "01",
     title: "Collection",
-    subtitle: "Explore the full vehicle collection",
+    subtitle: "Browse every curated vehicle with recorded specifications and condition notes.",
     href: "/shop",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "02",
-    title: "Experience",
-    subtitle: "Personal assistance and showroom experiences",
-    href: "/services",
+    title: "Auctions",
+    subtitle: "Explore live, scheduled, and completed demonstration auction lots and rules.",
+    href: "/auctions",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "03",
-    title: "Auction",
-    subtitle: "Auction events and information",
-    href: "/auctions",
+    title: "Services",
+    subtitle: "Private viewings, vehicle sourcing, inspection guidance, and concierge support.",
+    href: "/services",
     image:
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
+      "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1800&q=85",
   },
   {
-    number: "04",
-    title: "About Us",
-    subtitle: "Discover Prestige Crown",
+    title: "About",
+    subtitle: "How Prestige Crown selects, documents, and presents each vehicle.",
     href: "/about",
     image:
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    title: "Contact",
+    subtitle: "Speak directly with our showroom concierge about availability or a viewing.",
+    href: "/contact",
+    image:
+      "https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1800&q=85",
   },
 ];
 
@@ -64,7 +66,6 @@ function readCount(key: string) {
   try {
     const value = localStorage.getItem(key);
     if (!value) return 0;
-
     const parsed = JSON.parse(value);
     if (key === COMPARE_STORAGE_KEY) return normalizeCompareSlugs(parsed).length;
     return Array.isArray(parsed) ? parsed.length : 0;
@@ -75,18 +76,12 @@ function readCount(key: string) {
 
 function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       {diagonal ? (
         <path
           d="M7 17 17 7M7 7h10v10"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -94,7 +89,7 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
         <path
           d="M4 12h15m-6-6 6 6-6 6"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -105,17 +100,11 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
 
 function HeartIcon() {
   return (
-    <svg
-      width="19"
-      height="19"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M20.8 8.8c0 4.2-8.8 10-8.8 10s-8.8-5.8-8.8-10A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.65"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -125,17 +114,11 @@ function HeartIcon() {
 
 function CompareIcon() {
   return (
-    <svg
-      width="19"
-      height="19"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M8 4 4 8l4 4M4 8h12a4 4 0 0 1 4 4v1M16 20l4-4-4-4m4 4H8a4 4 0 0 1-4-4v-1"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="1.65"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -143,22 +126,30 @@ function CompareIcon() {
   );
 }
 
-function CrownMark() {
+function BellIcon() {
   return (
-    <svg
-      width="30"
-      height="30"
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="m4 10 7 6 5-11 5 11 7-6-3 15H7L4 10Z"
+        d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"
         stroke="currentColor"
-        strokeWidth="1.4"
+        strokeWidth="1.65"
+        strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M8 28h16" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+export function CrownMark({ size = 24 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path
+        d="m4 11 7 5.5L16 6l5 10.5L28 11l-3 14H7L4 11Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      <path d="M8 28h16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
     </svg>
   );
 }
@@ -168,17 +159,18 @@ function BrandLogo() {
     <Link
       href="/"
       aria-label="Prestige Crown Home"
-      className="flex items-center gap-3 text-white"
+      className="flex items-center gap-3 text-[#F7F7F4] shrink-0"
     >
-      <span className="pc-brand-mark flex h-10 w-10 items-center justify-center border border-[#C5A66A]/70 text-[#D8C49A]">
-        <CrownMark />
+      <span className="flex h-10 w-10 items-center justify-center rounded-[2px] bg-[#1C3D6E] border border-[#82AEEB]/40 text-[#F7F7F4]">
+        <CrownMark size={22} />
       </span>
       <span className="leading-none">
-        <span className="pc-brand-wordmark block text-[15px] font-semibold tracking-[0.2em]">
-          PRESTIGE
+        <span className="pc-display block text-[15px] font-bold tracking-[0.06em] text-[#F7F7F4]">
+          PRESTIGE CROWN
         </span>
-        <span className="pc-brand-submark mt-1.5 block text-[10px] tracking-[0.42em] text-[#D8C49A]">
-          CROWN
+        <span className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-[#B5BEC7]">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#F06459]" aria-hidden="true" />
+          Automotive Atelier
         </span>
       </span>
     </Link>
@@ -187,9 +179,8 @@ function BrandLogo() {
 
 function CountBadge({ count }: { count: number }) {
   if (count === 0) return null;
-
   return (
-    <span className="absolute -right-2 -top-2 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#C5A66A] px-1 text-[8px] font-bold text-[#101416]">
+    <span className="pc-numeric absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#B92B27] px-1 text-[10px] font-bold text-[#F7F7F4]">
       {count > 9 ? "9+" : count}
     </span>
   );
@@ -216,10 +207,8 @@ export default function SiteHeader() {
     };
 
     updateCounts();
-
     window.addEventListener("storage", updateCounts);
     window.addEventListener(VEHICLES_UPDATED_EVENT, updateCounts);
-
     return () => {
       window.removeEventListener("storage", updateCounts);
       window.removeEventListener(VEHICLES_UPDATED_EVENT, updateCounts);
@@ -228,7 +217,6 @@ export default function SiteHeader() {
 
   useEffect(() => {
     let active = true;
-
     async function loadAccountDestination() {
       try {
         const response = await fetch("/api/auth/redirect", { cache: "no-store" });
@@ -238,12 +226,13 @@ export default function SiteHeader() {
           setAccountDestination(result.destination);
         }
       } catch {
-        // Keep guest navigation available when session lookup is unavailable.
+        // Keep guest navigation available when session lookup fails.
       }
     }
-
     void loadAccountDestination();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function handleLogout() {
@@ -257,12 +246,9 @@ export default function SiteHeader() {
 
   useEffect(() => {
     let active = true;
-
     const loadNotifications = async () => {
       try {
-        const response = await fetch("/api/account/notifications", {
-          cache: "no-store",
-        });
+        const response = await fetch("/api/account/notifications", { cache: "no-store" });
         if (response.status === 401) {
           if (active) {
             setNotifications([]);
@@ -275,13 +261,12 @@ export default function SiteHeader() {
         setNotifications(result.notifications ?? []);
         setUnreadCount(result.unread_count ?? 0);
       } catch {
-        // Keep the header usable when the notification endpoint is unavailable.
+        // Keep header usable if notification endpoint fails.
       }
     };
 
     void loadNotifications();
     const interval = window.setInterval(loadNotifications, 60000);
-
     return () => {
       active = false;
       window.clearInterval(interval);
@@ -292,11 +277,11 @@ export default function SiteHeader() {
     if (keys.length === 0) return;
 
     setNotifications((current) =>
-      current.map((item) => keys.includes(item.key) ? { ...item, read: true } : item)
+      current.map((item) => (keys.includes(item.key) ? { ...item, read: true } : item))
     );
-    setUnreadCount((count) => Math.max(0, count - notifications.filter(
-      (item) => keys.includes(item.key) && !item.read
-    ).length));
+    setUnreadCount((count) =>
+      Math.max(0, count - notifications.filter((item) => keys.includes(item.key) && !item.read).length)
+    );
 
     try {
       await fetch("/api/account/notifications", {
@@ -306,59 +291,92 @@ export default function SiteHeader() {
         keepalive: true,
       });
     } catch {
-      // The next refresh will reconcile the read state with the server.
+      // Next refresh reconciles state.
     }
   };
 
-  const closeMenu = () => setMenuOpen(false);
-
   useEffect(() => {
-    if (!menuOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (!menuOpen && !notificationOpen && !accountMenuOpen) return;
+    const previousOverflow = menuOpen ? document.body.style.overflow : "";
+    if (menuOpen) document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setNotificationOpen(false);
+        setAccountMenuOpen(false);
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      if (menuOpen) document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, notificationOpen, accountMenuOpen]);
 
   return (
     <>
-      <motion.header
-        initial={reduceMotion ? false : { y: -18, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: reduceMotion ? 0.01 : 0.48, delay: reduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
-        className={`pc-site-header pc-glass fixed inset-x-0 top-0 z-[60] border-b transition-all duration-500 ${
-          menuOpen
-            ? "border-[#C5A66A]/30 bg-[#101416]"
-            : "border-[#C5A66A]/30 bg-[#101416]/95 backdrop-blur-xl"
+      <header
+        className={`pc-site-header fixed inset-x-0 top-0 z-[60] transition-colors duration-200 ${
+          menuOpen ? "bg-[#11161C] border-b border-white/15" : "pc-glass-header"
         }`}
       >
-        <div className="mx-auto flex h-[76px] sm:h-[84px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-20">
+        <div className="mx-auto flex h-[68px] md:h-[76px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
           <BrandLogo />
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-8 xl:flex">
-            <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
-            <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
-            <Link href="/compare" aria-current={pathname === "/compare" ? "page" : undefined} className="pc-nav-link whitespace-nowrap">Compare{compareCount > 0 ? <span className="ml-1.5 text-[10px] text-[#C5A66A]">{compareCount}/{MAX_COMPARE_VEHICLES}</span> : null}</Link>
-            <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="pc-nav-link">Experience</Link>
-            <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className="pc-nav-link">About</Link>
-            <Link href="/auctions" aria-current={pathname.startsWith("/auctions") ? "page" : undefined} className="pc-nav-link">Auction</Link>
+          <nav aria-label="Main navigation" className="hidden items-center gap-7 xl:flex">
+            <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">
+              Home
+            </Link>
+            <Link
+              href="/shop"
+              aria-current={pathname.startsWith("/shop") ? "page" : undefined}
+              className="pc-nav-link"
+            >
+              Collection
+            </Link>
+            <Link
+              href="/auctions"
+              aria-current={pathname.startsWith("/auctions") ? "page" : undefined}
+              className="pc-nav-link"
+            >
+              Auctions
+            </Link>
+            <Link
+              href="/services"
+              aria-current={pathname === "/services" ? "page" : undefined}
+              className="pc-nav-link"
+            >
+              Services
+            </Link>
+            <Link
+              href="/about"
+              aria-current={pathname === "/about" ? "page" : undefined}
+              className="pc-nav-link"
+            >
+              About
+            </Link>
+            <Link
+              href="/compare"
+              aria-current={pathname === "/compare" ? "page" : undefined}
+              className="pc-nav-link whitespace-nowrap"
+            >
+              Compare
+              {compareCount > 0 && (
+                <span className="pc-numeric ml-1.5 rounded-[2px] bg-[#1C3D6E] px-1.5 py-0.5 text-[11px] font-semibold text-[#F7F7F4]">
+                  {compareCount}/{MAX_COMPARE_VEHICLES}
+                </span>
+              )}
+            </Link>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
-              href="/wishlist"  
+              href="/wishlist"
               aria-label={`Wishlist, ${wishlistCount} saved vehicles`}
               title="Wishlist"
-              className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C5A66A]"
+              className="relative flex h-11 w-11 items-center justify-center rounded-[2px] text-[#F7F7F4]/85 transition-colors hover:bg-white/10 hover:text-[#F7F7F4]"
             >
               <HeartIcon />
               <CountBadge count={wishlistCount} />
@@ -368,279 +386,276 @@ export default function SiteHeader() {
               href="/compare"
               aria-label={`Compare, ${compareCount} selected vehicles`}
               title="Compare vehicles"
-              className="relative flex h-11 w-11 items-center justify-center text-white/80 transition hover:text-[#C5A66A] xl:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
+              className="relative flex h-11 w-11 items-center justify-center rounded-[2px] text-[#F7F7F4]/85 transition-colors hover:bg-white/10 hover:text-[#F7F7F4] xl:hidden"
             >
               <CompareIcon />
               <CountBadge count={compareCount} />
             </Link>
-<div className="relative">
-  <button
-    type="button"
-    aria-label={`Notifications, ${unreadCount} unread`}
-    aria-expanded={notificationOpen}
-    onClick={() => setNotificationOpen((open) => !open)}
-    className="relative flex h-10 w-9 items-center justify-center text-white/80 transition hover:text-[#C5A66A]"
-  >
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-    <CountBadge count={unreadCount} />
-  </button>
 
-  <AnimatePresence>
-    {notificationOpen && (
-      <>
-        <button
-          type="button"
-          aria-label="Close notifications"
-          onClick={() => setNotificationOpen(false)}
-          className="fixed inset-0 z-[70] cursor-default"
-        />
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 8 }}
-          transition={{ duration: 0.18 }}
-          className="absolute right-0 top-14 z-[80] w-[min(390px,calc(100vw-32px))] overflow-hidden border border-white/10 bg-[#171D20] shadow-2xl shadow-black/40"
-        >
-          <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-            <div>
-              <p className="text-[9px] tracking-[0.25em] text-[#C5A66A]">PRESTIGE CROWN</p>
-              <h3 className="mt-1 text-sm tracking-[0.12em] text-white">Notifications</h3>
-            </div>
-            <button
-              type="button"
-              disabled={unreadCount === 0}
-              onClick={() => void markNotificationsRead(notifications.filter((item) => !item.read).map((item) => item.key))}
-              className="text-[9px] tracking-wider text-[#C5A66A] transition hover:text-white disabled:cursor-default disabled:opacity-30"
-            >
-              MARK AS READ
-            </button>
-          </div>
+            <div className="relative">
+              <button
+                type="button"
+                aria-label={`Notifications, ${unreadCount} unread`}
+                aria-expanded={notificationOpen}
+                onClick={() => {
+                  setAccountMenuOpen(false);
+                  setNotificationOpen((open) => !open);
+                }}
+                className="relative flex h-11 w-11 items-center justify-center rounded-[2px] text-[#F7F7F4]/85 transition-colors hover:bg-white/10 hover:text-[#F7F7F4]"
+              >
+                <BellIcon />
+                <CountBadge count={unreadCount} />
+              </button>
 
-          <div className="max-h-[min(65vh,440px)] overflow-y-auto">
-            {notifications.length === 0 ? (
-              <div className="px-6 py-12 text-center">
-                <p className="text-sm text-white/75">No notifications yet</p>
-                <p className="mt-2 text-xs leading-6 text-white/35">Auction and Concierge updates will appear here.</p>
-              </div>
-            ) : (
-              notifications.map((item) => (
-                <Link
-                  key={item.key}
-                  href={item.href}
-                  onClick={() => {
-                    void markNotificationsRead([item.key]);
-                    setNotificationOpen(false);
-                  }}
-                  className={`block border-b border-white/[0.06] px-5 py-4 transition hover:bg-white/[0.04] ${item.read ? "opacity-55" : "bg-[#C5A66A]/[0.045]"}`}
-                >
-                  <div className="flex items-start gap-3">
-                    <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${item.read ? "bg-white/20" : "bg-[#C5A66A]"}`} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-xs font-medium text-white">{item.title}</span>
-                      <span className="mt-1 block text-[11px] leading-5 text-white/45">{item.message}</span>
-                      <span className="mt-2 block text-[9px] tracking-wider text-white/25">
-                        {new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.created_at))}
-                      </span>
-                    </span>
-                  </div>
-                </Link>
-              ))
-            )}
-          </div>
-        </motion.div>
-      </>
-    )}
-  </AnimatePresence>
-</div>
-
-{accountDestination ? (
-  <div className="relative hidden xl:block">
-    <button
-      type="button"
-      aria-expanded={accountMenuOpen}
-      aria-haspopup="menu"
-      onClick={() => setAccountMenuOpen((open) => !open)}
-      className="inline-flex min-h-11 items-center border border-[#C5A66A]/70 px-4 text-[9px] font-semibold tracking-[0.14em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416]"
-    >
-      {accountDestination === "/admin" ? "ADMIN" : "MY ACCOUNT"}
-    </button>
-    <AnimatePresence>
-      {accountMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 4 }}
-          transition={{ duration: 0.16 }}
-          role="menu"
-          className="absolute right-0 top-full z-[90] mt-2 min-w-48 border border-white/10 bg-[#252D30] p-2 shadow-xl"
-        >
-          <Link
-            href={accountDestination}
-            role="menuitem"
-            onClick={() => setAccountMenuOpen(false)}
-            className="flex min-h-11 items-center px-3 text-[10px] font-semibold tracking-[0.1em] text-white/85 transition-colors hover:bg-white/[0.05] hover:text-[#C5A66A]"
-          >
-            {accountDestination === "/admin" ? "Admin workspace" : "Customer account"}
-          </Link>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => void handleLogout()}
-            className="flex min-h-11 w-full items-center px-3 text-left text-[10px] font-semibold tracking-[0.1em] text-white/55 transition-colors hover:bg-white/[0.05] hover:text-white"
-          >
-            Sign out
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  </div>
-) : (
-  <Link
-    href="/login"
-    className="hidden min-h-11 items-center justify-center border border-[#C5A66A]/70 px-5 text-[9px] font-semibold tracking-[0.16em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416] xl:inline-flex"
-  >
-    Sign In / Register
-  </Link>
-)}
-
-<Link
-  href="/contact"
-  className="hidden items-center gap-3 border border-[#C5A66A]/70 px-5 py-3 text-[9px] font-semibold tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#C5A66A] hover:text-[#101416] xl:inline-flex"
->
-  Contact us <ArrowIcon diagonal />
-</Link>
-            <button
-              type="button"
-              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((open) => !open)}
-              className="group flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-[7px] border border-white/20 transition hover:border-[#C5A66A]"
-            >
-              <motion.span
-                animate={
-                  menuOpen
-                    ? { rotate: 45, y: 4.5, width: 21 }
-                    : { rotate: 0, y: 0, width: 21 }
-                }
-                className="h-px bg-white"
-              />
-              <motion.span
-                animate={
-                  menuOpen
-                    ? { rotate: -45, y: -4.5, width: 21 }
-                    : { rotate: 0, y: 0, width: 14 }
-                }
-                className="h-px bg-white"
-              />
-            </button>
-          </div>
-        </div>
-      </motion.header>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#101416] pt-[76px] lg:pt-[84px] text-white"
-          >
-            <div className="mx-auto grid min-h-[calc(100vh-76px)] lg:min-h-[calc(100vh-84px)] max-w-[1600px] lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="flex flex-col justify-center px-6 py-12 md:px-12 lg:px-20">
-                <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] text-[#C5A66A]">
-                  <span className="h-px w-8 bg-[#C5A66A]" />
-                  Explore Prestige Crown
-                </div>
-
-                <div className="mt-9">
-                  {menuItems.map((item, index) => (
+              <AnimatePresence>
+                {notificationOpen && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Close notifications"
+                      onClick={() => setNotificationOpen(false)}
+                      className="fixed inset-0 z-[70] cursor-default"
+                    />
                     <motion.div
-                      key={item.href}
-                      initial={reduceMotion ? false : { opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{
-                        delay: reduceMotion ? 0 : index * 0.045,
-                        duration: reduceMotion ? 0.01 : 0.24,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
+                      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                      transition={{ duration: 0.16 }}
+                      className="absolute right-0 top-13 z-[80] w-[min(380px,calc(100vw-24px))] overflow-hidden rounded-[4px] border border-white/15 bg-[#1A2129] text-[#F7F7F4] shadow-[0_24px_56px_rgb(17_22_28/45%)]"
+                    >
+                      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3.5">
+                        <h3 className="text-sm font-semibold text-[#F7F7F4]">Notifications</h3>
+                        <button
+                          type="button"
+                          disabled={unreadCount === 0}
+                          onClick={() =>
+                            void markNotificationsRead(
+                              notifications.filter((item) => !item.read).map((item) => item.key)
+                            )
+                          }
+                          className="min-h-9 px-2 text-xs font-semibold text-[#82AEEB] transition hover:text-[#F7F7F4] disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          Mark all read
+                        </button>
+                      </div>
+
+                      <div className="max-h-[min(60vh,420px)] overflow-y-auto">
+                        {notifications.length === 0 ? (
+                          <div className="px-5 py-10 text-center">
+                            <p className="text-sm font-medium text-[#F7F7F4]">No notifications yet</p>
+                            <p className="mt-1.5 text-xs leading-5 text-[#B5BEC7]">
+                              Auction and concierge updates appear here when you are signed in.
+                            </p>
+                          </div>
+                        ) : (
+                          notifications.map((item) => (
+                            <Link
+                              key={item.key}
+                              href={item.href}
+                              onClick={() => {
+                                void markNotificationsRead([item.key]);
+                                setNotificationOpen(false);
+                              }}
+                              className={`block border-b border-white/10 px-4 py-3.5 transition-colors hover:bg-white/[0.06] ${
+                                item.read ? "opacity-70" : "bg-[#1C3D6E]/25"
+                              }`}
+                            >
+                              <div className="flex items-start gap-3">
+                                <span
+                                  className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                                    item.read ? "bg-white/25" : "bg-[#F06459]"
+                                  }`}
+                                />
+                                <span className="min-w-0 flex-1">
+                                  <span className="block text-sm font-medium text-[#F7F7F4]">
+                                    {item.title}
+                                  </span>
+                                  <span className="mt-1 block text-xs leading-5 text-[#B5BEC7]">
+                                    {item.message}
+                                  </span>
+                                  <time
+                                    dateTime={item.created_at}
+                                    className="pc-numeric mt-1.5 block text-xs text-[#B5BEC7]/75"
+                                  >
+                                    {new Intl.DateTimeFormat("en-US", {
+                                      dateStyle: "medium",
+                                      timeStyle: "short",
+                                    }).format(new Date(item.created_at))}
+                                  </time>
+                                </span>
+                              </div>
+                            </Link>
+                          ))
+                        )}
+                      </div>
+                    </motion.div>
+                  </>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {accountDestination ? (
+              <div className="relative hidden xl:block">
+                <button
+                  type="button"
+                  aria-expanded={accountMenuOpen}
+                  aria-haspopup="menu"
+                  onClick={() => {
+                    setNotificationOpen(false);
+                    setAccountMenuOpen((open) => !open);
+                  }}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-[2px] border border-white/25 px-3.5 text-xs font-semibold text-[#F7F7F4] transition-colors hover:border-[#82AEEB] hover:bg-white/10"
+                >
+                  {accountDestination === "/admin" ? "Admin" : "Account"}
+                </button>
+                <AnimatePresence>
+                  {accountMenuOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 4 }}
+                      transition={{ duration: 0.14 }}
+                      role="menu"
+                      className="absolute right-0 top-full z-[90] mt-2 min-w-48 rounded-[4px] border border-white/15 bg-[#1A2129] p-1.5 shadow-xl"
                     >
                       <Link
-                        href={item.href}
-                        onMouseEnter={() => setActiveMenu(index)}
-                        onFocus={() => setActiveMenu(index)}
-                        onClick={closeMenu}
-                        className={`group flex items-center justify-between border-b py-4 transition-colors duration-300 ${
-                          activeMenu === index
-                            ? "border-[#C5A66A]/60"
-                            : "border-white/10"
-                        }`}
-                      >
-                        <span className="flex min-w-0 items-center gap-0">
-                          <span
-                            className={`text-xl font-light tracking-tight transition-all duration-300 md:text-3xl ${
-                              activeMenu === index
-                                ? "translate-x-2 text-[#C5A66A]"
-                                : "text-white/65 group-hover:translate-x-2 group-hover:text-white"
-                            }`}
-                          >
-                            {item.title}
-                            {item.href === "/wishlist" &&
-                              wishlistCount > 0 && (
-                                <span className="ml-3 text-xs text-[#C5A66A]">
-                                  {wishlistCount}
-                                </span>
-                              )}
-                            {item.href === "/compare" &&
-                              compareCount > 0 && (
-                                <span className="ml-3 text-xs text-[#C5A66A]">
-                                  {compareCount}/3
-                                </span>
-                              )}
-                          </span>
-                        </span>
-
-                        <span className="text-white/40 transition group-hover:translate-x-1 group-hover:text-[#C5A66A]">
-                          <ArrowIcon diagonal />
-                        </span>
-                      </Link>
-                    </motion.div>
-                  ))}
-                </div>
-
-                <div className="mt-12 flex flex-wrap gap-8 text-[9px] tracking-[0.18em] text-white/45">
-                  <Link
-                    href="/contact"
-                    onClick={closeMenu}
-                    className="hover:text-[#C5A66A]"
-                  >
-                    KONTAK
-                  </Link>
-                  <Link
-                    href="/about"
-                    onClick={closeMenu}
-                    className="hover:text-[#C5A66A]"
-                  >
-                    ABOUT US
-                  </Link>
-                  <span>THE PRESTIGE CROWN COLLECTION.</span>
-                </div>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {accountDestination ? (
-                    <>
-                      <Link
                         href={accountDestination}
-                        onClick={closeMenu}
-                        className="inline-flex min-h-11 items-center border border-[#C5A66A]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416]"
+                        role="menuitem"
+                        onClick={() => setAccountMenuOpen(false)}
+                        className="flex min-h-11 items-center rounded-[2px] px-3 text-sm font-medium text-[#F7F7F4] transition-colors hover:bg-white/10"
                       >
                         {accountDestination === "/admin" ? "Admin workspace" : "Customer account"}
                       </Link>
                       <button
                         type="button"
-                        onClick={() => { closeMenu(); void handleLogout(); }}
-                        className="inline-flex min-h-11 items-center border border-white/15 px-5 text-[9px] font-semibold tracking-[0.14em] text-white/65 transition-colors hover:border-white/40 hover:text-white"
+                        role="menuitem"
+                        onClick={() => void handleLogout()}
+                        className="flex min-h-11 w-full items-center rounded-[2px] px-3 text-left text-sm font-medium text-[#B5BEC7] transition-colors hover:bg-white/10 hover:text-[#F7F7F4]"
+                      >
+                        Sign out
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden min-h-11 items-center justify-center rounded-[2px] border border-white/25 px-3.5 text-xs font-semibold text-[#F7F7F4] transition-colors hover:border-[#82AEEB] hover:bg-white/10 xl:inline-flex"
+              >
+                Sign in
+              </Link>
+            )}
+
+            <Link
+              href="/contact"
+              className="hidden min-h-11 items-center gap-2 rounded-[2px] bg-[#B92B27] px-4 text-xs font-semibold text-[#F7F7F4] transition-colors hover:bg-[#9E2320] xl:inline-flex"
+            >
+              Contact
+              <ArrowIcon diagonal />
+            </Link>
+
+            <button
+              type="button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+              className="flex h-11 items-center gap-2 rounded-[2px] border border-white/25 px-3 text-xs font-semibold text-[#F7F7F4] transition-colors hover:border-[#82AEEB] hover:bg-white/10"
+            >
+              <span className="hidden sm:inline">{menuOpen ? "Close" : "Menu"}</span>
+              <span className="flex flex-col gap-1.5" aria-hidden="true">
+                <span
+                  className={`block h-[1.5px] w-4 bg-current transition-transform ${
+                    menuOpen ? "translate-y-[3.75px] rotate-45" : ""
+                  }`}
+                />
+                <span
+                  className={`block h-[1.5px] w-4 bg-current transition-transform ${
+                    menuOpen ? "-translate-y-[3.75px] -rotate-45" : ""
+                  }`}
+                />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: reduceMotion ? 0.12 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="pc-dark-surface fixed inset-0 z-50 overflow-y-auto pt-[68px] md:pt-[76px]"
+          >
+            <div className="mx-auto grid min-h-[calc(100vh-76px)] max-w-[1440px] lg:grid-cols-[1.05fr_0.95fr]">
+              <div className="flex flex-col justify-between px-5 py-10 sm:px-8 lg:px-14 lg:py-14">
+                <div>
+                  <p className="text-xs font-semibold text-[#82AEEB]">Showroom Directory</p>
+                  <nav aria-label="Full navigation" className="mt-6 divide-y divide-white/12 border-y border-white/12">
+                    {menuItems.map((item, index) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onMouseEnter={() => setActiveMenu(index)}
+                        onFocus={() => setActiveMenu(index)}
+                        onClick={() => setMenuOpen(false)}
+                        className="group flex min-h-14 items-center justify-between gap-4 py-4 transition-colors"
+                      >
+                        <span className="min-w-0">
+                          <span
+                            className={`pc-display block text-2xl font-semibold sm:text-3xl transition-colors ${
+                              activeMenu === index
+                                ? "text-[#F7F7F4]"
+                                : "text-[#B5BEC7] group-hover:text-[#F7F7F4]"
+                            }`}
+                          >
+                            {item.title}
+                          </span>
+                          <span className="mt-1 block text-xs text-[#B5BEC7]">
+                            {item.subtitle}
+                          </span>
+                        </span>
+                        <span className="shrink-0 text-[#82AEEB] transition-transform group-hover:translate-x-1">
+                          <ArrowIcon diagonal />
+                        </span>
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3 pt-4">
+                  <Link
+                    href="/wishlist"
+                    onClick={() => setMenuOpen(false)}
+                    className="pc-btn pc-btn-outline-dark"
+                  >
+                    Wishlist ({wishlistCount})
+                  </Link>
+                  <Link
+                    href="/compare"
+                    onClick={() => setMenuOpen(false)}
+                    className="pc-btn pc-btn-outline-dark"
+                  >
+                    Compare ({compareCount}/{MAX_COMPARE_VEHICLES})
+                  </Link>
+                  {accountDestination ? (
+                    <>
+                      <Link
+                        href={accountDestination}
+                        onClick={() => setMenuOpen(false)}
+                        className="pc-btn pc-btn-cobalt"
+                      >
+                        {accountDestination === "/admin" ? "Admin workspace" : "Customer account"}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          void handleLogout();
+                        }}
+                        className="pc-btn pc-btn-outline-dark"
                       >
                         Sign out
                       </button>
@@ -648,40 +663,33 @@ export default function SiteHeader() {
                   ) : (
                     <Link
                       href="/login"
-                      onClick={closeMenu}
-                      className="inline-flex min-h-11 items-center border border-[#C5A66A]/60 px-5 text-[9px] font-semibold tracking-[0.14em] text-[#C5A66A] transition-colors hover:bg-[#C5A66A] hover:text-[#101416]"
+                      onClick={() => setMenuOpen(false)}
+                      className="pc-btn pc-btn-signal"
                     >
-                      Sign In / Register
+                      Sign in / Register
                     </Link>
                   )}
                 </div>
               </div>
 
-              <div className="relative hidden min-h-[600px] overflow-hidden lg:block">
+              <div className="relative hidden min-h-[540px] overflow-hidden border-l border-white/10 lg:block">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeMenu}
-                    initial={{ opacity: 0, scale: 1.08 }}
+                    initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.03 }}
-                    transition={{ duration: 0.65 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.45 }}
                     className="absolute inset-0 bg-cover bg-center"
-                    style={{
-                      backgroundImage: `url('${menuItems[activeMenu].image}')`,
-                    }}
+                    style={{ backgroundImage: `url('${menuItems[activeMenu].image}')` }}
                   />
                 </AnimatePresence>
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[#101416] via-[#101416]/10 to-transparent" />
-
-                <div className="absolute bottom-14 left-12 right-12">
-                  <p className="text-[9px] tracking-[0.28em] text-[#C5A66A]">
-                    {menuItems[activeMenu].number} / PRESTIGE CROWN
-                  </p>
-                  <h3 className="mt-4 text-4xl font-light">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#11161C] via-[#11161C]/35 to-transparent" />
+                <div className="absolute inset-x-10 bottom-10">
+                  <h3 className="pc-display text-3xl font-bold text-[#F7F7F4]">
                     {menuItems[activeMenu].title}
                   </h3>
-                  <p className="mt-3 text-sm text-white/60">
+                  <p className="mt-2 max-w-md text-sm leading-6 text-[#B5BEC7]">
                     {menuItems[activeMenu].subtitle}
                   </p>
                 </div>

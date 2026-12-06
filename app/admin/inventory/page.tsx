@@ -86,7 +86,6 @@ async function AdminInventoryContent({
     supabase
       .from("vehicles")
       .select("*")
-      .eq("condition", "Pre-Owned")
       .order("created_at", { ascending: false }),
     searchParams,
   ]);

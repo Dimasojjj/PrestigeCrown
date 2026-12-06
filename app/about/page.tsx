@@ -1,213 +1,109 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
 
-const principles = [
+const standards = [
   {
-    number: "01",
-    title: "Character over quantity",
+    title: "Character over volume",
     description:
-      "A collection should be shaped by the character of each vehicle, not by the number of listings. Every unit deserves clear context and considered presentation.",
+      "Every vehicle enters the catalogue because of its condition, provenance, and mechanical specification—never to pad a listing count.",
   },
   {
-    number: "02",
-    title: "Clarity is part of the experience",
+    title: "Photographic truth first",
     description:
-      "Photography, recorded specifications, condition information, and availability should help visitors understand what is being presented.",
+      "Real vehicle photography documents paintwork, trim, and stance. Optional 3D viewers serve purely as supplementary angle references.",
   },
   {
-    number: "03",
-    title: "People make the difference",
+    title: "Human concierge accountability",
     description:
-      "A vehicle enquiry should lead to a useful conversation. Our Concierge is the point of contact for questions, viewing requests, and further information.",
+      "Enquiries do not disappear into generic forms. Each request opens a tracked conversation with our showroom team.",
   },
 ];
-
-const identity = [
-  {
-    code: "THE CROWN",
-    title: "A mark of consideration",
-    text: "The crown represents the standard we aim to bring to every interaction: care, responsibility, and attention to detail.",
-  },
-  {
-    code: "THE DOSSIER",
-    title: "Every vehicle has a story",
-    text: "A considered record brings together imagery, specifications, condition notes, and the details that help a visitor make an informed assessment.",
-  },
-  {
-    code: "THE ATELIER",
-    title: "Precision in every detail",
-    text: "Our visual language draws from automotive engineering, material craft, and editorial design—confident, purposeful, and never excessive.",
-  },
-];
-
-const reveal = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
-};
 
 export default function AboutPage() {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <main className="pc-about-page min-h-screen bg-[#F3F0E8] text-[#202527]">
+    <main className="min-h-screen bg-[#F4F3EE] text-[#111519]">
       <SiteHeader />
 
-      <section className="pc-about-opening relative isolate overflow-hidden bg-[#101416] px-5 pb-16 pt-32 text-[#F3F0E8] sm:px-8 sm:pb-24 sm:pt-36 lg:px-20 lg:pb-28">
-        <div className="pc-about-opening__monogram" aria-hidden="true">C</div>
-        <div className="pc-about-opening__rule" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 28, clipPath: "inset(0 0 16% 0)" }}
-            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
-            transition={{ duration: reduceMotion ? 0.01 : 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <p className="text-[11px] font-semibold tracking-[.24em] text-[#D8C49A]">PRESTIGE CROWN / ABOUT US</p>
-            <h1 className="pc-about-display mt-6 max-w-5xl text-[clamp(3rem,8vw,7.6rem)] font-light leading-[.88] tracking-[-.07em]">
-              A world shaped by <span className="font-serif italic text-[#D8C49A]">automotive character.</span>
-            </h1>
-          </motion.div>
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, x: 22 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.16 }}
-            className="max-w-lg lg:justify-self-end"
-          >
-            <p className="text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
-              Prestige Crown is a considered automotive showroom built around the appreciation of distinctive vehicles, clear information, and a more personal way to explore a collection.
-            </p>
-            <p className="mt-7 border-t border-white/20 pt-4 text-[11px] font-semibold tracking-[.2em] text-white/45">
-              OUR STORY / OUR POINT OF VIEW
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-28">
-        <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[.55fr_1.45fr] lg:gap-20">
-          <motion.div
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
-          >
-            <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">01 / WHO WE ARE</p>
-            <p className="mt-5 max-w-xs font-serif text-3xl italic leading-tight text-[#101416]">A showroom with a collector's point of view.</p>
-          </motion.div>
-          <motion.div
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: reduceMotion ? 0.01 : 0.7, delay: reduceMotion ? 0 : 0.08 }}
-          >
-            <h2 className="pc-about-display max-w-5xl text-3xl font-light leading-[1.08] tracking-[-.05em] sm:text-4xl lg:text-6xl">
-              We believe the right vehicle is more than a specification sheet. It is a combination of design, engineering, condition, and the feeling it creates.
-            </h2>
-            <p className="mt-8 max-w-3xl text-sm leading-7 text-[#626B70] sm:text-base sm:leading-8">
-              That belief shapes how Prestige Crown presents its collection. We bring the important details forward, make room for a closer look, and give every enquiry a clear path to a real conversation. We do not claim a vehicle is perfect; we aim to present the information available so each visitor can ask better questions.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="bg-[#F3F0E8] px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-28">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="flex flex-col justify-between gap-5 border-b border-[#202527]/20 pb-7 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">02 / OUR PRINCIPLES</p>
-              <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">What defines the way we work.</h2>
-            </div>
-            <p className="max-w-sm text-xs leading-6 text-[#626B70]">A consistent standard across the collection, the information, and the people who help you explore it.</p>
-          </div>
-          <motion.div
-            className="pc-about-principles grid gap-8 pt-8 md:grid-cols-3 md:gap-10"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={{ visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.12 } } }}
-          >
-            {principles.map((item) => (
-              <motion.article
-                key={item.number}
-                variants={reveal}
-                transition={{ duration: reduceMotion ? 0.01 : 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="pc-about-principle border-t border-[#202527]/20 pt-5"
-              >
-                <p className="text-[10px] font-semibold tracking-[.18em] text-[#8C6D35]">{item.number}</p>
-                <h3 className="mt-5 text-2xl font-light tracking-[-.04em]">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-[#626B70]">{item.description}</p>
-              </motion.article>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="pc-about-identity overflow-hidden bg-[#101416] px-5 py-16 text-[#F3F0E8] sm:px-8 sm:py-24 lg:px-20 lg:py-28">
-        <div className="mx-auto max-w-[1400px]">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={reveal}
-            transition={{ duration: reduceMotion ? 0.01 : 0.6 }}
-            className="max-w-3xl"
-          >
-            <p className="text-[11px] font-semibold tracking-[.22em] text-[#D8C49A]">03 / BRAND IDENTITY</p>
-            <h2 className="pc-about-display mt-4 text-3xl font-light tracking-[-.05em] sm:text-5xl">The meaning behind the Crown.</h2>
-          </motion.div>
-          <motion.div
-            className="mt-10 grid gap-0 border-y border-white/20 md:grid-cols-3 md:divide-x md:divide-white/20"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={{ visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.12 } } }}
-          >
-            {identity.map((item) => (
-              <motion.article
-                key={item.code}
-                variants={reveal}
-                transition={{ duration: reduceMotion ? 0.01 : 0.55 }}
-                className="pc-about-identity-card py-7 md:px-7 md:first:pl-0 md:last:pr-0"
-              >
-                <p className="text-[11px] font-semibold tracking-[.2em] text-[#D8C49A]">{item.code}</p>
-                <h3 className="mt-5 text-2xl font-light">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-white/60">{item.text}</p>
-              </motion.article>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-20">
-        <motion.div
-          className="mx-auto flex max-w-[1400px] flex-col justify-between gap-7 border-b border-[#202527]/20 pb-8 sm:flex-row sm:items-end"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={reveal}
-          transition={{ duration: reduceMotion ? 0.01 : 0.65 }}
-        >
+      <section className="pc-dark-surface px-4 pb-14 pt-28 sm:px-6 sm:pb-20 sm:pt-32 lg:px-10">
+        <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
-            <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">CONTINUE EXPLORING</p>
-            <h2 className="pc-about-display mt-4 max-w-3xl text-3xl font-light tracking-[-.05em] sm:text-5xl">Discover the collection. Experience the difference.</h2>
+            <h1 className="pc-display max-w-4xl text-4xl font-bold text-[#F7F7F4] sm:text-6xl lg:text-[4.25rem]">
+              An automotive gallery shaped by engineering clarity.
+            </h1>
+          </div>
+          <div className="max-w-lg lg:justify-self-end">
+            <p className="text-base leading-7 text-[#B5BEC7]">
+              Prestige Crown is a curated showroom for pre-owned collector and performance vehicles,
+              built around verified photography, technical transparency, and direct concierge care.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[0.45fr_1fr] lg:gap-16">
+          <div>
+            <h2 className="pc-display text-2xl font-bold text-[#1C3D6E] sm:text-3xl">
+              A collector&apos;s point of view
+            </h2>
+          </div>
+          <div>
+            <p className="pc-display text-2xl font-semibold leading-snug text-[#111519] sm:text-4xl">
+              The right vehicle is a balance of design, mechanical integrity, and documented history.
+            </p>
+            <p className="mt-6 max-w-3xl text-base leading-7 text-[#4E565E]">
+              We bring essential facts forward—odometer readings, gearbox configurations, colour
+              records, and condition disclosures—so visitors can ask sharper questions before ever
+              stepping into the showroom. We never claim perfection; we present what is recorded.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-[#111519]/12 bg-[#FFFFFF] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <h2 className="pc-display text-3xl font-bold text-[#111519] sm:text-4xl">
+            How we curate
+          </h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {standards.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-[4px] border border-[#111519]/15 bg-[#F4F3EE] p-6 sm:p-7"
+              >
+                <h3 className="pc-display text-xl font-bold text-[#111519]">{item.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-[#4E565E]">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-[#111519]/12 bg-[#E6E4DD] px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="pc-display text-2xl font-bold text-[#111519] sm:text-3xl">
+              Explore the current showroom inventory
+            </h2>
+            <p className="mt-2 text-sm text-[#4E565E]">
+              View every published vehicle or speak directly with our concierge team.
+            </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/shop" className="pc-about-cta pc-about-cta--primary">EXPLORE COLLECTION <span aria-hidden="true">↗</span></Link>
-            <Link href="/services" className="pc-about-cta pc-about-cta--secondary">THE EXPERIENCE <span aria-hidden="true">↗</span></Link>
+            <Link href="/shop" className="pc-btn pc-btn-signal">
+              Explore Collection
+            </Link>
+            <Link href="/contact" className="pc-btn pc-btn-outline-light">
+              Contact Showroom
+            </Link>
           </div>
-        </motion.div>
+        </div>
       </section>
 
-      <footer className="bg-[#101416] px-5 py-8 text-white/45 sm:px-8 lg:px-20">
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-3 text-[11px] tracking-[.14em] sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 PRESTIGE CROWN</span>
-          <span>DRIVE YOUR PRESTIGE</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

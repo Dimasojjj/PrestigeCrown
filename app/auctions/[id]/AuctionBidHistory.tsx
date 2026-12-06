@@ -19,8 +19,8 @@ function formatRupiah(value: number) {
 }
 
 function formatDate(value: string) {
-  return new Intl.DateTimeFormat("id-ID", {
-    dateStyle: "long",
+  return new Intl.DateTimeFormat("en-US", {
+    dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));
 }
@@ -37,19 +37,14 @@ export default function AuctionBidHistory({
   return (
     <section
       aria-labelledby="auction-bid-history-title"
-      className="mt-9 overflow-hidden border border-[#dedbd3] bg-white sm:mt-12"
+      className="mt-8 overflow-hidden rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF]"
     >
-      <div className="flex items-center justify-between gap-4 border-b border-[#e8e7e2] px-6 py-5">
-        <div>
-          <p className="text-[8px] tracking-[0.2em] text-[#9b8252]">
-            AKTIVITAS PENAWARAN
-          </p>
-          <h2 id="auction-bid-history-title" className="mt-2 text-xl font-light">
-            Riwayat penawaran
-          </h2>
-        </div>
-        <span className="shrink-0 text-[8px] tracking-[0.15em] text-[#999a94]">
-          {bids.length} PENAWARAN TERBARU
+      <div className="flex items-center justify-between gap-4 border-b border-[#111519]/12 px-6 py-4">
+        <h2 id="auction-bid-history-title" className="pc-display text-xl font-bold text-[#111519]">
+          Bid History
+        </h2>
+        <span className="pc-numeric text-xs font-semibold text-[#4E565E]">
+          {bids.length} recorded {bids.length === 1 ? "bid" : "bids"}
         </span>
       </div>
 
@@ -58,60 +53,60 @@ export default function AuctionBidHistory({
           {bids.length === 0 ? (
             <motion.div
               key="empty"
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
               className="px-6 py-12 text-center"
             >
-              <p className="text-2xl text-[#b3975c]">PRESTIGE CROWN</p>
-              <p className="mt-3 text-xs text-[#85867f]">
-                Belum ada penawaran.
-              </p>
-              <p className="mt-2 text-[9px] text-[#aaa9a2]">
-                Penawaran demonstrasi akan tercatat setelah akses peserta disetujui.
+              <p className="text-sm font-semibold text-[#111519]">No bids recorded yet</p>
+              <p className="mt-1.5 text-xs text-[#4E565E]">
+                Demonstration bids will appear here in server-recorded order once submitted.
               </p>
             </motion.div>
           ) : (
-            <motion.div key="bids" className="divide-y divide-[#eeede8]">
-              {bids.map((bid, index) => (
-                <motion.div
-                  key={bid.id}
-                  layout={!reduceMotion}
-                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  transition={{
-                    duration: 0.2,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={`flex items-center justify-between gap-4 px-6 py-5 ${customerId && bid.bidder_id === customerId ? "bg-[#f7f2e6]" : ""}`}
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#f4f2ed] text-[10px] text-[#9b8252]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-xs font-medium">
-                        {bid.bidder_display_name}
-                      </p>
-                      <p className="mt-1 text-[9px] text-[#999a94]">
-                        {formatDate(bid.created_at)}
+            <motion.div key="bids" className="divide-y divide-[#111519]/10">
+              {bids.map((bid, index) => {
+                const isOwn = Boolean(customerId && bid.bidder_id === customerId);
+                return (
+                  <motion.div
+                    key={bid.id}
+                    layout={!reduceMotion}
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                    className={`flex items-center justify-between gap-4 px-6 py-4 ${
+                      isOwn ? "bg-[#1C3D6E]/6" : ""
+                    }`}
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="pc-mono flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-[#E6E4DD] text-xs font-semibold text-[#111519]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-[#111519]">
+                          {bid.bidder_display_name}
+                          {isOwn ? " (You)" : ""}
+                        </p>
+                        <p className="pc-numeric mt-0.5 text-xs text-[#4E565E]">
+                          {formatDate(bid.created_at)}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      {index === 0 && (
+                        <span className="mb-1 inline-block rounded-[2px] bg-[#1E6B4B]/12 px-2 py-0.5 text-[11px] font-semibold text-[#1E6B4B]">
+                          Highest bid
+                        </span>
+                      )}
+                      <p className="pc-numeric text-sm font-bold text-[#111519]">
+                        {formatRupiah(Number(bid.amount))}
                       </p>
                     </div>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    {index === 0 && (
-                      <p className="mb-1 text-[8px] tracking-widest text-[#9b8252]">
-                        PENAWARAN TERTINGGI
-                      </p>
-                    )}
-                    <p className="text-sm font-medium tabular-nums">
-                      {formatRupiah(Number(bid.amount))}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                );
+              })}
             </motion.div>
           )}
         </AnimatePresence>

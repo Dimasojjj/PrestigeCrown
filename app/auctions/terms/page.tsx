@@ -1,127 +1,100 @@
 import Link from "next/link";
 import SiteHeader from "../../components/SiteHeader";
+import SiteFooter from "../../components/SiteFooter";
 
 const sections = [
   {
     number: "01",
-    title: "Pendaftaran dan kelayakan peserta",
+    title: "Participant registration & eligibility",
     body: [
-      "Peserta wajib memiliki akun PRESTIGE CROWN dan melengkapi informasi pendaftaran yang diminta. Setiap peserta bertanggung jawab atas keakuratan informasi yang disampaikan.",
-      "Penyelenggara berhak melakukan verifikasi kelayakan, meminta klarifikasi, serta menyetujui atau menolak pendaftaran berdasarkan persyaratan yang berlaku. Akses penawaran hanya diberikan kepada peserta yang telah memperoleh persetujuan.",
+      "Participants must hold a Prestige Crown account and complete the demonstration registration form. Each participant is responsible for the accuracy of their submitted display details.",
+      "Showroom administrators review eligibility requests and may approve, request revision, or suspend auction access. Bidding controls are enabled only for approved participant accounts.",
     ],
   },
   {
     number: "02",
-    title: "Informasi lot dan kondisi kendaraan",
+    title: "Lot disclosures & vehicle condition",
     body: [
-      "Informasi setiap lot dapat mencakup merek, model, tahun, jarak tempuh, transmisi, spesifikasi, foto, riwayat, serta keterangan kondisi kendaraan.",
-      "Peserta wajib menelaah deskripsi, foto, catatan inspeksi, kelengkapan dokumen, dan pengungkapan kondisi sebelum mengajukan penawaran. Kendaraan ditawarkan berdasarkan kondisi dan keterangan yang dicantumkan pada lot. Visualisasi 3D, apabila tersedia, merupakan referensi tampilan dan bukan pengganti pemeriksaan kendaraan.",
-      "Peserta disarankan melakukan pemeriksaan langsung atau meminta klarifikasi melalui Concierge sebelum sesi penawaran dimulai.",
+      "Each lot lists recorded marque, model, year, mileage, transmission, specifications, photographs, and condition notes.",
+      "Participants should review all photographs and disclosures before placing a bid. Where an illustrative 3D model is provided, it serves as a visual reference only and does not replace physical inspection.",
     ],
   },
   {
     number: "03",
-    title: "Harga awal, kenaikan, dan harga cadangan",
+    title: "Starting bid, increments & reserve",
     body: [
-      "Setiap lot menampilkan harga awal, kenaikan minimum, jadwal sesi, serta harga cadangan apabila ditetapkan. Nilai penawaran harus memenuhi batas minimum yang ditampilkan pada ruang lelang.",
-      "Penawaran berikutnya wajib mengikuti kelipatan kenaikan yang berlaku. Sistem dapat menolak penawaran yang berada di bawah batas minimum, tidak sesuai kelipatan, atau diterima setelah sesi berakhir.",
-      "Apabila harga cadangan belum tercapai, penawaran tertinggi tidak otomatis menetapkan penjualan kendaraan.",
+      "Every lot displays its starting bid, minimum bid increment, and session schedule. Bids must meet or exceed the displayed minimum next bid.",
+      "Subsequent bids must follow the stated increment. The server rejects bids below the minimum or received after the session end timestamp.",
     ],
   },
   {
     number: "04",
-    title: "Penyampaian dan pencatatan penawaran",
+    title: "Server-recorded bid order",
     body: [
-      "Penawaran disampaikan melalui ruang lelang pada lot terkait. Peserta dapat memasukkan nilai penawaran atau menggunakan fitur Quick Bid sesuai kenaikan minimum yang tersedia.",
-      "Waktu penerimaan yang tercatat pada server menjadi acuan urutan penawaran. Jam pada perangkat peserta tidak digunakan sebagai dasar penentuan urutan.",
-      "Peserta bertanggung jawab memeriksa kembali nominal sebelum mengirimkan penawaran. Riwayat penawaran menampilkan nama tampilan peserta, nilai, dan waktu pencatatan.",
+      "All bids are submitted through the lot's live room and ordered strictly by server receipt timestamp, not local device clocks.",
+      "Bid history displays the participant's display name, bid amount, and recorded timestamp.",
     ],
   },
   {
     number: "05",
-    title: "Penutupan sesi dan penetapan hasil",
+    title: "Session closing & outcome review",
     body: [
-      "Sesi lelang ditutup berdasarkan jadwal yang tercantum pada lot dan status waktu yang dicatat sistem. Penawaran yang diterima setelah batas waktu tidak termasuk dalam urutan penawaran.",
-      "Penawaran tertinggi menjadi dasar evaluasi hasil sepanjang memenuhi harga cadangan dan persyaratan lelang. Penetapan pemenang dapat melalui pemeriksaan administratif sebelum hasil dinyatakan final.",
-      "Hasil sesi dapat berupa pemenang ditetapkan, harga cadangan belum tercapai, atau tidak terdapat penawaran yang memenuhi ketentuan.",
+      "Sessions close according to the scheduled end time. Outcomes may be marked as winner confirmed, reserve not met, or no qualifying bids.",
+      "Administrative review is performed before finalizing any post-auction status.",
     ],
   },
   {
     number: "06",
-    title: "Administrasi pemenang dan penyelesaian",
+    title: "Demonstration-only financial boundary",
     body: [
-      "Peserta yang ditetapkan sebagai pemenang akan menerima informasi tindak lanjut melalui kanal komunikasi resmi PRESTIGE CROWN. Informasi tersebut dapat mencakup dokumen administrasi, jadwal penyelesaian, dan persiapan serah terima.",
-      "Ketentuan pembayaran, batas waktu, biaya yang berlaku, serta mekanisme penyelesaian wajib mengikuti instruksi tertulis resmi penyelenggara untuk lot terkait. Peserta harus memastikan keaslian instruksi dan tidak mengirimkan dana ke rekening pribadi atau tujuan yang tidak terverifikasi.",
-      "Pencatatan penawaran pada situs ini merupakan catatan aktivitas. Kewajiban jual beli dan penyelesaian transaksi hanya timbul setelah konfirmasi resmi serta dokumen transaksi yang sah dari penyelenggara.",
-    ],
-  },
-  {
-    number: "07",
-    title: "Jaminan peserta dan pengembalian",
-    body: [
-      "Apabila suatu lot mensyaratkan jaminan partisipasi, besaran, tenggat, ketentuan penggunaan, dan mekanisme pengembaliannya wajib diinformasikan secara tertulis oleh penyelenggara sebelum peserta mengikuti sesi.",
-      "Ketentuan pengembalian bagi peserta yang tidak ditetapkan sebagai pemenang, pembatalan sesi, atau kondisi khusus mengikuti kebijakan tertulis untuk lot terkait. Status administrasi yang tampil pada akun bukan bukti penerimaan atau pengembalian dana.",
-    ],
-  },
-  {
-    number: "08",
-    title: "Gangguan sistem, pembatalan, dan pengaduan",
-    body: [
-      "Apabila terjadi gangguan teknis, perbedaan informasi, atau dugaan ketidaksesuaian pencatatan, peserta dapat menghubungi Concierge dengan menyertakan nomor lot dan kronologi kejadian.",
-      "Penyelenggara dapat menunda, membatalkan, atau mengoreksi sesi apabila ditemukan gangguan sistem, kesalahan data material, pelanggaran ketentuan, atau keadaan lain yang memengaruhi keabsahan proses. Setiap keputusan dan tindak lanjut disampaikan melalui kanal resmi.",
+      "All deposit, settlement, and refund screens on this prototype are demonstration status records only. No real money is collected, held, transferred, or refunded through this website.",
+      "Never enter real bank account numbers, payment card credentials, or government identity documents on any form.",
     ],
   },
 ];
 
 export default function AuctionTermsPage() {
   return (
-    <main className="min-h-screen bg-[#f4f2ec] text-[#17191b]">
+    <main className="min-h-screen bg-[#F4F3EE] text-[#111519]">
       <SiteHeader />
 
-      <section className="bg-[#111416] px-5 pb-12 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14">
-        <div className="mx-auto max-w-[1120px]">
-          <p className="text-[9px] font-semibold tracking-[.24em] text-[#d7b76a]">
-            PRESTIGE CROWN / AUCTION INFORMATION
-          </p>
-          <h1 className="mt-5 max-w-3xl text-[clamp(2.1rem,5.5vw,4.6rem)] font-light leading-[1.02] tracking-[-.05em]">
-            Syarat, ketentuan
-            <span className="block text-[#d7b76a]">dan tata cara lelang.</span>
+      <section className="pc-dark-surface px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:px-10">
+        <div className="mx-auto max-w-[1160px]">
+          <span className="inline-block rounded-[2px] bg-[#B92B27] px-2.5 py-1 text-xs font-semibold text-[#F7F7F4]">
+            Demonstration Prototype Terms
+          </span>
+          <h1 className="pc-display mt-4 max-w-3xl text-3xl font-bold text-[#F7F7F4] sm:text-5xl">
+            Auction Terms &amp; Procedures
           </h1>
-          <p className="mt-5 max-w-2xl text-xs leading-6 text-white/60 sm:text-sm sm:leading-7">
-            Panduan pendaftaran peserta, pemeriksaan lot, tata cara penawaran,
-            penetapan hasil, serta administrasi setelah sesi lelang.
+          <p className="mt-4 max-w-2xl text-base leading-7 text-[#B5BEC7]">
+            Plain-language guide to participant eligibility, lot disclosures, bid increments,
+            server-recorded bid order, and demonstration-only boundaries.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/auctions"
-              className="inline-flex min-h-11 items-center justify-center border border-[#d7b76a]/70 px-5 py-3 text-[9px] font-semibold tracking-[.15em] text-[#e8d6ac] transition hover:bg-[#d7b76a] hover:text-[#17191b]"
-            >
-              KEMBALI KE LELANG
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/auctions" className="pc-btn pc-btn-signal">
+              Back to Auctions
             </Link>
-            <Link
-              href="/account/concierge"
-              className="inline-flex min-h-11 items-center justify-center border border-white/20 px-5 py-3 text-[9px] font-semibold tracking-[.15em] text-white/75 transition hover:border-white/50 hover:text-white"
-            >
-              HUBUNGI CONCIERGE
+            <Link href="/contact" className="pc-btn pc-btn-outline-dark">
+              Contact Concierge
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
-        <div className="mx-auto grid max-w-[1120px] gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-14">
-          <aside className="h-fit border-y border-[#d8d5cc] py-5 lg:sticky lg:top-28 lg:border-y-0 lg:border-r lg:pr-7">
-            <p className="text-[9px] font-semibold tracking-[.2em] text-[#9b8252]">
-              DAFTAR KETENTUAN
-            </p>
-            <ol className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-1">
+      <section className="px-4 py-12 sm:px-6 lg:px-10">
+        <div className="mx-auto grid max-w-[1160px] gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
+          <aside className="h-fit rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-5 lg:sticky lg:top-24">
+            <h2 className="text-xs font-semibold text-[#1C3D6E]">Sections</h2>
+            <ol className="mt-3 space-y-2 text-sm">
               {sections.map((section) => (
                 <li key={section.number}>
                   <a
-                    href={`#auction-term-${section.number}`}
-                    className="flex min-h-9 items-center gap-2 text-[10px] leading-4 text-[#777873] transition hover:text-[#806a3d]"
+                    href={`#term-${section.number}`}
+                    className="flex items-baseline gap-2.5 py-1 text-[#4E565E] hover:text-[#1C3D6E]"
                   >
-                    <span className="text-[9px] text-[#a18a5c]">{section.number}</span>
+                    <span className="pc-mono text-xs font-semibold text-[#1C3D6E]">
+                      {section.number}
+                    </span>
                     <span>{section.title}</span>
                   </a>
                 </li>
@@ -129,63 +102,31 @@ export default function AuctionTermsPage() {
             </ol>
           </aside>
 
-          <div className="min-w-0">
-            <div className="mb-7 border-l-2 border-[#b49a62] bg-[#ebe7dc] px-4 py-4 sm:px-5">
-              <p className="text-[9px] font-semibold tracking-[.18em] text-[#806a3d]">
-                INFORMASI PENYELENGGARAAN
-              </p>
-              <p className="mt-2 text-xs leading-6 text-[#686861]">
-                Ketentuan khusus setiap lot, termasuk persyaratan administrasi,
-                jaminan partisipasi, jadwal, dan penyelesaian, mengikuti
-                pemberitahuan tertulis resmi dari penyelenggara. Pencatatan
-                aktivitas pada situs ini tidak dengan sendirinya menjadi bukti
-                pembayaran, pengembalian dana, atau perjanjian jual beli.
-              </p>
-            </div>
-
-            <div className="divide-y divide-[#d8d5cc] border-y border-[#d8d5cc]">
-              {sections.map((section) => (
-                <article
-                  id={`auction-term-${section.number}`}
-                  key={section.number}
-                  className="scroll-mt-28 py-6 sm:py-8"
-                >
-                  <div className="grid gap-3 sm:grid-cols-[52px_minmax(0,1fr)] sm:gap-5">
-                    <p className="text-[10px] font-semibold tracking-[.16em] text-[#a18a5c]">
-                      {section.number}
-                    </p>
-                    <div>
-                      <h2 className="text-xl font-light tracking-[-.035em] sm:text-2xl">
-                        {section.title}
-                      </h2>
-                      <div className="mt-3 space-y-3">
-                        {section.body.map((paragraph) => (
-                          <p
-                            key={paragraph}
-                            className="max-w-3xl text-xs leading-6 text-[#6f706b] sm:text-[13px] sm:leading-7"
-                          >
-                            {paragraph}
-                          </p>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            <p className="mt-6 text-[10px] leading-5 text-[#92918a]">
-              PRESTIGE CROWN · Ketentuan umum lelang kendaraan
-            </p>
+          <div className="space-y-6">
+            {sections.map((section) => (
+              <article
+                key={section.number}
+                id={`term-${section.number}`}
+                className="rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-6 sm:p-8"
+              >
+                <p className="pc-mono text-xs font-semibold text-[#1C3D6E]">
+                  Section {section.number}
+                </p>
+                <h2 className="pc-display mt-2 text-2xl font-bold text-[#111519]">
+                  {section.title}
+                </h2>
+                <div className="mt-4 space-y-3 text-base leading-7 text-[#4E565E]">
+                  {section.body.map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
-      <footer className="bg-[#111416] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
-        <div className="mx-auto flex max-w-[1120px] flex-col gap-3 text-[9px] tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 PRESTIGE CROWN</span>
-          <span>DRIVE YOUR PRESTIGE.</span>
-        </div>
-      </footer>
+
+      <SiteFooter />
     </main>
   );
 }

@@ -1,29 +1,36 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Archivo, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "./components/MotionProvider";
 
-const displayFont = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const interfaceFont = Manrope({
-  variable: "--font-manrope",
+const displayFont = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
+const interfaceFont = Hanken_Grotesk({
+  variable: "--font-hanken",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const monoFont = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "PRESTIGE CROWN | Curated Vehicle Collection",
+    default: "PRESTIGE CROWN | Curated Automotive Showroom",
     template: "%s | PRESTIGE CROWN",
   },
   description:
-    "DRIVE YOUR PRESTIGE. Discover a considered automotive collection, personal concierge services, and a more thoughtful way to find your next vehicle.",
+    "Explore a curated collection of pre-owned collector and performance vehicles, documented specifications, transparent demonstration auctions, and personal concierge support.",
   applicationName: "PRESTIGE CROWN",
   other: {
     "page-type": "product",
@@ -39,9 +46,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="id"
+      lang="en"
       data-type="product"
-      className={`${displayFont.variable} ${interfaceFont.variable} h-full antialiased`}
+      className={`${displayFont.variable} ${interfaceFont.variable} ${monoFont.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <MotionProvider>{children}</MotionProvider>

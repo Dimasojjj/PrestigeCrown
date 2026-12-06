@@ -1,11 +1,10 @@
 import InteriorPage from "../components/InteriorPage";
 
-export default function Page() {
+export default function ContactPage() {
   return (
     <InteriorPage
-      eyebrow="CONNECT WITH PRESTIGE"
-      title="LET'S START A CONVERSATION."
-      description="Talk with the Prestige Crown team about vehicle availability, pricing, or arranging a visit and test drive."
+      title="Start a conversation with our showroom"
+      description="Talk with the Prestige Crown concierge team about vehicle availability, recorded specifications, or arranging a private showroom viewing."
       current="CONTACT"
     />
   );

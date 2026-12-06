@@ -314,7 +314,7 @@ export default function ThreeDScenePage() {
         <div className="hidden items-center gap-8 text-[8px] tracking-[.2em] text-white/55 md:flex">
           <a href="#experience-story" className="transition hover:text-[#d7b76a]">THE EXPERIENCE</a>
           <a href="/shop" className="transition hover:text-[#d7b76a]">COLLECTION</a>
-          <a href="/concierge" className="transition hover:text-[#d7b76a]">CONCIERGE</a>
+          <a href="/contact" className="transition hover:text-[#82AEEB]">CONCIERGE</a>
         </div>
         <a href="/shop" className="border border-white/20 px-4 py-2.5 text-[8px] tracking-[.18em] transition hover:border-[#d7b76a] hover:text-[#d7b76a]">DISCOVER CARS ↗</a>
       </header>
@@ -370,7 +370,7 @@ export default function ThreeDScenePage() {
       <footer className="flex flex-col gap-5 px-5 py-8 text-[8px] tracking-[.18em] text-white/35 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
         <a href="/" className="font-semibold tracking-[.25em] text-[#d7b76a]">PRESTIGE CROWN</a>
         <span>DRIVE YOUR PRESTIGE</span>
-        <div className="flex gap-6"><a href="/shop" className="transition hover:text-white">COLLECTION</a><a href="/concierge" className="transition hover:text-white">CONCIERGE</a><a href="/account" className="transition hover:text-white">ACCOUNT</a></div>
+        <div className="flex gap-6"><a href="/shop" className="transition hover:text-white">COLLECTION</a><a href="/contact" className="transition hover:text-white">CONCIERGE</a><a href="/account" className="transition hover:text-white">ACCOUNT</a></div>
       </footer>
       <style jsx>{`
         @media (prefers-reduced-motion: no-preference) {

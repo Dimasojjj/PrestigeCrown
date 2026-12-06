@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 
 type VerificationMode = "initial" | "revision" | "resubmission";
 
@@ -11,25 +12,24 @@ type Props = {
 
 const CONTENT = {
   initial: {
-    eyebrow: "PARTICIPANT ENROLLMENT",
     title: "Auction Participant Registration",
-    description: "Lengkapi data peserta dan unggah dokumen untuk pemeriksaan administrator.",
-    button: "SUBMIT REGISTRATION",
-    loading: "SUBMITTING...",
+    description:
+      "Submit demonstration participant details for administrator review. Do not enter real government IDs, NPWP, or sensitive identity documents.",
+    button: "Submit registration",
+    loading: "Submitting...",
   },
   revision: {
-    eyebrow: "REGISTRATION REVISION",
     title: "Update Participant Details",
-    description: "Perbarui data dan dokumen sesuai catatan administrator.",
-    button: "SUBMIT REVISION",
-    loading: "SUBMITTING REVISION...",
+    description:
+      "Update your demonstration participant details according to administrator notes.",
+    button: "Submit revision",
+    loading: "Submitting revision...",
   },
   resubmission: {
-    eyebrow: "NEW APPLICATION",
     title: "Submit a New Application",
-    description: "Periksa kembali seluruh informasi sebelum mengirim pendaftaran.",
-    button: "SUBMIT NEW APPLICATION",
-    loading: "SUBMITTING...",
+    description: "Review your demonstration participant details before resubmitting.",
+    button: "Submit new application",
+    loading: "Submitting...",
   },
 } as const;
 
@@ -52,7 +52,7 @@ export default function AuctionVerificationForm({
 
   const content = CONTENT[mode];
   const inputClass =
-    "w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-[#c6a56b]";
+    "mt-1.5 min-h-11 w-full rounded-[2px] border border-[#111519]/25 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#1C3D6E]";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,12 +67,12 @@ export default function AuctionVerificationForm({
     );
 
     if (!birthDate || Number.isNaN(birthDate.getTime()) || birthDate > eighteenthBirthdayCutoff) {
-      setError("Peserta lelang wajib berusia minimal 18 tahun pada tanggal pendaftaran.");
+      setError("Participants must be at least 18 years old.");
       return;
     }
 
     if (!identityDocument || !profileDocument) {
-      setError("Unggah kedua dokumen peserta sebelum mengirim pendaftaran.");
+      setError("Please attach both sample demonstration files before submitting.");
       return;
     }
 
@@ -96,129 +96,205 @@ export default function AuctionVerificationForm({
         body: payload,
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Pengajuan gagal dikirim.");
-      setMessage(result.message || "Pendaftaran berhasil dikirim.");
+      if (!response.ok) throw new Error(result.error || "Unable to submit registration.");
+      setMessage(result.message || "Registration submitted for administrator review.");
       setSubmitted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan saat mengirim pengajuan.");
+      setError(err instanceof Error ? err.message : "An error occurred while submitting.");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <section className="w-full rounded-2xl border border-white/10 bg-[#111] p-5 text-white sm:p-8">
-      <div className="mb-7">
-        <p className="text-xs tracking-[0.3em] text-[#c6a56b]">PRESTIGE CROWN</p>
-        <p className="mt-3 text-[10px] tracking-[0.25em] text-[#c6a56b]">{content.eyebrow}</p>
-        <h2 className="mt-3 text-2xl font-semibold">{content.title}</h2>
-        <p className="mt-2 text-sm leading-6 text-white/50">{content.description}</p>
+    <section className="w-full rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-6 text-[#111519] sm:p-8">
+      <div className="mb-6 border-b border-[#111519]/12 pb-5">
+        <span className="inline-block rounded-[2px] bg-[#B92B27] px-2.5 py-1 text-xs font-semibold text-[#F7F7F4]">
+          Demonstration Only
+        </span>
+        <h2 className="pc-display mt-3 text-2xl font-bold text-[#111519]">{content.title}</h2>
+        <p className="mt-2 text-sm leading-6 text-[#4E565E]">{content.description}</p>
       </div>
 
       {submitted ? (
-        <div role="status" aria-live="polite" className="rounded-xl border border-amber-400/20 bg-amber-400/10 p-6">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#c6a56b]">PENDING ADMIN REVIEW</p>
-          <h3 className="mt-3 text-xl font-medium text-white">Pendaftaran berhasil dikirim</h3>
-          <p className="mt-3 text-sm leading-6 text-white/60">{message}</p>
-          <p className="mt-4 text-xs leading-5 text-white/40">Status pendaftaran dapat diperiksa kembali pada halaman registrasi.</p>
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-[4px] border border-[#1E6B4B]/30 bg-[#1E6B4B]/10 p-6"
+        >
+          <p className="text-xs font-semibold text-[#1E6B4B]">Pending Admin Review</p>
+          <h3 className="pc-display mt-2 text-xl font-bold text-[#111519]">
+            Registration submitted
+          </h3>
+          <p className="mt-2 text-sm text-[#4E565E]">{message}</p>
+          <Link href="/auctions" className="pc-btn pc-btn-cobalt mt-5">
+            Return to Auctions
+          </Link>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label htmlFor="auctionDisplayName" className="mb-2 block text-sm text-white/70">Nama tampilan peserta</label>
-              <input id="auctionDisplayName" name="displayName" type="text" required minLength={2} maxLength={40} autoComplete="off" value={displayName} onChange={(e) => setDisplayName(e.target.value)} className={inputClass} placeholder="Contoh: CrownCollector01" />
-              <p className="mt-2 text-xs text-white/40">Nama ini akan terlihat oleh peserta lain di ruang dan riwayat penawaran.</p>
+              <label htmlFor="auctionDisplayName" className="block text-xs font-semibold text-[#111519]">
+                Public display name *
+              </label>
+              <input
+                id="auctionDisplayName"
+                name="displayName"
+                type="text"
+                required
+                minLength={2}
+                maxLength={40}
+                autoComplete="off"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                className={inputClass}
+                placeholder="e.g. Collector01"
+              />
+              <p className="mt-1 text-xs text-[#4E565E]">
+                Visible to other participants in the auction room and bid history.
+              </p>
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="legalName" className="mb-2 block text-sm text-white/70">Nama lengkap peserta</label>
-              <input id="legalName" name="legalName" type="text" required minLength={2} maxLength={80} autoComplete="off" value={legalName} onChange={(e) => setLegalName(e.target.value)} className={inputClass} placeholder="Masukkan nama sesuai dokumen pendaftaran" />
+              <label htmlFor="legalName" className="block text-xs font-semibold text-[#111519]">
+                Participant name (demo) *
+              </label>
+              <input
+                id="legalName"
+                name="legalName"
+                type="text"
+                required
+                minLength={2}
+                maxLength={80}
+                autoComplete="off"
+                value={legalName}
+                onChange={(e) => setLegalName(e.target.value)}
+                className={inputClass}
+                placeholder="Enter a demo participant name"
+              />
             </div>
 
             <div>
-              <label htmlFor="dateOfBirth" className="mb-2 block text-sm text-white/70">Tanggal lahir</label>
-              <input id="dateOfBirth" name="dateOfBirth" type="date" required value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} className={inputClass} autoComplete="off" />
-              <p className="mt-2 text-xs text-white/40">Peserta wajib berusia minimal 18 tahun pada tanggal pengajuan.</p>
+              <label htmlFor="dateOfBirth" className="block text-xs font-semibold text-[#111519]">
+                Date of birth *
+              </label>
+              <input
+                id="dateOfBirth"
+                name="dateOfBirth"
+                type="date"
+                required
+                value={dateOfBirth}
+                onChange={(e) => setDateOfBirth(e.target.value)}
+                className={inputClass}
+                autoComplete="off"
+              />
             </div>
 
             <div>
-              <label htmlFor="identityReference" className="mb-2 block text-sm text-white/70">Nomor referensi peserta (16 digit)</label>
-              <input id="identityReference" name="identityReference" type="text" inputMode="numeric" pattern="[0-9]{16}" minLength={16} maxLength={16} required autoComplete="off" value={identityReference} onChange={(e) => setIdentityReference(e.target.value.replace(/\D/g, "").slice(0, 16))} className={inputClass} placeholder="0000000000000000" />
-              <p className="mt-2 text-xs text-white/40">Masukkan nomor referensi peserta yang tercantum pada dokumen pendaftaran.</p>
+              <label htmlFor="identityReference" className="block text-xs font-semibold text-[#111519]">
+                Demo reference code (16 digits) *
+              </label>
+              <input
+                id="identityReference"
+                name="identityReference"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]{16}"
+                minLength={16}
+                maxLength={16}
+                required
+                autoComplete="off"
+                value={identityReference}
+                onChange={(e) => setIdentityReference(e.target.value.replace(/\D/g, "").slice(0, 16))}
+                className={`pc-mono ${inputClass}`}
+                placeholder="0000000000000001"
+              />
+              <p className="mt-1 text-xs text-[#4E565E]">
+                Use a 16-digit placeholder only. Never enter a real ID or NPWP.
+              </p>
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="address" className="mb-2 block text-sm text-white/70">Alamat peserta</label>
-              <textarea id="address" name="address" required minLength={5} maxLength={200} rows={3} autoComplete="off" value={address} onChange={(e) => setAddress(e.target.value)} className={inputClass} placeholder="Masukkan alamat sesuai data pendaftaran" />
+              <label htmlFor="address" className="block text-xs font-semibold text-[#111519]">
+                City / District (demo) *
+              </label>
+              <textarea
+                id="address"
+                name="address"
+                required
+                minLength={5}
+                maxLength={200}
+                rows={2}
+                autoComplete="off"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                className="mt-1.5 w-full rounded-[2px] border border-[#111519]/25 bg-[#FAF9F6] px-3.5 py-2.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
+                placeholder="Enter a sample city or district"
+              />
             </div>
           </div>
 
-          <div className="space-y-5 rounded-xl border border-white/10 bg-white/[0.025] p-4 sm:p-5">
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-              <div>
-                <p className="text-[10px] font-semibold tracking-[0.24em] text-[#c6a56b]">DOCUMENT CENTER</p>
-                <h3 className="mt-2 text-base font-medium text-white">Kelengkapan Berkas</h3>
-                <p className="mt-1 text-xs text-white/40">Pilih berkas untuk melengkapi pendaftaran peserta.</p>
-              </div>
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#c6a56b]/25 bg-[#c6a56b]/10 text-[#c6a56b]">
-                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true"><path d="M7 3.75h7l4.25 4.5v12A.75.75 0 0 1 17.5 21h-10a.75.75 0 0 1-.75-.75v-16A.5.5 0 0 1 7 3.75Z" stroke="currentColor" strokeWidth="1.4"/><path d="M14 4v4h4M9 13h6M9 16.5h6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>
-              </div>
-            </div>
-
+          <div className="space-y-4 rounded-[4px] border border-[#111519]/15 bg-[#F4F3EE] p-4 sm:p-5">
+            <p className="text-xs font-semibold text-[#1C3D6E]">
+              Sample Attachments (Placeholder files only — never upload real IDs)
+            </p>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-lg border border-white/10 bg-[#090909]/60 p-4 transition hover:border-[#c6a56b]/40">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-medium text-white">Dokumen peserta</p>
-                    <p className="mt-1 text-[11px] text-white/40">JPG, PNG, WEBP, PDF</p>
-                  </div>
-                  <span className="rounded-full border border-white/10 px-2 py-1 text-[9px] tracking-wider text-white/45">WAJIB</span>
-                </div>
-                <label htmlFor="identityDocument" className="mt-4 flex min-h-[112px] cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-white/15 bg-white/[0.025] px-3 py-4 text-center transition hover:border-[#c6a56b]/60 hover:bg-[#c6a56b]/[0.06]">
-                  <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-[#c6a56b]" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  <span className="mt-2 text-xs font-medium text-white/80">Pilih dokumen</span>
-                  <span className="mt-1 text-[10px] text-white/35">Maksimal 5 MB</span>
-                </label>
-                <input id="identityDocument" type="file" required accept=".jpg,.jpeg,.png,.webp,.pdf" onChange={(e) => setIdentityDocument(e.target.files?.[0] ?? null)} className="sr-only" />
-                <div className="mt-3 flex min-h-8 items-center gap-2 text-[11px]">
-                  <span className={identityDocument ? "text-emerald-400" : "text-white/30"}>{identityDocument ? "✓" : "○"}</span>
-                  <span className={identityDocument ? "min-w-0 flex-1 truncate text-white/75" : "text-white/35"}>{identityDocument ? identityDocument.name : "Belum ada berkas dipilih"}</span>
-                  {identityDocument && <button type="button" onClick={() => setIdentityDocument(null)} className="shrink-0 text-white/75 transition hover:text-red-300">Hapus</button>}
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-white/10 bg-[#090909]/60 p-4 transition hover:border-[#c6a56b]/40">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-medium text-white">Foto peserta</p>
-                    <p className="mt-1 text-[11px] text-white/40">JPG, PNG, WEBP</p>
-                  </div>
-                  <span className="rounded-full border border-white/10 px-2 py-1 text-[9px] tracking-wider text-white/45">WAJIB</span>
-                </div>
-                <label htmlFor="profileDocument" className="mt-4 flex min-h-[112px] cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-white/15 bg-white/[0.025] px-3 py-4 text-center transition hover:border-[#c6a56b]/60 hover:bg-[#c6a56b]/[0.06]">
-                  <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6 text-[#c6a56b]" aria-hidden="true"><path d="M12 12a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM5 19c.7-2.7 3.1-4.25 7-4.25S18.3 16.3 19 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/><path d="M4 4h2M18 4h2M4 20h2M18 20h2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
-                  <span className="mt-2 text-xs font-medium text-white/80">Pilih foto</span>
-                  <span className="mt-1 text-[10px] text-white/35">Maksimal 5 MB</span>
-                </label>
-                <input id="profileDocument" type="file" required accept=".jpg,.jpeg,.png,.webp" onChange={(e) => setProfileDocument(e.target.files?.[0] ?? null)} className="sr-only" />
-                <div className="mt-3 flex min-h-8 items-center gap-2 text-[11px]">
-                  <span className={profileDocument ? "text-emerald-400" : "text-white/30"}>{profileDocument ? "✓" : "○"}</span>
-                  <span className={profileDocument ? "min-w-0 flex-1 truncate text-white/75" : "text-white/35"}>{profileDocument ? profileDocument.name : "Belum ada berkas dipilih"}</span>
-                  {profileDocument && <button type="button" onClick={() => setProfileDocument(null)} className="shrink-0 text-white/75 transition hover:text-red-300">Hapus</button>}
-                </div>
-              </div>
+              <label className="block">
+                <span className="text-xs font-medium text-[#111519]">
+                  Sample reference image (JPG/PNG/PDF) *
+                </span>
+                <input
+                  type="file"
+                  required
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
+                  onChange={(e) => setIdentityDocument(e.target.files?.[0] ?? null)}
+                  className="mt-1.5 block w-full text-xs text-[#4E565E]"
+                />
+              </label>
+              <label className="block">
+                <span className="text-xs font-medium text-[#111519]">
+                  Sample avatar image (JPG/PNG) *
+                </span>
+                <input
+                  type="file"
+                  required
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => setProfileDocument(e.target.files?.[0] ?? null)}
+                  className="mt-1.5 block w-full text-xs text-[#4E565E]"
+                />
+              </label>
             </div>
           </div>
 
-          <label className="flex items-start gap-3 text-sm leading-6 text-white/60">
-            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required className="mt-1 accent-[#c6a56b]" />
-            <span>Saya menyatakan bahwa seluruh data dan berkas yang dikirim disiapkan khusus untuk kebutuhan PRESTIGE CROWN, tidak memuat dokumen identitas pribadi asli milik saya atau orang lain, dan menyetujui pemeriksaan oleh Admin.</span>
+          <label className="flex items-start gap-3 text-xs leading-5 text-[#4E565E]">
+            <input
+              type="checkbox"
+              required
+              checked={consent}
+              onChange={(e) => setConsent(e.target.checked)}
+              className="mt-1 h-4 w-4 shrink-0"
+            />
+            <span>
+              I understand this is a demonstration prototype, have read the{" "}
+              <Link href="/auctions/terms" className="font-semibold text-[#1C3D6E] underline">
+                Auction Terms &amp; Procedures
+              </Link>
+              , and have not uploaded real government IDs or financial credentials.
+            </span>
           </label>
 
-          {error && <p role="alert" className="rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
+          {error && (
+            <p role="alert" className="rounded-[2px] bg-[#B42824]/10 px-4 py-3 text-sm text-[#B42824]">
+              {error}
+            </p>
+          )}
 
-          <button type="submit" disabled={loading || !consent} className="w-full rounded-lg bg-[#c6a56b] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#d8bd8e] disabled:cursor-not-allowed disabled:opacity-50">
+          <button
+            type="submit"
+            disabled={loading}
+            className="pc-btn pc-btn-signal w-full disabled:opacity-60"
+          >
             {loading ? content.loading : content.button}
           </button>
         </form>

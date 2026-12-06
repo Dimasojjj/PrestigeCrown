@@ -1,330 +1,233 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
 
 const journey = [
   {
     id: "discover",
-    number: "01",
+    step: "Step 1",
     title: "Discover",
-    statement: "Start with the car that speaks to you.",
+    statement: "Start with documented inventory, not guesswork.",
     description:
-      "Explore a considered collection of pre-owned vehicles. Clear photographs, useful specifications, and vehicle details help you narrow the field without the noise.",
-    detail: "THE COLLECTION",
+      "Browse our single verified showroom Collection. Real photographs, recorded mileage, transmission, and condition disclosures help you narrow your options quickly.",
+    actionLabel: "Browse Collection",
+    actionHref: "/shop",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Sports car presented in a quiet architectural setting",
+    imageAlt: "Sports car parked inside an architectural showroom",
   },
   {
     id: "curate",
-    number: "02",
-    title: "Curate",
-    statement: "Make room for the right choice.",
+    step: "Step 2",
+    title: "Shortlist & Compare",
+    statement: "Place up to three contenders side by side.",
     description:
-      "Save vehicles that interest you and compare the details that matter. Build a shortlist at your own pace, with the information kept close at hand.",
-    detail: "YOUR SHORTLIST",
+      "Save vehicles to your Wishlist and open the Compare matrix to weigh power output, odometer readings, exterior finish, and asking price without switching tabs.",
+    actionLabel: "Open Compare Matrix",
+    actionHref: "/compare",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Detailed view of a curated performance vehicle",
+    imageAlt: "Curated performance vehicle presented in profile",
   },
   {
-    id: "consider",
-    number: "03",
-    title: "Consider",
-    statement: "Look closer. Ask better questions.",
+    id: "inspect",
+    step: "Step 3",
+    title: "Inspect & Verify",
+    statement: "Examine the dossier before committing.",
     description:
-      "Review the available gallery, specifications, and disclosed condition notes. Where available, explore the optional 3D model as an additional visual reference.",
-    detail: "VEHICLE DETAILS",
+      "Review full galleries, technical specifications, and condition notes on each vehicle dossier. Where an illustrative 3D model is linked, explore angles alongside actual photos.",
+    actionLabel: "View Auction Terms",
+    actionHref: "/auctions/terms",
     image:
       "https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Close-up of automotive craftsmanship",
+    imageAlt: "Close-up of automotive bodywork and finish",
   },
   {
-    id: "connect",
-    number: "04",
-    title: "Connect",
-    statement: "A conversation, shaped around you.",
+    id: "concierge",
+    step: "Step 4",
+    title: "Concierge Consultation",
+    statement: "A direct conversation with the showroom team.",
     description:
-      "Speak with the Concierge team about availability, a private viewing, vehicle sourcing, or the details you would like clarified before your next step.",
-    detail: "PERSONAL CONCIERGE",
+      "Submit an enquiry directly from any vehicle dossier to ask about provenance, schedule a private viewing, or discuss sourcing a specific specification.",
+    actionLabel: "Contact Concierge",
+    actionHref: "/contact",
     image:
       "https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1800&q=88",
-    imageAlt: "Premium vehicle prepared for a private viewing",
+    imageAlt: "Vehicle prepared for a private viewing appointment",
   },
 ];
 
-function MotionArrow({ direction = "up-right" }: { direction?: "up-right" | "down" }) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      {direction === "down" ? (
-        <path d="M12 4v15m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      ) : (
-        <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      )}
-    </svg>
-  );
-}
+const serviceScopes = [
+  {
+    title: "Private Showroom Viewing",
+    detail:
+      "Request an unhurried appointment to inspect a specific vehicle in person via the enquiry form on its dossier page.",
+    route: "/shop",
+    cta: "Select a vehicle to book",
+  },
+  {
+    title: "Vehicle Sourcing Enquiry",
+    detail:
+      "Looking for a particular marque, model year, or trim not yet listed? Message our concierge desk with your criteria.",
+    route: "/contact",
+    cta: "Send sourcing note",
+  },
+  {
+    title: "Condition & Specification Review",
+    detail:
+      "Ask for clarification on recorded mileage, paintwork, wheel finish, or interior trim directly with our team.",
+    route: "/account/concierge",
+    cta: "Open client concierge",
+  },
+  {
+    title: "Demonstration Auction Guidance",
+    detail:
+      "Understand how lot disclosures, bid increments, and post-session statuses operate in our demonstration auction flow.",
+    route: "/auctions",
+    cta: "Explore auctions",
+  },
+];
 
 export default function ServicesPage() {
   const [activeStep, setActiveStep] = useState(0);
   const reduceMotion = useReducedMotion();
-  const journeyRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: journeyRef,
-    offset: ["start 72%", "end 62%"],
-  });
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 24,
-    mass: 0.35,
-  });
   const active = journey[activeStep];
 
   return (
-    <main className="pc-experience-page min-h-screen overflow-hidden bg-[#F3F0E8] text-[#202527]">
+    <main className="min-h-screen bg-[#F4F3EE] text-[#111519]">
       <SiteHeader />
 
-      <section className="pc-experience-opening relative flex min-h-[76svh] items-end overflow-hidden bg-[#101416] px-5 pb-14 pt-36 text-[#FCFAF5] sm:min-h-[82svh] sm:px-8 sm:pb-20 lg:px-14">
-        <div className="pc-experience-ambient" aria-hidden="true" />
-        <div className="pc-experience-opening__line" aria-hidden="true" />
-        <div className="relative z-10 mx-auto grid w-full max-w-[1320px] gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 28, clipPath: "inset(0 0 18% 0)" }}
-            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
-            transition={{ duration: reduceMotion ? 0.01 : 0.85, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <p className="mb-6 text-[10px] tracking-[.2em] text-[#C5A66A]">
-              PRESTIGE CROWN · THE EXPERIENCE
-            </p>
-            <h1 className="pc-experience-display max-w-4xl text-[clamp(3.4rem,9.5vw,9rem)] font-light leading-[.83] tracking-[-.055em]">
-              More than
-              <span className="block">the moment</span>
-              <span className="block text-[#C5A66A]">of arrival.</span>
+      <section className="pc-dark-surface px-4 pb-14 pt-28 sm:px-6 sm:pb-20 sm:pt-32 lg:px-10">
+        <div className="mx-auto grid max-w-[1440px] gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div>
+            <h1 className="pc-display max-w-4xl text-4xl font-bold text-[#F7F7F4] sm:text-6xl lg:text-[4.25rem]">
+              Showroom services built around clear information.
             </h1>
-          </motion.div>
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: reduceMotion ? 0.01 : 0.65, delay: reduceMotion ? 0 : 0.18 }}
-            className="max-w-md lg:justify-self-end lg:pb-2"
-          >
-            <p className="text-base leading-8 text-white/70 sm:text-lg">
-              Finding the right vehicle should feel considered at every step.
-              Explore at your pace, understand the details, and speak with a
-              team when you are ready.
+          </div>
+          <div className="max-w-lg lg:justify-self-end">
+            <p className="text-base leading-7 text-[#B5BEC7]">
+              Services are distinct from our vehicle inventory. Use this guide to understand how
+              private viewings, vehicle sourcing, and concierge support work at Prestige Crown.
             </p>
-            <a
-              href="#journey"
-              className="pc-experience-discover mt-8 inline-flex min-h-12 items-center gap-5 border-b border-[#C5A66A] pb-3 text-[10px] font-semibold tracking-[.16em] text-[#FCFAF5]"
-            >
-              EXPLORE THE JOURNEY
-              <motion.span
-                aria-hidden="true"
-                animate={reduceMotion ? undefined : { y: [0, 5, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              >
-                ↓
-              </motion.span>
-            </a>
-          </motion.div>
-        </div>
-        <div className="pointer-events-none absolute bottom-7 right-5 hidden text-[11px] tracking-[.2em] text-white/30 md:block lg:right-14">
-          A MORE PERSONAL WAY TO DISCOVER
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/shop" className="pc-btn pc-btn-signal">
+                Explore Collection
+              </Link>
+              <Link href="/contact" className="pc-btn pc-btn-outline-dark">
+                Contact Desk
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section
-        id="journey"
-        ref={journeyRef}
-        className="pc-experience-journey relative px-5 py-20 sm:px-8 sm:py-28 lg:px-14 lg:py-32"
-      >
-        <div className="mx-auto max-w-[1320px]">
-          <div className="grid gap-5 border-b border-[#202527]/15 pb-8 sm:grid-cols-[1fr_auto] sm:items-end sm:pb-10">
+      {/* INTERACTIVE 4-STAGE JOURNEY */}
+      <section className="px-4 py-14 sm:px-6 sm:py-20 lg:px-10" aria-label="Showroom journey stages">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#111519]/14 pb-6 md:flex-row md:items-end">
             <div>
-              <h2 className="pc-experience-display max-w-3xl text-4xl font-light leading-[.98] tracking-[-.045em] sm:text-6xl">
-                A journey with
-                <span className="block">room to explore.</span>
+              <h2 className="pc-display text-3xl font-bold text-[#111519] sm:text-4xl">
+                From first look to private viewing
               </h2>
+              <p className="mt-2 text-sm text-[#4E565E] sm:text-base">
+                Select a stage to inspect how each part of the showroom workflow supports your decision.
+              </p>
             </div>
-            <p className="max-w-sm text-sm leading-7 text-[#626B70]">
-              Four considered stages. Move through them in your own order and
-              discover the support available along the way.
-            </p>
           </div>
 
-          <div className="pc-experience-selector mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" role="tablist" aria-label="Tahapan Experience">
-            {journey.map((step, index) => (
-              <button
-                key={step.id}
-                id={`experience-tab-${step.id}`}
-                type="button"
-                role="tab"
-                aria-selected={activeStep === index}
-                aria-controls="experience-panel"
-                onClick={() => setActiveStep(index)}
-                className={`pc-experience-tab group relative min-h-[94px] overflow-hidden border p-4 text-left transition-colors duration-300 sm:min-h-[116px] sm:p-5 ${activeStep === index ? "is-active border-[#202527] bg-[#202527] text-[#FCFAF5]" : "border-[#202527]/15 bg-transparent text-[#202527] hover:border-[#C5A66A]"}`}
-              >
-                <span className={`block text-[10px] tracking-[.16em] ${activeStep === index ? "text-[#C5A66A]" : "text-[#8C6D35]"}`}>
-                  {step.number}
-                </span>
-                <span className="mt-3 block text-xl font-light tracking-[-.03em] sm:text-2xl">
-                  {step.title}
-                </span>
-                <span className={`pc-experience-tab__line absolute bottom-0 left-0 h-[2px] bg-[#C5A66A] ${activeStep === index ? "is-active" : ""}`} />
-              </button>
-            ))}
-          </div>
-
-          <div className="pc-experience-progress mt-4 h-px overflow-hidden bg-[#202527]/10" aria-hidden="true">
-            <motion.div className="h-full origin-left bg-[#C5A66A]" style={{ scaleX: progress }} />
-          </div>
-
-          <div
-            id="experience-panel"
-            role="tabpanel"
-            aria-labelledby={`experience-tab-${active.id}`}
-            tabIndex={0}
-            className="pc-experience-feature mt-8 grid overflow-hidden bg-[#171D20] text-[#FCFAF5] lg:min-h-[590px] lg:grid-cols-[1.05fr_.95fr]"
-          >
-            <div className="pc-experience-feature__image relative min-h-[300px] overflow-hidden sm:min-h-[430px] lg:min-h-full">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={active.image}
-                  src={active.image}
-                  alt={active.imageAlt}
-                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.045, filter: "blur(8px)" }}
-                  animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 0.985 }}
-                  transition={{ duration: reduceMotion ? 0.01 : 0.55, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101416]/60 via-transparent to-transparent" />
-              <span className="absolute bottom-5 left-5 text-[11px] tracking-[.2em] text-white/80 sm:bottom-7 sm:left-7">
-                {active.detail}
-              </span>
-              <span className="absolute right-5 top-5 border border-white/35 bg-[#101416]/25 px-3 py-2 text-[11px] tracking-[.16em] text-white backdrop-blur-sm">
-                {active.number} / 04
-              </span>
-            </div>
-
-            <div className="relative flex flex-col justify-between gap-12 p-7 sm:p-10 lg:p-14">
-              <div>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={active.id}
-                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18, clipPath: "inset(0 0 12% 0)" }}
-                    animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: reduceMotion ? 0.01 : 0.42, ease: [0.16, 1, 0.3, 1] }}
+          <div className="grid gap-8 lg:grid-cols-[0.42fr_0.58fr]">
+            <div className="flex flex-col gap-2" role="tablist" aria-label="Showroom service stages">
+              {journey.map((item, index) => {
+                const selected = index === activeStep;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveStep(index)}
+                    className={`flex min-h-14 flex-col rounded-[4px] border p-4 text-left transition-colors sm:p-5 ${
+                      selected
+                        ? "border-[#1C3D6E] bg-[#11161C] text-[#F7F7F4]"
+                        : "border-[#111519]/15 bg-[#FFFFFF] text-[#111519] hover:border-[#1C3D6E]/50"
+                    }`}
                   >
-                    <p className="text-[10px] tracking-[.18em] text-[#C5A66A]">{active.number} · {active.title}</p>
-                    <h3 className="pc-experience-display mt-6 max-w-xl text-4xl font-light leading-[.98] tracking-[-.045em] sm:text-5xl xl:text-6xl">
+                    <span
+                      className={`text-xs font-semibold ${
+                        selected ? "text-[#82AEEB]" : "text-[#1C3D6E]"
+                      }`}
+                    >
+                      {item.step}
+                    </span>
+                    <span className="pc-display mt-1 text-xl font-bold">{item.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="overflow-hidden rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.id}
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: reduceMotion ? 0.08 : 0.24 }}
+                >
+                  <div className="aspect-[16/9] overflow-hidden bg-[#E6E4DD]">
+                    <img
+                      src={active.image}
+                      alt={active.imageAlt}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-6 sm:p-8">
+                    <p className="text-xs font-semibold text-[#1C3D6E]">{active.step}</p>
+                    <h3 className="pc-display mt-2 text-2xl font-bold text-[#111519] sm:text-3xl">
                       {active.statement}
                     </h3>
-                    <p className="mt-6 max-w-lg text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
-                      {active.description}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                    <p className="mt-3 text-base leading-7 text-[#4E565E]">{active.description}</p>
+                    <Link href={active.actionHref} className="pc-btn pc-btn-cobalt mt-6">
+                      {active.actionLabel}
+                    </Link>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              <div className="flex items-center justify-between gap-4 border-t border-white/15 pt-5">
-                <span className="text-[11px] tracking-[.16em] text-white/40">SELECT A STAGE TO EXPLORE</span>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    aria-label="Previous step"
-                    onClick={() => setActiveStep((current) => (current + journey.length - 1) % journey.length)}
-                    className="pc-experience-arrow"
-                  >
-                    ←
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next step"
-                    onClick={() => setActiveStep((current) => (current + 1) % journey.length)}
-                    className="pc-experience-arrow"
-                  >
-                    →
-                  </button>
+      {/* DISTINCT DEALERSHIP ASSISTANCE LIST */}
+      <section className="border-t border-[#111519]/12 bg-[#E6E4DD] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          <h2 className="pc-display text-3xl font-bold text-[#111519] sm:text-4xl">
+            How our concierge assists
+          </h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {serviceScopes.map((scope) => (
+              <article
+                key={scope.title}
+                className="flex flex-col justify-between rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-6"
+              >
+                <div>
+                  <h3 className="pc-display text-xl font-bold text-[#111519]">{scope.title}</h3>
+                  <p className="mt-2.5 text-sm leading-6 text-[#4E565E]">{scope.detail}</p>
                 </div>
-              </div>
-            </div>
+                <Link href={scope.route} className="pc-text-link mt-5 w-fit">
+                  {scope.cta}
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="pc-experience-principles relative overflow-hidden bg-[#101416] px-5 py-20 text-[#FCFAF5] sm:px-8 sm:py-28 lg:px-14">
-        <div className="pc-experience-principles__orbit" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-end">
-          <div>
-            <h2 className="pc-experience-display max-w-xl text-4xl font-light leading-[.98] tracking-[-.045em] sm:text-6xl">
-              Confidence comes
-              <span className="block text-[#C5A66A]">from clarity.</span>
-            </h2>
-            <p className="mt-6 max-w-md text-sm leading-7 text-white/60">
-              We believe a good experience begins with useful information,
-              honest vehicle details, and the freedom to make a considered
-              decision.
-            </p>
-          </div>
-          <div className="grid gap-0 border-y border-white/15 sm:grid-cols-2">
-            <div className="pc-experience-principle">
-              <h3>Evidence before impression.</h3>
-              <p>Real photographs and disclosed vehicle information lead the story.</p>
-            </div>
-            <div className="pc-experience-principle">
-              <h3>Guidance without pressure.</h3>
-              <p>Explore independently, then connect with the team when it is useful.</p>
-            </div>
-            <div className="pc-experience-principle">
-              <h3>Details within reach.</h3>
-              <p>Specifications, galleries, and available 3D views support discovery.</p>
-            </div>
-            <div className="pc-experience-principle">
-              <h3>Every vehicle has its story.</h3>
-              <p>Our collection is curated with attention to condition and character.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="pc-experience-close px-5 py-20 sm:px-8 sm:py-28 lg:px-14">
-        <div className="mx-auto flex max-w-[1320px] flex-col gap-10 border-b border-[#202527]/15 pb-12 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-3xl">
-            <h2 className="pc-experience-display text-4xl font-light leading-[.98] tracking-[-.045em] sm:text-6xl">
-              Your next chapter
-              <span className="block">starts with a conversation.</span>
-            </h2>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-[#626B70]">
-              Browse the collection or speak with our Concierge team about the
-              vehicle and experience you have in mind.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:min-w-[230px]">
-            <Link href="/shop" className="pc-experience-cta pc-experience-cta--primary">
-              EXPLORE COLLECTION <span aria-hidden="true"><MotionArrow /></span>
-            </Link>
-            <Link href="/contact" className="pc-experience-cta pc-experience-cta--secondary">
-              CONTACT CONCIERGE <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-        </div>
-        <div className="mx-auto mt-6 flex max-w-[1320px] flex-col gap-3 text-[11px] tracking-[.14em] text-[#626B70] sm:flex-row sm:justify-between">
-          <span>© 2026 PRESTIGE CROWN</span>
-          <span>DRIVE YOUR PRESTIGE.</span>
-        </div>
-      </section>
+      <SiteFooter />
     </main>
   );
 }

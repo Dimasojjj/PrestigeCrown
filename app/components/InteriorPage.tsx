@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import SiteHeader from "./SiteHeader";
+import SiteFooter from "./SiteFooter";
 
 type InteriorPageProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   current: string;
@@ -12,54 +13,47 @@ type InteriorPageProps = {
 
 const principles = [
   {
-    number: "01",
-    title: "A considered collection",
+    title: "Curated inventory",
     description:
-      "A focused selection of vehicles, presented with the specifications and condition information available for each individual car.",
+      "A focused selection of pre-owned collector and performance vehicles, presented with recorded specifications and disclosed condition notes.",
   },
   {
-    number: "02",
-    title: "Clarity before decisions",
+    title: "Evidence before decisions",
     description:
-      "Actual photographs, recorded specifications, and disclosed condition notes help visitors understand what is being presented.",
+      "Real photography, documented mileage, and specification records give prospective buyers clarity before booking an inspection.",
   },
   {
-    number: "03",
-    title: "A personal point of contact",
+    title: "Direct concierge contact",
     description:
-      "The Concierge experience gives every enquiry a clear place to begin, without making the journey feel like a generic checkout.",
+      "Every vehicle enquiry routes directly to our showroom desk for scheduling, technical clarifications, or sourcing requests.",
   },
 ];
 
 const contactPaths = [
   {
-    number: "01",
-    title: "Vehicle enquiry",
+    title: "Vehicle availability & dossier enquiry",
     description:
-      "Ask about availability, recorded specifications, or details shown on a vehicle page.",
+      "Select any vehicle from the Collection to submit an availability question, configuration note, or inspection request.",
     href: "/shop",
-    action: "EXPLORE THE COLLECTION",
+    action: "Browse Collection",
   },
   {
-    number: "02",
-    title: "Private viewing",
+    title: "Private showroom viewing",
     description:
-      "Discuss arranging a closer look at a vehicle with the Concierge team.",
+      "Review our showroom viewing, sourcing, and pre-purchase consultation services before arranging a visit.",
     href: "/services",
-    action: "VIEW OUR SERVICES",
+    action: "View Services",
   },
   {
-    number: "03",
-    title: "General assistance",
+    title: "Client portal & open conversations",
     description:
-      "Find the right starting point for questions about the showroom experience.",
+      "Returning customers can sign in to view active concierge threads, saved vehicles, and auction statuses.",
     href: "/account/concierge",
-    action: "OPEN CONCIERGE",
+    action: "Open Customer Concierge",
   },
 ];
 
 export default function InteriorPage({
-  eyebrow,
   title,
   description,
   current,
@@ -67,72 +61,51 @@ export default function InteriorPage({
   const isContact = current === "CONTACT";
 
   return (
-    <main className="min-h-screen bg-[#F3F0E8] text-[#202527]">
+    <main className="min-h-screen bg-[#F4F3EE] text-[#111519]">
       <SiteHeader />
 
-      <section className="bg-[#101416] px-5 pb-12 pt-32 text-white sm:px-8 sm:pb-16 sm:pt-36 lg:px-14 lg:pb-20">
-        <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+      <section className="pc-dark-surface px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-32 lg:px-10">
+        <div className="mx-auto grid max-w-[1440px] gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
-            <p className="text-[11px] font-semibold tracking-[.24em] text-[#C5A66A]">
-              PRESTIGE CROWN / {eyebrow}
-            </p>
-            <h1 className="mt-5 max-w-4xl text-[clamp(2.2rem,6vw,5.2rem)] font-light leading-[.98] tracking-[-.055em]">
+            <h1 className="pc-display max-w-3xl text-3xl font-bold text-[#F7F7F4] sm:text-5xl lg:text-6xl">
               {title}
             </h1>
           </div>
           <div className="max-w-xl lg:justify-self-end">
-            <p className="text-sm leading-6 text-white/60 sm:text-[13px] sm:leading-7">
-              {description}
-            </p>
-            <p className="mt-5 text-[11px] tracking-[.18em] text-white/35">
-              {isContact
-                ? "A CLEAR WAY TO CONNECT WITH PRESTIGE"
-                : "A MORE CONSIDERED AUTOMOTIVE EXPERIENCE"}
-            </p>
+            <p className="text-base leading-7 text-[#B5BEC7]">{description}</p>
           </div>
         </div>
       </section>
 
       {isContact ? (
         <>
-          <section className="px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
-            <div className="mx-auto max-w-[1320px]">
-              <div className="mb-7 flex flex-col justify-between gap-3 border-b border-[#D9D5CA] pb-5 sm:flex-row sm:items-end">
-                <div>
-                  <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">
-                    HOW CAN WE HELP
-                  </p>
-                  <h2 className="mt-2 text-2xl font-light tracking-[-.04em] sm:text-3xl">
-                    Choose where to begin.
-                  </h2>
-                </div>
-                <span className="text-[11px] tracking-[.16em] text-[#626B70]">
-                  CONTACT / 01—03
-                </span>
+          <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
+            <div className="mx-auto max-w-[1440px]">
+              <div className="mb-8 border-b border-[#111519]/14 pb-5">
+                <h2 className="pc-display text-2xl font-bold text-[#111519] sm:text-3xl">
+                  Choose where to begin
+                </h2>
+                <p className="mt-2 text-sm text-[#4E565E]">
+                  Connect with the Prestige Crown team through the path that fits your inquiry.
+                </p>
               </div>
 
-              <div className="divide-y divide-[#D9D5CA] border-y border-[#D9D5CA]">
+              <div className="divide-y divide-[#111519]/14 border-y border-[#111519]/14 bg-[#FFFFFF] px-5 sm:px-8">
                 {contactPaths.map((item) => (
                   <article
-                    key={item.number}
-                    className="grid gap-4 py-6 sm:grid-cols-[60px_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:py-7"
+                    key={item.title}
+                    className="grid gap-4 py-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8"
                   >
-                    <span className="text-[10px] tracking-[.18em] text-[#8C6D35]">
-                      {item.number}
-                    </span>
                     <div>
-                      <h3 className="text-xl font-light tracking-[-.035em] sm:text-2xl">
+                      <h3 className="pc-display text-xl font-bold text-[#111519]">
                         {item.title}
                       </h3>
-                      <p className="mt-2 max-w-2xl text-sm leading-6 text-[#626B70] sm:text-[13px]">
+                      <p className="mt-2 max-w-2xl text-sm leading-6 text-[#4E565E]">
                         {item.description}
                       </p>
                     </div>
-                    <Link
-                      href={item.href}
-                      className="inline-flex min-h-11 w-fit items-center gap-3 border-b border-[#C5A66A] text-[11px] font-semibold tracking-[.14em] transition hover:gap-5"
-                    >
-                      {item.action} <span aria-hidden="true">↗</span>
+                    <Link href={item.href} className="pc-btn pc-btn-cobalt w-fit shrink-0">
+                      {item.action}
                     </Link>
                   </article>
                 ))}
@@ -140,130 +113,46 @@ export default function InteriorPage({
             </div>
           </section>
 
-          <section className="bg-[#E5E1D7] px-5 py-10 sm:px-8 sm:py-14 lg:px-14">
-            <div className="mx-auto grid max-w-[1320px] gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
+          <section className="border-t border-[#111519]/12 bg-[#E6E4DD] px-4 py-12 sm:px-6 sm:py-14 lg:px-10">
+            <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-6 sm:flex-row sm:items-center">
               <div>
-                <p className="text-[11px] font-semibold tracking-[.2em] text-[#8C6D35]">
-                  THE PRESTIGE COLLECTION
-                </p>
-                <h2 className="mt-3 max-w-2xl text-2xl font-light leading-tight tracking-[-.04em] sm:text-3xl">
-                  The right conversation starts with the right information.
+                <h2 className="pc-display text-2xl font-bold text-[#111519] sm:text-3xl">
+                  Prefer direct email?
                 </h2>
+                <p className="mt-2 text-sm text-[#4E565E]">
+                  Reach our showroom desk directly at{" "}
+                  <a
+                    href="mailto:hello@prestigecrown.example"
+                    className="font-semibold text-[#1C3D6E] underline underline-offset-4"
+                  >
+                    hello@prestigecrown.example
+                  </a>
+                  .
+                </p>
               </div>
-              <Link
-                href="/shop"
-                className="inline-flex min-h-11 w-fit items-center justify-center bg-[#202527] px-5 py-3 text-[11px] font-semibold tracking-[.15em] text-white transition hover:bg-[#8C6D35]"
-              >
-                BROWSE COLLECTION <span className="ml-4">↗</span>
+              <Link href="/shop" className="pc-btn pc-btn-signal w-fit">
+                Explore Collection
               </Link>
             </div>
           </section>
         </>
       ) : (
-        <>
-          <section className="px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
-            <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-14">
-              <div className="relative min-h-[250px] overflow-hidden bg-[#D9D5CA] sm:min-h-[360px]">
-                <div
-                  className="absolute inset-0 bg-cover bg-center"
-                  style={{
-                    backgroundImage:
-                      "url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=85')",
-                  }}
-                  role="img"
-                  aria-label="Luxury automobile in a curated showroom"
-                />
-                <span className="absolute bottom-4 left-4 bg-[#101416]/80 px-3 py-2 text-[10px] tracking-[.18em] text-white">
-                  PRESTIGE CROWN / OUR PERSPECTIVE
-                </span>
-              </div>
-              <div className="flex flex-col justify-center">
-                <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">
-                  THE PRESTIGE PERSPECTIVE
-                </p>
-                <h2 className="mt-4 max-w-2xl text-3xl font-light leading-[1.05] tracking-[-.05em] sm:text-4xl lg:text-5xl">
-                  More than a listing.
-                  <span className="block text-[#8C6D35]">
-                    A considered experience.
-                  </span>
-                </h2>
-                <p className="mt-5 max-w-2xl text-sm leading-6 text-[#626B70] sm:text-[13px] sm:leading-7">
-                  PRESTIGE CROWN brings together a curated vehicle collection,
-                  clear vehicle information, and a personal Concierge point
-                  of contact. The aim is simple: make exploration feel
-                  considered, informative, and easy to navigate.
-                </p>
-                <Link
-                  href="/shop"
-                  className="mt-6 inline-flex min-h-11 w-fit items-center gap-4 border-b border-[#C5A66A] text-[11px] font-semibold tracking-[.15em] transition hover:gap-6"
-                >
-                  EXPLORE THE COLLECTION <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          <section className="bg-[#E5E1D7] px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
-            <div className="mx-auto max-w-[1320px]">
-              <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">
-                WHAT DEFINES THE EXPERIENCE
-              </p>
-              <div className="mt-6 grid gap-0 border-y border-[#D9D5CA] md:grid-cols-3 md:divide-x md:divide-[#D9D5CA]">
-                {principles.map((item) => (
-                  <article
-                    key={item.number}
-                    className="py-6 md:px-6 md:py-7 first:md:pl-0 last:md:pr-0"
-                  >
-                    <p className="text-[10px] tracking-[.18em] text-[#8C6D35]">
-                      {item.number}
-                    </p>
-                    <h3 className="mt-4 text-xl font-light tracking-[-.035em]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-3 max-w-sm text-sm leading-6 text-[#626B70]">
-                      {item.description}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className="px-5 py-10 sm:px-8 sm:py-14 lg:px-14 lg:py-16">
-            <div className="mx-auto flex max-w-[1320px] flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-[11px] font-semibold tracking-[.22em] text-[#8C6D35]">
-                  DISCOVER PRESTIGE CROWN
-                </p>
-                <h2 className="mt-3 text-2xl font-light tracking-[-.04em] sm:text-3xl">
-                  Explore the collection or speak with our team.
-                </h2>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href="/services"
-                  className="inline-flex min-h-11 items-center justify-center border border-[#202527]/20 px-4 py-3 text-[11px] font-semibold tracking-[.13em] transition hover:border-[#C5A66A]"
-                >
-                  OUR SERVICES
-                </Link>
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-11 items-center justify-center bg-[#202527] px-4 py-3 text-[11px] font-semibold tracking-[.13em] text-white transition hover:bg-[#8C6D35]"
-                >
-                  CONTACT
-                </Link>
-              </div>
-            </div>
-          </section>
-        </>
+        <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
+          <div className="mx-auto grid max-w-[1440px] gap-6 md:grid-cols-3">
+            {principles.map((item) => (
+              <article
+                key={item.title}
+                className="rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-6"
+              >
+                <h2 className="pc-display text-xl font-bold text-[#111519]">{item.title}</h2>
+                <p className="mt-3 text-sm leading-6 text-[#4E565E]">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       )}
 
-      <footer className="bg-[#101416] px-5 py-7 text-white/45 sm:px-8 lg:px-14">
-        <div className="mx-auto flex max-w-[1320px] flex-col gap-3 text-[11px] tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 PRESTIGE CROWN</span>
-          <span>DRIVE YOUR PRESTIGE.</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

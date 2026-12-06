@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -7,15 +6,12 @@ import {
   useEffect,
   useCallback,
   type FormEvent,
-  type ReactNode,
 } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-} from "framer-motion";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
 import VehicleModelViewer from "../components/VehicleModelViewer";
 import {
   COMPARE_STORAGE_KEY,
@@ -32,12 +28,10 @@ type Car = {
   brand: string;
   category: string;
   year: string;
-  condition: "NEW" | "PRE-OWNED";
+  condition: "New" | "Pre-Owned";
   price: string;
   power: string;
-  engine: string;
   transmission: string;
-  drivetrain: string;
   mileage: string;
   exteriorColor: string;
   wheelDesign: string;
@@ -51,23 +45,16 @@ type Car = {
 
 type RequestType = "configuration" | "enquiry";
 
-
-
 const WISHLIST_KEY = "prestige-crown-wishlist";
 
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85";
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=90";
-
 function formatVehiclePrice(price: number | string) {
   const value = Number(price);
-
   if (!Number.isFinite(value) || value <= 0) {
-    return "Contact us";
+    return "Price on enquiry";
   }
-
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
@@ -76,50 +63,46 @@ function formatVehiclePrice(price: number | string) {
 }
 
 function priceValue(price: string) {
-  if (price.toLowerCase().includes("request")) {
+  const lower = price.toLowerCase();
+  if (lower.includes("request") || lower.includes("enquiry") || lower.includes("contact")) {
     return Number.POSITIVE_INFINITY;
   }
-
   const normalized = price
     .replace(/rp/gi, "")
     .replace(/\s/g, "")
     .replace(/\./g, "")
     .replace(",", ".");
-
   const value = Number.parseFloat(normalized);
-
-  return Number.isFinite(value)
-    ? value
-    : Number.POSITIVE_INFINITY;
+  return Number.isFinite(value) ? value : Number.POSITIVE_INFINITY;
 }
 
 function getStatusLabel(status: VehicleStatus) {
   switch (status) {
     case "published":
-      return "AVAILABLE";
+      return "Available";
     case "coming_soon":
-      return "SEGERA HADIR";
+      return "Coming soon";
     case "reserved":
-      return "DIPESAN";
+      return "Reserved";
     case "sold":
-      return "TERJUAL";
+      return "Sold";
     default:
-      return "UNAVAILABLE";
+      return "Unavailable";
   }
 }
 
 function getStatusStyle(status: VehicleStatus) {
   switch (status) {
     case "published":
-      return "bg-[#47735B] text-[#F3F0E8]";
+      return "bg-[#1E6B4B] text-[#F7F7F4]";
     case "coming_soon":
-      return "bg-[#E7E3D9] text-[#202527]";
+      return "bg-[#1C3D6E] text-[#F7F7F4]";
     case "reserved":
-      return "bg-[#946D2E] text-white";
+      return "bg-[#8A530D] text-[#F7F7F4]";
     case "sold":
-      return "bg-[#4D575B] text-white";
+      return "bg-[#4E565E] text-[#F7F7F4]";
     default:
-      return "bg-[#4D575B] text-white";
+      return "bg-[#4E565E] text-[#F7F7F4]";
   }
 }
 
@@ -127,51 +110,26 @@ function readStoredList(key: string): string[] {
   try {
     const stored = localStorage.getItem(key);
     const parsed = stored ? JSON.parse(stored) : [];
-
     if (!Array.isArray(parsed)) return [];
-
     if (key === COMPARE_STORAGE_KEY) return normalizeCompareSlugs(parsed);
-
-    return parsed.filter(
-      (item): item is string => typeof item === "string"
-    );
+    return parsed.filter((item): item is string => typeof item === "string");
   } catch {
     return [];
   }
 }
 
-function saveVehicleLists(
-  favorites: string[],
-  compareCars: string[]
-) {
+function saveVehicleLists(favorites: string[], compareCars: string[]) {
   try {
-    localStorage.setItem(
-      WISHLIST_KEY,
-      JSON.stringify(favorites)
-    );
-    localStorage.setItem(
-      COMPARE_STORAGE_KEY,
-      JSON.stringify(normalizeCompareSlugs(compareCars))
-    );
-
-    window.dispatchEvent(
-      new Event(VEHICLES_UPDATED_EVENT)
-    );
+    localStorage.setItem(WISHLIST_KEY, JSON.stringify(favorites));
+    localStorage.setItem(COMPARE_STORAGE_KEY, JSON.stringify(normalizeCompareSlugs(compareCars)));
+    window.dispatchEvent(new Event(VEHICLES_UPDATED_EVENT));
   } catch (error) {
     console.error("Unable to save vehicle lists:", error);
   }
 }
 
-function mapApiVehicle(
-  vehicle: Record<string, unknown>
-): Car | null {
-  const validStatuses: VehicleStatus[] = [
-    "published",
-    "coming_soon",
-    "reserved",
-    "sold",
-  ];
-
+function mapApiVehicle(vehicle: Record<string, unknown>): Car | null {
+  const validStatuses: VehicleStatus[] = ["published", "coming_soon", "reserved", "sold"];
   if (
     typeof vehicle.slug !== "string" ||
     typeof vehicle.name !== "string" ||
@@ -181,50 +139,28 @@ function mapApiVehicle(
   }
 
   const mainImage =
-    typeof vehicle.image === "string" &&
-    vehicle.image.trim()
+    typeof vehicle.image === "string" && vehicle.image.trim()
       ? vehicle.image.trim()
       : FALLBACK_IMAGE;
 
-  const additionalImages = [
-    vehicle.image_2,
-    vehicle.image_3,
-    vehicle.image_4,
-  ].filter(
-    (image): image is string =>
-      typeof image === "string" &&
-      image.trim().length > 0
+  const additionalImages = [vehicle.image_2, vehicle.image_3, vehicle.image_4].filter(
+    (image): image is string => typeof image === "string" && image.trim().length > 0
   );
-
-  const gallery = Array.from(
-    new Set([mainImage, ...additionalImages])
-  );
-
+  const gallery = Array.from(new Set([mainImage, ...additionalImages]));
   const price =
-    typeof vehicle.price === "number" ||
-    typeof vehicle.price === "string"
-      ? vehicle.price
-      : 0;
+    typeof vehicle.price === "number" || typeof vehicle.price === "string" ? vehicle.price : 0;
 
   return {
     slug: vehicle.slug,
-    name: vehicle.name.toUpperCase(),
-    brand: String(
-      vehicle.brand || "PRESTIGE CROWN"
-    ).toUpperCase(),
-    category: String(
-      vehicle.category || "OTHER"
-    ).toUpperCase(),
+    name: vehicle.name,
+    brand: String(vehicle.brand || "Prestige Crown"),
+    category: String(vehicle.category || "Other"),
     year: String(vehicle.year || ""),
-    condition: String(vehicle.condition || "").toLowerCase() === "new" ? "NEW" : "PRE-OWNED",
+    condition: String(vehicle.condition || "").toLowerCase() === "new" ? "New" : "Pre-Owned",
     price: formatVehiclePrice(price),
-    power: String(vehicle.power || "Not available"),
-    engine: "Not available",
-    transmission: String(
-      vehicle.transmission || "Not available"
-    ),
-    drivetrain: "Not available",
-    mileage: String(vehicle.mileage || "Not available"),
+    power: String(vehicle.power || "Not recorded"),
+    transmission: String(vehicle.transmission || "Not recorded"),
+    mileage: String(vehicle.mileage || "Not recorded"),
     exteriorColor: String(vehicle.exterior_color || "Not recorded"),
     wheelDesign: String(vehicle.wheel_design || "Not recorded"),
     interiorTrim: String(vehicle.interior_trim || "Not recorded"),
@@ -236,81 +172,86 @@ function mapApiVehicle(
   };
 }
 
-function Arrow({
-  diagonal = false,
-}: {
-  diagonal?: boolean;
-}) {
+function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="17"
-      height="17"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
       {diagonal ? (
         <path
           d="M7 17 17 7M7 7h10v10"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       ) : (
         <path
           d="M4 12h15m-6-6 6 6-6 6"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       )}
     </svg>
   );
 }
 
-function SectionEyebrow({
-  children,
-  light = false,
-}: {
-  children: ReactNode;
-  light?: boolean;
-}) {
+function HeartIcon({ filled = false }: { filled?: boolean }) {
   return (
-    <div
-      className={`flex items-center gap-3 text-[9px] font-semibold tracking-[0.28em] ${
-        light ? "text-[#C5A66A]" : "text-[#C5A66A]"
-      }`}
-    >
-      <span
-        className={`h-px w-8 ${
-          light ? "bg-[#C5A66A]" : "bg-[#C5A66A]"
-        }`}
+    <svg width="17" height="17" viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} aria-hidden="true">
+      <path
+        d="M20.8 8.8c0 4.2-8.8 10-8.8 10s-8.8-5.8-8.8-10A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      {children}
-    </div>
+    </svg>
+  );
+}
+
+function CompareIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M8 4 4 8l4 4M4 8h12a4 4 0 0 1 4 4v1M16 20l4-4-4-4m4 4H8a4 4 0 0 1-4-4v-1"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
 function VehicleSkeleton() {
   return (
-    <div aria-hidden="true">
-      <div className="pc-skeleton pc-skeleton--light aspect-[16/10] overflow-hidden" />
-      <div className="pc-skeleton pc-skeleton--light mt-5 h-2 w-24" />
-      <div className="pc-skeleton pc-skeleton--light mt-4 h-6 w-3/4" />
-      <div className="pc-skeleton pc-skeleton--light mt-3 h-3 w-1/3" />
-      <div className="mt-6 border-t border-[#D9D5CA] pt-4">
-        <div className="pc-skeleton pc-skeleton--light h-3 w-1/2" />
+    <div
+      aria-hidden="true"
+      className="overflow-hidden rounded-[4px] border border-[#111519]/12 bg-[#FFFFFF]"
+    >
+      <div className="pc-skeleton pc-skeleton--light aspect-[16/10]" />
+      <div className="space-y-3 p-5">
+        <div className="pc-skeleton pc-skeleton--light h-3 w-20" />
+        <div className="pc-skeleton pc-skeleton--light h-6 w-3/4" />
+        <div className="pc-skeleton pc-skeleton--light h-4 w-1/2" />
+        <div className="pt-3">
+          <div className="pc-skeleton pc-skeleton--light h-10 w-full" />
+        </div>
       </div>
     </div>
   );
 }
 
-export default function ShopPage() {
+export default function CollectionPage() {
   const router = useRouter();
+  const reduceMotion = useReducedMotion();
+
   const [cars, setCars] = useState<Car[]>([]);
   const [vehiclesLoading, setVehiclesLoading] = useState(true);
   const [vehiclesError, setVehiclesError] = useState("");
 
-  const [activeCategory, setActiveCategory] =
-    useState("ALL VEHICLES");
+  const [activeCategory, setActiveCategory] = useState("ALL");
   const [activeBrand, setActiveBrand] = useState("ALL");
   const [activeYear, setActiveYear] = useState("ALL");
   const [saleType, setSaleType] = useState("ALL");
@@ -320,11 +261,9 @@ export default function ShopPage() {
   const [search, setSearch] = useState("");
   const [sortOrder, setSortOrder] = useState("FEATURED");
 
-  const [selectedCar, setSelectedCar] =
-    useState<Car | null>(null);
+  const [selectedCar, setSelectedCar] = useState<Car | null>(null);
   const [activeImage, setActiveImage] = useState(0);
   const [selectedViewMode, setSelectedViewMode] = useState<"photo" | "3d">("photo");
-  const [configureOpen, setConfigureOpen] = useState(false);
   const [zoomImage, setZoomImage] = useState(false);
 
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -333,84 +272,52 @@ export default function ShopPage() {
   const [wishlistOpen, setWishlistOpen] = useState(false);
 
   const [requestOpen, setRequestOpen] = useState(false);
-  const [requestType, setRequestType] =
-    useState<RequestType>("enquiry");
+  const [requestType, setRequestType] = useState<RequestType>("enquiry");
   const [requestName, setRequestName] = useState("");
   const [requestEmail, setRequestEmail] = useState("");
   const [requestPhone, setRequestPhone] = useState("");
   const [requestNote, setRequestNote] = useState("");
-  const [enquiryType, setEnquiryType] =
-    useState("availability");
+  const [enquiryType, setEnquiryType] = useState("availability");
   const [preferredDate, setPreferredDate] = useState("");
   const [preferredTime, setPreferredTime] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [requestFeedback, setRequestFeedback] = useState("");
   const [requestSuccess, setRequestSuccess] = useState(false);
 
-  const reduceMotion = useReducedMotion();
-
   const loadVehicles = useCallback(async () => {
-    // Initial skeleton state is provided by useState; errors are cleared after a successful response.
-
+    setVehiclesError("");
     try {
-      const response = await fetch("/api/vehicles", {
-        method: "GET",
-        cache: "no-store",
-      });
-
+      const response = await fetch("/api/vehicles", { method: "GET", cache: "no-store" });
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.message ||
-            "Unable to load vehicle collection."
-        );
+        throw new Error(result.message || "Unable to load vehicle collection.");
       }
-
       if (!Array.isArray(result.data)) {
-        throw new Error(
-          "Invalid vehicle data received from server."
-        );
+        throw new Error("Invalid vehicle data received from server.");
       }
 
-     const mappedVehicles: Car[] = result.data
-  .map(
-    (vehicle: Record<string, unknown>): Car | null =>
-      mapApiVehicle(vehicle)
-  )
-  .filter(
-    (vehicle: Car | null): vehicle is Car =>
-      vehicle !== null
-  );
+      const mappedVehicles: Car[] = result.data
+        .map((vehicle: Record<string, unknown>): Car | null => mapApiVehicle(vehicle))
+        .filter((vehicle: Car | null): vehicle is Car => vehicle !== null);
 
       setCars(mappedVehicles);
 
-      const availableSlugs = new Set(
-        mappedVehicles.map((vehicle) => vehicle.slug)
+      const availableSlugs = new Set(mappedVehicles.map((vehicle) => vehicle.slug));
+      const updatedFavorites = readStoredList(WISHLIST_KEY).filter((slug) =>
+        availableSlugs.has(slug)
       );
-
-      const updatedFavorites = readStoredList(
-        WISHLIST_KEY
-      ).filter((slug) => availableSlugs.has(slug));
-
-      const updatedCompare = readStoredList(
-        COMPARE_STORAGE_KEY
-      ).filter((slug) => availableSlugs.has(slug));
+      const updatedCompare = readStoredList(COMPARE_STORAGE_KEY).filter((slug) =>
+        availableSlugs.has(slug)
+      );
 
       setFavorites(updatedFavorites);
       setCompareCars(updatedCompare);
-
-      saveVehicleLists(
-        updatedFavorites,
-        updatedCompare
-      );
+      saveVehicleLists(updatedFavorites, updatedCompare);
     } catch (error) {
       console.error("Vehicle collection error:", error);
-
       setVehiclesError(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong while loading vehicles."
+        error instanceof Error ? error.message : "Something went wrong while loading vehicles."
       );
     } finally {
       setVehiclesLoading(false);
@@ -418,39 +325,11 @@ export default function ShopPage() {
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- collection state is updated after the asynchronous inventory request.
     void loadVehicles();
   }, [loadVehicles]);
 
-  const categories = useMemo(
-    () => [
-      "ALL VEHICLES",
-      ...Array.from(
-        new Set(cars.map((car) => car.category))
-      ).sort(),
-    ],
-    [cars]
-  );
-
-  const brands = useMemo(
-    () =>
-      Array.from(
-        new Set(cars.map((car) => car.brand))
-      ).sort(),
-    [cars]
-  );
-
-  const years = useMemo(
-    () =>
-      Array.from(new Set(cars.map((car) => car.year))).sort(
-        (a, b) => Number(b) - Number(a)
-      ),
-    [cars]
-  );
-
   useEffect(() => {
     let active = true;
-
     async function loadAuctionVehicles() {
       try {
         const response = await fetch("/api/auctions", { cache: "no-store" });
@@ -458,7 +337,10 @@ export default function ShopPage() {
         if (!active || !response.ok || !result.success || !Array.isArray(result.auctions)) return;
 
         const slugs = result.auctions
-          .filter((auction: { status: string }) => auction.status === "live" || auction.status === "scheduled")
+          .filter(
+            (auction: { status: string }) =>
+              auction.status === "live" || auction.status === "scheduled"
+          )
           .map((auction: { vehicle?: { slug?: string } }) => auction.vehicle?.slug)
           .filter((slug: unknown): slug is string => typeof slug === "string" && slug.length > 0);
 
@@ -467,7 +349,6 @@ export default function ShopPage() {
         if (active) setAuctionSlugs([]);
       }
     }
-
     void loadAuctionVehicles();
     return () => {
       active = false;
@@ -479,106 +360,68 @@ export default function ShopPage() {
       setFavorites(readStoredList(WISHLIST_KEY));
       setCompareCars(readStoredList(COMPARE_STORAGE_KEY));
     };
-
     syncVehicleLists();
-
     window.addEventListener("storage", syncVehicleLists);
-    window.addEventListener(
-      VEHICLES_UPDATED_EVENT,
-      syncVehicleLists
-    );
-
+    window.addEventListener(VEHICLES_UPDATED_EVENT, syncVehicleLists);
     return () => {
-      window.removeEventListener(
-        "storage",
-        syncVehicleLists
-      );
-      window.removeEventListener(
-        VEHICLES_UPDATED_EVENT,
-        syncVehicleLists
-      );
+      window.removeEventListener("storage", syncVehicleLists);
+      window.removeEventListener(VEHICLES_UPDATED_EVENT, syncVehicleLists);
     };
   }, []);
 
   useEffect(() => {
-    const modalOpen =
-      Boolean(selectedCar) ||
-      requestOpen ||
-      compareOpen ||
-      wishlistOpen;
-
-    document.body.style.overflow = modalOpen
-      ? "hidden"
-      : "";
-
+    const modalOpen = Boolean(selectedCar) || requestOpen || compareOpen || wishlistOpen;
+    document.body.style.overflow = modalOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [
-    selectedCar,
-    requestOpen,
-    compareOpen,
-    wishlistOpen,
-  ]);
+  }, [selectedCar, requestOpen, compareOpen, wishlistOpen]);
 
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-
-      if (zoomImage) {
-        setZoomImage(false);
-      } else if (requestOpen && !submitting) {
-        setRequestOpen(false);
-      } else if (wishlistOpen) {
-        setWishlistOpen(false);
-      } else if (compareOpen) {
-        setCompareOpen(false);
-      } else if (selectedCar) {
-        setSelectedCar(null);
-      }
+      if (zoomImage) setZoomImage(false);
+      else if (requestOpen && !submitting) setRequestOpen(false);
+      else if (wishlistOpen) setWishlistOpen(false);
+      else if (compareOpen) setCompareOpen(false);
+      else if (selectedCar) setSelectedCar(null);
     }
-
     window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [zoomImage, requestOpen, submitting, wishlistOpen, compareOpen, selectedCar]);
 
-    return () =>
-      window.removeEventListener(
-        "keydown",
-        handleEscape
-      );
-  }, [
-    zoomImage,
-    requestOpen,
-    submitting,
-    wishlistOpen,
-    compareOpen,
-    selectedCar,
-  ]);
+  const categories = useMemo(
+    () => ["ALL", ...Array.from(new Set(cars.map((car) => car.category))).sort()],
+    [cars]
+  );
+
+  const brands = useMemo(
+    () => Array.from(new Set(cars.map((car) => car.brand))).sort(),
+    [cars]
+  );
+
+  const years = useMemo(
+    () =>
+      Array.from(new Set(cars.map((car) => car.year)))
+        .filter(Boolean)
+        .sort((a, b) => Number(b) - Number(a)),
+    [cars]
+  );
 
   const filteredCars = useMemo(() => {
     const query = search.toLowerCase().trim();
-
     const result = cars.filter((car) => {
-      const matchesCategory =
-        activeCategory === "ALL VEHICLES" ||
-        car.category === activeCategory;
-
-      const matchesBrand =
-        activeBrand === "ALL" ||
-        car.brand === activeBrand;
-
-      const matchesYear =
-        activeYear === "ALL" || car.year === activeYear;
-
+      const matchesCategory = activeCategory === "ALL" || car.category === activeCategory;
+      const matchesBrand = activeBrand === "ALL" || car.brand === activeBrand;
+      const matchesYear = activeYear === "ALL" || car.year === activeYear;
       const matchesSaleType =
         saleType === "ALL" ||
         (saleType === "AUCTION" && auctionSlugs.includes(car.slug)) ||
         (saleType === "DIRECT" && !auctionSlugs.includes(car.slug));
 
       const parsedPrice = priceValue(car.price);
-      const matchesMinimumPrice =
-        !minimumPrice || parsedPrice >= Number(minimumPrice);
-      const matchesMaximumPrice =
-        !maximumPrice || parsedPrice <= Number(maximumPrice);
+      const matchesMin = !minimumPrice || parsedPrice >= Number(minimumPrice);
+      const matchesMax = !maximumPrice || parsedPrice <= Number(maximumPrice);
 
       const matchesSearch =
         !query ||
@@ -592,37 +435,24 @@ export default function ShopPage() {
         matchesBrand &&
         matchesYear &&
         matchesSaleType &&
-        matchesMinimumPrice &&
-        matchesMaximumPrice &&
+        matchesMin &&
+        matchesMax &&
         matchesSearch
       );
     });
 
     switch (sortOrder) {
       case "NEWEST":
-        result.sort(
-          (a, b) => Number(b.year) - Number(a.year)
-        );
+        result.sort((a, b) => Number(b.year) - Number(a.year));
         break;
-
       case "PRICE_LOW":
-        result.sort(
-          (a, b) =>
-            priceValue(a.price) - priceValue(b.price)
-        );
+        result.sort((a, b) => priceValue(a.price) - priceValue(b.price));
         break;
-
       case "PRICE_HIGH":
-        result.sort(
-          (a, b) =>
-            priceValue(b.price) - priceValue(a.price)
-        );
+        result.sort((a, b) => priceValue(b.price) - priceValue(a.price));
         break;
-
       default:
-        result.sort((a, b) => {
-          return Number(b.isSelected) - Number(a.isSelected);
-        });
+        result.sort((a, b) => Number(b.isSelected) - Number(a.isSelected));
     }
 
     return result;
@@ -640,42 +470,44 @@ export default function ShopPage() {
   ]);
 
   const wishlistVehicles = useMemo(
-    () =>
-      cars.filter((car) =>
-        favorites.includes(car.slug)
-      ),
+    () => cars.filter((car) => favorites.includes(car.slug)),
     [cars, favorites]
   );
 
   const similarCars = useMemo(() => {
     if (!selectedCar) return [];
-
     return cars
       .filter(
         (car) =>
           car.slug !== selectedCar.slug &&
-          (car.category === selectedCar.category ||
-            car.brand === selectedCar.brand)
+          (car.category === selectedCar.category || car.brand === selectedCar.brand)
       )
       .slice(0, 3);
   }, [cars, selectedCar]);
+
+  const hasActiveFilters =
+    activeCategory !== "ALL" ||
+    activeBrand !== "ALL" ||
+    activeYear !== "ALL" ||
+    saleType !== "ALL" ||
+    Boolean(minimumPrice) ||
+    Boolean(maximumPrice) ||
+    Boolean(search.trim());
 
   function openCar(car: Car) {
     setSelectedCar(car);
     setActiveImage(0);
     setSelectedViewMode("photo");
-    setConfigureOpen(false);
     setZoomImage(false);
   }
 
   function closeCar() {
     setSelectedCar(null);
     setZoomImage(false);
-    setConfigureOpen(false);
   }
 
   function resetFilters() {
-    setActiveCategory("ALL VEHICLES");
+    setActiveCategory("ALL");
     setActiveBrand("ALL");
     setActiveYear("ALL");
     setSaleType("ALL");
@@ -689,42 +521,24 @@ export default function ShopPage() {
     const updatedFavorites = favorites.includes(slug)
       ? favorites.filter((item) => item !== slug)
       : [...favorites, slug];
-
     setFavorites(updatedFavorites);
     saveVehicleLists(updatedFavorites, compareCars);
   }
 
   function toggleCompare(slug: string) {
     let updatedCompare: string[];
-
     if (compareCars.includes(slug)) {
-      updatedCompare = compareCars.filter(
-        (item) => item !== slug
-      );
+      updatedCompare = compareCars.filter((item) => item !== slug);
     } else {
       if (compareCars.length >= MAX_COMPARE_VEHICLES) return;
-
       updatedCompare = [...compareCars, slug];
     }
-
     setCompareCars(updatedCompare);
     saveVehicleLists(favorites, updatedCompare);
   }
 
-  function clearCompare() {
-    setCompareCars([]);
-    saveVehicleLists(favorites, []);
-    setCompareOpen(false);
-  }
-
   function openRequest(type: RequestType) {
-    if (
-      type === "configuration" &&
-      selectedCar?.status !== "published"
-    ) {
-      return;
-    }
-
+    if (type === "configuration" && selectedCar?.status !== "published") return;
     setRequestType(type);
     setRequestNote("");
     setPreferredDate("");
@@ -735,25 +549,21 @@ export default function ShopPage() {
     setRequestOpen(true);
   }
 
-  async function submitRequest(
-    event: FormEvent<HTMLFormElement>
-  ) {
+  async function submitRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     if (!selectedCar || submitting) return;
 
-    if (
-      requestType === "configuration" &&
-      selectedCar.status !== "published"
-    ) {
-      setRequestFeedback(
-        "Configuration is only available for published vehicles."
-      );
+    if (requestType === "configuration" && selectedCar.status !== "published") {
+      setRequestFeedback("Configuration requests are only available for published vehicles.");
       return;
     }
 
-    if (requestType === "enquiry" && enquiryType === "test_drive" && (!preferredDate || !preferredTime)) {
-      setRequestFeedback("Choose your preferred test drive date and time.");
+    if (
+      requestType === "enquiry" &&
+      enquiryType === "test_drive" &&
+      (!preferredDate || !preferredTime)
+    ) {
+      setRequestFeedback("Please choose your preferred viewing date and time.");
       return;
     }
 
@@ -782,38 +592,32 @@ export default function ShopPage() {
             vehicle_name: `${selectedCar.brand} ${selectedCar.name}`,
             vehicle_slug: selectedCar.slug,
             enquiry_type: enquiryType,
-            ...(enquiryType === "test_drive" ? { preferred_date: preferredDate, preferred_time: preferredTime } : {}),
+            ...(enquiryType === "test_drive"
+              ? { preferred_date: preferredDate, preferred_time: preferredTime }
+              : {}),
             note: requestNote.trim(),
           };
 
     try {
       const response = await fetch("/api/concierge", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-
       const result = await response.json();
-
       if (!response.ok || !result.success) {
         throw new Error(
-          result.message ||
-            "Your request could not be submitted. Please try again."
+          result.message || "Your request could not be submitted. Please try again."
         );
       }
-
       setRequestSuccess(true);
       setRequestFeedback(
-        "Your request has been submitted successfully. Our concierge team will contact you."
+        "Your request has been submitted. Our concierge team will follow up shortly."
       );
     } catch (error) {
       setRequestSuccess(false);
       setRequestFeedback(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again."
+        error instanceof Error ? error.message : "Something went wrong. Please try again."
       );
     } finally {
       setSubmitting(false);
@@ -821,1577 +625,967 @@ export default function ShopPage() {
   }
 
   return (
-    <main className="pc-collection-page min-h-screen overflow-x-hidden bg-[#E7E3D9] text-[#202527]">
+    <main className="min-h-screen overflow-x-clip bg-[#F4F3EE] text-[#111519]">
       <SiteHeader />
 
-      {/* EDITORIAL HERO */}
-      <section className="relative flex min-h-[450px] items-end overflow-hidden bg-[#101416] pt-24 text-white sm:min-h-[520px] lg:min-h-[610px]">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('${HERO_IMAGE}')`,
-          }}
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-[#101416]/75 via-[#101416]/10 to-transparent" />
-
-        <div className="absolute right-[-4%] top-[22%] hidden select-none text-[180px] font-light leading-none tracking-[-.12em] text-white/[.035] xl:block">
-          PC
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[1440px] px-5 pb-12 sm:px-8 sm:pb-16 lg:px-14">
-          <motion.div
-            initial={
-              reduceMotion
-                ? false
-                : { opacity: 0, y: 25 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9 }}
-          >
-            <SectionEyebrow light>
-              THE COLLECTOR'S INDEX
-            </SectionEyebrow>
-
-            <h1 className="mt-6 max-w-4xl text-[clamp(2.7rem,6.5vw,6rem)] font-medium leading-[.9] tracking-[-.07em] sm:mt-7">
-              A COLLECTION
-              <br />
-              <span className="font-light italic text-[#C5A66A]">CONSIDERED WITH CARE.</span>
+      {/* COLLECTION HEADER */}
+      <section className="pc-dark-surface px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-32 lg:px-10">
+        <div className="mx-auto grid max-w-[1440px] gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+          <div>
+            <h1 className="pc-display max-w-4xl text-4xl font-bold text-[#F7F7F4] sm:text-5xl lg:text-[4rem]">
+              The Prestige Crown Collection
             </h1>
-
-            <div className="mt-6 flex flex-col gap-5 sm:mt-7 md:flex-row md:items-end md:justify-between">
-              <p className="max-w-sm text-xs leading-6 text-white/65 sm:text-[13px] sm:leading-7">
-                Explore the full vehicle collection. Review recorded specifications, photography, and condition details before contacting our team.
-              </p>
-
-              <a
-                href="#vehicle-collection"
-                className="group inline-flex w-fit items-center gap-5 border-b border-[#C5A66A] pb-3 text-[9px] font-semibold tracking-[.2em] transition-all hover:gap-9"
-              >
-                EXPLORE COLLECTION
-                <Arrow />
-              </a>
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="absolute bottom-8 right-8 hidden text-right text-[8px] leading-5 tracking-[.24em] text-white/45 md:block">
-          PRESTIGE CROWN
-          <br />
-          THE PRESTIGE CROWN COLLECTION
-        </div>
-
-        <div className="absolute bottom-8 left-6 hidden text-[8px] tracking-[.2em] text-white/45 md:left-12 lg:left-20 md:block">
-          01 — THE AUTOMOTIVE EDIT
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[#B5BEC7]">
+              Every published vehicle in our showroom, indexed with verified photography, recorded
+              mileage, drivetrain specs, and live auction status.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+            <button
+              type="button"
+              onClick={() => setWishlistOpen(true)}
+              className="pc-btn pc-btn-outline-dark"
+            >
+              <HeartIcon filled={favorites.length > 0} />
+              <span>Wishlist ({favorites.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => router.push("/compare")}
+              className="pc-btn pc-btn-cobalt"
+            >
+              <CompareIcon />
+              <span>
+                Compare ({compareCars.length}/{MAX_COMPARE_VEHICLES})
+              </span>
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* COLLECTION */}
-      <section
-        id="vehicle-collection"
-        className="mx-auto max-w-[1440px] px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-14 lg:px-14 lg:pt-16"
-      >
-        <div className="grid gap-8 border-b border-[#D9D5CA] pb-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <SectionEyebrow>
-              THE COLLECTION
-            </SectionEyebrow>
-
-            <h2 className="mt-4 text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
-              A selection
-              <br />
-              <span className="font-light italic text-[#C5A66A]">
-                tepat.
-              </span>
-            </h2>
-          </div>
-
-          <div className="max-w-sm lg:pb-2">
-            <p className="text-xs leading-7 text-[#626B70] md:text-sm">
-              Every vehicle has its own character and specifications. Compare the details to find the right fit.
-            </p>
-
-            <div className="mt-6 flex items-center gap-5">
-              <span className="text-3xl font-light tracking-[-.06em]">
-                {vehiclesLoading
-                  ? "—"
-                  : String(filteredCars.length).padStart(2, "0")}
-              </span>
-              <span className="max-w-[100px] text-[8px] leading-4 tracking-[.17em] text-[#626B70]">
-                VEHICLES IN THE COLLECTION
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* CATEGORY NAVIGATION */}
-        <div className="mt-8 flex gap-7 overflow-x-auto border-b border-[#D9D5CA] pb-4">
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setActiveCategory(category)}
-              aria-pressed={activeCategory === category}
-              className={`relative shrink-0 pb-1 text-[9px] font-semibold tracking-[.16em] transition ${
-                activeCategory === category
-                  ? "text-[#C5A66A]"
-                  : "text-[#626B70] hover:text-[#202527]"
-              }`}
-            >
-              {category}
-
-              {activeCategory === category && (
-                <motion.span
-                  layoutId="active-category"
-                  className="absolute -bottom-[17px] left-0 h-px w-full bg-[#C5A66A]"
-                />
-              )}
-            </button>
-          ))}
-        </div>
-
-        {/* FILTER BAR */}
-        <div className="mt-7 grid gap-5 border-b border-[#D9D5CA] py-5 md:grid-cols-[1.6fr_1fr_1fr_auto] md:items-center">
-          <div className="flex min-h-11 items-center border-b border-[#D9D5CA] md:border-b-0">
-            <svg
-              viewBox="0 0 24 24"
-              className="mr-3 h-4 w-4 shrink-0 text-[#C5A66A]"
-              fill="none"
-            >
-              <circle
-                cx="10.8"
-                cy="10.8"
-                r="6.8"
-                stroke="currentColor"
-                strokeWidth="1.4"
-              />
-              <path
-                d="m16 16 5 5"
-                stroke="currentColor"
-                strokeWidth="1.4"
-              />
-            </svg>
-
-            <input
-              type="search"
-              aria-label="Search vehicles by make or model"
-              value={search}
-              onChange={(event) =>
-                setSearch(event.target.value)
-              }
-              placeholder="Search make or model..."
-              className="w-full bg-transparent py-3 text-xs outline-none placeholder:text-[#626B70]"
-            />
-
-            {search && (
-              <button
-                type="button"
-                onClick={() => setSearch("")}
-                className="ml-2 text-lg text-[#C5A66A]"
-                aria-label="Clear search"
-              >
-                ×
-              </button>
-            )}
-          </div>
-
-          <select
-            aria-label="Filter by make"
-            value={activeBrand}
-            onChange={(event) =>
-              setActiveBrand(event.target.value)
-            }
-            className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
-          >
-            <option value="ALL">ALL MAKES</option>
-            {brands.map((brand) => (
-              <option key={brand} value={brand}>
-                {brand}
-              </option>
-            ))}
-          </select>
-
-          <select
-            aria-label="Sort vehicle collection"
-            value={sortOrder}
-            onChange={(event) =>
-              setSortOrder(event.target.value)
-            }
-            className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
-          >
-            <option value="FEATURED">FEATURED</option>
-            <option value="NEWEST">YEAR: NEWEST</option>
-            <option value="PRICE_LOW">PRICE: LOW TO HIGH</option>
-            <option value="PRICE_HIGH">PRICE: HIGH TO LOW</option>
-          </select>
-
-          <button
-            type="button"
-            onClick={() => setWishlistOpen(true)}
-            className="flex h-11 items-center justify-center gap-3 border border-[#D9D5CA] px-5 text-[9px] font-semibold tracking-[.13em] transition hover:border-[#C5A66A] hover:bg-[#202527] hover:text-white"
-          >
-            <span className="text-base">♡</span>
-            SAVED
-            <span className="text-[#C5A66A]">
-              {favorites.length}
-            </span>
-          </button>
-        </div>
-
-        <div className="grid gap-4 border-b border-[#D9D5CA] py-5 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="block">
-            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">YEAR</span>
-            <select
-              aria-label="Filter by year"
-              value={activeYear}
-              onChange={(event) => setActiveYear(event.target.value)}
-              className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
-            >
-              <option value="ALL">ALL YEARS</option>
-              {years.map((year) => <option key={year} value={year}>{year}</option>)}
-            </select>
-          </label>
-          <label className="block">
-            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">SALE TYPE</span>
-            <select
-              aria-label="Filter sale type"
-              value={saleType}
-              onChange={(event) => setSaleType(event.target.value)}
-              className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-[9px] tracking-[.13em] outline-none"
-            >
-              <option value="ALL">ALL CATEGORIES</option>
-              <option value="DIRECT">DIRECT PURCHASE</option>
-              <option value="AUCTION">AUCTION</option>
-            </select>
-          </label>
-          <label className="block">
-            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">MINIMUM PRICE (IDR)</span>
-            <input
-              type="number"
-              min="0"
-              step="1000000"
-              inputMode="numeric"
-              value={minimumPrice}
-              onChange={(event) => setMinimumPrice(event.target.value)}
-              placeholder="Tanpa batas minimum"
-              className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-xs outline-none placeholder:text-[#626B70]"
-            />
-          </label>
-          <label className="block">
-            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">MAXIMUM PRICE (IDR)</span>
-            <input
-              type="number"
-              min="0"
-              step="1000000"
-              inputMode="numeric"
-              value={maximumPrice}
-              onChange={(event) => setMaximumPrice(event.target.value)}
-              placeholder="Tanpa batas maksimum"
-              className="h-11 w-full border-b border-[#D9D5CA] bg-transparent px-1 text-xs outline-none placeholder:text-[#626B70]"
-            />
-          </label>
-        </div>
-
-        {/* ACTIVE FILTERS */}
-        <div className="flex flex-wrap items-center justify-between gap-3 py-5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span role="status" aria-live="polite" aria-atomic="true" className="text-[8px] tracking-[.16em] text-[#626B70]">
-              MENAMPILKAN {filteredCars.length} UNIT
-            </span>
-
-            {activeYear !== "ALL" && <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">YEAR: {activeYear}</span>}
-            {saleType !== "ALL" && <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">{saleType === "AUCTION" ? "AUCTION" : "DIRECT PURCHASE"}</span>}
-            {minimumPrice && <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">MIN: {formatVehiclePrice(Number(minimumPrice))}</span>}
-            {maximumPrice && <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">MAX: {formatVehiclePrice(Number(maximumPrice))}</span>}
-            {activeBrand !== "ALL" && (
-              <span className="border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">
-                {activeBrand}
-              </span>
-            )}
-
-            {search.trim() && (
-              <span className="max-w-[180px] truncate border border-[#D9D5CA] px-2 py-1 text-[8px] tracking-wider">
-                PENCARIAN: {search}
-              </span>
-            )}
-          </div>
-
-          {(activeBrand !== "ALL" ||
-            activeYear !== "ALL" ||
-            saleType !== "ALL" ||
-            minimumPrice ||
-            maximumPrice ||
-            search ||
-            sortOrder !== "FEATURED" ||
-            activeCategory !== "ALL VEHICLES") && (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="text-[8px] font-semibold tracking-[.15em] text-[#C5A66A] transition hover:text-[#202527]"
-            >
-              CLEAR FILTERS ×
-            </button>
-          )}
-        </div>
-
-        {/* VEHICLE COLLECTION */}
-        {vehiclesLoading ? (
-          <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
-            {[0, 1, 2, 3, 4, 5].map((index) => (
-              <VehicleSkeleton key={index} />
-            ))}
-          </div>
-        ) : vehiclesError ? (
-          <div className="border-y border-[#D9D5CA] py-24 text-center">
-            <p className="text-[9px] font-semibold tracking-[.2em] text-red-700">
-              COLLECTION UNAVAILABLE
-            </p>
-            <p className="mt-4 text-xs text-[#626B70]">
-              {vehiclesError}
-            </p>
-            <button
-              type="button"
-              onClick={loadVehicles}
-              className="mt-7 border border-[#202527] px-7 py-4 text-[9px] font-semibold tracking-[.15em] transition hover:bg-[#202527] hover:text-white"
-            >
-              COBA LAGI
-            </button>
-          </div>
-        ) : filteredCars.length === 0 ? (
-          <div className="border-y border-[#D9D5CA] py-28 text-center">
-            <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">
-              NO VEHICLES FOUND
-            </p>
-            <h3 className="mt-4 text-3xl font-medium tracking-[-.05em]">
-              Tidak ada hasil.
-            </h3>
-            <p className="mt-3 text-xs text-[#626B70]">
-              Adjust your search or filters to explore other vehicles.
-            </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="mt-7 border-b border-[#C5A66A] pb-2 text-[9px] font-semibold tracking-[.16em]"
-            >
-              CLEAR SELECTION
-            </button>
-          </div>
-        ) : (
-          <div className="mt-5 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
-            {filteredCars.map((car, index) => {
-              const featured = car.isSelected;
-
+      {/* FILTER BAR */}
+      <section className="border-b border-[#111519]/12 bg-[#FFFFFF] px-4 py-6 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-[1440px] space-y-5">
+          {/* Category pills */}
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+            {categories.map((category) => {
+              const active = activeCategory === category;
               return (
-                <motion.article
-                  key={car.slug}
-                  layout="position"
-                  initial={
-                    reduceMotion
-                      ? false
-                      : { opacity: 0, y: 28 }
-                  }
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                    amount: 0.12,
-                  }}
-                  whileHover={reduceMotion ? undefined : { y: -3 }}
-                  transition={{
-                    duration: reduceMotion ? 0.01 : 0.58,
-                    delay: reduceMotion ? 0 : (index % 3) * 0.06,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className={`pc-vehicle-card group min-w-0 ${featured ? "pc-vehicle-card--selected" : ""}`}
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  aria-pressed={active}
+                  className={`min-h-11 rounded-[2px] border px-4 text-xs font-semibold transition-colors ${
+                    active
+                      ? "border-[#1C3D6E] bg-[#1C3D6E] text-[#F7F7F4]"
+                      : "border-[#111519]/15 bg-[#F4F3EE] text-[#111519] hover:border-[#1C3D6E]"
+                  }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => openCar(car)}
-                    className="pc-vehicle-card__media pc-button-motion relative block w-full overflow-hidden bg-[#E7E3D9] text-left"
-                    aria-label={`View ${car.name}`}
-                  >
-                    <div className="aspect-[16/10] overflow-hidden">
-                      <img
-                        src={car.image}
-                        alt={`${car.brand} ${car.name}`}
-                        loading={index > 2 ? "lazy" : "eager"}
-                        className="pc-vehicle-card__image h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.045]"
-                      />
-                    </div>
-
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/20 to-transparent" />
-
-                    <div className="absolute left-4 top-4 flex flex-wrap gap-2 md:left-5 md:top-5">
-                      <span
-                        className={`px-3 py-2 text-[8px] font-semibold tracking-[.15em] ${getStatusStyle(
-                          car.status
-                        )}`}
-                      >
-                        {getStatusLabel(car.status)}
-                      </span>
-                    </div>
-
-                    <div className="absolute right-4 top-4 flex flex-col items-end gap-2 md:right-5 md:top-5">
-                      <span className="border border-white/45 bg-black/35 px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-white backdrop-blur-sm">
-                        {car.model3dUrl ? "3D VIEW" : "PHOTO GALLERY"}
-                      </span>
-                      {featured && (
-                        <span className="bg-[#C5A66A] px-3 py-2 text-[8px] font-semibold tracking-[.13em] text-[#101416]">
-                          SELECTED COLLECTION
-                        </span>
-                      )}
-                    </div>
-
-                    <span className="pc-vehicle-card__open absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#E7E3D9] text-[#202527] transition-all duration-300 group-hover:bg-[#C5A66A] md:bottom-5 md:right-5">
-                      <Arrow diagonal />
-                    </span>
-                  </button>
-
-                  <div className="flex items-center justify-between border-b border-[#D9D5CA] py-3">
-                    <button
-                      type="button"
-                      onClick={() => toggleFavorite(car.slug)}
-                      aria-pressed={favorites.includes(car.slug)}
-                      className={`pc-vehicle-card__action min-h-11 px-2 text-[8px] font-semibold tracking-[.14em] transition ${
-                        favorites.includes(car.slug)
-                          ? "text-[#C5A66A]"
-                          : "text-[#626B70] hover:text-[#202527]"
-                      }`}
-                      aria-label={favorites.includes(car.slug) ? `Remove ${car.name} from wishlist` : `Save ${car.name} to wishlist`}
-                      title={favorites.includes(car.slug) ? "Remove from wishlist" : "Save to wishlist"}
-                    >
-                      {favorites.includes(car.slug)
-                        ? "♥ SAVED"
-                        : "♡ SAVE VEHICLE"}
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => toggleCompare(car.slug)}
-                      aria-pressed={compareCars.includes(car.slug)}
-                      className={`pc-vehicle-card__action min-h-11 px-2 text-[8px] font-semibold tracking-[.14em] transition ${
-                        compareCars.includes(car.slug)
-                          ? "text-[#C5A66A]"
-                          : "text-[#626B70] hover:text-[#202527]"
-                      } disabled:cursor-not-allowed disabled:opacity-40`}
-                      disabled={!compareCars.includes(car.slug) && compareCars.length >= MAX_COMPARE_VEHICLES}
-                      aria-label={compareCars.includes(car.slug) ? `Remove ${car.name} from comparison` : `Add ${car.name} to comparison`}
-                      title={compareCars.includes(car.slug) ? "Remove from comparison" : compareCars.length >= MAX_COMPARE_VEHICLES ? "Maximum of three vehicles" : "Add to comparison"}
-                    >
-                      {compareCars.includes(car.slug)
-                        ? "✓ SELECTED"
-                        : "+ COMPARE"}
-                    </button>
-                  </div>
-
-                  <div className="flex items-start justify-between gap-4 pt-5">
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-semibold tracking-[.18em] text-[#8C6D35]">
-                        {car.brand}
-                      </p>
-                      <h3 className="mt-2 min-h-[2.25em] text-xl font-medium leading-[1.08] tracking-[-.045em]">
-                        {car.name}
-                      </h3>
-
-                      <p className="mt-3 text-[8px] tracking-[.14em] text-[#626B70]">
-                        {car.category}
-                        <span className="mx-2">/</span>
-                        {car.year}
-                      </p>
-                    </div>
-
-                    <p className="shrink-0 pt-1 text-right text-xs font-semibold tracking-[-.02em] md:text-sm">
-                      {car.price}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-[#D9D5CA] pt-4">
-                    <span className="text-[8px] tracking-[.12em] text-[#626B70]">
-                      {car.mileage} km
-                      <span className="mx-2">·</span>
-                      {car.transmission}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() => openCar(car)}
-                      className="inline-flex items-center gap-2 text-[8px] font-semibold tracking-[.16em] text-[#C5A66A] transition-all hover:gap-4 hover:text-[#202527]"
-                    >
-                      VIEW DETAILS
-                      <Arrow diagonal />
-                    </button>
-                  </div>
-                </motion.article>
+                  {category === "ALL" ? "All categories" : category}
+                </button>
               );
             })}
           </div>
-        )}
 
-        {/* COMPARISON BAR */}
-        <AnimatePresence>
-          {compareCars.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 30 }}
-              className="sticky bottom-4 z-30 mt-12 border border-[#C5A66A]/50 bg-[#202527] p-5 text-white shadow-2xl"
-            >
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                <div>
-                  <p className="text-[9px] font-semibold tracking-[.18em] text-[#C5A66A]">
-                    VEHICLES TO COMPARE
-                  </p>
-                  <p className="mt-2 text-xs text-white/65">
-                    {compareCars.length} of {MAX_COMPARE_VEHICLES} vehicles selected
-                  </p>
-                </div>
+          {/* Search & structured filters */}
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+            <label className="block lg:col-span-2">
+              <span className="mb-1 block text-xs font-semibold text-[#4E565E]">Search</span>
+              <input
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Model, brand, or year..."
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
+              />
+            </label>
 
-                <div className="flex flex-wrap gap-2">
-                  {compareCars.map((slug) => {
-                    const car = cars.find(
-                      (item) => item.slug === slug
-                    );
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-[#4E565E]">Brand</span>
+              <select
+                value={activeBrand}
+                onChange={(event) => setActiveBrand(event.target.value)}
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#1C3D6E]"
+              >
+                <option value="ALL">All brands</option>
+                {brands.map((brand) => (
+                  <option key={brand} value={brand}>
+                    {brand}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-                    return car ? (
-                      <button
-                        type="button"
-                        key={slug}
-                        onClick={() => toggleCompare(slug)}
-                        className="border border-white/20 px-3 py-2 text-[8px] tracking-wider transition hover:border-[#C5A66A]"
-                      >
-                        {car.name} ×
-                      </button>
-                    ) : null;
-                  })}
-                </div>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-[#4E565E]">Year</span>
+              <select
+                value={activeYear}
+                onChange={(event) => setActiveYear(event.target.value)}
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#1C3D6E]"
+              >
+                <option value="ALL">All years</option>
+                {years.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={clearCompare}
-                    className="border border-white/25 px-4 py-3 text-[9px] tracking-[.12em] transition hover:border-[#C5A66A]"
-                  >
-                    CLEAR ALL
-                  </button>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-[#4E565E]">Channel</span>
+              <select
+                value={saleType}
+                onChange={(event) => setSaleType(event.target.value)}
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#1C3D6E]"
+              >
+                <option value="ALL">All channels</option>
+                <option value="DIRECT">Direct showroom</option>
+                <option value="AUCTION">In auction</option>
+              </select>
+            </label>
 
-                  <button
-                    type="button"
-                    onClick={() => setCompareOpen(true)}
-                    className="min-h-11 bg-[#C5A66A] px-5 py-3 text-[9px] font-bold tracking-[.15em] text-[#202527] transition hover:bg-[#D6BD88] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A66A]"
-                  >
-                    COMPARE VEHICLES
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </section>
-
-      {/* EDITORIAL BRAND STRIP */}
-      <section className="relative overflow-hidden bg-[#202527] px-5 py-12 text-white sm:px-8 sm:py-16 lg:px-14 lg:py-20">
-        <div className="absolute -right-10 top-1/2 -translate-y-1/2 select-none text-[220px] font-light leading-none tracking-[-.13em] text-white/[.035] md:text-[360px]">
-          PC
-        </div>
-
-        <div className="relative mx-auto grid max-w-[1600px] gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div>
-            <SectionEyebrow light>
-              THE PRESTIGE CROWN STANDARD
-            </SectionEyebrow>
-
-            <h2 className="mt-5 max-w-3xl text-3xl font-medium leading-[1] tracking-[-.055em] sm:text-4xl lg:text-5xl">
-              More than a vehicle.
-              <br />
-              <span className="font-light italic text-[#C5A66A]">
-                A way to move.
-              </span>
-            </h2>
-
-            <p className="mt-7 max-w-md text-xs leading-7 text-white/55">
-              Discover a more considered approach to finding
-              your next automobile. Personal attention,
-              distinctive choices, and a journey shaped around
-              you.
-            </p>
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-[#4E565E]">Sort by</span>
+              <select
+                value={sortOrder}
+                onChange={(event) => setSortOrder(event.target.value)}
+                className="min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3 text-sm text-[#111519] focus:border-[#1C3D6E]"
+              >
+                <option value="FEATURED">Selected first</option>
+                <option value="NEWEST">Newest year</option>
+                <option value="PRICE_LOW">Price: low to high</option>
+                <option value="PRICE_HIGH">Price: high to low</option>
+              </select>
+            </label>
           </div>
 
-          <a
-            href="/contact"
-            className="inline-flex w-fit items-center gap-5 border-b border-[#C5A66A] pb-3 text-[9px] font-semibold tracking-[.17em] transition-all hover:gap-8"
-          >
-            CONTACT OUR TEAM
-            <Arrow />
-          </a>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-[#4E565E]">
+                Minimum price (IDR)
+              </span>
+              <input
+                type="number"
+                min={0}
+                value={minimumPrice}
+                onChange={(event) => setMinimumPrice(event.target.value)}
+                placeholder="No minimum"
+                className="pc-numeric min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
+              />
+            </label>
+
+            <label className="block">
+              <span className="mb-1 block text-xs font-semibold text-[#4E565E]">
+                Maximum price (IDR)
+              </span>
+              <input
+                type="number"
+                min={0}
+                value={maximumPrice}
+                onChange={(event) => setMaximumPrice(event.target.value)}
+                placeholder="No maximum"
+                className="pc-numeric min-h-11 w-full rounded-[2px] border border-[#111519]/20 bg-[#FAF9F6] px-3.5 text-sm text-[#111519] focus:border-[#1C3D6E]"
+              />
+            </label>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p className="pc-numeric text-sm font-medium text-[#4E565E]" aria-live="polite">
+                Showing <strong className="text-[#111519]">{filteredCars.length}</strong> of{" "}
+                {cars.length} vehicles
+              </p>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="pc-btn pc-btn-outline-light"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* WISHLIST MODAL */}
+      {/* INVENTORY GRID */}
+      <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
+        <div className="mx-auto max-w-[1440px]">
+          {vehiclesLoading ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+              {[1, 2, 3, 4, 5, 6].map((item) => (
+                <VehicleSkeleton key={item} />
+              ))}
+            </div>
+          ) : vehiclesError ? (
+            <div className="rounded-[4px] border border-[#B42824]/30 bg-white px-6 py-14 text-center">
+              <h2 className="pc-display text-2xl font-bold text-[#111519]">
+                Unable to load collection
+              </h2>
+              <p className="mt-2 text-sm text-[#4E565E]">{vehiclesError}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setVehiclesLoading(true);
+                  void loadVehicles();
+                }}
+                className="pc-btn pc-btn-cobalt mt-6"
+              >
+                Try again
+              </button>
+            </div>
+          ) : filteredCars.length === 0 ? (
+            <div className="rounded-[4px] border border-[#111519]/15 bg-white px-6 py-16 text-center">
+              <h2 className="pc-display text-2xl font-bold text-[#111519]">
+                No matching vehicles found
+              </h2>
+              <p className="mt-2 text-sm text-[#4E565E]">
+                Adjust or clear your active search and filter criteria to view the full catalogue.
+              </p>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="pc-btn pc-btn-cobalt mt-6"
+                >
+                  Reset all filters
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-10">
+              {/* LEAD SHOWROOM FEATURE — breaks the uniform grid */}
+              {filteredCars[0] && (() => {
+                const lead = filteredCars[0];
+                const leadFav = favorites.includes(lead.slug);
+                const leadComp = compareCars.includes(lead.slug);
+                const leadAuction = auctionSlugs.includes(lead.slug);
+                return (
+                  <article className="grid overflow-hidden rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] lg:grid-cols-[1.35fr_0.65fr]">
+                    <Link
+                      href={`/shop/${lead.slug}`}
+                      className="pc-image-frame relative block min-h-[260px] sm:min-h-[380px] lg:min-h-[440px]"
+                    >
+                      <img
+                        src={lead.image}
+                        alt={`${lead.brand} ${lead.name}`}
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                        <span className={`rounded-[2px] px-2.5 py-1 text-xs font-semibold ${getStatusStyle(lead.status)}`}>
+                          {getStatusLabel(lead.status)}
+                        </span>
+                        {leadAuction && (
+                          <span className="rounded-[2px] bg-[#B92B27] px-2.5 py-1 text-xs font-semibold text-[#F7F7F4]">
+                            Auction lot
+                          </span>
+                        )}
+                      </div>
+                    </Link>
+
+                    <div className="flex flex-col justify-between border-t border-[#111519]/12 p-6 sm:p-8 lg:border-l lg:border-t-0">
+                      <div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-semibold text-[#1C3D6E]">{lead.brand}</span>
+                          <span className="pc-numeric text-[#4E565E]">{lead.year} · {lead.condition}</span>
+                        </div>
+                        <h2 className="pc-display mt-2 text-2xl font-bold text-[#111519] sm:text-3xl">
+                          <Link href={`/shop/${lead.slug}`} className="hover:text-[#1C3D6E]">
+                            {lead.name}
+                          </Link>
+                        </h2>
+                        <dl className="mt-5 divide-y divide-[#111519]/12 border-y border-[#111519]/12 text-sm">
+                          <div className="flex justify-between py-2.5">
+                            <dt className="text-[#4E565E]">Power</dt>
+                            <dd className="font-semibold">{lead.power}</dd>
+                          </div>
+                          <div className="flex justify-between py-2.5">
+                            <dt className="text-[#4E565E]">Mileage</dt>
+                            <dd className="pc-numeric font-semibold">
+                              {lead.mileage !== "Not recorded" ? `${lead.mileage} km` : "—"}
+                            </dd>
+                          </div>
+                          <div className="flex justify-between py-2.5">
+                            <dt className="text-[#4E565E]">Transmission</dt>
+                            <dd className="font-semibold">{lead.transmission}</dd>
+                          </div>
+                        </dl>
+                        <p className="pc-numeric mt-5 text-2xl font-bold text-[#111519]">{lead.price}</p>
+                      </div>
+
+                      <div className="mt-6 space-y-2.5">
+                        <div className="flex gap-2">
+                          <Link href={`/shop/${lead.slug}`} className="pc-btn pc-btn-signal flex-1">
+                            View dossier
+                            <ArrowIcon diagonal />
+                          </Link>
+                          <button type="button" onClick={() => openCar(lead)} className="pc-btn pc-btn-outline-light">
+                            Quick view
+                          </button>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => toggleFavorite(lead.slug)}
+                            aria-pressed={leadFav}
+                            className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold ${
+                              leadFav ? "border-[#B92B27] bg-[#B92B27]/10 text-[#B92B27]" : "border-[#111519]/15 text-[#4E565E]"
+                            }`}
+                          >
+                            <HeartIcon filled={leadFav} />
+                            <span>{leadFav ? "Saved" : "Save"}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => toggleCompare(lead.slug)}
+                            aria-pressed={leadComp}
+                            disabled={!leadComp && compareCars.length >= MAX_COMPARE_VEHICLES}
+                            className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold disabled:opacity-45 ${
+                              leadComp ? "border-[#1C3D6E] bg-[#1C3D6E]/10 text-[#1C3D6E]" : "border-[#111519]/15 text-[#4E565E]"
+                            }`}
+                          >
+                            <CompareIcon />
+                            <span>{leadComp ? "Compared" : "Compare"}</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })()}
+
+              {filteredCars.length > 1 && (
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredCars.slice(1).map((car) => {
+                const isFav = favorites.includes(car.slug);
+                const isComp = compareCars.includes(car.slug);
+                const isAuction = auctionSlugs.includes(car.slug);
+
+                return (
+                  <article
+                    key={car.slug}
+                    className="pc-card flex flex-col overflow-hidden"
+                  >
+                    <Link
+                      href={`/shop/${car.slug}`}
+                      className="pc-image-frame relative block aspect-[16/10]"
+                    >
+                      <img
+                        src={car.image}
+                        alt={`${car.brand} ${car.name}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                        <span
+                          className={`rounded-[2px] px-2.5 py-1 text-xs font-semibold ${getStatusStyle(
+                            car.status
+                          )}`}
+                        >
+                          {getStatusLabel(car.status)}
+                        </span>
+                        {isAuction && (
+                          <span className="rounded-[2px] bg-[#B92B27] px-2.5 py-1 text-xs font-semibold text-[#F7F7F4]">
+                            Auction lot
+                          </span>
+                        )}
+                      </div>
+                    </Link>
+
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-semibold text-[#1C3D6E]">{car.brand}</span>
+                          <span className="pc-numeric text-xs font-medium text-[#4E565E]">
+                            {car.year || "—"} · {car.condition}
+                          </span>
+                        </div>
+
+                        <h2 className="pc-display mt-1.5 text-xl font-bold text-[#111519]">
+                          <Link href={`/shop/${car.slug}`} className="hover:text-[#1C3D6E]">
+                            {car.name}
+                          </Link>
+                        </h2>
+
+                        <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-[#111519]/12 py-3 text-xs">
+                          <div>
+                            <dt className="text-[#4E565E]">Mileage</dt>
+                            <dd className="pc-numeric mt-0.5 font-semibold text-[#111519]">
+                              {car.mileage !== "Not recorded" ? `${car.mileage} km` : "—"}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-[#4E565E]">Transmission</dt>
+                            <dd className="mt-0.5 truncate font-semibold text-[#111519]">
+                              {car.transmission}
+                            </dd>
+                          </div>
+                        </dl>
+
+                        <p className="pc-numeric mt-4 text-lg font-bold text-[#111519]">
+                          {car.price}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 space-y-2.5">
+                        <div className="flex gap-2">
+                          <Link
+                            href={`/shop/${car.slug}`}
+                            className="pc-btn pc-btn-cobalt flex-1"
+                          >
+                            View dossier
+                            <ArrowIcon diagonal />
+                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => openCar(car)}
+                            className="pc-btn pc-btn-outline-light"
+                          >
+                            Quick view
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => toggleFavorite(car.slug)}
+                            aria-pressed={isFav}
+                            className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold transition-colors ${
+                              isFav
+                                ? "border-[#B92B27] bg-[#B92B27]/10 text-[#B92B27]"
+                                : "border-[#111519]/15 text-[#4E565E] hover:border-[#111519]/40 hover:text-[#111519]"
+                            }`}
+                          >
+                            <HeartIcon filled={isFav} />
+                            <span>{isFav ? "Saved" : "Save"}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => toggleCompare(car.slug)}
+                            aria-pressed={isComp}
+                            disabled={!isComp && compareCars.length >= MAX_COMPARE_VEHICLES}
+                            className={`flex min-h-11 items-center justify-center gap-2 rounded-[2px] border px-3 text-xs font-semibold transition-colors disabled:opacity-45 ${
+                              isComp
+                                ? "border-[#1C3D6E] bg-[#1C3D6E]/10 text-[#1C3D6E]"
+                                : "border-[#111519]/15 text-[#4E565E] hover:border-[#111519]/40 hover:text-[#111519]"
+                            }`}
+                          >
+                            <CompareIcon />
+                            <span>{isComp ? "Compared" : "Compare"}</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* QUICK VIEW MODAL */}
       <AnimatePresence>
-        {wishlistOpen && (
+        {selectedCar && (
           <motion.div
-            className="fixed inset-0 z-[140] flex items-center justify-center bg-[#101416]/80 p-4 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setWishlistOpen(false)}
+            className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-[#11161C]/75 p-4 backdrop-blur-sm"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) closeCar();
+            }}
           >
             <motion.div
-              initial={{ opacity: 0, y: 25, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20 }}
-              onClick={(event) => event.stopPropagation()}
-              className="max-h-[90vh] w-full max-w-4xl overflow-y-auto bg-[#E7E3D9] p-6 text-[#202527] shadow-2xl sm:p-9"
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`${selectedCar.brand} ${selectedCar.name} quick preview`}
+              className="my-auto w-full max-w-4xl overflow-hidden rounded-[6px] border border-[#111519]/20 bg-[#FFFFFF] text-[#111519] shadow-[0_24px_56px_rgb(17_22_28/35%)]"
             >
-              <div className="flex items-start justify-between gap-4 border-b border-[#D9D5CA] pb-6">
+              <div className="flex items-center justify-between border-b border-[#111519]/12 bg-[#11161C] px-6 py-4 text-[#F7F7F4]">
                 <div>
-                  <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">
-                    PRESTIGE CROWN
-                  </p>
-                  <h2 className="mt-3 text-3xl font-medium tracking-[-.06em]">
-                    Your collection.
-                  </h2>
-                  <p className="mt-2 text-xs text-[#626B70]">
-                    Your personally selected vehicles.
-                  </p>
+                  <p className="text-xs font-semibold text-[#82AEEB]">{selectedCar.brand}</p>
+                  <h2 className="pc-display text-xl font-bold">{selectedCar.name}</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={closeCar}
+                  aria-label="Close preview"
+                  className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-white/25 text-lg text-[#F7F7F4] hover:bg-white/10"
+                >
+                  ×
+                </button>
+              </div>
+
+              <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
+                <div className="bg-[#11161C] p-4 sm:p-6">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[#1A2129]">
+                    {selectedViewMode === "3d" && selectedCar.model3dUrl ? (
+                      <VehicleModelViewer
+                        modelUrl={selectedCar.model3dUrl}
+                        imageUrl={selectedCar.image}
+                        alt={`${selectedCar.brand} ${selectedCar.name} 3D model`}
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setZoomImage(true)}
+                        className="group relative block h-full w-full"
+                        aria-label="Enlarge photograph"
+                      >
+                        <img
+                          src={selectedCar.gallery[activeImage] || selectedCar.image}
+                          alt={`${selectedCar.brand} ${selectedCar.name}`}
+                          className="h-full w-full object-cover"
+                        />
+                        <span className="absolute bottom-3 right-3 rounded-[2px] bg-[#11161C]/85 px-3 py-1.5 text-xs font-medium text-[#F7F7F4]">
+                          Click to enlarge
+                        </span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-2">
+                      {selectedCar.gallery.map((img, idx) => (
+                        <button
+                          key={`${img}-${idx}`}
+                          type="button"
+                          onClick={() => {
+                            setSelectedViewMode("photo");
+                            setActiveImage(idx);
+                          }}
+                          aria-label={`View photo ${idx + 1}`}
+                          className={`h-12 w-16 overflow-hidden rounded-[2px] border-2 ${
+                            selectedViewMode === "photo" && activeImage === idx
+                              ? "border-[#82AEEB]"
+                              : "border-white/20 opacity-70 hover:opacity-100"
+                          }`}
+                        >
+                          <img src={img} alt="" className="h-full w-full object-cover" />
+                        </button>
+                      ))}
+                    </div>
+
+                    {selectedCar.model3dUrl && (
+                      <div className="flex gap-1 rounded-[2px] border border-white/20 p-1">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedViewMode("photo")}
+                          className={`min-h-9 rounded-[2px] px-3 text-xs font-semibold ${
+                            selectedViewMode === "photo"
+                              ? "bg-[#F7F7F4] text-[#111519]"
+                              : "text-[#F7F7F4]"
+                          }`}
+                        >
+                          Photo
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedViewMode("3d")}
+                          className={`min-h-9 rounded-[2px] px-3 text-xs font-semibold ${
+                            selectedViewMode === "3d"
+                              ? "bg-[#1C3D6E] text-[#F7F7F4]"
+                              : "text-[#F7F7F4]"
+                          }`}
+                        >
+                          3D View
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
 
+                <div className="flex flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`rounded-[2px] px-2.5 py-1 text-xs font-semibold ${getStatusStyle(
+                          selectedCar.status
+                        )}`}
+                      >
+                        {getStatusLabel(selectedCar.status)}
+                      </span>
+                      <span className="pc-numeric text-sm font-medium text-[#4E565E]">
+                        {selectedCar.year} · {selectedCar.condition}
+                      </span>
+                    </div>
+
+                    <p className="pc-numeric mt-4 text-2xl font-bold text-[#111519]">
+                      {selectedCar.price}
+                    </p>
+
+                    <dl className="mt-5 divide-y divide-[#111519]/12 border-y border-[#111519]/12 text-sm">
+                      <div className="flex justify-between py-2.5">
+                        <dt className="text-[#4E565E]">Power</dt>
+                        <dd className="font-semibold">{selectedCar.power}</dd>
+                      </div>
+                      <div className="flex justify-between py-2.5">
+                        <dt className="text-[#4E565E]">Transmission</dt>
+                        <dd className="font-semibold">{selectedCar.transmission}</dd>
+                      </div>
+                      <div className="flex justify-between py-2.5">
+                        <dt className="text-[#4E565E]">Mileage</dt>
+                        <dd className="pc-numeric font-semibold">{selectedCar.mileage} km</dd>
+                      </div>
+                      <div className="flex justify-between py-2.5">
+                        <dt className="text-[#4E565E]">Exterior colour</dt>
+                        <dd className="font-semibold">{selectedCar.exteriorColor}</dd>
+                      </div>
+                      <div className="flex justify-between py-2.5">
+                        <dt className="text-[#4E565E]">Wheel design</dt>
+                        <dd className="font-semibold">{selectedCar.wheelDesign}</dd>
+                      </div>
+                      <div className="flex justify-between py-2.5">
+                        <dt className="text-[#4E565E]">Interior trim</dt>
+                        <dd className="font-semibold">{selectedCar.interiorTrim}</dd>
+                      </div>
+                    </dl>
+                  </div>
+
+                  <div className="mt-6 space-y-2.5">
+                    <Link
+                      href={`/shop/${selectedCar.slug}`}
+                      className="pc-btn pc-btn-cobalt w-full"
+                    >
+                      Open full vehicle dossier
+                      <ArrowIcon diagonal />
+                    </Link>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openRequest("enquiry")}
+                        className="pc-btn pc-btn-signal"
+                      >
+                        Enquire
+                      </button>
+                      <button
+                        type="button"
+                        disabled={selectedCar.status !== "published"}
+                        onClick={() => openRequest("configuration")}
+                        className="pc-btn pc-btn-outline-light disabled:opacity-40"
+                      >
+                        Send spec
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {similarCars.length > 0 && (
+                <div className="border-t border-[#111519]/12 bg-[#F4F3EE] px-6 py-5">
+                  <p className="text-xs font-semibold text-[#4E565E]">Similar vehicles</p>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                    {similarCars.map((sim) => (
+                      <button
+                        key={sim.slug}
+                        type="button"
+                        onClick={() => openCar(sim)}
+                        className="flex items-center gap-3 rounded-[4px] border border-[#111519]/15 bg-white p-2.5 text-left hover:border-[#1C3D6E]"
+                      >
+                        <img
+                          src={sim.image}
+                          alt=""
+                          className="h-12 w-16 shrink-0 rounded-[2px] object-cover"
+                        />
+                        <span className="min-w-0">
+                          <span className="block truncate text-xs font-semibold text-[#1C3D6E]">
+                            {sim.brand}
+                          </span>
+                          <span className="block truncate text-sm font-semibold text-[#111519]">
+                            {sim.name}
+                          </span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ZOOM LIGHTBOX */}
+      {zoomImage && selectedCar && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged vehicle photograph"
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-[#11161C]/95 p-4"
+          onClick={() => setZoomImage(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setZoomImage(false)}
+            aria-label="Close enlarged view"
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-[2px] border border-white/25 bg-[#11161C] text-xl text-[#F7F7F4]"
+          >
+            ×
+          </button>
+          <img
+            src={selectedCar.gallery[activeImage] || selectedCar.image}
+            alt={`${selectedCar.brand} ${selectedCar.name}`}
+            className="max-h-[88vh] max-w-[92vw] object-contain"
+          />
+        </div>
+      )}
+
+      {/* WISHLIST DRAWER */}
+      <AnimatePresence>
+        {wishlistOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[95] flex justify-end bg-[#11161C]/70 backdrop-blur-sm"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget) setWishlistOpen(false);
+            }}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Saved wishlist"
+              className="flex h-full w-full max-w-md flex-col bg-[#FFFFFF] text-[#111519] shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-[#111519]/12 bg-[#11161C] px-6 py-4 text-[#F7F7F4]">
+                <h2 className="pc-display text-xl font-bold">
+                  Saved Wishlist ({wishlistVehicles.length})
+                </h2>
                 <button
                   type="button"
                   onClick={() => setWishlistOpen(false)}
                   aria-label="Close wishlist"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center bg-[#202527] text-xl text-white transition hover:bg-[#C5A66A]"
+                  className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-white/25 text-lg"
                 >
                   ×
                 </button>
               </div>
-
-              {wishlistVehicles.length === 0 ? (
-                <div className="py-20 text-center">
-                  <p className="text-4xl text-[#C5A66A]">
-                    ♡
+              <div className="flex-1 space-y-3 overflow-y-auto p-5">
+                {wishlistVehicles.length === 0 ? (
+                  <p className="py-12 text-center text-sm text-[#4E565E]">
+                    No vehicles saved yet. Click Save on any vehicle card to build your shortlist.
                   </p>
-                  <h3 className="mt-5 text-xl font-medium">
-                    Your wishlist is empty.
-                  </h3>
-                  <p className="mt-3 text-xs text-[#626B70]">
-                    Save your favourite vehicles to see them here.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setWishlistOpen(false)}
-                    className="mt-7 bg-[#202527] px-7 py-4 text-[9px] font-semibold tracking-[.15em] text-white transition hover:bg-[#C5A66A]"
-                  >
-                    EXPLORE COLLECTION
-                  </button>
-                </div>
-              ) : (
-                <div className="mt-7 space-y-5">
-                  <div className="flex items-center justify-between">
-                    <p className="text-[9px] font-semibold tracking-[.16em]">
-                      SAVED VEHICLES
-                    </p>
-                    <span className="text-[9px] tracking-wider text-[#C5A66A]">
-                      {wishlistVehicles.length} VEHICLES
-                    </span>
-                  </div>
-
-                  {wishlistVehicles.map((car) => (
+                ) : (
+                  wishlistVehicles.map((car) => (
                     <div
                       key={car.slug}
-                      className="grid grid-cols-1 gap-4 border-b border-[#D9D5CA] pb-5 sm:grid-cols-[180px_1fr_auto] sm:items-center"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setWishlistOpen(false);
-                          openCar(car);
-                        }}
-                        className="overflow-hidden bg-[#D9D5CA]"
-                      >
-                        <img
-                          src={car.image}
-                          alt={car.name}
-                          className="aspect-[16/10] w-full object-cover transition duration-700 hover:scale-105"
-                        />
-                      </button>
-
-                      <div className="min-w-0">
-                        <p className="text-[9px] font-semibold tracking-[.18em] text-[#C5A66A]">
-                          {car.brand}
-                        </p>
-                        <h3 className="mt-2 text-xl font-medium tracking-tight">
-                          {car.name}
-                        </h3>
-                        <p className="mt-2 text-[9px] tracking-wider text-[#626B70]">
-                          {car.category} · {car.year} · {car.condition}
-                        </p>
-                        <p className="mt-3 text-sm font-semibold">
-                          {car.price}
-                        </p>
-                        <p className="mt-2 text-[8px] font-semibold tracking-[.14em] text-[#C5A66A]">
-                          {getStatusLabel(car.status)}
-                        </p>
-                      </div>
-
-                      <div className="flex gap-2 sm:flex-col">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setWishlistOpen(false);
-                            openCar(car);
-                          }}
-                          className="flex-1 border border-[#202527] px-4 py-3 text-[8px] font-semibold tracking-[.13em] transition hover:bg-[#202527] hover:text-white"
-                        >
-                          VIEW
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            toggleFavorite(car.slug)
-                          }
-                          className="flex-1 border border-[#D9D5CA] px-4 py-3 text-[8px] font-semibold tracking-[.13em] text-[#C5A66A] transition hover:border-red-400 hover:text-red-600"
-                        >
-                          REMOVE ×
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="mt-7 flex justify-between border-t border-[#D9D5CA] pt-5">
-                <span className="text-[9px] tracking-wider text-[#626B70]">
-                  A CONSIDERED AUTOMOTIVE COLLECTION.
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setWishlistOpen(false)}
-                  className="text-[9px] font-semibold tracking-[.15em] text-[#C5A66A]"
-                >
-                  CLOSE
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* VEHICLE DETAIL */}
-      <AnimatePresence>
-        {selectedCar && (
-          <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#101416]/75 p-0 backdrop-blur-xl sm:p-5 md:p-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              duration: reduceMotion ? 0.01 : 0.3,
-            }}
-            onClick={closeCar}
-          >
-            <motion.section
-              role="dialog"
-              aria-modal="true"
-              aria-label={`${selectedCar.name} vehicle details`}
-              initial={
-                reduceMotion
-                  ? false
-                  : { opacity: 0, scale: 0.96, y: 25 }
-              }
-              animate={{
-                opacity: 1,
-                scale: 1,
-                y: 0,
-              }}
-              exit={{
-                opacity: 0,
-                scale: 0.97,
-                y: 20,
-              }}
-              transition={{
-                duration: reduceMotion ? 0.01 : 0.4,
-              }}
-              onClick={(event) => event.stopPropagation()}
-              className="relative my-auto w-full max-w-[1320px] overflow-hidden bg-[#E7E3D9] text-[#202527] shadow-2xl"
-            >
-              <button
-                type="button"
-                onClick={closeCar}
-                aria-label="Close vehicle details"
-                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#202527] text-white transition hover:bg-[#C5A66A] sm:right-6 sm:top-6"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-5 w-5"
-                  fill="none"
-                >
-                  <path
-                    d="m6 6 12 12M18 6 6 18"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  />
-                </svg>
-              </button>
-
-              <div className="grid max-h-[92vh] grid-cols-1 overflow-y-auto lg:grid-cols-[1.2fr_.8fr]">
-                {/* GALLERY / INTERACTIVE 3D STUDIO */}
-                <div className="bg-[#101416]">
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#171D20] sm:aspect-[16/9] lg:aspect-[1.1/1]">
-                    {selectedCar.model3dUrl && (
-                      <div className="absolute left-4 top-4 z-20 flex border border-white/20 bg-[#101416]/85 p-1 backdrop-blur-sm" role="group" aria-label="Choose vehicle media">
-                        <button type="button" onClick={() => setSelectedViewMode("photo")} aria-pressed={selectedViewMode === "photo"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "photo" ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>FOTO</button>
-                        <button type="button" onClick={() => setSelectedViewMode("3d")} aria-pressed={selectedViewMode === "3d"} className={`min-h-10 px-4 text-[9px] font-semibold tracking-[.12em] transition ${selectedViewMode === "3d" ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}>3D STUDIO</button>
-                      </div>
-                    )}
-                    {selectedViewMode === "3d" && selectedCar.model3dUrl ? (
-                      <VehicleModelViewer
-                        modelUrl={selectedCar.model3dUrl}
-                        imageUrl={selectedCar.gallery[0] || selectedCar.image}
-                        alt={`${selectedCar.brand} ${selectedCar.name} 3D model`}
-                      />
-                    ) : (
-                      <>
-                        <AnimatePresence mode="wait">
-                          <motion.img
-                            key={selectedCar.gallery[activeImage]}
-                            src={selectedCar.gallery[activeImage]}
-                            alt={`${selectedCar.name} gallery ${activeImage + 1}`}
-                            initial={{ opacity: 0, scale: 1.02 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: reduceMotion ? 0.01 : 0.3 }}
-                            onClick={() => setZoomImage(true)}
-                            className="h-full w-full cursor-zoom-in object-contain"
-                          />
-                        </AnimatePresence>
-                        <span className="absolute bottom-4 left-4 bg-[#202527]/85 px-3 py-2 text-[9px] tracking-[.12em] text-white">
-                          {String(activeImage + 1).padStart(2, "0")} / {String(selectedCar.gallery.length).padStart(2, "0")}
-                        </span>
-                        <span className="absolute bottom-4 right-4 bg-[#202527]/75 px-3 py-2 text-[9px] tracking-[.12em] text-white">
-                          KLIK UNTUK MEMPERBESAR
-                        </span>
-                      </>
-                    )}
-                  </div>
-
-                  {selectedViewMode === "photo" && (
-                    <div className="grid grid-cols-4 gap-2 p-3 sm:p-5">
-                      {selectedCar.gallery.map((image, index) => (
-                        <button
-                          type="button"
-                          key={`${selectedCar.slug}-gallery-${index}`}
-                          onClick={() => setActiveImage(index)}
-                          aria-label={`View vehicle photo ${index + 1}`}
-                          aria-pressed={activeImage === index}
-                          className={`aspect-[4/3] overflow-hidden border-2 transition ${activeImage === index ? "border-[#C5A66A]" : "border-transparent opacity-65 hover:opacity-100"}`}
-                        >
-                          <img src={image} alt={`Vehicle view ${index + 1}`} className="h-full w-full object-cover" />
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* VEHICLE INFORMATION */}
-                <div className="px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-16">
-                  <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">
-                    {selectedCar.brand}
-                    <span className="mx-2">/</span>
-                    {selectedCar.condition}
-                  </p>
-
-                  <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-.06em] sm:text-5xl">
-                    {selectedCar.name}
-                  </h2>
-
-                  <p className="mt-3 text-[9px] tracking-[.16em] text-[#626B70]">
-                    {selectedCar.category}
-                    <span className="mx-2">/</span>
-                    MODEL YEAR {selectedCar.year}
-                  </p>
-
-                  <div className="mt-5 inline-flex items-center gap-2 border border-[#D9D5CA] px-3 py-2">
-                    <span
-                      className={`h-2 w-2 rounded-full ${
-                        selectedCar.status === "published"
-                          ? "bg-[#C5A66A]"
-                          : selectedCar.status === "coming_soon"
-                            ? "bg-[#171D20]"
-                            : selectedCar.status === "reserved"
-                              ? "bg-[#626B70]"
-                              : "bg-[#202527]"
-                      }`}
-                    />
-                    <span className="text-[8px] font-semibold tracking-[.15em]">
-                      {getStatusLabel(selectedCar.status)}
-                    </span>
-                  </div>
-
-                  <div className="mt-8 border-y border-[#D9D5CA] py-6">
-                    <p className="text-[8px] tracking-[.2em] text-[#626B70]">
-                      PRICE
-                    </p>
-                    <p className="mt-2 text-2xl font-medium tracking-[-.04em]">
-                      {selectedCar.price}
-                    </p>
-                  </div>
-
-                  <div className="mt-7">
-                    <p className="text-[9px] font-semibold tracking-[.18em]">
-                      VEHICLE SPECIFICATIONS
-                    </p>
-
-                    <div className="mt-4 grid grid-cols-2 gap-x-5">
-                      {[
-                        ["ENGINE", selectedCar.engine],
-                        ["POWER", selectedCar.power],
-                        ["TRANSMISSION", selectedCar.transmission],
-                        ["DRIVETRAIN", selectedCar.drivetrain],
-                        ["YEAR", selectedCar.year],
-                        ["MILEAGE", selectedCar.mileage],
-                      ].map(([label, value]) => (
-                        <div
-                          key={label}
-                          className="border-b border-[#D9D5CA] py-3"
-                        >
-                          <p className="text-[10px] tracking-[.1em] text-[#626B70]">
-                            {label}
-                          </p>
-                          <p className="mt-1 text-xs font-medium">
-                            {value}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    {selectedCar.status === "published" ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setConfigureOpen(!configureOpen)
-                        }
-                        className="pc-button-motion flex flex-1 items-center justify-center gap-3 bg-[#202527] px-5 py-4 text-[9px] font-semibold tracking-[.16em] text-white transition hover:bg-[#4D575B]"
-                      >
-                        {configureOpen
-                          ? "CLOSE SPECIFICATIONS"
-                          : "VIEW RECORDED SPECIFICATIONS"}
-                        <Arrow />
-                      </button>
-                    ) : (
-                      <div className="flex flex-1 items-center justify-center border border-[#A8B0B2] px-5 py-4 text-center text-[9px] font-semibold tracking-[.13em] text-[#626B70]">
-                        {selectedCar.status === "coming_soon"
-                          ? "COMING SOON"
-                          : selectedCar.status === "reserved"
-                            ? "CURRENTLY RESERVED"
-                            : "VEHICLE SOLD"}
-                      </div>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => openRequest("enquiry")}
-                      className="flex items-center justify-center border border-[#A8B0B2] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#C5A66A]"
-                    >
-                      TANYAKAN
-                    </button>
-
-                    <a
-                      href={`/shop/${selectedCar.slug}`}
-                      className="pc-button-motion flex items-center justify-center border border-[#A8B0B2] px-5 py-4 text-[9px] font-semibold tracking-[.16em] transition hover:border-[#C5A66A]"
-                    >
-                      {selectedCar.model3dUrl ? "EXPLORE 3D VIEW" : "FULL VEHICLE DETAILS"}
-                    </a>
-                  </div>
-
-                  {/* RECORDED VEHICLE SPECIFICATIONS */}
-                  <AnimatePresence>
-                    {configureOpen &&
-                      selectedCar.status === "published" && (
-                        <motion.div
-                          initial={{
-                            height: 0,
-                            opacity: 0,
-                          }}
-                          animate={{
-                            height: "auto",
-                            opacity: 1,
-                          }}
-                          exit={{
-                            height: 0,
-                            opacity: 0,
-                          }}
-                          className="mt-7 overflow-hidden border-t border-[#D9D5CA] pt-6"
-                        >
-                          <p className="text-[9px] font-semibold tracking-[.18em]">
-                            RECORDED VEHICLE SPECIFICATIONS
-                          </p>
-                          <p className="mt-2 text-[10px] leading-5 text-[#626B70]">
-                            These details describe this specific pre-owned vehicle. They are not customisation options.
-                          </p>
-                          <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                            <div className="border border-[#D9D5CA] bg-white/70 p-3">
-                              <dt className="text-[8px] tracking-[.14em] text-[#626B70]">EXTERIOR COLOUR</dt>
-                              <dd className="mt-2 text-xs font-medium">{selectedCar.exteriorColor}</dd>
-                            </div>
-                            <div className="border border-[#D9D5CA] bg-white/70 p-3">
-                              <dt className="text-[8px] tracking-[.14em] text-[#626B70]">DESAIN RODA</dt>
-                              <dd className="mt-2 text-xs font-medium">{selectedCar.wheelDesign}</dd>
-                            </div>
-                            <div className="border border-[#D9D5CA] bg-white/70 p-3">
-                              <dt className="text-[8px] tracking-[.14em] text-[#626B70]">INTERIOR</dt>
-                              <dd className="mt-2 text-xs font-medium">{selectedCar.interiorTrim}</dd>
-                            </div>
-                          </dl>
-
-                          <button
-                            type="button"
-                            onClick={() =>
-                              openRequest("configuration")
-                            }
-                            className="pc-button-motion mt-4 flex w-full items-center justify-center gap-3 bg-[#C5A66A] px-5 py-4 text-[9px] font-bold tracking-[.16em] text-[#202527] transition hover:bg-[#C5A66A]"
-                          >
-                            TANYAKAN SPESIFIKASI INI
-                            <Arrow />
-                          </button>
-                        </motion.div>
-                      )}
-                  </AnimatePresence>
-
-                  {/* SIMILAR VEHICLES */}
-                  {similarCars.length > 0 && (
-                    <div className="mt-9 border-t border-[#D9D5CA] pt-6">
-                      <p className="text-[9px] font-semibold tracking-[.18em]">
-                        UNIT LAIN YANG MUNGKIN SESUAI
-                      </p>
-
-                      <div className="mt-4 space-y-3">
-                        {similarCars.map((car) => (
-                          <button
-                            type="button"
-                            key={car.slug}
-                            onClick={() => openCar(car)}
-                            className="group flex w-full items-center gap-3 text-left"
-                          >
-                            <img
-                              src={car.image}
-                              alt={car.name}
-                              className="h-14 w-20 object-cover"
-                            />
-                            <span className="min-w-0 flex-1">
-                              <span className="block text-[8px] tracking-[.15em] text-[#C5A66A]">
-                                {car.brand}
-                              </span>
-                              <span className="mt-1 block truncate text-xs font-semibold">
-                                {car.name}
-                              </span>
-                              <span className="mt-1 block text-[9px] text-[#626B70]">
-                                {car.price}
-                              </span>
-                            </span>
-                            <span className="text-[#C5A66A] transition group-hover:translate-x-1">
-                              <Arrow />
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </motion.section>
-
-            {/* IMAGE ZOOM */}
-            <AnimatePresence>
-              {zoomImage && (
-                <motion.div
-                  className="fixed inset-0 z-[130] flex items-center justify-center bg-black/95 p-4"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onClick={() => setZoomImage(false)}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setZoomImage(false)}
-                    className="absolute right-6 top-6 z-10 text-3xl text-white"
-                    aria-label="Close image zoom"
-                  >
-                    ×
-                  </button>
-                  <motion.img
-                    src={selectedCar.gallery[activeImage]}
-                    alt={`${selectedCar.name} enlarged`}
-                    initial={{
-                      scale: 0.9,
-                      opacity: 0,
-                    }}
-                    animate={{
-                      scale: 1,
-                      opacity: 1,
-                    }}
-                    exit={{
-                      scale: 0.9,
-                      opacity: 0,
-                    }}
-                    className="max-h-[90vh] max-w-full object-contain"
-                    onClick={(event) =>
-                      event.stopPropagation()
-                    }
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* MODAL PERBANDINGAN */}
-      <AnimatePresence>
-        {compareOpen && (
-          <motion.div
-            className="fixed inset-0 z-[120] flex items-center justify-center bg-[#101416]/80 p-4 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setCompareOpen(false)}
-          >
-            <motion.div
-              initial={{
-                opacity: 0,
-                y: 25,
-                scale: 0.96,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 20,
-              }}
-              onClick={(event) =>
-                event.stopPropagation()
-              }
-              className="max-h-[90vh] w-full max-w-5xl overflow-auto bg-[#E7E3D9] p-5 sm:p-8"
-            >
-              <div className="flex items-center justify-between gap-4 border-b border-[#D9D5CA] pb-5">
-                <div>
-                  <p className="text-[9px] tracking-[.2em] text-[#C5A66A]">
-                    PRESTIGE CROWN
-                  </p>
-                  <h2 className="mt-2 text-2xl font-medium tracking-[-.05em] sm:text-4xl">
-                    Compare vehicles.
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setCompareOpen(false)}
-                  className="flex h-10 w-10 items-center justify-center bg-[#202527] text-xl text-white"
-                  aria-label="Close comparison"
-                >
-                  ×
-                </button>
-              </div>
-
-              <div className="mt-5 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCompareOpen(false);
-                    router.push("/compare");
-                  }}
-                  className="min-h-11 border border-[#202527] px-5 text-[9px] font-semibold tracking-[.14em] text-[#202527] transition hover:bg-[#202527] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8C6D35]"
-                >
-                  OPEN FULL COMPARISON
-                </button>
-              </div>
-
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {cars
-                  .filter((car) =>
-                    compareCars.includes(car.slug)
-                  )
-                  .map((car) => (
-                    <div
-                      key={car.slug}
-                      className="min-w-0 border border-[#D9D5CA] bg-white/50"
+                      className="flex items-center gap-3 rounded-[4px] border border-[#111519]/15 p-3"
                     >
                       <img
                         src={car.image}
-                        alt={car.name}
-                        className="aspect-[16/9] w-full object-cover"
+                        alt=""
+                        className="h-16 w-24 shrink-0 rounded-[2px] object-cover"
                       />
-                      <div className="p-4">
-                        <p className="text-[8px] tracking-[.17em] text-[#C5A66A]">
-                          {car.brand}
-                        </p>
-                        <h3 className="mt-2 text-lg font-medium">
-                          {car.name}
-                        </h3>
-                        <p className="mt-2 text-sm font-semibold">
-                          {car.price}
-                        </p>
-
-                        <div className="mt-4 space-y-3 border-t border-[#D9D5CA] pt-4">
-                          {[
-                            ["YEAR", car.year],
-                            ["CONDITION", car.condition],
-                            ["STATUS", getStatusLabel(car.status)],
-                            ["ENGINE", car.engine],
-                            ["POWER", car.power],
-                            ["TRANSMISSION", car.transmission],
-                            ["DRIVETRAIN", car.drivetrain],
-                            ["MILEAGE", car.mileage],
-                          ].map(([label, value]) => (
-                            <div
-                              key={label}
-                              className="flex justify-between gap-3 text-[9px]"
-                            >
-                              <span className="text-[#626B70]">
-                                {label}
-                              </span>
-                              <span className="text-right font-medium">
-                                {value}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setCompareOpen(false);
-                            openCar(car);
-                          }}
-                          className="mt-5 w-full border border-[#202527] py-3 text-[8px] font-semibold tracking-[.15em] transition hover:bg-[#202527] hover:text-white"
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-[#1C3D6E]">{car.brand}</p>
+                        <Link
+                          href={`/shop/${car.slug}`}
+                          onClick={() => setWishlistOpen(false)}
+                          className="block truncate text-sm font-bold text-[#111519] hover:underline"
                         >
-                          VIEW VEHICLE
-                        </button>
+                          {car.name}
+                        </Link>
+                        <p className="pc-numeric text-xs font-medium text-[#4E565E]">{car.price}</p>
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => toggleFavorite(car.slug)}
+                        aria-label={`Remove ${car.name} from wishlist`}
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] border border-[#111519]/15 text-[#B42824] hover:bg-[#B42824]/10"
+                      >
+                        ×
+                      </button>
                     </div>
-                  ))}
+                  ))
+                )}
               </div>
-            </motion.div>
+              <div className="border-t border-[#111519]/12 p-5">
+                <Link
+                  href="/wishlist"
+                  onClick={() => setWishlistOpen(false)}
+                  className="pc-btn pc-btn-cobalt w-full"
+                >
+                  Open full Wishlist page
+                </Link>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* CONCIERGE REQUEST */}
+      {/* REQUEST MODAL */}
       <AnimatePresence>
         {requestOpen && selectedCar && (
           <motion.div
-            className="fixed inset-0 z-[160] flex items-center justify-center overflow-y-auto bg-[#101416]/80 p-4 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() =>
-              !submitting && setRequestOpen(false)
-            }
+            className="fixed inset-0 z-[105] flex items-center justify-center overflow-y-auto bg-[#11161C]/75 p-4 backdrop-blur-sm"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget && !submitting) setRequestOpen(false);
+            }}
           >
-            <motion.div
+            <div
               role="dialog"
               aria-modal="true"
-              aria-label={
-                requestType === "configuration"
-                  ? "Vehicle specification enquiry"
-                  : "Vehicle enquiry"
-              }
-              initial={{
-                opacity: 0,
-                y: 25,
-                scale: 0.97,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 20,
-                scale: 0.98,
-              }}
-              transition={{ duration: 0.25 }}
-              onClick={(event) =>
-                event.stopPropagation()
-              }
-              className="relative my-auto w-full max-w-xl bg-[#E7E3D9] p-6 text-[#202527] shadow-2xl sm:p-9"
+              aria-label="Submit concierge request"
+              className="my-auto w-full max-w-xl overflow-hidden rounded-[6px] border border-[#111519]/20 bg-[#FFFFFF] text-[#111519] shadow-2xl"
             >
-              <button
-                type="button"
-                onClick={() =>
-                  !submitting && setRequestOpen(false)
-                }
-                disabled={submitting}
-                aria-label="Close request form"
-                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center bg-[#202527] text-xl text-white transition hover:bg-[#C5A66A] disabled:opacity-50"
-              >
-                ×
-              </button>
-
-              <p className="text-[9px] font-semibold tracking-[.22em] text-[#C5A66A]">
-                PRESTIGE CROWN CONCIERGE
-              </p>
-
-              <h2 className="mt-4 pr-10 text-3xl font-medium tracking-[-.055em] sm:text-4xl">
-                {requestType === "configuration"
-                  ? "Your preferences."
-                  : "Make an enquiry."}
-              </h2>
-
-              <p className="mt-3 text-xs leading-6 text-[#626B70]">
-                {requestType === "configuration"
-                  ? "Share your preferred vehicle details with our concierge team."
-                  : "Tell us how we can assist you with this vehicle."}
-              </p>
-
-              <div className="mt-6 border-y border-[#D9D5CA] py-4">
-                <p className="text-[8px] tracking-[.18em] text-[#C5A66A]">
-                  SELECTED VEHICLE
-                </p>
-                <p className="mt-2 text-sm font-semibold">
-                  {selectedCar.brand} {selectedCar.name}
-                </p>
-                <p className="mt-1 text-[10px] text-[#626B70]">
-                  {selectedCar.year} · {selectedCar.condition} ·{" "}
-                  {selectedCar.price}
-                </p>
-
-                {requestType === "configuration" && (
-                  <div className="mt-3 text-[10px] leading-6 text-[#4D575B]">
-                    <p>Exterior colour: {selectedCar?.exteriorColor || "Not recorded"}</p>
-                    <p>Wheel design: {selectedCar?.wheelDesign || "Not recorded"}</p>
-                    <p>Interior trim: {selectedCar?.interiorTrim || "Not recorded"}</p>
-                  </div>
-                )}
+              <div className="flex items-center justify-between bg-[#11161C] px-6 py-4 text-[#F7F7F4]">
+                <div>
+                  <p className="text-xs font-semibold text-[#82AEEB]">
+                    {selectedCar.brand} {selectedCar.name}
+                  </p>
+                  <h2 className="pc-display text-xl font-bold">
+                    {requestType === "configuration"
+                      ? "Submit specification note"
+                      : "Send showroom enquiry"}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  disabled={submitting}
+                  onClick={() => setRequestOpen(false)}
+                  aria-label="Close request form"
+                  className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-white/25 text-lg"
+                >
+                  ×
+                </button>
               </div>
 
-              {requestSuccess ? (
-                <div className="mt-7 border border-[#b8c7b7] bg-[#edf3eb] p-5">
-                  <p className="text-sm font-semibold text-[#315d38]">
-                    Request submitted
-                  </p>
-                  <p className="mt-2 text-xs leading-6 text-[#49664d]">
-                    {requestFeedback}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setRequestOpen(false);
-                      setRequestSuccess(false);
-                    }}
-                    className="mt-5 bg-[#202527] px-6 py-3 text-[9px] font-semibold tracking-[.15em] text-white"
-                  >
-                    CLOSE
-                  </button>
-                </div>
-              ) : (
-                <form
-                  onSubmit={submitRequest}
-                  className="mt-6 space-y-4"
-                >
-                  <div>
-                    <label className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
-                      FULL NAME *
-                    </label>
-                    <input
-                      required
-                      minLength={2}
-                      value={requestName}
-                      onChange={(event) =>
-                        setRequestName(event.target.value)
-                      }
-                      placeholder="Your full name"
-                      autoComplete="name"
-                      className="h-12 w-full border border-[#D9D5CA] bg-white/70 px-4 text-xs outline-none transition focus:border-[#C5A66A]"
-                    />
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
-                        EMAIL ADDRESS *
-                      </label>
-                      <input
-                        required
-                        type="email"
-                        value={requestEmail}
-                        onChange={(event) =>
-                          setRequestEmail(event.target.value)
-                        }
-                        placeholder="name@email.com"
-                        autoComplete="email"
-                        className="h-12 w-full border border-[#D9D5CA] bg-white/70 px-4 text-xs outline-none transition focus:border-[#C5A66A]"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
-                        PHONE NUMBER *
-                      </label>
-                      <input
-                        required
-                        type="tel"
-                        value={requestPhone}
-                        onChange={(event) =>
-                          setRequestPhone(event.target.value)
-                        }
-                        placeholder="+62..."
-                        autoComplete="tel"
-                        className="h-12 w-full border border-[#D9D5CA] bg-white/70 px-4 text-xs outline-none transition focus:border-[#C5A66A]"
-                      />
-                    </div>
-                  </div>
-
-                  {requestType === "enquiry" && (
-                    <div>
-                      <label className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
-                        ENQUIRY TYPE *
-                      </label>
-                      <select
-                        value={enquiryType}
-                        onChange={async (event) => {
-                          const nextType = event.target.value;
-                          if (nextType === "test_drive") {
-                            try {
-                              const response = await fetch("/api/auth/redirect", { cache: "no-store" });
-                              if (!response.ok) {
-                                router.push("/login");
-                                return;
-                              }
-                              const session = await response.json();
-                              if (session.destination !== "/account") {
-                                setRequestFeedback("Test drive scheduling is available through your customer account.");
-                                return;
-                              }
-                            } catch {
-                              setRequestFeedback("Your account session could not be verified. Please sign in first.");
-                              router.push("/login");
-                              return;
-                            }
-                          }
-                          setEnquiryType(nextType);
-                        }}
-                        className="h-12 w-full border border-[#D9D5CA] bg-white/70 px-4 text-xs outline-none focus:border-[#C5A66A]"
-                      >
-                        <option value="availability">
-                          Vehicle availability
-                        </option>
-                        <option value="pricing">
-                          Pricing information
-                        </option>
-                        <option value="specifications">
-                          Vehicle specifications
-                        </option>
-                        <option value="test_drive">
-                          Test drive appointment
-                        </option>
-                        <option value="financing">
-                          Financing information
-                        </option>
-                        <option value="other">
-                          Other enquiry
-                        </option>
-                      </select>
-                    
-                      {enquiryType === "test_drive" && (
-                        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                          <label className="block">
-                            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">TEST DRIVE DATE *</span>
-                            <input
-                              type="date"
-                              required
-                              value={preferredDate}
-                              onChange={(event) => setPreferredDate(event.target.value)}
-                              className="h-12 w-full border border-[#D9D5CA] bg-white/70 px-4 text-xs outline-none focus:border-[#C5A66A]"
-                            />
-                          </label>
-                          <label className="block">
-                            <span className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">TEST DRIVE TIME *</span>
-                            <input
-                              type="time"
-                              required
-                              value={preferredTime}
-                              onChange={(event) => setPreferredTime(event.target.value)}
-                              className="h-12 w-full border border-[#D9D5CA] bg-white/70 px-4 text-xs outline-none focus:border-[#C5A66A]"
-                            />
-                          </label>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  <div>
-                    <label className="mb-2 block text-[8px] font-semibold tracking-[.15em] text-[#626B70]">
-                      {requestType === "configuration"
-                        ? "ADDITIONAL NOTES"
-                        : "YOUR MESSAGE"}
-                    </label>
-                    <textarea
-                      value={requestNote}
-                      onChange={(event) =>
-                        setRequestNote(event.target.value)
-                      }
-                      rows={3}
-                      placeholder={
-                        requestType === "configuration"
-                          ? "Any additional preferences..."
-                          : "Write your enquiry here..."
-                      }
-                      className="w-full resize-y border border-[#D9D5CA] bg-white/70 px-4 py-3 text-xs outline-none transition focus:border-[#C5A66A]"
-                    />
-                  </div>
-
-                  {requestFeedback && (
-                    <p className="border border-red-200 bg-red-50 p-3 text-xs leading-5 text-red-700">
+              <div className="p-6">
+                {requestSuccess ? (
+                  <div className="space-y-4">
+                    <p className="rounded-[2px] bg-[#1E6B4B]/12 px-4 py-3 text-sm font-medium text-[#1E6B4B]">
                       {requestFeedback}
                     </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="flex w-full items-center justify-center gap-3 bg-[#202527] px-5 py-4 text-[9px] font-bold tracking-[.17em] text-white transition hover:bg-[#4D575B] disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {submitting
-                      ? "SUBMITTING REQUEST..."
-                      : "SUBMIT TO CONCIERGE"}
-                    {!submitting && <Arrow />}
-                  </button>
-
-                  <p className="text-center text-[9px] leading-5 text-[#626B70]">
-                    Your information will be sent securely to the
-                    PRESTIGE CROWN concierge team.
-                  </p>
-                </form>
-              )}
-            </motion.div>
+                    <button
+                      type="button"
+                      onClick={() => setRequestOpen(false)}
+                      className="pc-btn pc-btn-dark"
+                    >
+                      Done
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={submitRequest} className="space-y-4">
+                    <label className="block">
+                      <span className="text-xs font-semibold text-[#111519]">Full name *</span>
+                      <input
+                        required
+                        value={requestName}
+                        onChange={(event) => setRequestName(event.target.value)}
+                        className="mt-1 min-h-11 w-full rounded-[2px] border border-[#111519]/25 px-3 text-sm"
+                      />
+                    </label>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <label className="block">
+                        <span className="text-xs font-semibold text-[#111519]">Email *</span>
+                        <input
+                          required
+                          type="email"
+                          value={requestEmail}
+                          onChange={(event) => setRequestEmail(event.target.value)}
+                          className="mt-1 min-h-11 w-full rounded-[2px] border border-[#111519]/25 px-3 text-sm"
+                        />
+                      </label>
+                      <label className="block">
+                        <span className="text-xs font-semibold text-[#111519]">Phone *</span>
+                        <input
+                          required
+                          type="tel"
+                          value={requestPhone}
+                          onChange={(event) => setRequestPhone(event.target.value)}
+                          className="mt-1 min-h-11 w-full rounded-[2px] border border-[#111519]/25 px-3 text-sm"
+                        />
+                      </label>
+                    </div>
+                    {requestType === "enquiry" && (
+                      <>
+                        <label className="block">
+                          <span className="text-xs font-semibold text-[#111519]">Topic *</span>
+                          <select
+                            value={enquiryType}
+                            onChange={(event) => setEnquiryType(event.target.value)}
+                            className="mt-1 min-h-11 w-full rounded-[2px] border border-[#111519]/25 px-3 text-sm"
+                          >
+                            <option value="availability">Availability</option>
+                            <option value="pricing">Pricing information</option>
+                            <option value="specifications">Specifications</option>
+                            <option value="test_drive">Schedule test drive / viewing</option>
+                            <option value="other">Other</option>
+                          </select>
+                        </label>
+                        {enquiryType === "test_drive" && (
+                          <div className="grid gap-4 sm:grid-cols-2">
+                            <label className="block">
+                              <span className="text-xs font-semibold text-[#111519]">
+                                Preferred date *
+                              </span>
+                              <input
+                                type="date"
+                                required
+                                value={preferredDate}
+                                onChange={(event) => setPreferredDate(event.target.value)}
+                                className="mt-1 min-h-11 w-full rounded-[2px] border border-[#111519]/25 px-3 text-sm"
+                              />
+                            </label>
+                            <label className="block">
+                              <span className="text-xs font-semibold text-[#111519]">
+                                Preferred time *
+                              </span>
+                              <input
+                                type="time"
+                                required
+                                value={preferredTime}
+                                onChange={(event) => setPreferredTime(event.target.value)}
+                                className="mt-1 min-h-11 w-full rounded-[2px] border border-[#111519]/25 px-3 text-sm"
+                              />
+                            </label>
+                          </div>
+                        )}
+                      </>
+                    )}
+                    <label className="block">
+                      <span className="text-xs font-semibold text-[#111519]">Notes</span>
+                      <textarea
+                        rows={3}
+                        value={requestNote}
+                        onChange={(event) => setRequestNote(event.target.value)}
+                        className="mt-1 w-full rounded-[2px] border border-[#111519]/25 px-3 py-2 text-sm"
+                      />
+                    </label>
+                    {requestFeedback && (
+                      <p role="alert" className="text-sm font-medium text-[#B42824]">
+                        {requestFeedback}
+                      </p>
+                    )}
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="pc-btn pc-btn-signal w-full disabled:opacity-60"
+                    >
+                      {submitting ? "Submitting..." : "Submit request"}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <footer className="bg-[#101416] px-6 py-8 text-[9px] tracking-[.15em] text-white/45 md:px-12 lg:px-20">
-        <div className="mx-auto flex max-w-[1600px] flex-col justify-between gap-3 md:flex-row">
-          <span>
-            © 2026 PRESTIGE CROWN. ALL RIGHTS RESERVED.
-          </span>
-          <span>A CONSIDERED AUTOMOTIVE COLLECTION.</span>
-        </div>
-      </footer>
-
-      <style jsx global>{`
-        @keyframes shimmer {
-          100% {
-            transform: translateX(100%);
-          }
-        }
-      `}</style>
+      <SiteFooter />
     </main>
   );
 }

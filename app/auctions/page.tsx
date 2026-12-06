@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter";
 import AuctionCollection from "./AuctionCollection";
 import { connection } from "next/server";
 import { headers } from "next/headers";
@@ -54,12 +55,7 @@ async function getAuctionParticipantStatus(): Promise<AuctionParticipantStatus> 
       .eq("auth_user_id", user.id)
       .maybeSingle();
 
-    if (customerError) {
-      console.error("Auction participant status lookup error:", customerError);
-      return "not_registered";
-    }
-
-    if (!customer) return "not_registered";
+    if (customerError || !customer) return "not_registered";
 
     const { data: submission, error: submissionError } = await adminSupabase
       .from("auction_verification_submissions")
@@ -69,10 +65,7 @@ async function getAuctionParticipantStatus(): Promise<AuctionParticipantStatus> 
       .limit(1)
       .maybeSingle();
 
-    if (submissionError) {
-      console.error("Auction verification submission lookup error:", submissionError);
-      return "not_registered";
-    }
+    if (submissionError) return "not_registered";
 
     if (customer.auction_access_status === "suspended") return "suspended";
 
@@ -93,8 +86,7 @@ async function getAuctionParticipantStatus(): Promise<AuctionParticipantStatus> 
     }
 
     return "not_registered";
-  } catch (error) {
-    console.error("Unable to resolve auction participant status:", error);
+  } catch {
     return "guest";
   }
 }
@@ -103,13 +95,8 @@ async function AuctionContent() {
   await connection();
 
   const participantStatus = await getAuctionParticipantStatus();
-
   const requestHeaders = await headers();
-
-  const host =
-    requestHeaders.get("x-forwarded-host") ||
-    requestHeaders.get("host");
-
+  const host = requestHeaders.get("x-forwarded-host") || requestHeaders.get("host");
   const protocol =
     requestHeaders.get("x-forwarded-proto") ||
     (host?.includes("localhost") ? "http" : "https");
@@ -118,53 +105,24 @@ async function AuctionContent() {
   let errorMessage = "";
 
   try {
-    if (!host) {
-      throw new Error("Unable to determine website address.");
-    }
+    if (!host) throw new Error("Unable to determine website address.");
 
-    const apiUrl = new URL(
-      "/api/auctions",
-      `${protocol}://${host}`
-    );
-
+    const apiUrl = new URL("/api/auctions", `${protocol}://${host}`);
     const response = await fetch(apiUrl.toString(), {
       cache: "no-store",
-      headers: {
-        Accept: "application/json",
-      },
+      headers: { Accept: "application/json" },
     });
 
-    const contentType =
-      response.headers.get("content-type") || "";
-
+    const contentType = response.headers.get("content-type") || "";
     const responseText = await response.text();
-
     if (!contentType.includes("application/json")) {
-      console.error(
-        "Auction API returned non-JSON response:",
-        response.status,
-        responseText.slice(0, 500)
-      );
-
-      throw new Error(
-        `Auction API returned an invalid response (HTTP ${response.status}).`
-      );
+      throw new Error(`Auction API returned an invalid response (HTTP ${response.status}).`);
     }
 
-    let result;
-
-    try {
-      result = JSON.parse(responseText);
-    } catch {
-      throw new Error("Auction API returned invalid JSON.");
-    }
-
+    const result = JSON.parse(responseText);
     if (!response.ok || !result.success) {
-      throw new Error(
-        result.message || "Unable to load auctions."
-      );
+      throw new Error(result.message || "Unable to load auctions.");
     }
-
     if (!Array.isArray(result.auctions)) {
       throw new Error("Invalid auction data received.");
     }
@@ -172,7 +130,6 @@ async function AuctionContent() {
     auctions = result.auctions as Auction[];
   } catch (error) {
     console.error("Auction page error:", error);
-
     errorMessage =
       error instanceof Error
         ? error.message
@@ -180,162 +137,110 @@ async function AuctionContent() {
   }
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE] text-[#111519]">
       <SiteHeader />
-      <main className="min-h-screen bg-[#0D0E11] text-[#F3F0E8]">
+
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#16181D] px-5 pb-12 pt-28 text-white sm:px-8 sm:pb-16 sm:pt-32 lg:px-14 lg:pb-20 lg:pt-36">
-
-        <div className="relative mx-auto grid max-w-[1440px] items-end gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(260px,.75fr)] lg:gap-16">
-          <div className="min-w-0">
-            <p className="text-[8px] font-semibold tracking-[0.32em] text-[#C8A96E] sm:text-[9px]">
-              PRESTIGE CROWN / LELANG KENDARAAN PRESTIGE
-            </p>
-
-            <h1 className="mt-5 max-w-3xl text-[clamp(2.6rem,7vw,5.8rem)] font-light leading-[0.98] tracking-[-0.055em]">
-              Ruang untuk
-              <br />
-              <span className="italic text-[#C8A96E]">penawaran pilihan.</span>
+      <section className="pc-dark-surface px-4 pb-12 pt-28 sm:px-6 sm:pb-16 sm:pt-32 lg:px-10">
+        <div className="mx-auto grid max-w-[1440px] items-end gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-12">
+          <div>
+            <span className="inline-block rounded-[2px] bg-[#B92B27] px-2.5 py-1 text-xs font-semibold text-[#F7F7F4]">
+              Demonstration Prototype
+            </span>
+            <h1 className="pc-display mt-4 max-w-3xl text-4xl font-bold text-[#F7F7F4] sm:text-5xl lg:text-[4rem]">
+              Prestige Crown Auctions
             </h1>
-
-            <p className="mt-6 max-w-xl text-xs leading-6 text-white/60 sm:text-sm sm:leading-7">
-              Lihat detail kendaraan, jadwal sesi, dan catatan penawaran. Seluruh aktivitas lelang pada situs ini merupakan demonstrasi, bukan transaksi atau penawaran yang mengikat.
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[#B5BEC7]">
+              Inspect vehicle lots, session schedules, bid increments, and server-recorded bid
+              history. All auction activity on this site is demonstration-only; no real payments
+              or binding transactions are executed.
             </p>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#auction-list" className="pc-btn pc-btn-signal">
+                Browse auction lots
+              </a>
+              <Link href="/auctions/account" className="pc-btn pc-btn-outline-dark">
+                Auction Center
+              </Link>
+              <Link href="/auctions/terms" className="pc-btn pc-btn-outline-dark">
+                Terms &amp; Procedures
+              </Link>
+
+              {participantStatus === "suspended" ? (
+                <Link href="/account/concierge" className="pc-btn bg-[#B42824] text-white">
+                  Access suspended · Contact Concierge
+                </Link>
+              ) : participantStatus === "approved" ? (
+                <Link href="/account" className="pc-btn pc-btn-cobalt">
+                  Approved participant · Account
+                </Link>
+              ) : participantStatus === "guest" ? (
+                <Link href="/login" className="pc-btn bg-[#F7F7F4] text-[#111519] hover:bg-[#E6E4DD]">
+                  Sign in to participate
+                </Link>
+              ) : (
+                <Link
+                  href="/auctions/register"
+                  className="pc-btn bg-[#F7F7F4] text-[#111519] hover:bg-[#E6E4DD]"
+                >
+                  {participantStatus === "not_registered"
+                    ? "Register as participant"
+                    : "Check registration status"}
+                </Link>
+              )}
+            </div>
           </div>
 
-          <aside className="border border-white/10 bg-[#22252C] p-5 sm:p-6">
-            <p className="text-[8px] font-semibold tracking-[0.24em] text-[#C8A96E]">CARA MENGIKUTI</p>
-            <ol className="mt-5 grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+          <aside className="rounded-[4px] border border-white/15 bg-[#1A2129] p-6">
+            <h2 className="pc-display text-lg font-bold text-[#F7F7F4]">How participation works</h2>
+            <ol className="mt-4 space-y-3 text-sm">
               <li className="flex gap-3">
-                <span className="text-sm font-light text-[#C8A96E]">01</span>
-                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Pelajari setiap lot</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Periksa detail kendaraan, jadwal, dan ketentuan lelang.</span></span>
+                <span className="pc-mono font-semibold text-[#82AEEB]">01</span>
+                <span className="text-[#B5BEC7]">
+                  <strong className="text-[#F7F7F4]">Review the lot</strong> — check photos, specs,
+                  and published auction terms before bidding.
+                </span>
               </li>
               <li className="flex gap-3">
-                <span className="text-sm font-light text-[#C8A96E]">02</span>
-                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Periksa akses akun</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Baca informasi partisipasi sebelum mengikuti sesi.</span></span>
+                <span className="pc-mono font-semibold text-[#82AEEB]">02</span>
+                <span className="text-[#B5BEC7]">
+                  <strong className="text-[#F7F7F4]">Verify demo eligibility</strong> — submit
+                  demonstration participant details for admin review.
+                </span>
               </li>
               <li className="flex gap-3">
-                <span className="text-sm font-light text-[#C8A96E]">03</span>
-                <span><strong className="block text-[10px] font-medium tracking-wide text-white">Pantau hasil</strong><span className="mt-1 block text-[10px] leading-5 text-white/45">Lihat aktivitas dan hasil lelang yang telah dicatat.</span></span>
+                <span className="pc-mono font-semibold text-[#82AEEB]">03</span>
+                <span className="text-[#B5BEC7]">
+                  <strong className="text-[#F7F7F4]">Track results</strong> — follow server-recorded
+                  bid order and post-session status updates.
+                </span>
               </li>
             </ol>
-            <p className="mt-5 border-t border-white/10 pt-4 text-[10px] leading-5 text-white/45">
-              Catatan penawaran hanya untuk demonstrasi. Tidak ada pembayaran atau perpindahan dana melalui situs ini.
-            </p>
           </aside>
-
-          <div className="flex flex-wrap gap-2.5 lg:col-span-2">
-            <a
-              href="#auction-list"
-              className="inline-flex border border-[#C8A96E]/50 px-7 py-4 text-[9px] tracking-[0.2em] text-[#E4D1A5] transition hover:bg-[#C8A96E] hover:text-[#0D0E11]"
-            >
-              LIHAT DAFTAR LELANG ↓
-            </a>
-            <Link
-              href="/auctions/account"
-              className="inline-flex border border-white/25 px-7 py-4 text-[9px] tracking-[0.2em] text-white/80 transition hover:border-[#C8A96E] hover:text-[#E4D1A5]"
-            >
-              PUSAT LELANG SAYA →
-            </Link>
-            <Link
-              href="/auctions/terms"
-              className="inline-flex min-h-11 items-center border border-white/15 px-5 py-4 text-[9px] tracking-[0.16em] text-white/65 transition hover:border-[#C8A96E] hover:text-[#E4D1A5]"
-            >
-              SYARAT &amp; KETENTUAN ↗
-            </Link>
-            {participantStatus === "suspended" ? (
-              <Link
-                href="/account/concierge"
-                className="inline-flex border border-red-300/40 bg-red-900/30 px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-red-100 transition hover:bg-red-900/50"
-              >
-                AKSES LELANG DITANGGUHKAN · HUBUNGI CONCIERGE →
-              </Link>
-            ) : participantStatus === "approved" ? (
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 border border-[#9ebc9a]/40 bg-[#9ebc9a]/10 px-5 py-4 text-[9px] font-semibold tracking-[0.16em] text-[#c5d9bd]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#a8c99e]" />
-                  AKUN TERVERIFIKASI
-                </span>
-                <Link
-                  href="/account"
-                  className="inline-flex border border-white/25 px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-white transition hover:border-[#C8A96E] hover:text-[#E4D1A5]"
-                >
-                  BUKA AKUN →
-                </Link>
-              </div>
-            ) : participantStatus === "guest" ? (
-              <Link
-                href="/login"
-                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
-              >
-                MASUK UNTUK MELANJUTKAN →
-              </Link>
-            ) : participantStatus === "not_registered" ? (
-              <Link
-                href="/auctions/register"
-                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
-              >
-                DAFTAR SEBAGAI PESERTA →
-              </Link>
-            ) : (
-              <Link
-                href="/auctions/register"
-                className="inline-flex border border-white/25 bg-white px-7 py-4 text-[9px] font-semibold tracking-[0.2em] text-[#0D0E11] transition hover:bg-[#e8dfcf]"
-              >
-                LIHAT STATUS AKUN →
-              </Link>
-            )}
-          </div>
         </div>
       </section>
 
       <AuctionCollection auctions={auctions} errorMessage={errorMessage} />
 
-      {/* FOOTER CTA */}
-      <section className="bg-[#16181D] px-6 py-16 text-center sm:px-10">
-        <p className="text-[9px] tracking-[0.3em] text-[#C8A96E]">
-          PRESTIGE CROWN
-        </p>
-        <h2 className="mt-4 text-2xl font-light sm:text-3xl">
-          Lihat koleksi kendaraan Prestige Crown.
-        </h2>
-        <Link
-          href="/shop"
-          className="mt-7 inline-flex bg-[#C8A96E] px-7 py-4 text-[9px] tracking-[0.15em] text-[#0D0E11] transition hover:bg-[#E4D1A5]"
-        >
-          JELAJAHI KOLEKSI →
-        </Link>
-      </section>
-      </main>
-    </>
+      <SiteFooter />
+    </main>
   );
 }
 
-
 function AuctionLoading() {
   return (
-    <main className="min-h-screen bg-[#0D0E11]">
-      <div className="bg-[#16181D] px-8 py-28">
-        <div className="pc-skeleton h-3 w-48" />
-        <div className="pc-skeleton mt-8 h-16 max-w-xl" />
-        <div className="pc-skeleton mt-5 h-3 max-w-sm" />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <div className="bg-[#11161C] px-6 py-28">
+        <div className="mx-auto max-w-[1440px] space-y-4">
+          <div className="pc-skeleton h-10 w-72" />
+          <div className="pc-skeleton h-5 w-96 max-w-full" />
+        </div>
       </div>
-
-      <div className="mx-auto max-w-[1400px] px-6 py-16">
-        <div className="pc-skeleton h-8 w-64" />
-        <div className="mt-9 grid gap-7 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="mx-auto max-w-[1440px] px-6 py-12">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, index) => (
-            <div
-              key={index}
-              className="overflow-hidden border border-white/10 bg-[#16181D]"
-            >
-              <div className="pc-skeleton aspect-[16/10] rounded-none" />
-              <div className="space-y-4 p-6">
-                <div className="pc-skeleton h-3 w-24" />
-                <div className="pc-skeleton h-6 w-48" />
-                <div className="pc-skeleton h-16" />
-              </div>
-            </div>
+            <div key={index} className="pc-skeleton pc-skeleton--light h-80 rounded-[4px]" />
           ))}
         </div>
       </div>

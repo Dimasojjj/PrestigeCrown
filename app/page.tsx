@@ -1,9 +1,7 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import {
   AnimatePresence,
   motion,
@@ -12,6 +10,7 @@ import {
   useTransform,
 } from "framer-motion";
 import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
 import VehicleModelViewer from "./components/VehicleModelViewer";
 
 type HomeVehicle = {
@@ -26,17 +25,16 @@ type HomeVehicle = {
   price: string;
   image: string;
   model3dUrl: string;
-  presentationMode: "photo" | "3d";
 };
 
 function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       {diagonal ? (
         <path
           d="M7 17 17 7M7 7h10v10"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -44,67 +42,12 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
         <path
           d="M4 12h15m-6-6 6 6-6 6"
           stroke="currentColor"
-          strokeWidth="1.5"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
       )}
     </svg>
-  );
-}
-
-function CrownMark() {
-  return (
-    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path
-        d="m4 10 7 6 5-11 5 11 7-6-3 15H7L4 10Z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-      <path d="M8 28h16" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  );
-}
-
-function BrandLogo({ dark = false }: { dark?: boolean }) {
-  return (
-    <a
-      href="#home"
-      aria-label="Prestige Crown Home"
-      className={`flex items-center gap-3 ${dark ? "text-[#202527]" : "text-white"}`}
-    >
-      <span className="flex h-10 w-10 items-center justify-center border border-[#C5A66A] text-[#C5A66A]">
-        <CrownMark />
-      </span>
-      <span className="leading-none">
-        <span className="block text-[14px] font-semibold tracking-[0.22em]">
-          PRESTIGE
-        </span>
-        <span className="mt-1.5 block text-[9px] tracking-[0.48em] text-[#C5A66A]">
-          CROWN
-        </span>
-      </span>
-    </a>
-  );
-}
-
-function SectionLabel({
-  children,
-  light = false,
-}: {
-  children: ReactNode;
-  light?: boolean;
-}) {
-  return (
-    <div
-      className={`flex items-center gap-3 text-[10px] font-medium tracking-[0.1em] ${
-        light ? "text-[#D8C49A]" : "text-[#C5A66A]"
-      }`}
-    >
-      <span className="h-px w-8 bg-[#C5A66A]" />
-      {children}
-    </div>
   );
 }
 
@@ -121,12 +64,10 @@ export default function Home() {
 
   useEffect(() => {
     let active = true;
-
     async function loadFeaturedVehicles() {
       try {
         const response = await fetch("/api/selected-collection", { cache: "no-store" });
         const result = await response.json();
-
         if (!response.ok || !result.success || !Array.isArray(result.data)) {
           throw new Error("Unable to load featured vehicles.");
         }
@@ -138,17 +79,21 @@ export default function Home() {
               slug: String(vehicle.slug || ""),
               name: String(vehicle.name || ""),
               brand: String(vehicle.brand || ""),
-              type: String(vehicle.category || "PRE-OWNED VEHICLE").toUpperCase(),
+              type: String(vehicle.category || "Pre-Owned"),
               year: String(vehicle.year || "—"),
               power: String(vehicle.power || "—"),
               mileage: String(vehicle.mileage || "—"),
               transmission: String(vehicle.transmission || "—"),
-              price: price > 0
-                ? new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(price)
-                : "Contact us",
+              price:
+                price > 0
+                  ? new Intl.NumberFormat("id-ID", {
+                      style: "currency",
+                      currency: "IDR",
+                      maximumFractionDigits: 0,
+                    }).format(price)
+                  : "Price on enquiry",
               image: String(vehicle.image || ""),
               model3dUrl: String(vehicle.model_3d_url || ""),
-              presentationMode: vehicle.presentation_mode === "3d" ? "3d" : "photo",
             };
           })
           .filter((vehicle: HomeVehicle) => Boolean(vehicle.slug && vehicle.image))
@@ -157,7 +102,7 @@ export default function Home() {
         if (active) {
           setCars(featured);
           setActiveCar(0);
-          setDisplayMode(featured[0]?.presentationMode === "3d" && featured[0]?.model3dUrl ? "3d" : "photo");
+          setDisplayMode("photo");
         }
       } catch {
         if (active) setCars([]);
@@ -165,7 +110,6 @@ export default function Home() {
         if (active) setVehiclesLoading(false);
       }
     }
-
     void loadFeaturedVehicles();
     return () => {
       active = false;
@@ -177,7 +121,7 @@ export default function Home() {
     offset: ["start start", "end start"],
   });
 
-  // The hero photograph simply recedes into the page while scrolling.
+  // Protected hero motion: restrained scroll recession only.
   const heroImageY = useTransform(scrollYProgress, [0, 1], ["0%", "7%"]);
   const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
 
@@ -185,15 +129,14 @@ export default function Home() {
     target: storyRef,
     offset: ["start end", "end start"],
   });
-  const storyImageY = useTransform(storyProgress, [0, 1], ["-5%", "5%"]);
-  const storyImageScale = useTransform(storyProgress, [0, 1], [1.08, 1]);
+  const storyImageY = useTransform(storyProgress, [0, 1], ["-4%", "4%"]);
+  const storyImageScale = useTransform(storyProgress, [0, 1], [1.06, 1]);
 
   const selectCar = (index: number) => {
     const nextVehicle = cars[index];
     if (!nextVehicle) return;
-
     setActiveCar(index);
-    setDisplayMode(nextVehicle.presentationMode === "3d" && nextVehicle.model3dUrl ? "3d" : "photo");
+    setDisplayMode("photo");
     setQuickViewOpen(false);
   };
 
@@ -210,592 +153,461 @@ export default function Home() {
   const activeVehicle = cars[activeCar];
 
   return (
-    <main className="pc-home-page overflow-hidden bg-[#F3F0E8] text-[#202527]">
+    <main className="min-h-screen overflow-x-clip bg-[#F4F3EE] text-[#111519]">
       <SiteHeader />
 
-      {/* HERO */}
+      {/* 1. LOCKED HERO — exact photograph, crop, and scroll recession */}
       <section
         id="home"
         ref={heroRef}
         aria-label="Prestige Crown showroom"
-        className="relative h-[75svh] min-h-[520px] max-h-[950px] overflow-hidden bg-[#101416] sm:h-[85svh] md:h-screen"
+        className="relative h-[75svh] min-h-[500px] max-h-[920px] overflow-hidden bg-[#11161C] sm:h-[84svh] md:h-screen"
       >
         <motion.div
-          style={
-            reduceMotion
-              ? undefined
-              : { y: heroImageY, scale: heroImageScale }
-          }
+          style={reduceMotion ? undefined : { y: heroImageY, scale: heroImageScale }}
           className="hero-image-layer absolute inset-0"
         >
           <div
             className="hero-background-image absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: "url('/images/hero-prestige.jpg')",
-            }}
+            style={{ backgroundImage: "url('/images/hero-prestige.jpg')" }}
           />
         </motion.div>
-
-
       </section>
-      {/* EDITORIAL INTRO — copy sits below the photograph, never over it */}
-      <section className="border-b border-[#D9D5CA] bg-[#F3F0E8] px-5 py-10 text-[#202527] sm:px-8 sm:py-14 lg:px-20">
-        <div className="mx-auto grid max-w-[1400px] gap-6 md:grid-cols-[1fr_auto] md:items-end">
-          <div>
-            <p className="text-[9px] font-semibold tracking-[.24em] text-[#8C6D35]">PRESTIGE CROWN / AUTOMOTIVE COLLECTION</p>
-            <h1 className="pc-display mt-3 max-w-3xl text-3xl leading-[1.02] tracking-[-.045em] sm:text-4xl md:text-5xl">
-              Discover your next <span className="italic text-[#8C6D35]">remarkable drive.</span>
+
+      {/* 2. ARCHITECTURAL OPENING BAND — asymmetric 12-col exhibition statement */}
+      <section className="border-b border-[#111519]/15 bg-[#FFFFFF] px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
+        <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <h1 className="pc-display text-[clamp(2.25rem,5vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#111519]">
+              Curated pre-owned vehicles, documented down to the chassis record.
             </h1>
-            <p className="mt-3 max-w-xl text-xs leading-6 text-[#626B70] sm:text-sm">
-              Explore a considered collection, discover each vehicle in detail, and find the information that matters.
-            </p>
           </div>
-          <div className="flex flex-wrap gap-2 md:justify-end">
-            <Link href="/shop" className="pc-dark-button">EXPLORE THE COLLECTION <ArrowIcon diagonal /></Link>
-            <Link href="/about" className="inline-flex min-h-12 items-center gap-3 border border-[#D9D5CA] px-5 py-3 text-[10px] font-semibold tracking-[.12em] transition hover:border-[#C5A66A] hover:text-[#C5A66A]">OUR STORY <ArrowIcon diagonal /></Link>
+          <div className="flex flex-col justify-between gap-6 lg:col-span-4 lg:border-l lg:border-[#111519]/15 lg:pl-8">
+            <p className="text-base leading-7 text-[#4E565E]">
+              Every car in the Prestige Crown gallery is presented with real photographs, recorded
+              mileage and drivetrain specifications, and a direct path to our concierge desk.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="/shop" className="pc-btn pc-btn-signal">
+                Explore Collection
+                <ArrowIcon diagonal />
+              </Link>
+              <Link href="/services" className="pc-btn pc-btn-outline-light">
+                Services
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-
-      {/* CURATED COLLECTION */}
-      <section
-        id="collection"
-        className="bg-white px-4 py-12 sm:px-6 sm:py-20 md:px-12 md:py-32 lg:px-20"
-      >
-        <div className="mx-auto max-w-[1400px]">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: reduceMotion ? 0.12 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-8 flex flex-col justify-between gap-4 sm:mb-14 md:flex-row md:items-end"
-          >
-            <div>
-              <SectionLabel>Selected collection · 3D experience</SectionLabel>
-              <h2 className="mt-4 text-3xl font-medium leading-[1.05] tracking-[-0.06em] sm:mt-6 sm:text-5xl md:text-6xl">
-                <span>Vehicles with</span>
-                <span className="font-light italic text-[#8C6D35]">character.</span>
-              </h2>
-            </div>
-
-            <p className="max-w-xs text-xs leading-6 text-[#626B70] sm:text-sm sm:leading-7">
-              A considered selection, chosen for design, condition, and specification.
-            </p>
-          </motion.div>
-
-          {activeVehicle ? (
-          <>
-          <p className="sr-only" aria-live="polite" aria-atomic="true">
-            Selected vehicle {activeVehicle.brand} {activeVehicle.name}, item {activeCar + 1} of {cars.length}.
-            {activeVehicle.model3dUrl ? " Interactive 3D model available." : " Photo gallery view selected; 3D model unavailable."}
-          </p>
-          <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8">
-            <motion.div
-              whileHover={reduceMotion ? undefined : { y: -5, rotateX: 1.25, rotateY: -1.5, scale: 1.003 }}
-              style={{ transformPerspective: 1400, transformStyle: "preserve-3d" }}
-              transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}
-              className="pc-card-interactive pc-showroom-3d-stage relative min-h-[300px] overflow-hidden border-[#C5A66A]/45 bg-[#101416] shadow-[0_28px_70px_rgba(16,20,22,.2)] sm:min-h-[400px] md:min-h-[560px]"
-            >
-              <span id="pc-home-view-mode-help" className="sr-only">
-                {activeVehicle.model3dUrl
-                  ? "Choose the interactive 3D model or vehicle photography."
-                  : "A 3D model is not available. Showing vehicle photography."}
-              </span>
-              <p className="sr-only" aria-live="polite" aria-atomic="true">
-                {displayMode === "3d" && activeVehicle.model3dUrl ? "3D model view selected." : "Photo view selected."}
-              </p>
-              <div id="pc-home-vehicle-visual" className="absolute inset-0" aria-label={displayMode === "3d" && activeVehicle.model3dUrl ? "Interactive 3D vehicle view" : "Vehicle photograph"}>
-              <AnimatePresence mode="wait" initial={false}>
-                {activeVehicle.model3dUrl && displayMode === "3d" ? (
-                  <motion.div
-                    key={`${activeVehicle.name}-3d`}
-                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: reduceMotion ? 0.12 : 0.38, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0"
-                  >
-                    <VehicleModelViewer
-                      modelUrl={activeVehicle.model3dUrl}
-                      imageUrl={activeVehicle.image}
-                      alt={`${activeVehicle.brand} ${activeVehicle.name} interactive 3D model`}
-                    />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key={activeVehicle.name}
-                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.025, x: 12 }}
-                    animate={{ opacity: 1, scale: 1, x: 0 }}
-                    exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99, x: -8 }}
-                    transition={{ duration: reduceMotion ? 0.12 : 0.42, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 bg-cover bg-center"
-                    style={{ backgroundImage: `url('${activeVehicle.image}')` }}
-                  />
-                )}
-              </AnimatePresence>
-              </div>
-
-              <div className="absolute left-4 right-4 top-4 flex flex-wrap items-center justify-between gap-3 sm:left-8 sm:right-8 sm:top-8">
-                <span className="text-[8px] font-medium tracking-[0.12em] text-white sm:text-[9px]">
-                  SELECTED COLLECTION · {String(activeCar + 1).padStart(2, "0")}
-                </span>
-                <div className="flex items-center gap-1 border border-white/25 bg-[#101416]/70 p-1 backdrop-blur-sm" role="group" aria-label="Choose vehicle view" aria-describedby="pc-home-view-mode-help">
-                  <button
-                    type="button"
-                    onClick={() => setDisplayMode("3d")}
-                    aria-controls="pc-home-vehicle-visual"
-                    disabled={!activeVehicle.model3dUrl}
-                    aria-pressed={displayMode === "3d" && Boolean(activeVehicle.model3dUrl)}
-                    title={activeVehicle.model3dUrl ? "Show 3D model" : "3D model unavailable"}
-                    className={`min-h-10 px-3 text-[10px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${displayMode === "3d" && activeVehicle.model3dUrl ? "bg-[#C5A66A] text-[#101416]" : "text-white hover:bg-white/10"}`}
-                  >
-                    3D
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDisplayMode("photo")}
-                    aria-controls="pc-home-vehicle-visual"
-                    aria-pressed={displayMode === "photo" || !activeVehicle.model3dUrl}
-                    className={`min-h-10 px-3 text-[10px] font-semibold transition-colors ${displayMode === "photo" || !activeVehicle.model3dUrl ? "bg-[#FCFAF5] text-[#101416]" : "text-white hover:bg-white/10"}`}
-                  >
-                    Photo
-                  </button>
-                </div>
-              </div>
-
-              <div className="absolute left-5 right-5 top-20 flex items-start justify-between sm:left-8 sm:right-8 sm:top-24">
-                <div>
-                  <p className="text-[9px] tracking-[0.25em] text-[#C5A66A]">
-                    {activeVehicle.brand}
-                  </p>
-                  <h3 className="mt-2 text-2xl font-medium tracking-[-0.04em] text-white drop-shadow-[0_2px_16px_rgba(0,0,0,.45)] sm:text-4xl md:text-5xl">
-                    {activeVehicle.name}
-                  </h3>
-                </div>
-
-                <span className="hidden text-[9px] tracking-[0.2em] text-white/65 sm:block">
-                  {activeVehicle.type}
-                </span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              key={`details-${activeVehicle.name}`}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-              className="pc-card-interactive flex flex-col justify-between border border-[#D9D5CA] p-5 sm:p-8 md:p-9"
-            >
-              <div>
-                <SectionLabel>Vehicle overview</SectionLabel>
-
-                <p className="mt-6 text-[9px] tracking-[0.2em] text-[#626B70] sm:mt-10 sm:text-[10px]">
-                  {activeVehicle.brand}
-                </p>
-
-                <h3 className="mt-2 text-2xl font-medium tracking-[-0.05em] sm:text-3xl md:text-4xl">
-                  {activeVehicle.name}
-                </h3>
-
-                <p className="mt-2 text-[9px] tracking-[0.18em] text-[#626B70] sm:text-[10px]">
-                  {activeVehicle.type}
-                </p>
-
-                <div className="mt-6 grid grid-cols-2 gap-4 border-y border-[#D9D5CA] py-5 sm:mt-10 sm:grid-cols-3 sm:gap-6 sm:py-7">
-                  <div>
-                    <p className="text-[9px] tracking-[0.18em] text-[#626B70]">
-                      YEAR
-                    </p>
-                    <p className="mt-2 text-base sm:text-lg">
-                      {activeVehicle.year}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-[9px] tracking-[0.18em] text-[#626B70]">
-                      MILEAGE
-                    </p>
-                    <p className="mt-2 text-base sm:text-lg">
-                      {activeVehicle.mileage} km
-                    </p>
-                  </div>
-                  <div className="col-span-2 sm:col-span-1">
-                    <p className="text-[9px] tracking-[0.18em] text-[#626B70] sm:text-[10px]">TRANSMISSION</p>
-                    <p className="mt-2 text-base sm:text-lg">{activeVehicle.transmission}</p>
-                  </div>
-                </div>
-
-                <p className="mt-6 text-[9px] tracking-[0.2em] text-[#626B70] sm:mt-8">
-                  PRICE
-                </p>
-
-                <p className="mt-2 text-xl font-semibold tabular-nums sm:text-2xl">
-                  {activeVehicle.price}
-                </p>
-              </div>
-
-              <div className="mt-8 sm:mt-12">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D9D5CA] pt-5 sm:pt-6">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={previousCar}
-                      aria-label="Previous vehicle"
-                      title="Previous vehicle"
-                      disabled={cars.length < 2}
-                      className="pc-carousel-button disabled:cursor-not-allowed disabled:opacity-35"
-                    >
-                      <span className="rotate-180">
-                        <ArrowIcon />
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={nextCar}
-                      aria-label="Next vehicle"
-                      title="Next vehicle"
-                      disabled={cars.length < 2}
-                      className="pc-carousel-button disabled:cursor-not-allowed disabled:opacity-35"
-                    >
-                      <ArrowIcon />
-                    </button>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <button type="button" onClick={() => setQuickViewOpen((open) => !open)} aria-expanded={quickViewOpen} aria-controls="selected-vehicle-quick-view" className="min-h-11 border border-[#D9D5CA] px-3 text-[9px] font-semibold tracking-[.1em] text-[#202527] transition hover:border-[#C5A66A] hover:bg-[#F3F0E8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A66A]">
-                      {quickViewOpen ? "CLOSE DETAILS" : "QUICK SPECS"}
-                    </button>
-                    <span className="text-[10px] tracking-[0.18em] text-[#626B70]">
-                    {String(activeCar + 1).padStart(2, "0")}
-                    <span className="mx-2 text-[#8C6D35]">/</span>
-                    {String(cars.length).padStart(2, "0")}
-                    </span>
-                  </div>
-                </div>
-
-                <Link
-                  href={`/shop/${activeVehicle.slug}`}
-                  className="pc-button-motion pc-dark-button mt-5 w-full !px-4 !py-3 !text-[9px] sm:mt-7 sm:!px-6 sm:!py-4 sm:!text-[10px]"
-                >
-                  DISCOVER THIS VEHICLE <ArrowIcon diagonal />
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-          <AnimatePresence initial={false}>
-            {quickViewOpen && (
-              <motion.section
-                id="selected-vehicle-quick-view"
-                role="region"
-                aria-label={`Quick details ${activeVehicle.name}`}
-                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0, y: 12 }}
-                animate={{ opacity: 1, height: "auto", y: 0 }}
-                exit={{ opacity: 0, height: 0, y: 8 }}
-                transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.2, 0.8, 0.2, 1] }}
-                className="pc-selected-specs mt-4 grid overflow-hidden border border-[#C5A66A]/35 bg-[#171D20] text-[#FCFAF5] sm:grid-cols-2 lg:grid-cols-4"
-              >
-                {[
-                  { label: "ENGINE / POWER", value: activeVehicle.power },
-                  { label: "MODEL YEAR", value: activeVehicle.year },
-                  { label: "TRANSMISSION", value: activeVehicle.transmission },
-                  { label: "MILEAGE", value: activeVehicle.mileage ? `${activeVehicle.mileage} km` : "—" },
-                ].map((item) => (
-                  <div key={item.label} className="group border-b border-white/10 p-5 transition-colors hover:bg-white/[.04] last:border-b-0 sm:border-r sm:last:border-r-0 lg:border-b-0">
-                    <p className="text-[9px] font-semibold tracking-[.12em] text-[#8C6D35]">{item.label}</p>
-                    <p className="mt-2 text-lg font-medium tracking-[-.02em] text-[#FCFAF5] sm:text-xl">{item.value || "—"}</p>
-                  </div>
-                ))}
-              </motion.section>
-            )}
-          </AnimatePresence>
-          </>
-          ) : vehiclesLoading ? (
-            <div className="grid gap-4 lg:grid-cols-[1.35fr_0.65fr] lg:gap-8" aria-label="Loading featured vehicles" aria-busy="true">
-              <div className="pc-skeleton pc-skeleton--light min-h-[300px] sm:min-h-[400px] md:min-h-[560px]" />
-              <div className="space-y-5 border border-[#D9D5CA] p-5 sm:p-8">
-                <div className="pc-skeleton pc-skeleton--light h-3 w-28" />
-                <div className="pc-skeleton pc-skeleton--light h-9 w-3/4" />
-                <div className="pc-skeleton pc-skeleton--light h-3 w-1/2" />
-                <div className="grid grid-cols-2 gap-4 py-7">
-                  <div className="pc-skeleton pc-skeleton--light h-14" />
-                  <div className="pc-skeleton pc-skeleton--light h-14" />
-                </div>
-                <div className="pc-skeleton pc-skeleton--light h-10 w-full" />
-              </div>
-            </div>
-          ) : (
-            <div className="border border-[#D9D5CA] px-6 py-16 text-center">
-              <p className="text-[9px] tracking-[.2em] text-[#8C6D35]">PRESTIGE CROWN COLLECTION</p>
-              <h3 className="mt-4 text-2xl font-light">A considered collection is being prepared.</h3>
-              <p className="mt-3 text-sm text-[#626B70]">Visit the shop to explore the current inventory.</p>
-              <Link href="/shop" className="pc-button-motion pc-dark-button mt-7">EXPLORE COLLECTION <ArrowIcon diagonal /></Link>
-            </div>
-          )}
-
-          {cars.length > 1 && (
-            <div className="pc-collection-navigation mt-7" aria-label="Selected Collection navigation">
-              <div className="mb-3 flex items-center justify-between gap-4">
-                <span className="text-[9px] font-semibold tracking-[.18em] text-[#626B70]">COLLECTION INDEX</span>
-                <span className="tabular-nums text-[10px] font-semibold tracking-[.16em] text-[#202527]" aria-live="polite">
-                  {String(activeCar + 1).padStart(2, "0")}
-                  <span className="mx-2 text-[#8C6D35]">/</span>
-                  {String(cars.length).padStart(2, "0")}
-                </span>
-              </div>
-              <div className="mb-4 h-[2px] overflow-hidden bg-[#E5E1D8]" aria-hidden="true">
-                <motion.div
-                  className="h-full origin-left bg-[#C5A66A]"
-                  initial={false}
-                  animate={{ width: `${((activeCar + 1) / cars.length) * 100}%` }}
-                  transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </div>
-              <p id="pc-collection-keyboard-help" className="sr-only">Use the left and right arrow keys to move between vehicles when a selection is focused.</p>
-              <div className="flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Choose a vehicle in the Selected Collection" aria-describedby="pc-collection-keyboard-help">
-                {cars.map((car, index) => (
-                  <button
-                    key={car.slug}
-                    ref={(element) => { collectionThumbRefs.current[index] = element; }}
-                    type="button"
-                    tabIndex={activeCar === index ? 0 : -1}
-                    onClick={() => selectCar(index)}
-                    onKeyDown={(event) => {
-                      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-                      event.preventDefault();
-                      const direction = event.key === "ArrowRight" ? 1 : -1;
-                      const nextIndex = (index + direction + cars.length) % cars.length;
-                      selectCar(nextIndex);
-                      collectionThumbRefs.current[nextIndex]?.focus();
-                    }}
-                    aria-pressed={activeCar === index}
-                    aria-current={activeCar === index ? "true" : undefined}
-                    aria-label={`Select ${car.brand} ${car.name}, item ${index + 1}`}
-                    className={`pc-collection-thumb group relative flex min-w-[180px] max-w-[220px] flex-1 items-center gap-3 border p-2 text-left transition-colors sm:min-w-[205px] ${activeCar === index ? "is-active border-[#C5A66A] bg-[#F3F0E8]" : "border-[#D9D5CA] bg-white hover:border-[#A8B0B2]"}`}
-                  >
-                    <span className="relative h-14 w-20 shrink-0 overflow-hidden bg-[#252D30]">
-                      <img src={car.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]" />
-                      <span className="absolute left-1.5 top-1.5 bg-[#101416]/80 px-1.5 py-1 text-[8px] font-semibold tabular-nums text-white">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[9px] tracking-[.08em] text-[#626B70]">{car.brand}</span>
-                      <span className="mt-1 block truncate text-xs font-semibold text-[#202527]">{car.name}</span>
-                      <span className="mt-1.5 block text-[8px] font-semibold tracking-[.12em] text-[#A17F42]">
-                        {activeCar === index ? "NOW VIEWING" : car.model3dUrl ? "3D AVAILABLE" : "PHOTO PRESENTATION"}
-                      </span>
-                    </span>
-                    <span className="pc-collection-thumb__indicator" aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className="mt-7 flex flex-col justify-between gap-3 border-t border-[#D9D5CA] pt-5 sm:mt-9 sm:flex-row sm:items-center">
-            <p className="max-w-xl text-[9px] leading-5 text-[#626B70] sm:text-[10px]">
-              Vehicle details, specifications, pricing, and availability are subject to confirmation with our concierge.
-            </p>
-
-            <Link href="/shop" className="pc-text-link">
-              VIEW THE FULL COLLECTION <ArrowIcon diagonal />
+      {/* 3. SELECTED COLLECTION — full-bleed exhibition stage + hairline dossier rail */}
+      <section id="collection" className="py-12 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#111519]/15 pb-6 md:flex-row md:items-end">
+            <h2 className="pc-display text-3xl font-bold text-[#111519] sm:text-5xl">
+              Selected Collection
+            </h2>
+            <Link href="/shop" className="pc-text-link shrink-0">
+              Full showroom index
+              <ArrowIcon diagonal />
             </Link>
           </div>
-        </div>
-      </section>
 
-
-
-      {/* CINEMATIC VEHICLE STORY — editorial vehicle feature */}
-      <section
-        ref={storyRef}
-        className="pc-vehicle-story relative overflow-hidden bg-[#101416] text-[#F3F0E8]"
-        aria-labelledby="vehicle-story-title"
-      >
-        <div className="relative mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 lg:px-20 lg:py-32">
           {activeVehicle ? (
             <>
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: reduceMotion ? 0.12 : 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="mb-10 flex flex-wrap items-end justify-between gap-5 border-b border-white/15 pb-6 sm:mb-14 sm:pb-8">
-                <div>
-                  <p className="pc-section-index !text-[#D8C49A]">A CLOSER LOOK / SELECTED COLLECTION</p>
-                  <h2 id="vehicle-story-title" className="pc-editorial-title mt-5 max-w-3xl text-white">
-                    Every detail has <span className="font-light italic text-[#D8C49A]">a story.</span>
-                  </h2>
-                </div>
-                <p className="max-w-xs text-xs leading-6 text-white/55 sm:text-sm sm:leading-7">
-                  Explore each vehicle through its recorded catalogue information. Get to know the details before deciding what comes next.
-                </p>
-              </motion.div>
+              <p className="sr-only" aria-live="polite" aria-atomic="true">
+                Selected vehicle {activeVehicle.brand} {activeVehicle.name}, item {activeCar + 1} of{" "}
+                {cars.length}.
+              </p>
 
-              <div className="grid items-start gap-8 lg:grid-cols-[1.12fr_.88fr] lg:gap-14">
-                <div className="lg:sticky lg:top-24">
-                  <motion.div
-                    initial={reduceMotion ? false : { opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: reduceMotion ? 0.12 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative aspect-[5/4] max-h-[720px] overflow-hidden bg-[#171D20] sm:aspect-[16/10] lg:aspect-[4/3]">
-                    <motion.div
-                      className="absolute inset-0"
-                      style={reduceMotion ? undefined : { y: storyImageY, scale: storyImageScale }}
-                    >
-                      <img
-                        src={activeVehicle.image}
-                        alt={activeVehicle.brand + " " + activeVehicle.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover"
-                      />
-                    </motion.div>
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101416]/85 via-transparent to-[#101416]/10" />
-                    <div className="absolute inset-x-5 bottom-5 sm:inset-x-8 sm:bottom-8">
-                      <p className="text-[9px] font-semibold tracking-[.22em] text-[#D8C49A]">THE SELECTED SUBJECT</p>
-                      <p className="mt-2 font-[family-name:var(--font-cormorant)] text-4xl font-medium leading-none tracking-[-.025em] text-white sm:text-6xl">
-                        {activeVehicle.name}
-                      </p>
-                      <p className="mt-3 text-[9px] tracking-[.18em] text-white/70 sm:text-[10px]">
-                        {activeVehicle.brand} <span className="mx-2 text-[#D8C49A]">/</span> {activeVehicle.year}
-                      </p>
-                    </div>
-                    <div className="absolute right-4 top-4 border border-white/25 bg-[#101416]/70 px-3 py-2 text-[8px] font-semibold tracking-[.2em] text-white sm:right-6 sm:top-6">
-                      PRESTIGE / {String(activeCar + 1).padStart(2, "0")}
-                    </div>
-                  </motion.div>
+              {/* Split-bleed stage: 68% media, 32% architectural dossier rail */}
+              <div className="grid overflow-hidden rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] lg:grid-cols-[1.55fr_0.85fr]">
+                <div className="relative min-h-[320px] bg-[#11161C] sm:min-h-[460px] lg:min-h-[580px]">
+                  <div
+                    id="pc-home-vehicle-visual"
+                    className="absolute inset-0"
+                    aria-label={
+                      displayMode === "3d" && activeVehicle.model3dUrl
+                        ? "Interactive 3D vehicle reference"
+                        : `${activeVehicle.brand} ${activeVehicle.name} photograph`
+                    }
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      {activeVehicle.model3dUrl && displayMode === "3d" ? (
+                        <motion.div
+                          key={`${activeVehicle.slug}-3d`}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: reduceMotion ? 0.08 : 0.28 }}
+                          className="absolute inset-0"
+                        >
+                          <VehicleModelViewer
+                            modelUrl={activeVehicle.model3dUrl}
+                            imageUrl={activeVehicle.image}
+                            alt={`${activeVehicle.brand} ${activeVehicle.name} 3D model`}
+                          />
+                        </motion.div>
+                      ) : (
+                        <motion.img
+                          key={activeVehicle.slug}
+                          src={activeVehicle.image}
+                          alt={`${activeVehicle.brand} ${activeVehicle.name}`}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: reduceMotion ? 0.08 : 0.3 }}
+                          className="h-full w-full object-cover"
+                        />
+                      )}
+                    </AnimatePresence>
+                  </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-4">
-                    <p className="text-[8px] tracking-[.18em] text-white/45">SCROLL TO EXPLORE</p>
-                    <div className="h-px w-24 overflow-hidden bg-white/20 sm:w-36" aria-hidden="true">
-                      <motion.div
-                        className="h-full origin-left bg-[#C5A66A]"
-                        style={{ scaleX: reduceMotion ? 1 : storyProgress }}
-                      />
-                    </div>
-                    <span className="text-[8px] tabular-nums tracking-[.16em] text-[#D8C49A]">
-                      {String(activeCar + 1).padStart(2, "0")} / {String(cars.length).padStart(2, "0")}
+                  <div className="absolute inset-x-4 top-4 flex flex-wrap items-center justify-between gap-2 sm:inset-x-6 sm:top-6">
+                    <span className="pc-mono rounded-[2px] bg-[#11161C]/90 px-3 py-1.5 text-xs font-medium text-[#F7F7F4]">
+                      {String(activeCar + 1).padStart(2, "0")} /{" "}
+                      {String(cars.length).padStart(2, "0")}
                     </span>
+
+                    <div
+                      className="flex items-center gap-1 rounded-[2px] border border-white/20 bg-[#11161C]/90 p-1"
+                      role="group"
+                      aria-label="Choose vehicle view"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setDisplayMode("photo")}
+                        aria-controls="pc-home-vehicle-visual"
+                        aria-pressed={displayMode === "photo" || !activeVehicle.model3dUrl}
+                        className={`min-h-9 rounded-[2px] px-3 text-xs font-semibold transition-colors ${
+                          displayMode === "photo" || !activeVehicle.model3dUrl
+                            ? "bg-[#F7F7F4] text-[#111519]"
+                            : "text-[#F7F7F4] hover:bg-white/10"
+                        }`}
+                      >
+                        Photo
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDisplayMode("3d")}
+                        aria-controls="pc-home-vehicle-visual"
+                        disabled={!activeVehicle.model3dUrl}
+                        aria-pressed={displayMode === "3d" && Boolean(activeVehicle.model3dUrl)}
+                        className={`min-h-9 rounded-[2px] px-3 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                          displayMode === "3d" && activeVehicle.model3dUrl
+                            ? "bg-[#1C3D6E] text-[#F7F7F4]"
+                            : "text-[#F7F7F4] hover:bg-white/10"
+                        }`}
+                      >
+                        3D View
+                      </button>
+                    </div>
                   </div>
                 </div>
 
-                <div className="min-w-0 lg:pt-5">
-                  <motion.div
-                    initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: reduceMotion ? 0.12 : 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="mb-10 sm:mb-14"
-                  >
-                    <p className="text-[9px] font-semibold tracking-[.2em] text-[#D8C49A]">{activeVehicle.brand} / VEHICLE PROFILE</p>
-                    <h3 className="mt-4 font-[family-name:var(--font-cormorant)] text-4xl font-medium leading-[.98] tracking-[-.035em] text-white sm:text-6xl">
+                {/* Right Dossier Rail */}
+                <div className="flex flex-col justify-between border-t border-[#111519]/12 p-6 sm:p-8 lg:border-l lg:border-t-0">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-[#1C3D6E]">
+                        {activeVehicle.brand}
+                      </span>
+                      <span className="rounded-[2px] bg-[#E6E4DD] px-2.5 py-1 text-xs font-medium text-[#111519]">
+                        {activeVehicle.type}
+                      </span>
+                    </div>
+
+                    <h3 className="pc-display mt-3 text-2xl font-bold text-[#111519] sm:text-3xl">
                       {activeVehicle.name}
                     </h3>
-                    <p className="mt-5 max-w-lg text-sm leading-7 text-white/60">
-                      {activeVehicle.brand} {activeVehicle.name} is presented through the vehicle details recorded in the Prestige Crown catalogue. Use this information as a starting point to explore the vehicle.
-                    </p>
-                  </motion.div>
 
-                  <div className="grid grid-cols-1 border-t border-white/15 sm:grid-cols-2 sm:gap-x-7">
-                    {[
-                      { number: "01", label: "MODEL YEAR", value: activeVehicle.year, note: "Model year as recorded in the catalogue." },
-                      { number: "02", label: "POWER OUTPUT", value: activeVehicle.power, note: "Engine output as recorded in the vehicle data." },
-                      { number: "03", label: "TRANSMISSION", value: activeVehicle.transmission, note: "Transmission configuration listed in the catalogue." },
-                      { number: "04", label: "ODOMETER", value: activeVehicle.mileage && activeVehicle.mileage !== "—" ? activeVehicle.mileage + " km" : "—", note: "Jarak tempuh yang tercatat untuk unit ini." },
-                    ].filter((fact) => Boolean(fact.value && fact.value !== "—")).map((fact) => (
-                      <motion.article
-                        key={fact.number}
-                        initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: reduceMotion ? 0.12 : 0.55, delay: reduceMotion ? 0 : Number(fact.number) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                        className="grid grid-cols-[30px_1fr] gap-3 border-b border-white/15 py-5 sm:grid-cols-[38px_1fr] sm:gap-3 sm:py-6"
-                      >
-                        <span className="pt-1 text-[9px] tabular-nums tracking-[.18em] text-[#D8C49A]">{fact.number}</span>
-                        <div className="grid gap-2">
-                          <div>
-                            <p className="text-[9px] font-semibold tracking-[.18em] text-white/45">{fact.label}</p>
-                            <p className="mt-2 text-xl font-medium tracking-[-.025em] text-white sm:text-2xl">{fact.value}</p>
-                          </div>
-                          <p className="max-w-xs text-xs leading-6 text-white/50 sm:pt-4">{fact.note}</p>
-                        </div>
-                      </motion.article>
-                    ))}
+                    <dl className="mt-6 divide-y divide-[#111519]/12 border-y border-[#111519]/12 text-sm">
+                      <div className="flex justify-between py-3">
+                        <dt className="text-[#4E565E]">Year</dt>
+                        <dd className="pc-numeric font-semibold">{activeVehicle.year}</dd>
+                      </div>
+                      <div className="flex justify-between py-3">
+                        <dt className="text-[#4E565E]">Mileage</dt>
+                        <dd className="pc-numeric font-semibold">
+                          {activeVehicle.mileage !== "—" ? `${activeVehicle.mileage} km` : "—"}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between py-3">
+                        <dt className="text-[#4E565E]">Transmission</dt>
+                        <dd className="font-semibold">{activeVehicle.transmission}</dd>
+                      </div>
+                      <div className="flex justify-between py-3">
+                        <dt className="text-[#4E565E]">Power</dt>
+                        <dd className="font-semibold">{activeVehicle.power}</dd>
+                      </div>
+                    </dl>
+
+                    <div className="mt-6">
+                      <p className="text-xs font-medium text-[#4E565E]">Listed price</p>
+                      <p className="pc-numeric mt-1 text-2xl font-bold text-[#111519]">
+                        {activeVehicle.price}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="mt-8 flex flex-col gap-5 border-b border-white/15 pb-8 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <p className="text-[9px] font-semibold tracking-[.18em] text-[#D8C49A]">LISTED PRICE</p>
-                      <p className="mt-2 text-2xl font-semibold tracking-[-.035em] text-white sm:text-3xl">{activeVehicle.price}</p>
-                      <p className="mt-2 max-w-sm text-[11px] leading-5 text-white/45">Confirm pricing and availability with our Concierge team.</p>
+                  <div className="mt-8 space-y-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={previousCar}
+                          aria-label="Previous vehicle"
+                          disabled={cars.length < 2}
+                          className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#111519]/20 text-[#111519] transition-colors hover:border-[#1C3D6E] hover:bg-[#1C3D6E] hover:text-[#F7F7F4] disabled:opacity-40"
+                        >
+                          <span className="rotate-180">
+                            <ArrowIcon />
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={nextCar}
+                          aria-label="Next vehicle"
+                          disabled={cars.length < 2}
+                          className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-[#111519]/20 text-[#111519] transition-colors hover:border-[#1C3D6E] hover:bg-[#1C3D6E] hover:text-[#F7F7F4] disabled:opacity-40"
+                        >
+                          <ArrowIcon />
+                        </button>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setQuickViewOpen((open) => !open)}
+                        aria-expanded={quickViewOpen}
+                        className="pc-btn pc-btn-outline-light"
+                      >
+                        {quickViewOpen ? "Hide specs" : "Quick specs"}
+                      </button>
                     </div>
-                    <Link href={"/shop/" + activeVehicle.slug} className="pc-gold-button w-fit">
-                      VIEW VEHICLE DETAILS <ArrowIcon diagonal />
+
+                    <Link href={`/shop/${activeVehicle.slug}`} className="pc-btn pc-btn-cobalt w-full">
+                      View vehicle dossier
+                      <ArrowIcon diagonal />
                     </Link>
                   </div>
                 </div>
               </div>
+
+              <AnimatePresence initial={false}>
+                {quickViewOpen && (
+                  <motion.section
+                    initial={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="mt-3 grid overflow-hidden rounded-[4px] border border-[#111519]/15 bg-[#11161C] text-[#F7F7F4] sm:grid-cols-2 lg:grid-cols-4"
+                  >
+                    {[
+                      { label: "Engine / Power", value: activeVehicle.power },
+                      { label: "Model Year", value: activeVehicle.year },
+                      { label: "Transmission", value: activeVehicle.transmission },
+                      {
+                        label: "Odometer",
+                        value:
+                          activeVehicle.mileage && activeVehicle.mileage !== "—"
+                            ? `${activeVehicle.mileage} km`
+                            : "—",
+                      },
+                    ].map((item) => (
+                      <div key={item.label} className="border-b border-white/12 p-5 sm:border-r lg:border-b-0">
+                        <p className="text-xs font-medium text-[#82AEEB]">{item.label}</p>
+                        <p className="pc-numeric mt-1 text-lg font-semibold">{item.value || "—"}</p>
+                      </div>
+                    ))}
+                  </motion.section>
+                )}
+              </AnimatePresence>
+
+              {cars.length > 1 && (
+                <div className="mt-5 flex gap-3 overflow-x-auto pb-2" role="group" aria-label="Featured vehicles">
+                  {cars.map((car, index) => {
+                    const selected = activeCar === index;
+                    return (
+                      <button
+                        key={car.slug}
+                        ref={(element) => {
+                          collectionThumbRefs.current[index] = element;
+                        }}
+                        type="button"
+                        onClick={() => selectCar(index)}
+                        aria-pressed={selected}
+                        className={`flex min-w-[205px] max-w-[235px] flex-1 items-center gap-3 rounded-[4px] border p-2.5 text-left transition-colors ${
+                          selected
+                            ? "border-[#1C3D6E] bg-[#FFFFFF]"
+                            : "border-[#111519]/15 bg-[#FAF9F6] hover:border-[#111519]/35"
+                        }`}
+                      >
+                        <span className="h-14 w-20 shrink-0 overflow-hidden rounded-[2px] bg-[#E6E4DD]">
+                          <img src={car.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-xs text-[#4E565E]">{car.brand}</span>
+                          <span className="mt-0.5 block truncate text-sm font-semibold text-[#111519]">
+                            {car.name}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </>
+          ) : vehiclesLoading ? (
+            <div className="pc-skeleton pc-skeleton--light h-[480px] rounded-[4px]" aria-busy="true" />
           ) : (
-            <div className="grid min-h-[360px] content-center gap-5 py-12">
-              <p className="pc-section-index !text-[#D8C49A]">A CLOSER LOOK / SELECTED COLLECTION</p>
-              <h2 id="vehicle-story-title" className="pc-editorial-title max-w-3xl text-white">
-                Vehicle stories begin with <span className="font-light italic text-[#D8C49A]">the details.</span>
-              </h2>
-              <p className="max-w-lg text-sm leading-7 text-white/55">
-                The collection is loading or currently unavailable. Visit the Collection page to view the vehicles currently listed.
-              </p>
-              <Link href="/shop" className="pc-gold-button w-fit">EXPLORE COLLECTION <ArrowIcon diagonal /></Link>
+            <div className="rounded-[4px] border border-[#111519]/15 bg-white px-6 py-14 text-center">
+              <h3 className="pc-display text-2xl font-bold">Featured units are being updated</h3>
+              <Link href="/shop" className="pc-btn pc-btn-cobalt mt-5">
+                Open Collection
+              </Link>
             </div>
           )}
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="bg-[#101416] px-5 pb-6 pt-12 text-white sm:px-6 sm:pt-16 md:px-12 lg:px-20">
-        <div className="mx-auto max-w-[1400px]">
-          <div className="grid gap-8 border-b border-white/10 pb-10 sm:gap-12 sm:pb-14 md:grid-cols-2 lg:grid-cols-4">
-            <div className="lg:col-span-2">
-              <BrandLogo />
-              <p className="mt-7 max-w-sm text-xs leading-7 text-white/40">
-                An automotive destination for those who appreciate
-                extraordinary design, performance, and individuality.
+      {/* 4. MIDNIGHT SLATE DOSSIER SPREAD */}
+      <section
+        ref={storyRef}
+        className="pc-dark-surface px-4 py-14 sm:px-6 sm:py-20 lg:px-10 lg:py-24"
+        aria-labelledby="vehicle-story-title"
+      >
+        <div className="mx-auto max-w-[1440px]">
+          {activeVehicle ? (
+            <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+              <div className="lg:sticky lg:top-24">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] border border-white/15 bg-[#1A2129]">
+                  <motion.div
+                    className="absolute inset-0"
+                    style={reduceMotion ? undefined : { y: storyImageY, scale: storyImageScale }}
+                  >
+                    <img
+                      src={activeVehicle.image}
+                      alt={`${activeVehicle.brand} ${activeVehicle.name}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  </motion.div>
+                </div>
+              </div>
+
+              <div>
+                <h2 id="vehicle-story-title" className="pc-display text-3xl font-bold text-[#F7F7F4] sm:text-5xl">
+                  Evidence before every decision
+                </h2>
+                <p className="mt-4 text-base leading-7 text-[#B5BEC7]">
+                  Review recorded mileage, engine output, and gearbox specifications before
+                  arranging a private showroom inspection.
+                </p>
+
+                <dl className="mt-8 divide-y divide-white/15 border-y border-white/15">
+                  {[
+                    { label: "Model Year", value: activeVehicle.year },
+                    { label: "Power Output", value: activeVehicle.power },
+                    { label: "Transmission", value: activeVehicle.transmission },
+                    {
+                      label: "Odometer",
+                      value:
+                        activeVehicle.mileage && activeVehicle.mileage !== "—"
+                          ? `${activeVehicle.mileage} km`
+                          : "—",
+                    },
+                  ]
+                    .filter((f) => f.value && f.value !== "—")
+                    .map((fact) => (
+                      <div key={fact.label} className="flex items-baseline justify-between py-4">
+                        <dt className="text-sm font-medium text-[#82AEEB]">{fact.label}</dt>
+                        <dd className="pc-numeric text-lg font-semibold text-[#F7F7F4]">
+                          {fact.value}
+                        </dd>
+                      </div>
+                    ))}
+                </dl>
+
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="text-xs text-[#B5BEC7]">Listed price</p>
+                    <p className="pc-numeric text-2xl font-bold text-[#F7F7F4]">
+                      {activeVehicle.price}
+                    </p>
+                  </div>
+                  <Link href={`/shop/${activeVehicle.slug}`} className="pc-btn pc-btn-signal">
+                    Open full dossier
+                    <ArrowIcon diagonal />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* 5. ASYMMETRIC SHOWROOM PATHWAYS — 1 featured + 2 stacked rows (no 3 identical cards) */}
+      <section className="border-t border-[#111519]/12 bg-[#E6E4DD] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto grid max-w-[1440px] gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <article className="flex flex-col justify-between rounded-[4px] bg-[#11161C] p-8 text-[#F7F7F4] sm:p-10">
+            <div>
+              <span className="inline-block rounded-[2px] bg-[#B92B27] px-2.5 py-1 text-xs font-semibold text-[#F7F7F4]">
+                Demonstration Prototype
+              </span>
+              <h2 className="pc-display mt-5 text-3xl font-bold sm:text-4xl">
+                Transparent Auction Room
+              </h2>
+              <p className="mt-3 max-w-lg text-base leading-7 text-[#B5BEC7]">
+                Inspect live and upcoming lots, bid increments, server-recorded timing, and
+                published auction terms—strictly demonstration-only without real payments.
               </p>
             </div>
-
-            <div>
-              <p className="pc-footer-heading">EXPLORE</p>
-              <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
-                <a href="#home" className="pc-footer-link">Home</a>
-                <Link href="/shop" className="pc-footer-link">Collection</Link>
-                <Link href="/auctions" className="pc-footer-link">Auctions</Link>
-                <Link href="/services" className="pc-footer-link">Services</Link>
-                <Link href="/about" className="pc-footer-link">Our Story</Link>
-                <Link href="/auctions/terms" className="pc-footer-link">Auction Terms</Link>
-              </div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/auctions" className="pc-btn pc-btn-signal">
+                Open Auctions
+                <ArrowIcon diagonal />
+              </Link>
+              <Link href="/auctions/terms" className="pc-btn pc-btn-outline-dark">
+                Read Terms
+              </Link>
             </div>
+          </article>
 
-            <div>
-              <p className="pc-footer-heading">CONTACT</p>
-              <div className="mt-6 flex flex-col gap-4 text-xs text-white/55">
-                <a href="#contact" className="pc-footer-link">Contact</a>
-                <a href="mailto:hello@prestigecrown.com" className="pc-footer-link">
-                  Email us
-                </a>
+          <div className="grid gap-6">
+            <article className="flex flex-col justify-between rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-7">
+              <div>
+                <h3 className="pc-display text-2xl font-bold text-[#111519]">
+                  Single Verified Catalogue
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#4E565E]">
+                  Filter the live showroom collection by brand, year, category, and price, and
+                  compare up to three vehicles side by side.
+                </p>
               </div>
-            </div>
-          </div>
+              <Link href="/shop" className="pc-text-link mt-5 w-fit">
+                Browse Collection
+                <ArrowIcon diagonal />
+              </Link>
+            </article>
 
-          <div className="flex flex-col justify-between gap-4 pt-7 text-[9px] tracking-[0.15em] text-white/35 md:flex-row">
-            <p>© 2026 PRESTIGE CROWN. ALL RIGHTS RESERVED.</p>
-            <p>DRIVE YOUR PRESTIGE.</p>
+            <article className="flex flex-col justify-between rounded-[4px] border border-[#111519]/15 bg-[#FFFFFF] p-7">
+              <div>
+                <h3 className="pc-display text-2xl font-bold text-[#111519]">
+                  Concierge &amp; Viewing Assistance
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#4E565E]">
+                  Arrange private viewings, request inspection notes, or discuss sourcing a
+                  specific specification directly with our team.
+                </p>
+              </div>
+              <Link href="/services" className="pc-text-link mt-5 w-fit">
+                Explore Services
+                <ArrowIcon diagonal />
+              </Link>
+            </article>
           </div>
         </div>
-      </footer>
+      </section>
+
+      <SiteFooter />
     </main>
   );
 }
