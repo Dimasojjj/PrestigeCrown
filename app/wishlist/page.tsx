@@ -193,7 +193,7 @@ export default function WishlistPage() {
   };
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#101315] text-[#F4F2EC]">
+    <main className="min-h-screen overflow-x-clip bg-[#101416] text-[#F3F0E8]">
       <SiteHeader />
 
       <section className="relative overflow-hidden border-b border-white/10 px-5 pb-12 pt-24 sm:px-8 sm:pb-16 sm:pt-28 md:px-12 md:pb-20 lg:pt-32">
@@ -211,8 +211,7 @@ export default function WishlistPage() {
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/50">
-                A curated collection of vehicles that have captured your
-                attention. Keep your favorites close and explore every detail.
+                Simpan kendaraan yang menarik perhatian Anda agar mudah ditemukan kembali. Anda dapat membuka detail unit kapan saja dari halaman ini.
               </p>
             </div>
 
@@ -232,7 +231,7 @@ export default function WishlistPage() {
                   onClick={clearWishlist}
                   className="border border-white/15 px-5 py-3 text-[9px] tracking-[0.2em] text-white/60 transition hover:border-[#C5A66A] hover:text-[#C5A66A]"
                 >
-                  CLEAR ALL
+                  HAPUS SEMUA
                 </button>
               )}
             </div>
@@ -243,12 +242,12 @@ export default function WishlistPage() {
       <section className="mx-auto min-h-[500px] max-w-[1400px] px-6 py-16 md:px-12 md:py-20">
         {!loaded || vehiclesLoading ? (
           <div className="py-24 text-center text-xs tracking-[0.2em] text-white/40">
-            LOADING YOUR COLLECTION...
+            MEMUAT WISHLIST...
           </div>
         ) : vehiclesError ? (
           <div className="flex min-h-[420px] flex-col items-center justify-center text-center">
             <p className="text-[10px] tracking-[0.3em] text-[#C5A66A]">
-              COLLECTION UNAVAILABLE
+              COLLECTION TIDAK TERSEDIA
             </p>
 
             <p className="mt-4 max-w-md text-sm text-white/50">
@@ -257,9 +256,9 @@ export default function WishlistPage() {
 
             <button
               onClick={() => void loadVehicles()}
-              className="mt-8 bg-[#C5A66A] px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-[#151719] transition hover:bg-[#F0D69B]"
+              className="mt-8 bg-[#C5A66A] px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-[#101416] transition hover:bg-[#F0D69B]"
             >
-              TRY AGAIN
+              COBA LAGI
             </button>
           </div>
         ) : favoriteVehicles.length === 0 ? (
@@ -277,7 +276,7 @@ export default function WishlistPage() {
             </div>
 
             <p className="mb-4 text-[10px] tracking-[0.35em] text-[#C5A66A]">
-              NOTHING SAVED YET
+              BELUM ADA KENDARAAN TERSIMPAN
             </p>
 
             <h2 className="text-3xl font-light md:text-4xl">
@@ -285,15 +284,14 @@ export default function WishlistPage() {
             </h2>
 
             <p className="mt-4 max-w-md text-sm leading-7 text-white/40">
-              Explore our collection and save the vehicles that match your
-              taste. They will appear here for easy access.
+              Jelajahi Collection dan simpan kendaraan yang ingin Anda pertimbangkan. Unit pilihan akan muncul di halaman Wishlist ini.
             </p>
 
             <Link
               href="/shop"
-              className="mt-9 bg-[#C5A66A] px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-[#151719] transition hover:bg-[#F0D69B]"
+              className="mt-9 bg-[#C5A66A] px-8 py-4 text-[10px] font-semibold tracking-[0.2em] text-[#101416] transition hover:bg-[#F0D69B]"
             >
-              EXPLORE COLLECTION
+              JELAJAHI COLLECTION
             </Link>
           </div>
         ) : (
@@ -319,7 +317,7 @@ export default function WishlistPage() {
                     <button
                       onClick={() => removeFavorite(car.slug)}
                       aria-label={`Remove ${car.name} from wishlist`}
-                      className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/50 text-[#C5A66A] backdrop-blur-md transition hover:bg-[#C5A66A] hover:text-[#151719]"
+                      className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/50 text-[#C5A66A] backdrop-blur-md transition hover:bg-[#C5A66A] hover:text-[#101416]"
                     >
                       <svg
                         viewBox="0 0 24 24"
@@ -361,7 +359,7 @@ export default function WishlistPage() {
                     <div className="mt-6 flex items-center justify-between gap-3">
                       <Link
                         href={`/shop/${car.slug}`}
-                        className="border border-[#C5A66A]/60 px-5 py-3 text-[9px] tracking-[0.2em] text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#151719]"
+                        className="border border-[#C5A66A]/60 px-5 py-3 text-[9px] tracking-[0.2em] text-[#C5A66A] transition hover:bg-[#C5A66A] hover:text-[#101416]"
                       >
                         VIEW DETAILS
                       </Link>
