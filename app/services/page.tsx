@@ -265,7 +265,7 @@ export default function ServicesPage() {
               <p className="text-[10px] font-semibold tracking-[.18em] text-[#8B7652]">PRIVATE VIEWING & TEST DRIVE</p>
               <h2 className="pc-experience-display mt-4 max-w-3xl text-4xl font-light leading-[.98] tracking-[-.045em] text-[#202527] sm:text-6xl">Kenali kendaraan secara langsung.</h2>
             </div>
-            <p className="max-w-lg text-sm leading-7 text-[#626B70]">Setelah menemukan unit yang ingin dilihat, ajukan kunjungan atau permintaan test drive melalui halaman detail kendaraan. Tim akan meninjau permintaan dan mengonfirmasi jadwal.</p>
+            <p className="max-w-lg text-sm leading-7 text-[#626B70]">Hubungi Concierge untuk membicarakan kunjungan showroom. Untuk test drive, ajukan jadwal melalui halaman detail kendaraan. Tim akan meninjau permintaan dan mengonfirmasi jadwal.</p>
           </div>
           <div className="mt-8 grid gap-7 md:grid-cols-3">
             <article className="border-t border-[#202527]/20 pt-5">
