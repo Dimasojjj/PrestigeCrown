@@ -613,6 +613,7 @@ export default function SiteHeader() {
                   <div className="mt-3 flex flex-wrap gap-x-6 gap-y-3 text-[10px] text-white/65">
                     <Link href="/compare" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Compare vehicles</Link>
                     <Link href="/wishlist" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Wishlist</Link>
+                    <Link href="/account" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Customer Portal</Link>
                     <Link href="/contact" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Contact</Link>
                     <Link href="/auctions/terms" onClick={closeMenu} className="transition-colors hover:text-[#C5A66A]">Auction terms</Link>
                   </div>
