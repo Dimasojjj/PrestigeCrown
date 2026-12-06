@@ -737,12 +737,15 @@ export default function Home() {
             </div>
             <p className="max-w-sm text-sm leading-6 text-[#626B70]">Informasi lengkap kami susun dalam halaman tersendiri agar lebih mudah dijelajahi.</p>
           </div>
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { number: "01", title: "Collection", description: "Jelajahi seluruh kendaraan pilihan.", href: "/shop" },
-              { number: "02", title: "Experience", description: "Kenali layanan dan pendampingan kami.", href: "/services" },
-              { number: "03", title: "About Us", description: "Cerita, prinsip, dan identitas showroom.", href: "/about" },
-              { number: "04", title: "Auction", description: "Lihat agenda dan informasi lelang.", href: "/auctions" },
+              { number: "01", title: "Collection", description: "Jelajahi kendaraan, spesifikasi, galeri, dan ketersediaan unit.", href: "/shop" },
+              { number: "02", title: "Experience", description: "Pahami proses eksplorasi, konsultasi, dan layanan showroom.", href: "/services" },
+              { number: "03", title: "Concierge", description: "Mulai percakapan, tanyakan detail, dan rencanakan langkah berikutnya.", href: "/concierge" },
+              { number: "04", title: "Auction", description: "Pelajari agenda, persyaratan, proses, dan ketentuan lelang.", href: "/auctions" },
+              { number: "05", title: "Compare", description: "Bandingkan spesifikasi kendaraan yang masuk daftar pilihan.", href: "/compare" },
+              { number: "06", title: "About Us", description: "Kenali cerita, prinsip, dan identitas Prestige Crown.", href: "/about" },
+              { number: "07", title: "Contact", description: "Hubungi tim untuk pertanyaan dan pengaturan kunjungan.", href: "/contact" },
             ].map((item) => (
               <Link key={item.number} href={item.href} className="pc-route-card group flex min-h-[170px] flex-col justify-between border border-[#D9D5CA] bg-white p-5 transition-colors duration-300 hover:border-[#C5A66A] sm:p-6">
                 <div className="flex items-center justify-between">
@@ -777,7 +780,10 @@ export default function Home() {
                 <Link href="/shop" className="pc-footer-link">Collection</Link>
                 <Link href="/auctions" className="pc-footer-link">Auctions</Link>
                 <Link href="/services" className="pc-footer-link">Services</Link>
+                <Link href="/concierge" className="pc-footer-link">Concierge</Link>
+                <Link href="/compare" className="pc-footer-link">Compare</Link>
                 <Link href="/about" className="pc-footer-link">Our Story</Link>
+                <Link href="/contact" className="pc-footer-link">Contact</Link>
                 <Link href="/auctions/terms" className="pc-footer-link">Auction Terms</Link>
               </div>
             </div>
