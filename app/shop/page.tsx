@@ -51,9 +51,6 @@ const WISHLIST_KEY = "prestige-crown-wishlist";
 const COMPARE_KEY = "prestige-crown-compare";
 const VEHICLES_UPDATED_EVENT = "prestige-crown-vehicles-updated";
 
-const FALLBACK_IMAGE =
-  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85";
-
 function formatVehiclePrice(price: number | string) {
   const value = Number(price);
 
@@ -172,10 +169,9 @@ function mapApiVehicle(
   }
 
   const mainImage =
-    typeof vehicle.image === "string" &&
-    vehicle.image.trim()
+    typeof vehicle.image === "string" && vehicle.image.trim()
       ? vehicle.image.trim()
-      : FALLBACK_IMAGE;
+      : "";
 
   const additionalImages = [
     vehicle.image_2,
@@ -188,7 +184,7 @@ function mapApiVehicle(
   );
 
   const gallery = Array.from(
-    new Set([mainImage, ...additionalImages])
+    new Set([mainImage, ...additionalImages].filter(Boolean))
   );
 
   const price =
@@ -255,6 +251,28 @@ function Arrow({
       )}
     </svg>
   );
+}
+
+function VehiclePhoto({
+  src,
+  alt,
+  className,
+  loading = "lazy",
+}: {
+  src: string;
+  alt: string;
+  className: string;
+  loading?: "lazy" | "eager";
+}) {
+  if (!src) {
+    return (
+      <div role="img" aria-label={`${alt}, foto belum tersedia`} className={`flex items-center justify-center bg-[#171D20] px-4 text-center text-[9px] font-semibold tracking-[.14em] text-white/45 ${className}`}>
+        FOTO BELUM TERSEDIA
+      </div>
+    );
+  }
+
+  return <img src={src} alt={alt} loading={loading} className={className} />;
 }
 
 function SectionEyebrow({
@@ -1227,11 +1245,11 @@ export default function ShopPage() {
                           : "aspect-[16/10]"
                       }`}
                     >
-                      <img
+                      <VehiclePhoto
                         src={car.image}
                         alt={`${car.brand} ${car.name}`}
                         loading={index > 2 ? "lazy" : "eager"}
-                        className="pc-vehicle-card__image h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.045]"
+                        className="pc-vehicle-card__image h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                       />
                     </div>
 
@@ -1544,11 +1562,7 @@ export default function ShopPage() {
                         }}
                         className="overflow-hidden bg-[#D9D5CA]"
                       >
-                        <img
-                          src={car.image}
-                          alt={car.name}
-                          className="aspect-[16/10] w-full object-cover transition duration-700 hover:scale-105"
-                        />
+                        <VehiclePhoto src={car.image} alt={car.name} className="aspect-[16/10] w-full object-cover transition duration-700 hover:scale-[1.02]" />
                       </button>
 
                       <div className="min-w-0">
@@ -1910,11 +1924,7 @@ export default function ShopPage() {
                             onClick={() => openCar(car)}
                             className="group flex w-full items-center gap-3 text-left"
                           >
-                            <img
-                              src={car.image}
-                              alt={car.name}
-                              className="h-14 w-20 object-cover"
-                            />
+                            <VehiclePhoto src={car.image} alt={car.name} className="h-14 w-20 shrink-0 object-cover" />
                             <span className="min-w-0 flex-1">
                               <span className="block text-[8px] tracking-[.15em] text-[#C5A66A]">
                                 {car.brand}
@@ -2042,11 +2052,7 @@ export default function ShopPage() {
                       key={car.slug}
                       className="min-w-0 border border-[#D9D5CA] bg-white/50"
                     >
-                      <img
-                        src={car.image}
-                        alt={car.name}
-                        className="aspect-[16/9] w-full object-cover"
-                      />
+                      <VehiclePhoto src={car.image} alt={car.name} className="aspect-[16/9] w-full object-cover" />
                       <div className="p-4">
                         <p className="text-[8px] tracking-[.17em] text-[#C5A66A]">
                           {car.brand}
