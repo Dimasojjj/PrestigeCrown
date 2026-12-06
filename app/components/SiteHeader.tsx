@@ -24,8 +24,8 @@ type HeaderNotification = {
 const menuItems = [
   {
     number: "01",
-    title: "Koleksi",
-    subtitle: "Jelajahi seluruh unit kendaraan",
+    title: "Collection",
+    subtitle: "Explore the complete curated vehicle collection",
     href: "/shop",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
@@ -33,28 +33,68 @@ const menuItems = [
   {
     number: "02",
     title: "Experience",
-    subtitle: "Pendampingan dan pengalaman bersama showroom",
+    subtitle: "Discover the services and personal assistance available",
     href: "/services",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "03",
-    title: "Lelang",
-    subtitle: "Agenda dan informasi lelang",
+    title: "Auction",
+    subtitle: "Explore current auctions, participation, and terms",
     href: "/auctions",
     image:
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
   },
   {
     number: "04",
-    title: "Tentang Kami",
-    subtitle: "Kenali Prestige Crown",
+    title: "Concierge",
+    subtitle: "Continue a personal vehicle enquiry with our concierge",
+    href: "/concierge",
+    image:
+      "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "05",
+    title: "Compare",
+    subtitle: "Compare specifications across your selected vehicles",
+    href: "/compare",
+    image:
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "06",
+    title: "Wishlist",
+    subtitle: "Return to vehicles you have saved",
+    href: "/wishlist",
+    image:
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "07",
+    title: "About Us",
+    subtitle: "Discover the story and principles behind Prestige Crown",
     href: "/about",
     image:
       "https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1800&q=85",
   },
-];
+  {
+    number: "08",
+    title: "Contact",
+    subtitle: "Get in touch for vehicle enquiries and assistance",
+    href: "/contact",
+    image:
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85",
+  },
+  {
+    number: "09",
+    title: "Customer Portal",
+    subtitle: "Access your account, activity, and vehicle journey",
+    href: "/login",
+    image:
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85",
+  },
+];;
 
 function readCount(key: string) {
   try {
@@ -343,8 +383,8 @@ export default function SiteHeader() {
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="pc-nav-link">Home</Link>
             <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} className="pc-nav-link">Collection</Link>
             <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="pc-nav-link">Experience</Link>
-            <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined} className="pc-nav-link">About</Link>
             <Link href="/auctions" aria-current={pathname.startsWith("/auctions") ? "page" : undefined} className="pc-nav-link">Auction</Link>
+            <Link href="/concierge" aria-current={pathname === "/concierge" ? "page" : undefined} className="pc-nav-link">Concierge</Link>
           </nav>
 
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
