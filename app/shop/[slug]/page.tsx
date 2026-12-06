@@ -769,8 +769,8 @@ function VehicleDetailContent() {
 
             <div className="absolute bottom-5 left-5 flex items-center gap-3 md:bottom-8 md:left-8">
               <span className="bg-white/90 px-4 py-3 text-[8px] font-semibold tracking-[.18em] backdrop-blur-md">
-                {show3d ? "3D" : String(activeImage + 1).padStart(2, "0")}{" "}
-                {!show3d && `/ ${String(gallery.length).padStart(2, "0")}`}
+                {show3d ? "3D" : gallery.length ? String(activeImage + 1).padStart(2, "0") : "—"}{" "}
+                {!show3d && gallery.length > 0 && `/ ${String(gallery.length).padStart(2, "0")}`}
               </span>
 
               <span className="bg-[#101416]/80 px-4 py-3 text-[8px] tracking-[.18em] text-white backdrop-blur-md">
