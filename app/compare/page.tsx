@@ -23,6 +23,18 @@ type Vehicle = {
   interior_trim: string;
 };
 
+function VehiclePhoto({ src, alt, className }: { src: string; alt: string; className: string }) {
+  if (!src) {
+    return (
+      <div role="img" aria-label={`${alt}, foto belum tersedia`} className={`flex items-center justify-center bg-[#171D20] px-3 text-center text-[9px] font-semibold tracking-[.12em] text-white/45 ${className}`}>
+        FOTO BELUM TERSEDIA
+      </div>
+    );
+  }
+
+  return <img src={src} alt={alt} className={className} loading="lazy" />;
+}
+
 function formatPrice(price: number) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -399,11 +411,7 @@ export default function ComparePage() {
                   onClick={() => addCar(car.slug)}
                   className="group flex items-center gap-4 border border-[#e8e7e1] p-3 text-left transition hover:border-[#C5A66A] hover:bg-[#faf9f5]"
                 >
-                  <img
-                    src={car.image}
-                    alt={car.name}
-                    className="h-20 w-28 shrink-0 object-cover"
-                  />
+                  <VehiclePhoto src={car.image} alt={car.name} className="h-20 w-28 shrink-0 object-cover" />
 
                   <span className="min-w-0 flex-1">
                     <span className="block text-[8px] tracking-[.14em] text-[#C5A66A]">
@@ -483,11 +491,7 @@ export default function ComparePage() {
                   className="group overflow-hidden border border-[#e5e4de] bg-white"
                 >
                   <div className="relative overflow-hidden bg-[#eeeee9]">
-                    <img
-                      src={car.image}
-                      alt={car.name}
-                      className="aspect-[1.55/1] w-full object-cover transition duration-700 group-hover:scale-[1.04]"
-                    />
+                    <VehiclePhoto src={car.image} alt={car.name} className="aspect-[1.55/1] w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
 
                     <span className="absolute left-4 top-4 bg-[#17191b]/90 px-3 py-2 text-[8px] font-semibold tracking-[.15em] text-white">
                       VEHICLE 0{index + 1}
